@@ -1323,6 +1323,45 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
  .stack{width:clamp(24px,8.5vh,40px);height:clamp(34px,12vh,56px)}
  .packs.big .pack{width:clamp(28px,9vh,40px);height:clamp(26px,8.4vh,37px)}
 }
+
+/* ================= v2.3: smoothness and feedback pass ================= */
+/* greyed-out controls let taps fall through to the panel, which explains why they're disabled */
+#turnPanel .acts .btn:disabled,.btn.end:disabled{pointer-events:none}
+.btn,.icobtn{transition:transform .12s ease,filter .15s ease,background-color .2s ease,box-shadow .15s ease}
+@media(hover:hover){.btn:not(:disabled):hover,.icobtn:hover{filter:brightness(1.08)}}
+.icobtn:active{transform:scale(.92)}
+.btn.end:active:not(:disabled){transform:translateY(2px) scale(.97)}
+.hand.grp .card:active:not(.sel){transform:scale(.96)}
+/* End Turn button: "tap again" state and fast-forward during rival turns */
+.btn.end .elbl{display:block;white-space:nowrap}
+.btn.end.arm{background:linear-gradient(#ffb74d,#ef6c00);animation:endArm .55s ease-in-out infinite alternate}
+@keyframes endArm{to{filter:brightness(1.18) drop-shadow(0 0 8px #ffcc80)}}
+.btn.end.ff{background:linear-gradient(#64b5f6,#1976d2);color:#fff;box-shadow:0 4px 0 #0d47a1}
+.btn.end.ff svg{display:none}
+.btn.end.ff:disabled{opacity:.75;filter:none}
+@media(prefers-reduced-motion:reduce){.btn.end.arm{animation:none}}
+
+/* ================= v2.4: your-stall panel never overlaps on phones and tablets ================= */
+#handCount.over{color:#c62828}
+#handCount.over::after{content:" \26A0";font-size:.9em}
+@media (orientation:portrait) and (max-width:999px){
+ .mine{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"title title pts" "av stats pts" "packs packs packs";align-items:center}
+ .mine h2{grid-area:title;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:end}
+ .mine .mstats{grid-area:stats;min-width:0;overflow:hidden}
+ .mine .mstats span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mine .pts{grid-area:pts;align-self:center;justify-self:end;flex:none;white-space:nowrap}
+}
+@media (orientation:portrait) and (max-width:599px){
+ .mine{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"title title" "av pts" "stats stats" "packs packs";row-gap:3px}
+ .mine .pts{justify-self:start}
+ .mine .mstats{display:flex;flex-direction:row;flex-wrap:wrap;column-gap:12px;row-gap:0;font-size:12px;line-height:1.3;margin-top:1px}
+ .mine .mstats span{display:inline;overflow:visible}
+}
+@media (orientation:portrait) and (min-width:600px) and (max-width:999px){
+ .mine{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av title pts" "av stats pts" "packs packs packs"}
+ .mine .mstats .lg{display:none}.mine .mstats .sh{display:inline}
+ .mine .packs:empty{display:none}
+}
 </style>
 </head>
 <body>
@@ -1402,7 +1441,7 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
 
  <div class="endwrap">
   <div class="plateArt" aria-hidden="true"></div>
-  <button class="btn end" id="endBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg>End Turn</button>
+  <button class="btn end" id="endBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg><span class="elbl" id="endLbl">End Turn</span></button>
  </div>
 </main>
 
@@ -1609,7 +1648,7 @@ const DIFF_TXT={easy:["Easy","Relaxed rivals"],normal:["Normal","Balanced play"]
 const BOTS_TXT={"1":["1 rival","Head to head"],"2":["2 rivals","Three stalls"],"3":["3 rivals","Full market"]};
 const SPEED_TXT={slow:["Slow","Easy to follow"],normal:["Normal","Full show"],fast:["Fast","Quicker turns"],off:["Off","Instant"]};
 const SPEED={slow:1.3,normal:1,fast:.5,off:0};
-const PACE={slow:2.3,normal:1.6,fast:.6,off:0};
+const PACE={slow:2.1,normal:1.25,fast:.55,off:0};
 
 /* ---------- artwork (inline SVG, no external assets) ---------- */
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -1942,7 +1981,7 @@ const S={bots:"3",difficulty:"normal",sound:true,music:true,volume:.7,speed:"nor
 try{const saved=JSON.parse(localStorage.getItem("nasiLemakSettings")||"null");if(saved)Object.assign(S,saved);else if(matchMedia("(prefers-reduced-motion: reduce)").matches)S.speed="fast"}catch(e){}
 if(!AI[S.difficulty])S.difficulty="normal";if(!BOTS_TXT[S.bots])S.bots="3";if(!(S.speed in SPEED))S.speed="normal";if(!MODE_TXT[S.mode])S.mode="v2";
 const saveSettings=()=>{try{localStorage.setItem("nasiLemakSettings",JSON.stringify(S))}catch(e){}};
-const F=()=>SPEED[S.speed];
+let hurry=false,endArm=false,endArmT=0,endAt=0;const F=()=>hurry?Math.min(SPEED[S.speed],.3):SPEED[S.speed];
 
 /* ---------- sound (Web Audio synth, no files) ---------- */
 const Sfx=(()=>{let ctx=null,master=null,noiseBuf=null;
@@ -2001,7 +2040,7 @@ const Music=(()=>{let ctx=null,out=null,echo=null,timer=null,on=false,step=0,nex
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
 const wait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*F())));
-const botWait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*PACE[S.speed])));
+const botWait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*(hurry?Math.min(PACE[S.speed],.15):PACE[S.speed]))));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let uid=0;const mk=type=>({id:"c"+(uid++),type});
 function buildDeck(){const d=[];ING.forEach(x=>{for(let i=0;i<10;i++)d.push(mk(x))});ACT.forEach(x=>d.push(mk(x)));if(GM==="v2"){SPECIAL.forEach(x=>{for(let i=0;i<SPC_N[x];i++)d.push(mk(x))});ACT2.forEach(([x,n])=>{for(let i=0;i<n;i++)d.push(mk(x))})}return shuffle(d)}
@@ -2019,8 +2058,15 @@ const clean=p=>p.packs.map((x,k)=>[x,k]).filter(([x])=>!x.fly&&!x.boxed);
 const bestClean=p=>{const c=clean(p).sort((a,b)=>pv(b[0])-pv(a[0]));return c.length?c[0][1]:-1};
 const bestFly=p=>{let k=-1;p.packs.forEach((x,i)=>{if(x.fly&&(k<0||pv(x)>pv(p.packs[k])))k=i});return k};
 function log(s){const el=$("log"),d=document.createElement("div"),who=/^(You|Your)\b/.test(s)?players[0]:players.slice(1).find(p=>s.startsWith(p.name));d.className="le";
- d.innerHTML=`<span class="lav">${who?AVATARS[who.av]:"🍛"}</span><span></span>`;d.lastChild.textContent=s;el.prepend(d);while(el.children.length>80)el.lastChild.remove()}
+ d.innerHTML=`<span class="lav">${who?AVATARS[who.av]:"🍛"}</span><span></span>`;d.lastChild.textContent=s;el.prepend(d);while(el.children.length>50)el.lastChild.remove()}
 function setStatus(s){$("status").textContent=s}
+function setH(el,h){if(!el)return;if(el._h===h&&el._n===el.firstChild)return;el.innerHTML=h;el._h=h;el._n=el.firstChild;el._p=null}
+function setParts(H,parts,empty){if(!parts.length){setH(H,empty);return}const old=H._p,K=H.children;
+ if(old&&old.length===parts.length&&K.length===parts.length&&H._n===H.firstChild){const T=document.createElement("template");
+  for(let i=0;i<parts.length;i++){if(parts[i]===old[i])continue;T.innerHTML=parts[i];const ne=T.content.firstElementChild,ce=K[i];if(!ne)continue;
+   if(ce.tagName===ne.tagName&&old[i].replace(/^<[^>]*>/,"")===parts[i].replace(/^<[^>]*>/,"")){for(const a of [...ce.attributes])if(!ne.hasAttribute(a.name))ce.removeAttribute(a.name);for(const a of ne.attributes)if(ce.getAttribute(a.name)!==a.value)ce.setAttribute(a.name,a.value)}
+   else H.replaceChild(ne,ce)}}
+ else H.innerHTML=parts.join("");H._p=parts;H._n=H.firstChild;H._h=null}
 function R(el){if(!el)return null;const r=el.getBoundingClientRect();if(!r.width&&!r.height)return null;return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}}
 function anim(el,frames,opts){try{return el.animate(frames,opts).finished.catch(()=>{})}catch(e){return Promise.resolve()}}
 function flyer(html,cls,w,h){const el=document.createElement("div");el.className="flyer "+(cls||"");el.style.width=w+"px";el.style.height=h+"px";el.innerHTML=html;document.body.appendChild(el);return el}
@@ -2045,7 +2091,7 @@ const originOf=(p,c)=>(p.human&&R(cardEl(c)))||avR(p);
 function removeCard(p,c){const i=p.hand.indexOf(c);if(i>=0)p.hand.splice(i,1);return c}
 function refill(){if(!market.length&&discard.length){market=shuffle(discard);discard=[];log("The discard pile is shuffled into a new Market deck.")}}
 
-function setupTable(){uid=0;GM=T?T.mode:S.mode;applyProf();shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,nBots()).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
+function setupTable(){uid=0;hurry=false;endArm=false;GM=T?T.mode:S.mode;applyProf();shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,nBots()).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
  market=buildDeck();discard=[];nasi=shuffle([...Array(10)].map(()=>({points:1})).concat([...Array(5)].map(()=>({points:2}))));
  assignPersonalities();setupExtras();
  $("rivals").style.gridTemplateColumns=`repeat(${players.length-1},minmax(0,1fr))`}
@@ -2063,14 +2109,15 @@ function packHTML(x,i,k){const f=fresh&&fresh.p===i&&fresh.k===k,h=hit&&hit.p===
  return `<div class="pack${x.fly?" fly":""}${x.cold?" cold":""}${f?" fresh":""}${h?" hit":""}${rc?" rcp":""}${x.boxed?" boxed":""}${x.review?" rev":""}" data-p="${i}" data-k="${k}" title="${pv(x)}-point pack${rc?" ("+rc.name+")":""}${x.boxed?", sealed for delivery":""}${x.review?", bad review":""}${x.fly?" with a Fly (scores 0)":""}">${BUNGKUS}<b>${pv(x)}</b>${rc?'<i class="rstar">★</i>':""}${x.boxed?'<i class="pbox">📦</i>':""}${x.fly?`<span class="bug">${BUG}</span>`:x.cold?"":hotHTML()}${f?'<i class="steam"></i><i class="steam s2"></i><i class="steam s3"></i>':""}</div>`}
 function render(){
  if(!players.length)return;
- $("rivals").innerHTML=players.slice(1).map((p,j)=>{const i=j+1,on=current===i&&started&&!gameOver,s=score(p);
-  return `<article class="stall${on?" active":""}${p.bossDef?" boss":""}" id="stall-${i}" style="--c:${p.c}"><div class="aw"><span class="nm" title="${p.pers?PERS[p.pers].name+": "+PERS[p.pers].blurb:""}"><b>${p.name}</b><span class="tg">${p.tag}</span>${on&&thinking?'<span class="think">Thinking<i>.</i><i>.</i><i>.</i></span>':""}</span></div><div class="booth">${p.pers?`<span class="pbadge" title="${PERS[p.pers].name}: ${PERS[p.pers].blurb}">${PERS[p.pers].icon}<em>${PERS[p.pers].name}</em></span>`:""}<div class="av" id="av-${i}">${avFor(p)}</div><div class="badge"><b>${s}</b><span>Point${s===1?"":"s"}</span></div></div><div class="counter"><div class="st-hand" id="hand-${i}">${Array.from({length:Math.min(p.hand.length,10)},()=>`<span class="mini">${BACK}</span>`).join("")}<em>${p.hand.length} card${p.hand.length===1?"":"s"}</em></div><div class="packs" id="packs-${i}">${p.packs.map((x,k)=>packHTML(x,i,k)).join("")||'<span class="empty">No packs yet</span>'}</div></div></article>`}).join("");
+ setH($("rivals"),players.slice(1).map((p,j)=>{const i=j+1,on=current===i&&started&&!gameOver,s=score(p);
+  return `<article class="stall${on?" active":""}${p.bossDef?" boss":""}" id="stall-${i}" style="--c:${p.c}"><div class="aw"><span class="nm" title="${p.pers?PERS[p.pers].name+": "+PERS[p.pers].blurb:""}"><b>${p.name}</b><span class="tg">${p.tag}</span>${on&&thinking?'<span class="think">Thinking<i>.</i><i>.</i><i>.</i></span>':""}</span></div><div class="booth">${p.pers?`<span class="pbadge" title="${PERS[p.pers].name}: ${PERS[p.pers].blurb}">${PERS[p.pers].icon}<em>${PERS[p.pers].name}</em></span>`:""}<div class="av" id="av-${i}">${avFor(p)}</div><div class="badge"><b>${s}</b><span>Point${s===1?"":"s"}</span></div></div><div class="counter"><div class="st-hand" id="hand-${i}">${Array.from({length:Math.min(p.hand.length,10)},()=>`<span class="mini">${BACK}</span>`).join("")}<em>${p.hand.length} card${p.hand.length===1?"":"s"}</em></div><div class="packs" id="packs-${i}">${p.packs.map((x,k)=>packHTML(x,i,k)).join("")||'<span class="empty">No packs yet</span>'}</div></div></article>`}).join(""));
  const me=players[0],myTurn=current===0&&started&&!gameOver;
- $("av-0").innerHTML=players[0]?avFor(players[0]):AVATARS[0];
- {const s=score(me),fl=me.packs.filter(x=>x.fly).length;$("myScore").innerHTML=`${s}<small>Point${s===1?"":"s"}</small>`;$("myPacksN").textContent=me.packs.length+(fl?` (${fl} with Fly)`:"")}
+ setH($("av-0"),players[0]?avFor(players[0]):AVATARS[0]);
+ {const s=score(me),fl=me.packs.filter(x=>x.fly).length;setH($("myScore"),`${s}<small>Point${s===1?"":"s"}</small>`);$("myPacksN").textContent=me.packs.length+(fl?` (${fl} with Fly)`:"")}
  $("infoPlayers").textContent=players.length;
- $("packs-0").innerHTML=me.packs.map((x,k)=>packHTML(x,0,k)).join("")||'<span class="empty">Your first pack is waiting to be cooked.</span>';
- $("handCount").textContent=`${me.hand.length} of 10`+(me.hand.length>10?" (over!)":"");
+ players.forEach((p,i)=>{const s=score(p);if(p._ls!==undefined&&s!==p._ls&&started){const el=i?document.querySelector("#stall-"+i+" .badge"):$("myScore");if(el)anim(el,[{transform:"scale(1)"},{transform:"scale(1.4)",filter:"brightness(1.35)"},{transform:"scale(1)"}],{duration:520,easing:"cubic-bezier(.3,1.6,.5,1)"})}p._ls=s});
+ setH($("packs-0"),me.packs.map((x,k)=>packHTML(x,0,k)).join("")||'<span class="empty">Your first pack is waiting to be cooked.</span>');
+ {const hn=me.hand.length,hc=$("handCount");hc.textContent=innerWidth<1000&&innerHeight>=innerWidth?`${hn}/10`:`${hn} of 10`+(hn>10?" (over!)":"");hc.classList.toggle("over",hn>10)}
  const lock=!myTurn||busy;
  const PLAY=myTurn&&!busy&&actions>0&&drawn,useCls=t=>!PLAY||isIng(t)?"":canPlay(me,t)?" usable":" nouse";
  $("hand").classList.toggle("locked",!myTurn);
@@ -2078,22 +2125,22 @@ function render(){
  const grp=!(innerWidth>=1000&&innerHeight>=620);$("hand").classList.toggle("grp",grp);$("hand").classList.toggle("car",grp);
  if(grp&&me.hand.length){const G=[];me.hand.forEach(c=>{let g=G.find(x=>x.t===c.type);if(!g)G.push(g={t:c.type,cs:[]});g.cs.push(c)});
   const g=G.length,H=$("hand"),sl=H.scrollLeft;
-  H.innerHTML=G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":"")+useCls(rep.type),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")}).join("");H.classList.toggle("r2",H.clientHeight<200);const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86);H.scrollLeft=sl;const nc=H.querySelector(".card.newcard");if(nc&&H.scrollWidth>H.clientWidth){const a=nc.offsetLeft,b=a+nc.offsetWidth;if(a<H.scrollLeft||b>H.scrollLeft+H.clientWidth)H.scrollTo({left:a-(H.clientWidth-nc.offsetWidth)/2,behavior:"smooth"})}carEdge()}
- else $("hand").innerHTML=me.hand.map((c,k)=>cardHTML(c,(selId===c.id?"sel ":"")+(glow.has(c.id)?"newcard":"")+useCls(c.type),`data-id="${c.id}" aria-pressed="${selId===c.id}" style="--r:${((k-m)*st).toFixed(2)}deg;--y:${(Math.pow(k-m,2)*st*.5).toFixed(1)}px"`)).join("")||'<span class="empty">'+(started?"No cards in hand.":"Cards are dealt when you open your stall.")+'</span>';}
+  setParts(H,G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":"")+useCls(rep.type),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")}),"");H.classList.toggle("r2",H.clientHeight<200);const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86);H.scrollLeft=sl;const nc=H.querySelector(".card.newcard");if(nc&&H.scrollWidth>H.clientWidth){const a=nc.offsetLeft,b=a+nc.offsetWidth;if(a<H.scrollLeft||b>H.scrollLeft+H.clientWidth)H.scrollTo({left:a-(H.clientWidth-nc.offsetWidth)/2,behavior:"smooth"})}carEdge()}
+ else setParts($("hand"),me.hand.map((c,k)=>cardHTML(c,(selId===c.id?"sel ":"")+(glow.has(c.id)?"newcard":"")+useCls(c.type),`data-id="${c.id}" aria-pressed="${selId===c.id}" style="--r:${((k-m)*st).toFixed(2)}deg;--y:${(Math.pow(k-m,2)*st*.5).toFixed(1)}px"`)),'<span class="empty">'+(started?"No cards in hand.":"Cards are dealt when you open your stall.")+'</span>');}
  $("deckN").textContent=market.length;$("nasiN").textContent=nasi.length;$("discN").textContent=discard.length;
  $("deckPile").style.visibility=market.length?"visible":"hidden";
- $("nasiPile").innerHTML=nasi.length?BUNGKUS_FACE:"";
- const top=discard[discard.length-1];$("discardPile").innerHTML=top?face(top.type):"";
+ setH($("nasiPile"),nasi.length?BUNGKUS_FACE:"");
+ const top=discard[discard.length-1];setH($("discardPile"),top?face(top.type):"");
  $("turnLabel").textContent=gameOver?"Game over":!started?"Ready to open":current===0?"Your Turn!":players[current].name+"'s turn";
  $("turnPanel").classList.toggle("yours",myTurn);$("step1").classList.toggle("done",myTurn&&drawn);$("step2").classList.toggle("now",myTurn&&drawn&&actions>0);$("step2").classList.toggle("done",myTurn&&drawn&&actions===0);$("step3").classList.toggle("now",myTurn&&drawn&&actions===0);
- $("pips").innerHTML=myTurn?'<span>Actions</span>'+[...Array(Math.max(3,actions)).keys()].map(i=>`<i class="pip${i<actions?" on":""}${i>2?" xtra":""}"></i>`).join(""):"";
+ setH($("pips"),myTurn?'<span>Actions</span>'+[...Array(Math.max(3,actions)).keys()].map(i=>`<i class="pip${i<actions?" on":""}${i>2?" xtra":""}"></i>`).join(""):"");
  const sel=me.hand.find(c=>c.id===selId),selAct=sel&&isAct(sel.type);
  const can=myTurn&&!busy&&actions>0;
  $("cookBtn").disabled=!can||!canCook(me)||!nasi.length;
  $("tradeBtn").disabled=!can;
  $("playBtn").disabled=!can||!selAct;
  $("playName").textContent=selAct?(SHORT[sel.type]||sel.type):"Action Card";
- $("endBtn").disabled=!myTurn||busy;
+ {const eb=$("endBtn"),rv=started&&!gameOver&&current!==0&&SPEED[S.speed]>0;eb.disabled=rv?hurry:(!myTurn||busy);eb.classList.toggle("ff",rv);eb.classList.toggle("arm",!rv&&endArm&&myTurn);const t=rv?(hurry?"Speeding up":"Faster ⏩"):endArm&&myTurn?"Tap again":"End Turn";if($("endLbl").textContent!==t)$("endLbl").textContent=t;eb.setAttribute("aria-label",rv?"Speed up the rival turns":t)}
  $("hint").textContent=sel?"Tap the card again to put it back":myTurn&&drawn&&!busy?cookHint(me):started&&!gameOver?"Tap a card to see what it does":"";
  $("cookBtn").title=started&&!gameOver?cookHint(me):"";
  $("infoTarget").textContent=TARGET();document.querySelectorAll(".tgtN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?6:5);$("infoMode").textContent=MODE_TXT[GM][0]+(T?` · Round ${T.round}/${T.max}`:BOSSG?" · Boss":"");$("recipeBtn").classList.toggle("ready",myTurn&&drawn&&!busy&&recipesFor(me).length>0&&typesIn(me).length===5);
@@ -2265,14 +2312,14 @@ async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty];ac
 async function endOfTurn(p){trimHand(p);noProgress=false;log(`${nm(p)} ${p.human?"end":"ends"} the turn.`);render();if(nasi.length===0){finishGame();return false}return true}
 async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(current===0){await beginHumanTurn();return}
   await botTurn(players[current]);if(id!==gid||gameOver)return;if(!(await endOfTurn(players[current])))return;await botWait(500)}}
-async function beginHumanTurn(){const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await drawCards(me,2);if(id!==gid||gameOver)return;
+async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await drawCards(me,2);if(id!==gid||gameOver)return;
  if(!tourShown&&!tourDone()){tourShown=true;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render();await tour();if(id!==gid||gameOver)return}
  busy=false;drawn=true;setStatus(wet?"Rainy Day! You have only 2 actions this turn.":"Your turn: take up to 3 actions, then end your turn.");render()}
 async function dealOpening(){const id=gid;busy=true;render();for(let r=0;r<5;r++){for(const p of players){refill();const c=market.pop();if(!c)continue;
   if(p.human){p.hand.push(c);render();dealIn([c])}else{flyTo(BACK,R($("deckPile")),handR(p),{w:36,h:50,dur:380,end:.6,arc:-20}).then(()=>{if(id===gid)render()});p.hand.push(c)}
   Sfx.play("draw");await wait(95);if(id!==gid)return}}
  await wait(400);render()}
-function finishGame(w=null){if(gameOver)return;gameOver=true;busy=false;thinking=false;const best=Math.max(...players.map(score));const ws=w?[w]:players.filter(p=>score(p)===best);
+function finishGame(w=null){if(gameOver)return;hurry=false;gameOver=true;busy=false;thinking=false;const best=Math.max(...players.map(score));const ws=w?[w]:players.filter(p=>score(p)===best);
  const msg=ws.length===1?`${ws[0].human?"You win":ws[0].name+" wins"} with ${score(ws[0])} points!`:`It's a tie at ${best} points!`;setStatus(msg);log("Game over. "+msg);render();
  const youWon=ws.includes(players[0]);const ex=started?extraRewards(ws):null;const prog=started?recordGame(ws):null;if(prog&&prog.levelUp){PG.freePacks++;savePG();ex.lines.push(["Level-up gift","🎁 free card pack"])}ws.forEach(p=>shout(p,"win",300));if(youWon)players.slice(1).forEach((p,i)=>shout(p,"lose",600+i*250));
  setTimeout(()=>{Sfx.play(youWon?"win":"lose");if(youWon)confetti();
@@ -2444,7 +2491,13 @@ $("hand").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(
 $("cookBtn").onclick=()=>human(humanCook);
 $("playBtn").onclick=()=>human(playSelected);
 $("tradeBtn").onclick=()=>human(humanTrade);
-$("endBtn").onclick=async()=>{if(current!==0||gameOver||busy||!started)return;if(actions>0&&canCook(players[0])&&nasi.length){busy=true;render();const v=await choose("End your turn?","You can still cook a Nasi Lemak this turn.",[{label:"Keep playing",value:0},{label:"End turn anyway",value:1}],{noCancel:true});busy=false;render();if(!v)return}busy=true;selId=null;const ok=await endOfTurn(players[0]);if(ok)await nextTurns()};
+$("endBtn").onclick=async()=>{if(started&&!gameOver&&current!==0){if(!hurry&&Date.now()-endAt>700){hurry=true;Sfx.play("tap");setStatus("Speeding up the rivals…");render()}return}if(current!==0||gameOver||busy||!started)return;if(actions>0&&canCook(players[0])&&nasi.length&&!endArm){endArm=true;clearTimeout(endArmT);endArmT=setTimeout(()=>{endArm=false;render()},3500);Sfx.play("error");setStatus("You can still cook a Nasi Lemak! Tap End Turn again to end anyway.");render();return}endArm=false;clearTimeout(endArmT);endAt=Date.now();busy=true;selId=null;const ok=await endOfTurn(players[0]);if(ok)await nextTurns()};
+function btnWhy(id){if(!started||gameOver)return"";if(current!==0)return id==="endBtn"?"":`${players[current].name} is playing. Wait for your turn.`;if(busy||!drawn)return"";if(actions<=0)return id==="endBtn"?"":"No actions left. Tap End Turn.";
+ if(id==="cookBtn"){if(!nasi.length)return"There are no Nasi Lemak left to cook.";const h=$("hint").textContent.replace(/^To cook you still need:\s*/i,"");return"Can't cook yet."+(h&&h.length<80?" Still need: "+h:" You need one of each ingredient.")}
+ if(id==="playBtn")return"Pick an action card in your hand first.";return""}
+function nudge(e){const b=["cookBtn","tradeBtn","playBtn","endBtn"].map($).find(x=>{if(!x||!x.disabled)return false;const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});if(!b)return;const m=btnWhy(b.id);if(!m)return;setStatus(m);Sfx.play("error");
+ anim(b,[{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(-3px)"},{transform:"translateX(0)"}],{duration:320,easing:"ease-out"})}
+$("turnPanel").addEventListener("click",nudge);document.querySelector(".endwrap").addEventListener("click",nudge);
 var PROF=null;try{PROF=JSON.parse(sessionStorage.getItem("nlProfile")||"null")}catch(e){}if(PROF&&(!PROF.name||!PROF.g))PROF=null;
 var gPick=null;
 function applyProf(){if(PROF){YOU.name=PROF.name;YOU.av=SELF_AV[PROF.g]>=0?SELF_AV[PROF.g]:0}const t=document.getElementById("mineTitle");if(t)t.textContent=PROF?PROF.name+"'s Stall":"Your Stall";if(players&&players[0]&&PROF){players[0].name=YOU.name;players[0].av=YOU.av}}
@@ -2486,9 +2539,9 @@ $("hand").addEventListener("scroll",carEdge,{passive:true});addEventListener("re
  fitting=false};
  let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fitBoard)};
  addEventListener("resize",later);addEventListener("orientationchange",()=>setTimeout(fitBoard,250));if(window.visualViewport)visualViewport.addEventListener("resize",later);
- if(window.ResizeObserver)new ResizeObserver(later).observe(document.querySelector(".board"));fitBoard();setTimeout(fitBoard,400);setTimeout(fitBoard,1500);setInterval(fitBoard,2000)}
+ if(window.ResizeObserver)new ResizeObserver(later).observe(document.querySelector(".board"));fitBoard();setTimeout(fitBoard,400);setTimeout(fitBoard,1500);if(window.ResizeObserver){const ro=new ResizeObserver(later);[".rivals",".mine",".turn",".handzone"].forEach(q=>{const e=document.querySelector(".board "+q);if(e)ro.observe(e)})}}
 const fmtT=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-setInterval(()=>{if(started&&!gameOver&&t0)$("infoTime").textContent=fmtT(Date.now()-t0)},1000);
+setInterval(()=>{if(!document.hidden&&started&&!gameOver&&t0)$("infoTime").textContent=fmtT(Date.now()-t0)},1000);
 {const PLATE=`<svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="80" rx="96" ry="28" fill="#0005"/><ellipse cx="100" cy="74" rx="94" ry="30" fill="#f4f4f0"/><ellipse cx="100" cy="72" rx="78" ry="23" fill="#fff"/><path d="M28 74 C60 52 140 52 172 74 C140 90 60 90 28 74Z" fill="#3f9b3a"/><g transform="translate(52 6) scale(.95)">${RAW["Rice"]}</g><g transform="translate(4 34) scale(.62)">${RAW["Sambal Bilis"]}</g><g transform="translate(112 30) scale(.62)">${RAW["Egg"]}</g><g transform="translate(118 50) scale(.5)">${RAW["Cucumber"]}</g><g transform="translate(34 58) scale(.45)">${RAW["Peanuts"]}</g></svg>`;document.querySelectorAll(".plateArt").forEach(e=>e.innerHTML=PLATE);document.querySelectorAll(".mascot").forEach(e=>e.innerHTML=BUNGKUS_FACE);["Egg","Sambal Bilis","Cucumber"].forEach((t,i)=>{const e=document.querySelector(".deco .s"+(i+1));if(e)e.innerHTML=`<svg viewBox="0 0 100 76">${RAW[t]}</svg>`})}
 Object.assign(LINES,{
  teh:["Teh tarik kurang manis, satu!","Ahh, segar! Energy full!","Tarik, tarik, tarik!"],
