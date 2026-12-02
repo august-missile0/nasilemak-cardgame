@@ -1340,6 +1340,28 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
 .btn.end.ff svg{display:none}
 .btn.end.ff:disabled{opacity:.75;filter:none}
 @media(prefers-reduced-motion:reduce){.btn.end.arm{animation:none}}
+
+/* ================= v2.4: your-stall panel never overlaps on phones and tablets ================= */
+#handCount.over{color:#c62828}
+#handCount.over::after{content:" \26A0";font-size:.9em}
+@media (orientation:portrait) and (max-width:999px){
+ .mine{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"title title pts" "av stats pts" "packs packs packs";align-items:center}
+ .mine h2{grid-area:title;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:end}
+ .mine .mstats{grid-area:stats;min-width:0;overflow:hidden}
+ .mine .mstats span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mine .pts{grid-area:pts;align-self:center;justify-self:end;flex:none;white-space:nowrap}
+}
+@media (orientation:portrait) and (max-width:599px){
+ .mine{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"title title" "av pts" "stats stats" "packs packs";row-gap:3px}
+ .mine .pts{justify-self:start}
+ .mine .mstats{display:flex;flex-direction:row;flex-wrap:wrap;column-gap:12px;row-gap:0;font-size:12px;line-height:1.3;margin-top:1px}
+ .mine .mstats span{display:inline;overflow:visible}
+}
+@media (orientation:portrait) and (min-width:600px) and (max-width:999px){
+ .mine{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av title pts" "av stats pts" "packs packs packs"}
+ .mine .mstats .lg{display:none}.mine .mstats .sh{display:inline}
+ .mine .packs:empty{display:none}
+}
 </style>
 </head>
 <body>
@@ -2095,7 +2117,7 @@ function render(){
  $("infoPlayers").textContent=players.length;
  players.forEach((p,i)=>{const s=score(p);if(p._ls!==undefined&&s!==p._ls&&started){const el=i?document.querySelector("#stall-"+i+" .badge"):$("myScore");if(el)anim(el,[{transform:"scale(1)"},{transform:"scale(1.4)",filter:"brightness(1.35)"},{transform:"scale(1)"}],{duration:520,easing:"cubic-bezier(.3,1.6,.5,1)"})}p._ls=s});
  setH($("packs-0"),me.packs.map((x,k)=>packHTML(x,0,k)).join("")||'<span class="empty">Your first pack is waiting to be cooked.</span>');
- $("handCount").textContent=`${me.hand.length} of 10`+(me.hand.length>10?" (over!)":"");
+ {const hn=me.hand.length,hc=$("handCount");hc.textContent=innerWidth<1000&&innerHeight>=innerWidth?`${hn}/10`:`${hn} of 10`+(hn>10?" (over!)":"");hc.classList.toggle("over",hn>10)}
  const lock=!myTurn||busy;
  const PLAY=myTurn&&!busy&&actions>0&&drawn,useCls=t=>!PLAY||isIng(t)?"":canPlay(me,t)?" usable":" nouse";
  $("hand").classList.toggle("locked",!myTurn);
