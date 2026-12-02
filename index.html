@@ -1233,6 +1233,96 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
 .stall.boss .pbadge{background:linear-gradient(#ffe082,#ffb300)}
 
 .mine h2{position:relative;z-index:5}
+
+/* ================= v2.2: phone + tablet layout (swipe hand, bigger stalls and piles) ================= */
+/* hand: one swipeable row, duplicates stacked with a ×N badge */
+.hand.grp.car{flex-wrap:nowrap;justify-content:flex-start;align-items:center;align-content:normal;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:14px;gap:10px;padding:14px 14px 8px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hand.grp.car::-webkit-scrollbar{display:none}
+.hand.grp.car .card{--ch:max(60px,min(calc(100cqh - 24px),380px));--tw:calc(var(--ch)*.72);scroll-snap-align:center}
+.hand.grp.car .card:first-child{margin-left:auto!important}
+.hand.grp.car .card:last-child{margin-right:auto!important}
+.hand.grp.car .card .cnt{top:-9px;right:-7px;min-width:30px;font-size:14px;padding:2px 7px}
+.hand.grp.car .card.sel{transform:translateY(-5px) scale(1.03)}
+.hand.grp.car.fl{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 34px);mask-image:linear-gradient(90deg,#0000 0,#000 34px)}
+.hand.grp.car.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000 100%)}
+.hand.grp.car.fl.fr{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 34px,#000 calc(100% - 34px),#0000 100%);mask-image:linear-gradient(90deg,#0000 0,#000 34px,#000 calc(100% - 34px),#0000 100%)}
+.hz-swipe{display:none;margin-left:auto;flex:none;padding:1px 9px;border-radius:99px;background:#3a2410cc;color:#ffe08a;font:800 11px/1.5 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.handzone.canswipe .hz-swipe{display:inline-block}
+
+/* portrait phones and tablets */
+@media (orientation:portrait) and (max-width:999px){
+ .board,body.bshort .board,body.btiny .board{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto auto auto minmax(0,1fr) auto;
+  grid-template-areas:"top top top" "rivals rivals rivals" "mine mine mine" "table table table" "hand hand hand" "turn turn end"}
+ .brand{grid-area:top;justify-self:start}
+ .hbtns{grid-area:top;justify-self:end}
+ /* rival stalls a bit bigger */
+ .rivals{--av:clamp(40px,min(calc(var(--bh,700px)*.1),17vw),124px)}
+ .stall .aw b,.stall .aw .nm{font-size:max(13px,min(calc(var(--av)*.22),20px))}
+ .stall .badge{min-width:calc(var(--av)*.86);padding:3px 6px 4px}
+ .stall .badge b{font-size:calc(var(--av)*.46)}
+ .stall .badge span{font-size:max(9px,calc(var(--av)*.14))}
+ .stall{--ph:28px}
+ .stall .st-hand{font-size:12px;height:18px}
+ /* your stall: full row, cooked nasi lemak bigger */
+ .mine{grid-area:mine;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av title pts" "av stats pts" "packs packs packs";--av:clamp(40px,calc(var(--bh,700px)*.065),76px);padding:6px 10px 8px;row-gap:2px;column-gap:10px;align-self:stretch}
+ .mine h2{font-size:14px}
+ .mstats{font-size:12px}
+ .mstats span{white-space:nowrap}
+ .mine .pts{min-width:calc(var(--av)*1.05);padding:3px 8px;font-size:calc(var(--av)*.56)}
+ .mine .pts small{font-size:10px}
+ .mine .packs{padding-top:5px;gap:6px;flex-wrap:wrap}
+ .packs.big .pack{width:clamp(36px,calc(var(--bh,700px)*.056),62px);height:clamp(33px,calc(var(--bh,700px)*.052),57px)}
+ .mine .packs:empty{display:none}
+ /* market deck, nasi lemak pile and discards: own row, bigger */
+ .table{grid-area:table;justify-self:start;align-self:center;gap:clamp(14px,4vw,34px);padding:2px 0 2px 8px}
+ .pile{flex-direction:column;gap:3px;align-items:center}
+ .stack,body.bshort .stack{width:clamp(44px,calc(var(--bh,700px)*.075),96px);height:clamp(62px,calc(var(--bh,700px)*.105),134px)}
+ .pl{font-size:clamp(11px,calc(var(--bh,700px)*.017),17px);line-height:1.1;text-align:center}
+ .pl .w{display:inline}
+ .info{grid-area:table;justify-self:end;align-self:center;margin:0;flex-direction:column;align-items:flex-end;gap:5px;z-index:1}
+ .info ul{flex-direction:column;align-items:flex-end}
+ .hz-head{min-height:20px;display:flex;align-items:center;gap:8px;padding-right:2px}
+}
+@media (orientation:portrait) and (max-width:599px){
+ .board,body.bshort .board,body.btiny .board{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top top top" "rivals rivals rivals" "mine table table" "hand hand hand" "turn turn end"}
+ .mine{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"title title title" "av stats pts" "packs packs packs";--av:clamp(36px,calc(var(--bh,700px)*.06),52px);padding:5px 8px 6px;column-gap:7px}
+ .mine h2{font-size:13px}
+ .mstats{font-size:11.5px;line-height:1.3}
+ .mstats span{display:block;overflow:visible}
+ .mine .pts{min-width:0;padding:2px 6px}
+ .packs.big .pack{width:clamp(30px,calc(var(--bh,700px)*.048),40px);height:clamp(28px,calc(var(--bh,700px)*.044),37px)}
+ .mine .packs{gap:4px;padding-top:7px}
+ .table{justify-self:end;gap:clamp(6px,2.4vw,12px);padding:0 2px}
+ .stack,body.bshort .stack{width:clamp(40px,min(calc(var(--bh,700px)*.072),13vw),58px);height:clamp(56px,min(calc(var(--bh,700px)*.1),18.2vw),81px)}
+ .pl .w{display:none}
+ .info{grid-area:hand;justify-self:end;align-self:start;flex-direction:row;margin-top:-2px;z-index:4}
+ .info ul{flex-direction:row}
+ .info li{padding:2px 7px;font-size:11px}
+ .hz-head{padding-right:118px}
+ .hz-swipe{display:none!important}
+ .stall .st-hand{font-size:11px}
+}
+/* tablets: your stall and the market share a row, everything scales up */
+@media (orientation:portrait) and (min-width:600px) and (max-width:999px){
+ .board,body.bshort .board,body.btiny .board{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top top top" "rivals rivals rivals" "mine table table" "hand hand hand" "turn turn end"}
+ .mine{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"av title packs pts" "av stats packs pts"}
+ .mine .packs{padding-top:0;align-self:center}
+ .mine h2{font-size:18px}.mstats{font-size:14px}
+ .stall{--ph:38px}
+ .stall .st-hand{font-size:13px}
+ .info{grid-area:hand;justify-self:end;align-self:start;flex-direction:row;z-index:4}
+ .info ul{flex-direction:row}
+ .hz-head{padding-right:170px}
+ .table{justify-self:end;padding-right:4px}
+}
+/* landscape phones: carousel only, card height follows the hand row */
+@media (orientation:landscape) and (max-height:619px){
+ .hand.grp.car{padding:10px 12px 4px}
+ .hand.grp.car .card{--ch:max(56px,min(calc(100cqh - 16px),220px))}
+ .rivals{--av:clamp(24px,11vh,46px)}
+ .stack{width:clamp(24px,8.5vh,40px);height:clamp(34px,12vh,56px)}
+ .packs.big .pack{width:clamp(28px,9vh,40px);height:clamp(26px,8.4vh,37px)}
+}
 </style>
 </head>
 <body>
@@ -1306,7 +1396,7 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
  <section class="logbox" aria-label="Recent log"><h2>Recent Log</h2><button class="icobtn logclose" id="logClose" aria-label="Close log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="log"></div></section>
 
  <section class="handzone" aria-label="Your hand">
-  <div class="hz-head"><span class="hint" id="hint"></span></div>
+  <div class="hz-head"><span class="hint" id="hint"></span><span class="hz-swipe" aria-hidden="true">&lsaquo; swipe &rsaquo;</span></div>
   <div class="hand" id="hand"></div>
  </section>
 
@@ -1985,10 +2075,10 @@ function render(){
  const PLAY=myTurn&&!busy&&actions>0&&drawn,useCls=t=>!PLAY||isIng(t)?"":canPlay(me,t)?" usable":" nouse";
  $("hand").classList.toggle("locked",!myTurn);
  {const n=me.hand.length,m=(n-1)/2,st=n>1?Math.min(2,16/n):0;$("hand").style.setProperty("--n",Math.max(n,1));
- const grp=!(innerWidth>=1000&&innerHeight>=620);$("hand").classList.toggle("grp",grp);
+ const grp=!(innerWidth>=1000&&innerHeight>=620);$("hand").classList.toggle("grp",grp);$("hand").classList.toggle("car",grp);
  if(grp&&me.hand.length){const G=[];me.hand.forEach(c=>{let g=G.find(x=>x.t===c.type);if(!g)G.push(g={t:c.type,cs:[]});g.cs.push(c)});
-  const g=G.length,cmp=innerWidth<600||innerHeight<500,cols1=5,cols=Math.max(cols1,Math.ceil(g/2));const H=$("hand");H.style.setProperty("--cols",cols);H.classList.toggle("r2",cmp);
-  H.innerHTML=G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":"")+useCls(rep.type),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")+(g>5&&i===Math.ceil(g/2)-1?`<i class="brk"></i>`:"")}).join("");const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86)}
+  const g=G.length,H=$("hand"),sl=H.scrollLeft;
+  H.innerHTML=G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":"")+useCls(rep.type),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")}).join("");H.classList.toggle("r2",H.clientHeight<200);const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86);H.scrollLeft=sl;const nc=H.querySelector(".card.newcard");if(nc&&H.scrollWidth>H.clientWidth){const a=nc.offsetLeft,b=a+nc.offsetWidth;if(a<H.scrollLeft||b>H.scrollLeft+H.clientWidth)H.scrollTo({left:a-(H.clientWidth-nc.offsetWidth)/2,behavior:"smooth"})}carEdge()}
  else $("hand").innerHTML=me.hand.map((c,k)=>cardHTML(c,(selId===c.id?"sel ":"")+(glow.has(c.id)?"newcard":"")+useCls(c.type),`data-id="${c.id}" aria-pressed="${selId===c.id}" style="--r:${((k-m)*st).toFixed(2)}deg;--y:${(Math.pow(k-m,2)*st*.5).toFixed(1)}px"`)).join("")||'<span class="empty">'+(started?"No cards in hand.":"Cards are dealt when you open your stall.")+'</span>';}
  $("deckN").textContent=market.length;$("nasiN").textContent=nasi.length;$("discN").textContent=discard.length;
  $("deckPile").style.visibility=market.length?"visible":"hidden";
@@ -2375,6 +2465,8 @@ const pg=document.createElement("div");pg.className="rpager";pg.innerHTML=`<butt
 let cur=0;const show=i=>{cur=Math.max(0,Math.min(divs.length-1,i));divs.forEach((d,j)=>d.hidden=j!==cur);pg.querySelectorAll(".dots i").forEach((d,j)=>d.classList.toggle("on",j===cur));$("rPrev").disabled=cur===0;$("rNext").disabled=cur===divs.length-1;R.scrollTop=0};show(0);
 $("rPrev").onclick=()=>show(cur-1);$("rNext").onclick=()=>show(cur+1);
 new MutationObserver(()=>{if(!$("rulesModal").hidden)show(0)}).observe($("rulesModal"),{attributes:true,attributeFilter:["hidden"]})}
+function carEdge(){const H=$("hand");if(!H)return;const on=H.classList.contains("car"),m=H.scrollWidth-H.clientWidth;H.classList.toggle("fl",on&&H.scrollLeft>4);H.classList.toggle("fr",on&&H.scrollLeft<m-4);H.parentNode.classList.toggle("canswipe",on&&m>4)}
+$("hand").addEventListener("scroll",carEdge,{passive:true});addEventListener("resize",()=>requestAnimationFrame(carEdge));
 {let fitting=false;const fitBoard=()=>{if(fitting)return;const b=document.querySelector(".board");if(!b)return;fitting=true;
  const vv=window.visualViewport,vh=Math.round(Math.min(innerHeight,vv?vv.height:innerHeight,document.documentElement.clientHeight||innerHeight));
  document.documentElement.style.setProperty("--vh",vh+"px");document.body.style.height=vh+"px";
