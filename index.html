@@ -1029,6 +1029,210 @@ body.bmicro .acts .btn{min-height:32px}
 .gbtn .gav svg{width:100%;height:100%;display:block}
 .gbtn[aria-pressed="true"]{border-color:#ffd54f;background:#ffd54f2e;box-shadow:0 0 0 3px #ffd54f55;transform:translateY(-1px)}
 .perr{margin:8px 0 0;color:#ffab91;font-weight:700;font-size:13px}
+
+/* ================= v2.0 additions ================= */
+.spc{--cb:linear-gradient(#fff6cf,#ffd36b);--ck:#a15c00}
+.card.spc::after{content:"✨"}
+.t-ayam-goreng{--face:#ffe2b0;--pill:#d9781f}.t-rendang{--face:#f1d2b8;--pill:#7b3a12}.t-special-sambal{--face:#ffd6cc;--pill:#c62828}
+.t-teh-tarik{--face:#f3e0c8;--pill:#8d5a2b}.t-food-delivery{--face:#ffe0c2;--pill:#2f6fd6}.t-hungry-customer{--face:#dff3d6;--pill:#c4161c}
+.t-food-critic{--face:#e8dcf5;--pill:#c4161c}.t-rainy-day{--face:#d6ecfa;--pill:#c4161c}.t-mamak-uncle{--face:#eef2e6;--pill:#2e7d32}.t-last-minute-order{--face:#ffe0e0;--pill:#e86a00}
+.t-teh-tarik::after{content:"☕"!important}.t-food-delivery::after{content:"📦"!important}.t-hungry-customer::after{content:"🍽️"!important}.t-food-critic::after{content:"📝"!important}.t-rainy-day::after{content:"🌧️"!important}.t-mamak-uncle::after{content:"🔄"!important}.t-last-minute-order::after{content:"⏰"!important}
+/* playable highlight */
+.card.usable:not(.sel){animation:usable 1.8s ease-in-out infinite}
+@keyframes usable{0%,100%{filter:drop-shadow(0 0 0 #ffd54f00)}50%{filter:drop-shadow(0 0 7px #ffd54f) brightness(1.05)}}
+.card.nouse:not(.sel){filter:saturate(.5) brightness(.86)}
+@media(prefers-reduced-motion:reduce){.card.usable:not(.sel){animation:none;filter:drop-shadow(0 0 5px #ffd54f)}}
+.pip.xtra.on{background:#7fe08a!important}
+/* packs: recipe star, delivery box, bad review */
+.pack .rstar{position:absolute;left:-6px;top:-8px;font-style:normal;font-size:15px;line-height:1;color:#ffd54f;text-shadow:0 0 2px #2b1a0c,0 1px 0 #2b1a0c,0 0 6px #ff9800;pointer-events:none}
+.stall .pack .rstar,.mine .pack .rstar{font-size:10px;left:-5px;top:-6px}
+.pack.rcp b{background:linear-gradient(#ff8a65,#e64a19);color:#fff}
+.pack .pbox{position:absolute;left:-5px;bottom:-5px;font-style:normal;font-size:14px;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 0 #0008)}
+.stall .pack .pbox,.mine .pack .pbox{font-size:9px;left:-4px;bottom:-4px}
+.pack.boxed>svg{filter:drop-shadow(0 0 3px #ffd54f)}
+.pack.rev b{box-shadow:0 0 0 2px #b71c1c,0 2px 0 #0006}
+/* recipe button pulses when a special recipe is ready */
+.icobtn.bk{--ib:#c0611c}.icobtn.tr{--ib:#b8860b}
+.icobtn.bk.ready{animation:rbpulse 1.2s ease-in-out infinite}
+@keyframes rbpulse{50%{box-shadow:0 0 0 4px #ffd54f88,0 0 16px #ffd54f}}
+@media (max-width:420px){#musicBtn,#progBtn{display:none}}
+@media (max-width:359px){#logBtn{display:none}}
+/* rain effect */
+.rainfx{position:fixed;inset:0;z-index:44;pointer-events:none;overflow:hidden;background:linear-gradient(#0277bd22,#0000)}
+.rainfx i{position:absolute;top:-10%;width:2px;height:16px;border-radius:2px;background:linear-gradient(#b3e5fc00,#b3e5fc);animation:drop .6s linear infinite}
+@keyframes drop{to{transform:translateY(115vh)}}
+/* recipe cut-in actor: several ingredients side by side */
+.rc-actor{display:flex;gap:4px;width:100%;height:100%;align-items:center;justify-content:center}
+.rc-actor svg{flex:1;max-width:60%;height:auto}
+/* card backs (unlocked by level) */
+body[data-back=batik] .cback,.bk-prev[data-back=batik] .cback{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M6 46 L30 6 L54 46Z' fill='%23f3e1b5'/%3E%3Cpath d='M6 46 L30 6 L20 46Z' fill='%234caf3f'/%3E%3Cpath d='M12 34 Q30 39 48 34' stroke='%23d23a2e' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/54% no-repeat,radial-gradient(circle,#3b1d5e 0 34%,#0000 35%),radial-gradient(circle at 25% 25%,#f5b82e 0 3px,#0000 4px) 0 0/14px 14px,radial-gradient(circle at 75% 75%,#ff7043 0 3px,#0000 4px) 0 0/14px 14px,linear-gradient(135deg,#6a1b9a,#4a148c)}
+body[data-back=pandan] .cback,.bk-prev[data-back=pandan] .cback{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M6 46 L30 6 L54 46Z' fill='%23f3e1b5'/%3E%3Cpath d='M6 46 L30 6 L20 46Z' fill='%234caf3f'/%3E%3Cpath d='M12 34 Q30 39 48 34' stroke='%23d23a2e' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/54% no-repeat,radial-gradient(circle,#0d4f3a 0 34%,#0000 35%),repeating-linear-gradient(-45deg,#43a047 0 6px,#66bb6a 6px 12px)}
+body[data-back=lantern] .cback,.bk-prev[data-back=lantern] .cback{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M6 46 L30 6 L54 46Z' fill='%23f3e1b5'/%3E%3Cpath d='M6 46 L30 6 L20 46Z' fill='%234caf3f'/%3E%3Cpath d='M12 34 Q30 39 48 34' stroke='%23d23a2e' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/54% no-repeat,radial-gradient(circle,#4e0d0d 0 34%,#0000 35%),radial-gradient(circle at 50% 0,#ffca28 0 2px,#0000 3px) 0 0/12px 12px,linear-gradient(#b71c1c,#5d0b0b)}
+body[data-back=songket] .cback,.bk-prev[data-back=songket] .cback{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M6 46 L30 6 L54 46Z' fill='%23f3e1b5'/%3E%3Cpath d='M6 46 L30 6 L20 46Z' fill='%234caf3f'/%3E%3Cpath d='M12 34 Q30 39 48 34' stroke='%23d23a2e' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/54% no-repeat,radial-gradient(circle,#5d3a00 0 34%,#0000 35%),repeating-linear-gradient(45deg,#ffd54f 0 3px,#b8860b 3px 6px,#ffd54f 6px 9px,#7a5200 9px 12px)}
+.bk-prev[data-back=classic] .cback{}
+/* new modals */
+.modal.wide{width:min(680px,100%)}
+.lvb{display:inline-grid;place-items:center;min-width:44px;height:26px;padding:0 8px;border-radius:99px;background:linear-gradient(#ffd54f,#f0a500);color:#3a2604;font:900 13px/1 "Arial Black",system-ui,sans-serif;box-shadow:0 2px 0 #8a5a00}
+.lvb.big{min-width:64px;height:40px;font-size:18px}
+.xpbar{height:10px;border-radius:99px;background:#0006;overflow:hidden;margin:6px 0 2px;box-shadow:inset 0 0 0 1px #ffffff22}
+.xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7fe08a,#f5b82e)}
+.xpbar.sm{height:6px;margin-top:5px}
+.xpt{font-size:12px;color:var(--muted)}
+.startpg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px;padding:8px 10px;border-radius:12px;background:#00000040;font-size:13px;color:#e2ecdf}
+.startpg .spg-d{flex:1;min-width:140px}
+.minibtn.lt{color:var(--cream);background:#ffffff14;border-color:#ffffff33}
+.pghead{display:flex;align-items:center;gap:12px;margin:4px 0 10px}.pgx{flex:1}.pgx b{font-size:16px}
+.daily{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f5b82e1f;box-shadow:inset 0 0 0 2px #f5b82e66}
+.daily.done{background:#4caf3f22;box-shadow:inset 0 0 0 2px #7fe08a88}
+.daily .dic{font-size:24px}.daily small{display:block;color:var(--muted);font-size:12px}.daily b{color:var(--cream)}
+.modal h3 small{font-weight:600;color:var(--muted);font-size:12px;margin-left:6px}
+.stgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stgrid div{padding:8px 4px;border-radius:10px;background:#ffffff10;text-align:center}
+.stgrid b{display:block;font:900 20px/1.1 "Arial Black",system-ui,sans-serif;color:var(--gold)}
+.stgrid small{font-size:11px;color:var(--muted)}
+@media (max-width:480px){.stgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.ach{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:#ffffff0c;opacity:.6;filter:grayscale(.8)}
+.ach.on{opacity:1;filter:none;background:#f5b82e1c;box-shadow:inset 0 0 0 2px #f5b82e66}
+.ach>i{font-style:normal;font-size:24px;line-height:1}.ach b{display:block;font-size:14px;color:var(--cream)}.ach small{font-size:12px;color:var(--muted);line-height:1.25;display:block}
+.backs{display:flex;gap:10px;flex-wrap:wrap}
+.bk-opt{display:grid;justify-items:center;gap:4px;padding:6px;border-radius:12px;border:2px solid #ffffff22;background:#ffffff0c}
+.bk-opt.on{border-color:var(--gold);background:#f5b82e22}.bk-opt:disabled{opacity:.5;cursor:not-allowed}
+.bk-prev{display:block;width:46px;height:64px}.bk-opt small{font-size:11px;font-weight:800;color:var(--cream)}
+.rbook{display:grid;gap:8px;margin:10px 0}
+.rb{padding:10px 12px;border-radius:12px;background:#ffffff0e;box-shadow:inset 0 0 0 2px #ffffff14}
+.rb.ready{background:#4caf3f26;box-shadow:inset 0 0 0 2px #7fe08a}
+.rb-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rb-h b{flex:1;color:var(--cream);font-size:15px}
+.rb-b{padding:2px 9px;border-radius:99px;background:var(--gold);color:#3a2604;font-weight:900;font-size:12px}
+.rb-row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.rb-i{width:46px;height:36px;border-radius:7px;background:var(--cb);overflow:hidden;box-shadow:inset 0 0 0 2px #0002}
+.rb-i svg{width:100%;height:100%;display:block}
+.rb-i.miss{opacity:.4;filter:grayscale(.7)}.rb-i.have{box-shadow:inset 0 0 0 2px #7fe08a}
+.rb small{color:var(--muted);font-size:12.5px}.rb small em{font-style:normal;color:#ffb0a5;font-weight:700}.rb small em.ok{color:#9be89f}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.dgi{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:12px;background:#ffffff0c}
+.dgi .oart{width:58px;height:44px;border-radius:7px;background:var(--cb);overflow:hidden;flex:none}
+.dgi .oart svg{width:100%;height:100%;display:block}
+.dgi b{color:var(--cream);font-size:14px}.dgi i{font-size:12px;color:var(--muted)}.dgi small{display:block;font-size:12px;color:#d6e2d3;line-height:1.3;margin-top:2px}
+.dq{margin-left:6px;padding:0 6px;border-radius:99px;background:#ffffff1c;font-size:11px;font-weight:900;color:var(--gold)}
+.opt .oart.spc,.opt .oart.def{background:var(--cb)}
+.mrow.lnk{margin-top:8px}
+/* end screen */
+.endmascot{width:110px;margin:-6px auto 2px}
+.endmascot svg{width:100%;display:block}
+.endmascot.win{animation:hop 1s ease-in-out infinite}
+.endmascot.lose{animation:sway 2.4s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(-3deg)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.endmascot{animation:none!important}}
+#endModal h2{text-align:center}#endText{text-align:center}
+.rank b small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.xpbox{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#00000040}
+.xph{display:flex;align-items:center;gap:8px}.xph b{font-size:16px;color:var(--gold)}
+.lvup{margin-left:auto;padding:2px 9px;border-radius:99px;background:#7fe08a;color:#0d230f;font-weight:900;font-size:12px;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+.xpl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;font-size:13px;color:#d6e2d3}
+.xpl li{display:flex;justify-content:space-between}.xpl b{color:#9be89f}
+.newb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bchip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#f5b82e2a;box-shadow:inset 0 0 0 2px var(--gold);font-weight:800;font-size:13px;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+.bchip i{font-style:normal}
+.unl{font-size:13px!important}
+/* tutorial */
+#tour{position:fixed;inset:0;z-index:60}
+#tour .tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #000000b0,0 0 0 3px #ffd54f,0 0 24px 6px #ffd54f88;transition:all .3s ease;pointer-events:none}
+#tour .tbox{position:fixed;width:min(320px,calc(100vw - 16px));padding:14px 16px;border-radius:16px;background:#fff8e6;color:var(--ink);box-shadow:0 0 0 3px #2b1d0e,0 12px 30px #000a;transition:top .3s,left .3s}
+#tour .tstep{font-size:12px;font-weight:800;color:#a24f00}
+#tour .ttxt{margin:6px 0 10px;font-size:15px;line-height:1.35}
+#tour .tbtns{display:flex;gap:8px;justify-content:flex-end}
+#tour .btn.ghost{background:#2b1d0e14;color:var(--ink);box-shadow:0 3px 0 #0003}
+.booth{position:relative}
+.pbadge{position:absolute;left:4px;top:4px;z-index:2;display:inline-flex;align-items:center;gap:3px;max-width:calc(100% - 8px);padding:1px 6px 1px 3px;border-radius:99px;background:#fff8e6;color:#2b1d0e;font-size:12px;line-height:18px;box-shadow:0 0 0 1.5px #2b1d0e,0 2px 0 #0005;white-space:nowrap;overflow:hidden}
+.pbadge em{font-style:normal;font-weight:800;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+@media not ((min-width:1000px) and (min-height:620px)){.pbadge{padding:0 2px;font-size:11px;line-height:16px;left:2px;top:2px}.pbadge em{display:none}}
+@media (max-width:480px){.rb-i{width:36px;height:28px}.rb-row{gap:3px}}
+
+/* ================= v2.1: rarity, album, packs, stall, tournament, boss ================= */
+.rfx{position:absolute;inset:-3px;border-radius:14px;pointer-events:none;z-index:3;display:none}
+.rar-rare .rfx,.rar-epic .rfx,.rar-legend .rfx{display:block}
+.rar-rare .rfx{box-shadow:inset 0 0 0 3px #4fc3f7,inset 0 0 10px 2px #4fc3f799}
+.rar-epic .rfx{box-shadow:inset 0 0 0 3px #ba68c8,inset 0 0 14px 3px #ce93d8aa;background:linear-gradient(115deg,#0000 30%,#ffffff50 44%,#f8bbd055 50%,#b3e5fc55 56%,#0000 70%) 0 0/260% 100%;animation:holo 3.2s linear infinite}
+.rar-legend .rfx{box-shadow:inset 0 0 0 3px #ffd54f,inset 0 0 16px 4px #ffb300cc,0 0 14px 2px #ffd54f88;background:linear-gradient(115deg,#0000 36%,#fffbe0aa 48%,#0000 60%) 0 0/260% 100%;animation:holo 2.2s linear infinite}
+.card.rar-legend{--face:#ffe7a0}
+.card.rar-epic{--face:#f1ddff}
+.card.rar-rare{--face:#dcf3ff}
+.rfx::after{position:absolute;right:6px;top:-7px;padding:0 5px;border-radius:99px;font:900 8px/13px system-ui,sans-serif;letter-spacing:.04em;color:#fff;box-shadow:0 0 0 1.5px #2b1d0e}
+.rar-rare .rfx::after{content:"RARE";background:#0288d1}
+.rar-epic .rfx::after{content:"EPIC";background:#8e24aa}
+.rar-legend .rfx::after{content:"LEGEND";background:linear-gradient(#ffca28,#f57f17);color:#3a2604}
+@keyframes holo{from{background-position:130% 0}to{background-position:-130% 0}}
+@media(prefers-reduced-motion:reduce){.rfx{animation:none!important}}
+.coins{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;background:#ffd54f22;box-shadow:inset 0 0 0 2px #ffd54f88;font-weight:900;color:#ffe082;white-space:nowrap}
+.coins.sm{padding:1px 8px;font-size:12px}
+.ctot{margin-left:auto;font-size:12px;color:var(--muted)}
+.pglinks{align-items:center;margin:0 0 10px}
+/* album */
+.alb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}.alb-n{flex:1;font-size:13px;color:var(--muted)}.alb-n b{color:var(--cream);font-size:16px}
+.alb{display:grid;gap:6px;margin-top:8px}
+.alb-row{display:grid;grid-template-columns:minmax(90px,1fr) auto;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:#ffffff0a}
+.alb-row>b{font-size:13px;color:var(--cream)}
+.alb-sl{display:flex;gap:6px}
+.alb-c{position:relative;width:62px;display:grid;justify-items:center;gap:2px;padding:4px 3px 3px;border-radius:10px;background:var(--face,#fff8e6);border:2px solid #2b1d0e}
+.alb-c .oart{width:100%;height:38px;border-radius:6px;background:var(--cb);overflow:hidden;display:block}
+.alb-c .oart svg{width:100%;height:100%;display:block}
+.alb-c small{font-size:9px;font-weight:900;color:#2b1d0e;white-space:nowrap}
+.alb-c .rfx{inset:-2px;border-radius:10px}.alb-c .rfx::after{display:none}
+.alb-c.rar-rare{--face:#dcf3ff}.alb-c.rar-epic{--face:#f1ddff}.alb-c.rar-legend{--face:#ffe7a0}
+.alb-c.locked{background:#ffffff14;border-color:#ffffff22}.alb-c.locked .oart{background:repeating-linear-gradient(45deg,#ffffff10 0 6px,#0000 6px 12px)}.alb-c.locked small{color:var(--muted)}.alb-c.locked .rfx{display:none}
+.alb-c.on{outline:3px solid #7fe08a;outline-offset:2px}
+@media (max-width:480px){.alb-row{grid-template-columns:1fr}.alb-c{width:calc(25% - 5px)}.alb-sl{gap:5px}}
+/* pack opening */
+.pk3{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pkc{display:grid;justify-items:center;gap:6px;animation:pkflip .8s cubic-bezier(.3,1.4,.5,1) both}
+.pkc .card{--ch:170px;pointer-events:none}
+.pkl{padding:2px 10px;border-radius:99px;font-size:13px;color:#fff}.pkl.rare{background:#0288d1}.pkl.epic{background:#8e24aa}.pkl.legend{background:linear-gradient(#ffca28,#f57f17);color:#3a2604}
+.pkc small{font-size:12px;color:var(--muted)}
+@keyframes pkflip{from{transform:rotateY(90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:480px){.pkc .card{--ch:130px}.pk3{gap:8px}}
+@media(prefers-reduced-motion:reduce){.pkc{animation:none}}
+/* customizable stall */
+.mine{position:relative}
+body.st-awn .mine::before{content:"";position:absolute;left:8px;right:8px;top:-9px;height:10px;border-radius:7px 7px 4px 4px;background:repeating-linear-gradient(90deg,var(--awnA) 0 12px,var(--awnB) 12px 24px);box-shadow:0 2px 0 #0006,inset 0 -2px 0 #0003;z-index:4;pointer-events:none}
+body.st-sign .mine h2{background:linear-gradient(var(--signA),var(--signB))!important;color:var(--signT)!important;border-radius:8px;padding-inline:8px}
+@media (min-width:1000px) and (min-height:620px){body.st-sign .mine h2{border-radius:0 0 12px 12px;padding-inline:18px}}
+body.st-tbl .mine .packs{background:var(--tbl);border-radius:8px;box-shadow:inset 0 0 0 2px #0004;padding-inline:6px}
+.mdeco{position:absolute;right:4px;top:-12px;z-index:5;font-size:20px;line-height:1;pointer-events:none;filter:drop-shadow(0 2px 0 #0007);animation:bob 3s ease-in-out infinite}
+.mdeco:empty{display:none}
+@media (min-width:1000px) and (min-height:620px){.mdeco{right:10px;top:8px;font-size:30px}}
+.sprev{margin:6px auto 4px;width:min(320px,100%);border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px #2b1d0e,0 8px 18px #0007}
+.sp-awn{height:22px;box-shadow:inset 0 -4px 0 #0003}
+.sp-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;background:linear-gradient(#a26a3c,#7b4a27)}
+.sp-sign{padding:3px 14px;border-radius:8px;font:900 15px/1.2 "Arial Black",system-ui,sans-serif;background:linear-gradient(#ffd77a,#f0a83a);color:#4a2a10;box-shadow:0 3px 0 #0005}
+.sp-av{width:64px;height:64px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff8}.sp-av svg{width:100%;height:100%;display:block}
+.sp-deco{position:absolute;right:12px;top:10px;font-size:34px;filter:drop-shadow(0 2px 0 #0007)}
+.sp-tbl{display:flex;justify-content:center;gap:10px;padding:8px;background:#8a5a32}.sp-tbl svg{width:42px;height:38px}
+.sitems{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.si{display:grid;justify-items:center;gap:3px;padding:8px 6px;border-radius:12px;border:2px solid #ffffff22;background:#ffffff0c;color:var(--cream)}
+.si.on{border-color:#7fe08a;background:#4caf3f22}.si:disabled:not(.on){opacity:.55;cursor:not-allowed}
+.si-p{width:64px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 2px #0004;display:grid;place-items:center}.si-p.e{background:#ffffff14;font-size:18px}
+.si b{font-size:12.5px}.si small{font-size:11px;font-weight:800;color:#ffe082}.si.on small{color:#9be89f}
+/* tournament standings */
+.tourbox{box-shadow:inset 0 0 0 2px #ba68c899}
+.tstand{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px}
+.tstand li{display:grid;grid-template-columns:30px 1fr auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:5px 8px;border-radius:10px;background:#ffffff0c}
+.tstand li.top{background:#f5b82e26;box-shadow:inset 0 0 0 2px var(--gold)}
+.tstand .oav{grid-row:span 2;width:30px;height:30px;border-radius:50%;overflow:hidden}.tstand .oav svg{width:100%;height:100%}
+.tstand b{font-size:14px}.tstand span{font-weight:900;color:var(--gold);grid-row:span 2}.tstand small{font-size:11px;color:var(--muted)}
+/* location lighting for tournament rounds */
+#locTint{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s;mix-blend-mode:soft-light}
+body[data-loc=kampung] #locTint{opacity:.55;background:radial-gradient(circle at 50% 0,#ffcc80,#e65100 80%)}
+body[data-loc=kl] #locTint{opacity:.5;background:radial-gradient(circle at 50% 0,#b39ddb,#311b92 80%)}
+body[data-loc=penang] #locTint{opacity:.5;background:radial-gradient(circle at 50% 0,#80cbc4,#004d40 80%)}
+body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 50% 0,#ef9a9a,#b71c1c 80%)}
+/* boss stall */
+.stall.boss{filter:drop-shadow(0 0 10px #ffd54faa) drop-shadow(0 6px 8px #0007)}
+.stall.boss .booth::after{content:"👑";position:absolute;left:50%;top:-4px;transform:translateX(-50%) rotate(-8deg);font-size:22px;z-index:3;filter:drop-shadow(0 2px 0 #0007);pointer-events:none}
+.stall.boss .pbadge{background:linear-gradient(#ffe082,#ffb300)}
+
+.mine h2{position:relative;z-index:5}
 </style>
 </head>
 <body>
@@ -1043,12 +1247,14 @@ body.bmicro .acts .btn{min-height:32px}
  <svg class="leaf l2" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190 C30 110 90 40 190 20 C150 80 110 150 10 190Z" fill="#388e3c"/><path d="M10 190 C70 130 120 80 190 20" stroke="#9ccc65" stroke-width="3" fill="none"/><path d="M40 160 l-6 -40 M70 130 l-4 -48 M100 100 l0 -46 M130 72 l6 -38" stroke="#1f5e22" stroke-width="2"/></svg>
 
  <div class="brand">
-  <h1 class="logo"><span class="l1">Nasi</span> <span class="l2">Lemak</span><span class="rib">The Card Game</span></h1>
+  <h1 class="logo"><span class="l1">Nasi</span> <span class="l2">Lemak</span><span class="rib">Card Game 2.0</span></h1>
   <div class="plateArt" aria-hidden="true"></div>
   <span class="mascot" aria-hidden="true"></span>
  </div>
  <div class="hbtns">
   <button class="icobtn" id="logBtn" aria-label="Recent log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+  <button class="icobtn bk" id="recipeBtn" aria-label="Recipe book" title="Recipe book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg></button>
+  <button class="icobtn tr" id="progBtn" aria-label="Progress and achievements" title="Progress and achievements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></button>
   <button class="icobtn" id="soundBtn" aria-label="Toggle sound"></button>
   <button class="icobtn" id="musicBtn" aria-label="Toggle music"></button>
   <button class="icobtn" id="settingsBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -1061,10 +1267,11 @@ body.bmicro .acts .btn{min-height:32px}
   <ul>
    <li class="i-pl"><i>👥</i><span class="w">Players:&nbsp;</span><b id="infoPlayers">4</b></li>
    <li><i>⏱️</i><span class="w">Time:&nbsp;</span><b id="infoTime">0:00</b></li>
-   <li><i>🏆</i><span class="w">Target:&nbsp;</span><b>5<span class="w"> Points</span></b></li>
+   <li><i>🏆</i><span class="w">Target:&nbsp;</span><b><span id="infoTarget">5</span><span class="w"> Points</span></b></li>
+   <li class="i-ai"><i>🍛</i><span class="w">Mode:&nbsp;</span><b id="infoMode">2.0</b></li>
    <li class="i-ai"><i>🤖</i><span class="w">Rivals:&nbsp;</span><button class="chip normal" id="diffChip" title="Change AI difficulty">Normal</button></li>
   </ul>
-  <div class="info-btns"><button class="minibtn" id="rulesBtn">How to play</button><button class="minibtn" id="newBtn">New game</button></div>
+  <div class="info-btns"><button class="minibtn" id="rulesBtn">How to play</button><button class="minibtn" data-open="deck">Deck guide</button><button class="minibtn" id="newBtn">New game</button></div>
  </section>
 
  <section class="mine panel" aria-label="Your stall">
@@ -1072,6 +1279,7 @@ body.bmicro .acts .btn{min-height:32px}
   <div class="mine-body"><div class="av" id="av-0"></div><div class="pts" id="myScore">0<small>Points</small></div></div>
   <div class="mstats"><span><i class="lg">Completed packs</i><i class="sh">Packs</i>: <b id="myPacksN">0</b></span><span><i class="lg">Cards in hand</i><i class="sh">Hand</i>: <b id="handCount">0</b></span></div>
   <div class="packs big" id="packs-0"></div>
+  <span class="mdeco" id="mineDeco" aria-hidden="true"></span>
  </section>
 
  <section class="table" aria-label="Market">
@@ -1108,6 +1316,7 @@ body.bmicro .acts .btn{min-height:32px}
  </div>
 </main>
 
+<div id="locTint" aria-hidden="true"></div>
 <div id="banner" aria-hidden="true"></div>
 <div id="peek" hidden><span class="pk-art"></span><div class="pk-body"><span class="pk-kind"></span><b class="pk-name"></b><i class="pk-ml"></i><p class="pk-desc"></p><span class="pk-tip"></span></div><span class="pk-arrow"></span></div>
 <div id="cutin" hidden aria-hidden="true"><div class="ci-burst"></div><div class="ci-stage"><div class="ci-actor"></div></div><div class="ci-word"></div><div class="ci-cap"></div></div>
@@ -1121,20 +1330,29 @@ body.bmicro .acts .btn{min-height:32px}
   <div class="gpick"><button class="gbtn" type="button" data-g="m" aria-pressed="false"><span class="gav" id="gavM"></span><b>Male</b></button><button class="gbtn" type="button" data-g="f" aria-pressed="false"><span class="gav" id="gavF"></span><b>Female</b></button></div>
   <p class="perr" id="profErr" hidden>Please type your name and pick a character.</p>
  </div>
- <p>Rival stall owners want the night market crowd. Collect ingredients, cook packs and play action cards. First to <b>5 valid points</b> wins.</p>
+ <div class="startpg" id="startPG"></div>
+ <p>Rival stall owners want the night market crowd. Collect ingredients, cook packs and play action cards. First to <b><span class="tgtN">6</span> valid points</b> wins.</p>
  <p>Each turn you draw 2 cards, then take up to 3 actions: cook, trade or play an action card.</p>
+ <h3>Play</h3>
+ <div class="seg" data-seg="play"></div>
+ <h3>Game mode</h3>
+ <div class="seg" data-seg="mode"></div>
  <h3>AI difficulty</h3>
  <div class="seg" data-seg="difficulty"></div>
  <h3>Number of AI rivals</h3>
  <div class="seg" data-seg="bots"></div>
  <div class="toggle" style="margin-top:12px"><span>Sound effects</span><button class="switch" role="switch" data-switch="sound" aria-label="Sound effects"></button></div>
  <div class="toggle"><span>Background music</span><button class="switch" role="switch" data-switch="music" aria-label="Background music"></button></div>
- <div class="mrow"><button class="btn gold" id="startBtn">Open my stall</button><button class="btn ghost" id="startRules">How to play</button></div>
+ <div class="mrow"><button class="btn gold" id="startBtn">Open my stall</button><button class="btn ghost" id="startRules">How to play</button><button class="btn ghost" data-open="recipes">Recipes</button></div>
 </div></div>
 
 <div class="overlay" id="settingsModal" hidden><div class="modal">
  <h2>Settings</h2>
  <div class="mrow top"><button class="btn red" id="settingsNew">New game</button><button class="btn ghost" id="settingsRules">How to play</button></div>
+ <div class="mrow top lnk"><button class="btn ghost" data-open="recipes">Recipe book</button><button class="btn ghost" data-open="deck">Deck guide</button><button class="btn ghost" data-open="progress">Progress</button><button class="btn ghost" data-open="album">Card album</button><button class="btn ghost" data-open="stall">My stall</button></div>
+ <h3>Game mode</h3>
+ <div class="seg" data-seg="mode"></div>
+ <p class="sub">Applies when you start a new game. 2.0 adds new cards and special recipes, and the target becomes 6 points.</p>
  <h3>AI difficulty</h3>
  <div class="seg" data-seg="difficulty"></div>
  <p class="sub" id="diffNote">Changes apply from the next rival turn.</p>
@@ -1154,9 +1372,9 @@ body.bmicro .acts .btn{min-height:32px}
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
  <h2>How to play</h2>
- <p><b>Goal:</b> Be the first stall to reach <b>5 valid points</b>. You score by cooking packs of Nasi Lemak. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
+ <p><b>Goal:</b> Be the first stall to reach <b><span class="tgtN">5</span> valid points</b> (5 in Classic mode, 6 in 2.0 mode). You score by cooking packs of Nasi Lemak. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
  <h3>Setting up</h3>
- <p>You play against 1 to 3 AI rivals. Everyone starts with 5 cards and you go first. The Market deck has 77 cards: 50 ingredients (10 each of Rice, Egg, Peanuts, Sambal Bilis and Cucumber) and 27 action cards. The Nasi Lemak pile has 15 packs: 10 worth 1 point and 5 worth 2 points. You only find out a pack's value when you claim it.</p>
+ <p>You play against 1 to 3 AI rivals. Everyone starts with 5 cards and you go first. In Classic mode the Market deck has 77 cards: 50 ingredients (10 each of Rice, Egg, Peanuts, Sambal Bilis and Cucumber) and 27 action cards. The Nasi Lemak pile has 15 packs: 10 worth 1 point and 5 worth 2 points. You only find out a pack's value when you claim it. 2.0 mode adds 27 more cards, described at the end of these rules.</p>
  <h3>Your turn</h3>
  <p><b>1. Draw.</b> You get 2 cards from the Market deck automatically.</p>
  <p><b>2. Take up to 3 actions.</b> Each of these costs 1 action, and you can repeat them in any order:</p>
@@ -1184,7 +1402,60 @@ body.bmicro .acts .btn{min-height:32px}
  <p>You can change the difficulty at any time in Settings (gear button). The number of rivals takes effect when you start a new game.</p>
  <h3>Tips</h3>
  <p>Tap any card to see what it does. On phones, the list button at the top shows the Recent Log. Save a Fly Swatter for when you're close to winning, because rivals will target the leader.</p>
- <div class="mrow"><button class="btn gold" id="closeRules">Back to the game</button></div>
+ <h3>Pasar Malam 2.0</h3>
+ <p>2.0 mode keeps every Classic rule and adds special ingredients, new action cards and bonus recipes. The target is <b>6 points</b>. Choose the mode when you open your stall, or in Settings for the next game.</p>
+ <div class="ctable"><table><thead><tr><th>New card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
+ <tr><td>Ayam Goreng</td><td>5</td><td>Special ingredient for Ayam Special and Royale.</td></tr>
+ <tr><td>Rendang</td><td>3</td><td>Rare special ingredient for Rendang Special and Royale.</td></tr>
+ <tr><td>Special Sambal <i>(Sambal Istimewa)</i></td><td>4</td><td>Special ingredient for Sambal Extra.</td></tr>
+ <tr><td>Teh Tarik</td><td>3</td><td>Free to play, and gives you 1 extra action.</td></tr>
+ <tr><td>Food Delivery <i>(Penghantaran)</i></td><td>2</td><td>Seal a clean pack. Flies, Fans, Critics and Customers can't target it.</td></tr>
+ <tr><td>Hungry Customer <i>(Pelanggan Lapar)</i></td><td>2</td><td>Take a rival's cheapest open pack to your stall.</td></tr>
+ <tr><td>Food Critic <i>(Pengkritik)</i></td><td>2</td><td>A rival's best open pack worth 2+ loses 1 point for good.</td></tr>
+ <tr><td>Rainy Day <i>(Hari Hujan)</i></td><td>2</td><td>Every rival has 1 fewer action on their next turn.</td></tr>
+ <tr><td>Mamak Uncle</td><td>2</td><td>Swap up to 2 of your cards for new ones.</td></tr>
+ <tr><td>Last-Minute Order <i>(Pesanan Akhir)</i></td><td>2</td><td>Draw 2 cards.</td></tr>
+ </tbody></table></div>
+ <h3>Special recipes</h3>
+ <p>When you cook with all 5 basic ingredients, you can add special ingredients for bonus points. One recipe per pack. Mak Cik's shortcut never earns a bonus, and a Fly still makes the whole pack score 0.</p>
+ <div class="ctable"><table><thead><tr><th>Recipe</th><th>Add to the 5 basics</th><th>Bonus</th></tr></thead><tbody>
+ <tr><td>Ayam Special</td><td>Ayam Goreng</td><td>+1</td></tr><tr><td>Rendang Special</td><td>Rendang</td><td>+1</td></tr><tr><td>Sambal Extra</td><td>Special Sambal</td><td>+1</td></tr><tr><td>Nasi Lemak Royale</td><td>Ayam Goreng + Rendang</td><td>+2</td></tr>
+ </tbody></table></div>
+ <p>Decide whether to cook quickly or wait for rare ingredients and a bigger score. The recipe book (book button at the top) shows what you have and what you're missing.</p>
+ <p><b>Rival personalities.</b> Each rival has a character on top of the difficulty level: <b>Mak Cik Pro</b> cooks fast, <b>Pak Cik Strategist</b> saves up for special recipes, <b>Si Licik</b> steals and attacks, <b>Uncle Lucky</b> is unpredictable, and <b>Sambal Queen</b> always targets the leader.</p>
+ <h3>Tournaments, bosses and collecting</h3>
+ <p><b>Tournament:</b> play 3 rounds against the same rivals at different markets. Each round gives points by finishing place (1st 5, 2nd 3, 3rd 2, 4th 1). The most points after round 3 makes you Night Market Champion.</p>
+ <p><b>Boss battle:</b> a one-on-one match against a famous hawker with special powers. Bosses always play on Hard. Beat one to unlock the next, and win a card pack with a guaranteed Legendary design.</p>
+ <p><b>Card album:</b> every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does.</p>
+ <p><b>My stall:</b> spend coins on awnings, signboards, decorations and counters for your own stall.</p>
+ <p><b>Progress.</b> Every game earns XP. Level up to unlock new card backs, collect achievement badges, and try the daily challenge. Tap the trophy button to see your statistics.</p>
+ <div class="mrow"><button class="btn gold" id="closeRules">Back to the game</button><button class="btn ghost" id="replayTour">Replay tutorial</button></div>
+</div></div>
+
+<div class="overlay" id="recipeModal" hidden><div class="modal wide">
+ <h2>Recipe book</h2><div id="recipeBody"></div>
+ <div class="mrow"><button class="btn gold" data-close="recipeModal">Close</button><button class="btn ghost" data-open="deck">Deck guide</button></div>
+</div></div>
+<div class="overlay" id="deckModal" hidden><div class="modal wide">
+ <h2>Deck guide</h2><div id="deckBody"></div>
+ <div class="mrow"><button class="btn gold" data-close="deckModal">Close</button><button class="btn ghost" data-open="recipes">Recipe book</button></div>
+</div></div>
+<div class="overlay" id="progressModal" hidden><div class="modal wide">
+ <h2>Progress</h2><div id="progBody"></div>
+ <div class="mrow"><button class="btn gold" data-close="progressModal">Close</button></div>
+</div></div>
+
+<div class="overlay" id="albumModal" hidden><div class="modal wide">
+ <h2>Card album</h2><div id="albumBody"></div>
+ <div class="mrow"><button class="btn gold" data-close="albumModal">Close</button><button class="btn ghost" data-open2="stall">My stall</button></div>
+</div></div>
+<div class="overlay" id="packModal" hidden><div class="modal wide">
+ <h2>Card pack opened!</h2><div id="packBody"></div>
+ <div class="mrow"><button class="btn gold" id="packAgain">Back to album</button><button class="btn ghost" data-close="packModal">Close</button></div>
+</div></div>
+<div class="overlay" id="stallModal" hidden><div class="modal wide">
+ <h2>My stall</h2><div id="stallBody"></div>
+ <div class="mrow"><button class="btn gold" data-close="stallModal">Close</button><button class="btn ghost" data-open2="album">Card album</button></div>
 </div></div>
 
 <div class="overlay" id="chooseModal" hidden><div class="modal">
@@ -1194,10 +1465,12 @@ body.bmicro .acts .btn{min-height:32px}
 </div></div>
 
 <div class="overlay" id="endModal" hidden><div class="modal">
+ <div class="endmascot" id="endMascot"></div>
  <h2 id="endTitle">Game over</h2>
  <p id="endText"></p>
  <div class="rank" id="endRank"></div>
- <div class="mrow"><button class="btn gold" id="againBtn">Play again</button><button class="btn ghost" id="endSettings">Change difficulty</button><button class="btn ghost" id="endClose">View the table</button></div>
+ <div id="endXP"></div>
+ <div class="mrow"><button class="btn gold" id="againBtn">Play again</button><button class="btn ghost" data-open="progress">Progress</button><button class="btn ghost" id="endSettings">Settings</button><button class="btn ghost" id="endClose">View the table</button></div>
 </div></div>
 
 <script>
@@ -1207,8 +1480,37 @@ const ING=["Rice","Egg","Peanuts","Sambal Bilis","Cucumber"];
 const DESC={"Rice":"Fragrant coconut rice, the heart of every pack.","Egg":"Hard-boiled telur, sliced in half.","Peanuts":"Crunchy fried kacang.","Sambal Bilis":"Spicy sambal with crispy anchovies.","Cucumber":"Cool timun slices to tame the heat.","Fly":"Invalidates an opponent's Nasi Lemak card.","Fly Swatter":"Removes a Fly from your Nasi Lemak.","Fan":"Moves a Fly from your Nasi Lemak to another player.","Mak Cik Nasi Lemak":"Craft using only 3 ingredients (3 different types).","Supplier":"Name an ingredient; opponents must give you theirs.","Wholesaler":"Reveal 3 draw cards and keep all ingredients.","Thief":"Steal 1 random card from every opponent.","Officer":"Inspect one player's hand and take 2 cards."};
 const MALAY={"Rice":"Nasi","Egg":"Telur","Peanuts":"Kacang","Cucumber":"Timun","Fly":"Lalat","Fly Swatter":"Pemukul Lalat","Fan":"Kipas","Supplier":"Pembekal","Wholesaler":"Pemborong","Thief":"Pencuri","Officer":"Pegawai"};
 const ACT=["Fly","Fly","Fly","Fly","Fly","Fly","Fly","Fly","Fly Swatter","Fly Swatter","Fly Swatter","Fly Swatter","Fly Swatter","Fan","Fan","Fan","Mak Cik Nasi Lemak","Mak Cik Nasi Lemak","Mak Cik Nasi Lemak","Supplier","Supplier","Wholesaler","Wholesaler","Thief","Thief","Officer","Officer"];
-const KIND=t=>ING.includes(t)?"ing":t==="Fly"?"atk":(t==="Fly Swatter"||t==="Fan")?"def":"act";
-const KLABEL={ing:"Ingredient",atk:"Attack",def:"Defence",act:"Action"};
+/* ---------- v2.0 data: special ingredients, new cards, recipes, personalities ---------- */
+const SPECIAL=["Ayam Goreng","Rendang","Special Sambal"];
+const SPC_N={"Ayam Goreng":5,"Rendang":3,"Special Sambal":4};
+const ACT2=[["Teh Tarik",3],["Food Delivery",2],["Hungry Customer",2],["Food Critic",2],["Rainy Day",2],["Mamak Uncle",2],["Last-Minute Order",2]];
+Object.assign(DESC,{"Ayam Goreng":"Crispy fried chicken. Add it when you cook for +1.","Rendang":"Rare, rich rendang. Add it when you cook for +1.","Special Sambal":"Royal sambal. Add it when you cook for +1.","Teh Tarik":"Free to play, and gives you 1 extra action.","Food Delivery":"Seal one of your clean packs. Nothing can touch it.","Hungry Customer":"Take a rival's cheapest open pack to your stall.","Food Critic":"Bad review: a rival's best pack worth 2+ loses 1 point.","Rainy Day":"Every rival loses 1 action on their next turn.","Mamak Uncle":"Swap up to 2 of your cards for new ones.","Last-Minute Order":"Draw 2 more cards."});
+Object.assign(MALAY,{"Special Sambal":"Sambal Istimewa","Food Delivery":"Penghantaran","Hungry Customer":"Pelanggan Lapar","Food Critic":"Pengkritik","Rainy Day":"Hari Hujan","Last-Minute Order":"Pesanan Akhir"});
+const HELP={"Rice":"Basic ingredient. You need one of each of the 5 basics to cook.","Egg":"Basic ingredient.","Peanuts":"Basic ingredient.","Sambal Bilis":"Basic ingredient.","Cucumber":"Basic ingredient.",
+ "Fly":"Lands on a rival's best open pack. That pack scores 0 until the Fly is swatted or fanned away. Can't land on a sealed delivery pack.","Fly Swatter":"Removes a Fly from your best fly-covered pack, so it scores again.","Fan":"Blows the Fly off your pack and onto a rival's open pack.",
+ "Mak Cik Nasi Lemak":"Cook with only 3 different basic ingredients instead of all 5. A Mak Cik pack never earns a recipe bonus.","Supplier":"Name a basic ingredient. Every rival hands over all of theirs.","Wholesaler":"Reveal 3 cards from the deck and keep every ingredient among them.","Thief":"Steal 1 random card from every rival.","Officer":"Look at one rival's hand and take 2 cards of your choice.",
+ "Ayam Goreng":"Special ingredient. Cook the 5 basics plus Ayam Goreng for Ayam Special (+1 bonus point). With Rendang too, it makes Nasi Lemak Royale.","Rendang":"Rare special ingredient (only 3 in the deck). Cook the 5 basics plus Rendang for Rendang Special (+1). With Ayam Goreng too, it makes Nasi Lemak Royale.","Special Sambal":"Special ingredient. Cook the 5 basics plus Special Sambal for Sambal Extra (+1 bonus point).",
+ "Teh Tarik":"Doesn't use up an action, and gives you 1 extra action this turn.","Food Delivery":"Seal one of your clean packs in a delivery box. Flies, Fans, Food Critics and Hungry Customers can't target it for the rest of the game.","Hungry Customer":"A hungry customer takes a rival's cheapest open pack and brings it to your stall, points and all.","Food Critic":"Gives a bad review to a rival's best open pack worth 2 or more points. That pack is worth 1 point less for the rest of the game.","Rainy Day":"Rain slows the market. Every rival has 1 fewer action on their next turn.","Mamak Uncle":"Discard up to 2 cards from your hand and draw the same number from the deck.","Last-Minute Order":"Draw 2 cards from the deck."};
+const RECIPES=[
+ {id:"classic",name:"Classic Nasi Lemak",need:[],bonus:0,desc:"The original. Worth the pack's 1 or 2 points."},
+ {id:"ayam",name:"Ayam Special",need:["Ayam Goreng"],bonus:1,word:"AYAM SPECIAL!",col:"#e65100",desc:"5 basics + Ayam Goreng."},
+ {id:"rendang",name:"Rendang Special",need:["Rendang"],bonus:1,word:"RENDANG!",col:"#6d2c0c",desc:"5 basics + Rendang (rare)."},
+ {id:"sambal",name:"Sambal Extra",need:["Special Sambal"],bonus:1,word:"SAMBAL EXTRA!",col:"#c62828",desc:"5 basics + Special Sambal."},
+ {id:"royale",name:"Nasi Lemak Royale",need:["Ayam Goreng","Rendang"],bonus:2,word:"ROYALE!",col:"#6a1b9a",desc:"5 basics + Ayam Goreng + Rendang. The ultimate pack."}];
+const PERS={
+ makcik:{name:"Mak Cik Pro",icon:"🍳",g:"f",blurb:"Cooks as fast as she can.",lines:{turn:["Cepat, cepat! Customers waiting!","No time to waste lah!"],cook:["Siap! Next order!","Thirty years I cook this, you know!"],win:["Mak Cik never lose lah!"]}},
+ strat:{name:"Pak Cik Strategist",icon:"🧠",g:"m",blurb:"Collects rare ingredients for big recipes.",lines:{turn:["Hmm… let me plan this properly.","Patience, patience…"],recipe:["Exactly as planned.","See? Worth the wait!"],win:["All according to plan."]}},
+ licik:{name:"Si Licik",icon:"🦹",g:"x",blurb:"Steals and attacks every chance.",lines:{turn:["Hehe… who's not looking?","Something shiny over there…"],thief:["Mine now, hehe!","Finders keepers!"],win:["Licik wins again, hehe!"]}},
+ lucky:{name:"Uncle Lucky",icon:"🎲",g:"m",blurb:"Totally unpredictable.",lines:{turn:["Eeny, meeny, miny… this one!","Today my lucky day!","Close eyes and play!"],win:["Lucky lah, what to do!"]}},
+ queen:{name:"Sambal Queen",icon:"🌶️",g:"f",blurb:"Always hunts the leader.",lines:{turn:["Who's leading? Hmm…","The top stall will feel the heat!"],fly:["Too hot at the top, darling!","Leaders get lalat first!"],win:["Bow to the Sambal Queen!"]}}};
+const isIng=t=>ING.includes(t)||SPECIAL.includes(t);
+const isAct=t=>!isIng(t);
+const SHORT={"Mak Cik Nasi Lemak":"Mak Cik","Last-Minute Order":"Order","Hungry Customer":"Customer","Food Delivery":"Delivery","Food Critic":"Critic","Mamak Uncle":"Mamak"};
+const MODE_TXT={v2:["2.0","New cards & recipes"],classic:["Classic","Original rules"]};
+let GM="v2";
+const TARGET=()=>GM==="v2"?6:5;
+const KIND=t=>ING.includes(t)?"ing":SPECIAL.includes(t)?"spc":(t==="Fly"||t==="Food Critic"||t==="Rainy Day"||t==="Hungry Customer")?"atk":(t==="Fly Swatter"||t==="Fan"||t==="Food Delivery")?"def":"act";
+const KLABEL={ing:"Ingredient",spc:"Special ingredient",atk:"Attack",def:"Defence",act:"Action"};
 const YOU={name:"Your Stall",human:true,c:"#4caf3f",tag:"Your stall",av:0};
 const RIVAL_TYPES=[];
 const PAL=shuffle(["#d9467a","#2f80c9","#e7832b","#8e44ad","#16a085","#c0392b"]);
@@ -1360,6 +1662,60 @@ RAW["Egg"]=shd(50,71,36)+LEAFBG+arm(22,50,190,10,"#fffaf0")+arm(78,46,-30,11,"#f
 {const sl=(x,y,r,mood,big)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#2e7d32" ${INK}/><circle r="${r-2.4}" fill="#c5e8a8"/><circle r="${r-5}" fill="#e6f7d4"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="${(Math.cos(a*Math.PI/180)*(r-7)).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*(r-7)).toFixed(1)}" rx="1.1" ry="1.8" transform="rotate(${a+90} ${(Math.cos(a*Math.PI/180)*(r-7)).toFixed(1)} ${(Math.sin(a*Math.PI/180)*(r-7)).toFixed(1)})" fill="#a5d27e"/>`).join("")}${mood?kface(0,0,big?1.25:.9,mood):""}</g>`;
  RAW["Cucumber"]=shd(50,72,40)+LEAFBG+sl(26,52,12,"wink")+sl(74,53,12,"smile")+arm(38,44,200,9,"#2e7d32")+arm(62,40,-40,11,"#2e7d32")+sl(50,40,16,"open",1)+sparkle(84,20,3)+sparkle(16,22,2.4)}
 
+/* ---------- v2.0: kawaii art for the new cards ---------- */
+const sadM=(cx,cy,s=1)=>`<path d="M${cx-2.4*s} ${cy+3.6*s} Q${cx} ${cy+1.2*s} ${cx+2.4*s} ${cy+3.6*s}" stroke="#2b1a0c" stroke-width="${1.1*s}" fill="none" stroke-linecap="round"/>`;
+const kfaceSad=(cx,cy,s=1)=>{const e=5.2*s,ey=cy-1.5*s;const eye=x=>`<ellipse cx="${x}" cy="${ey}" rx="${1.9*s}" ry="${2.5*s}" fill="#2b1a0c"/><circle cx="${x+.7*s}" cy="${ey-1*s}" r="${.75*s}" fill="#fff"/><path d="${x<cx?`M${x-2.4*s} ${ey-3.4*s} L${x+2*s} ${ey-4.8*s}`:`M${x-2*s} ${ey-4.8*s} L${x+2.4*s} ${ey-3.4*s}`}" stroke="#2b1a0c" stroke-width="${.9*s}" stroke-linecap="round"/>`;
+ return eye(cx-e)+eye(cx+e)+`<path d="M${cx+e+1.5*s} ${ey+2*s} q-1.2 ${3*s} 0 ${4*s} q1.2 -${1*s} 0 -${4*s}Z" fill="#7fd0ff" stroke="#2b1a0c" stroke-width="${.6*s}"/>`+sadM(cx,cy,s)};
+/* Ayam Goreng: crispy drumstick buddy */
+RAW["Ayam Goreng"]=shd(50,72,34)+LEAFBG+`<g transform="rotate(-24 50 44)"><rect x="60" y="34" width="24" height="9" rx="4" fill="#fff8e7" ${INK}/><circle cx="85" cy="34" r="6" fill="#fff8e7" ${INK}/><circle cx="85" cy="43" r="6" fill="#fff8e7" ${INK}/><rect x="74" y="35" width="10" height="7" fill="#fff8e7"/>
+<path d="M18 40 Q16 18 40 16 Q60 15 66 30 Q70 44 60 54 Q46 66 30 60 Q18 54 18 40Z" fill="#c9721f" ${INK}/>
+<path d="M24 30 q4 -6 10 -6 M30 50 q3 3 8 3 M50 22 q5 0 8 4 M58 46 q2 -3 2 -7" stroke="#8a4a10" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+${[[26,24],[36,20],[48,19],[58,25],[22,46],[62,40],[40,58],[52,55]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#e9a142" stroke="#8a4a10" stroke-width=".8"/>`).join("")}
+<path d="M26 26 Q30 20 37 19" stroke="#ffd08a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`+arm(20,52,200,10,"#c9721f")+arm(62,58,10,9,"#c9721f")+kface(40,43,1.3,"open")+sparkle(86,16,3.5)+sparkle(12,20,2.6);
+/* Rendang: dark, rich beef rendang in a clay pot, slow-cooked and proud */
+RAW["Rendang"]=shd(50,72,36)+arm(15,50,195,10,"#a0522d")+arm(85,48,-20,10,"#a0522d")+`<path d="M12 40 Q14 70 50 70 Q86 70 88 40Z" fill="#a0522d" ${INK}/><path d="M18 62 Q50 69 82 62" stroke="#d98b52" stroke-width="2.4" fill="none" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M14 41 Q20 22 36 24 Q44 14 54 20 Q66 14 72 24 Q84 24 86 41 Q50 49 14 41Z" fill="#5d2a0c" ${INK}/>
+${[[30,30,-12],[46,24,8],[62,28,-6],[38,36,20],[56,36,-18],[72,35,10]].map(([x,y,r])=>`<rect x="${x-5}" y="${y-4}" width="10" height="8" rx="2.5" transform="rotate(${r} ${x} ${y})" fill="#7b3a12" stroke="#2b1a0c" stroke-width="1"/><path d="M${x-3} ${y-2} h4" stroke="#b5652c" stroke-width="1.2" stroke-linecap="round" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+<path d="M64 14 L78 4" stroke="#7cb342" stroke-width="3.4" stroke-linecap="round"/><path d="M66 12 L80 8" stroke="#aed581" stroke-width="1.6" stroke-linecap="round"/><path d="M28 18 l-4 -9 M31 17 l2 -10" stroke="#3e6b1a" stroke-width="2.2" stroke-linecap="round"/>`+kface(50,55,1.25,"smile")+`<path d="M36 10 q-3 -5 0 -9 M50 8 q-3 -5 0 -9" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>`+sparkle(88,22,3);
+/* Special Sambal: royal sambal jar with a little crown */
+RAW["Special Sambal"]=shd(50,72,26)+arm(26,48,200,9,"#ffffff")+arm(74,46,-25,10,"#ffffff")+`<rect x="30" y="22" width="40" height="8" rx="3" fill="#ffca28" ${INK}/><path d="M28 30 Q26 66 34 69 Q50 73 66 69 Q74 66 72 30Z" fill="#fffaf0" fill-opacity=".9" ${INK}/>
+<path d="M31 42 Q30 64 36 66 Q50 70 64 66 Q70 64 69 42 Q50 46 31 42Z" fill="#d42a1e"/><circle cx="40" cy="58" r="1.6" fill="#8c1410"/><circle cx="60" cy="61" r="1.4" fill="#8c1410"/><circle cx="52" cy="64" r="1.3" fill="#8c1410"/>
+<rect x="33" y="36" width="34" height="14" rx="3" fill="#ffecb3" ${INK}/><path d="M36 41 h28 M40 45 h20" stroke="#e65100" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M34 22 L36 10 L43 16 L50 6 L57 16 L64 10 L66 22Z" fill="#ffd54f" ${INK}/><circle cx="50" cy="12" r="2" fill="#e53935"/><circle cx="38" cy="14" r="1.4" fill="#29b6f6"/><circle cx="62" cy="14" r="1.4" fill="#29b6f6"/>
+<path d="M33 34 Q32 50 34 60" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`+kface(50,58,1.05,"wink")+sparkle(84,18,4)+sparkle(16,26,3)+sparkle(80,60,2.4);
+/* Teh Tarik: the famous pull, from one cup into the other */
+RAW["Teh Tarik"]=shd(30,72,16)+shd(72,72,16)+`<path d="M22 8 Q50 -2 64 40" stroke="#c98b4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M22 8 Q50 -2 64 40" stroke="#e6b37a" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M10 4 L34 4 L31 22 L13 22Z" fill="#e3f2fd" fill-opacity=".85" ${INK} transform="rotate(-28 22 13)"/>
+<path d="M56 38 L88 38 L84 70 L60 70Z" fill="#e3f2fd" fill-opacity=".9" ${INK}/><path d="M57.5 46 L86.5 46 L84 70 L60 70Z" fill="#c98b4f"/><ellipse cx="72" cy="46" rx="14.5" ry="3" fill="#f4dcb6" ${INK}/>
+<path d="M86 46 Q96 48 94 56 Q92 63 85 62" stroke="#2b1a0c" stroke-width="3.4" fill="none"/><path d="M86 46 Q96 48 94 56 Q92 63 85 62" stroke="#e3f2fd" stroke-width="1.6" fill="none"/>`+kface(72,58,1.15,"open")+arm(58,52,190,9,"#c98b4f")+`<g transform="translate(14 36)"><circle r="13" fill="#ffcc80" ${INK}/>${kface(0,1,1,"wink")}</g>`+arm(22,46,-20,10,"#ffcc80")+sparkle(44,26,3)+sparkle(90,20,2.6);
+/* Food Delivery: a little kapchai scooter with a smiling delivery box */
+RAW["Food Delivery"]=shd(50,73,40)+`<circle cx="24" cy="62" r="9" fill="#37474f" ${INK}/><circle cx="24" cy="62" r="3.5" fill="#cfd8dc"/><circle cx="76" cy="62" r="9" fill="#37474f" ${INK}/><circle cx="76" cy="62" r="3.5" fill="#cfd8dc"/>
+<path d="M16 58 Q18 46 32 46 L56 46 Q62 46 64 40 L70 24 L76 24 L72 44 Q84 46 86 58 Z" fill="#e53935" ${INK}/><path d="M68 24 L80 22" stroke="#2b1a0c" stroke-width="3.4" stroke-linecap="round"/><circle cx="84" cy="40" r="3" fill="#fff59d" ${INK}/>
+<rect x="14" y="16" width="34" height="28" rx="4" fill="#ffb300" ${INK}/><path d="M14 24 h34" stroke="#2b1a0c" stroke-width="1.2"/><path d="M27 16 v8 M35 16 v8" stroke="#2b1a0c" stroke-width="1.2"/>`+kface(31,34,1.05,"open")+`<path d="M2 50 h8 M0 56 h9 M4 44 h6" stroke="#ffffffaa" stroke-width="2" stroke-linecap="round"/>`+sparkle(92,14,3);
+/* Hungry Customer: round, rumbling tummy, spoon and fork ready */
+RAW["Hungry Customer"]=shd(50,73,26)+`<path d="M26 72 Q24 46 50 44 Q76 46 74 72Z" fill="#43a047" ${INK}/><path d="M38 56 Q50 64 62 56" stroke="#2e7d32" stroke-width="1.6" fill="none"/>
+<circle cx="50" cy="30" r="18" fill="#f5c8a0" ${INK}/><path d="M33 24 Q36 10 50 11 Q64 10 67 24 Q60 17 50 18 Q40 17 33 24Z" fill="#3e2214" ${INK}/>`+kface(50,32,1.4,"open")+`<path d="M58 40 q1 4 -1 7 q-2 -3 1 -7Z" fill="#81d4fa" stroke="#2b1a0c" stroke-width=".7"/>`+arm(28,54,230,14,"#f5c8a0")+arm(72,54,-50,14,"#f5c8a0")+
+`<g transform="translate(16 34) rotate(-20)"><rect x="-1.5" y="-2" width="3" height="18" rx="1.5" fill="#b0bec5" ${INK}/><ellipse cx="0" cy="-5" rx="4.5" ry="6" fill="#cfd8dc" ${INK}/></g><g transform="translate(84 34) rotate(20)"><rect x="-1.5" y="-2" width="3" height="18" rx="1.5" fill="#b0bec5" ${INK}/><path d="M-4 -12 v8 M0 -12 v8 M4 -12 v8 M-4 -4 Q0 0 4 -4" stroke="#90a4ae" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+<text x="80" y="64" font-family="Arial Black,system-ui,sans-serif" font-weight="900" font-size="9" fill="#fff" stroke="#2b1a0c" stroke-width="2" paint-order="stroke">grr</text>`;
+/* Food Critic: beret, monocle and a very serious clipboard */
+RAW["Food Critic"]=shd(50,73,26)+`<path d="M26 72 Q24 48 50 46 Q76 48 74 72Z" fill="#4a148c" ${INK}/><path d="M44 47 L50 58 L56 47" fill="#fff" ${INK}/><path d="M48 52 l2 6 l2 -6Z" fill="#e53935"/>
+<circle cx="50" cy="31" r="17" fill="#ffe0c4" ${INK}/><path d="M30 22 Q34 6 52 8 Q70 8 72 20 Q60 16 50 18 Q38 18 30 22Z" fill="#c62828" ${INK}/><circle cx="52" cy="7" r="2.2" fill="#c62828" ${INK}/>
+<ellipse cx="44" cy="30" rx="1.9" ry="2.4" fill="#2b1a0c"/><circle cx="57" cy="30" r="5" fill="#e1f5fe" fill-opacity=".6" stroke="#ffb300" stroke-width="1.6"/><ellipse cx="57" cy="30" rx="1.9" ry="2.4" fill="#2b1a0c"/><path d="M62 33 Q66 44 64 52" stroke="#ffb300" stroke-width="1" fill="none"/>
+<path d="M40 25 l6 -2 M53 24 l7 -1" stroke="#2b1a0c" stroke-width="1.3" stroke-linecap="round"/><path d="M45 39 Q50 37 55 39" stroke="#2b1a0c" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M41 36 Q46 34 50 36 Q54 34 59 36 Q54 38 50 37 Q46 38 41 36Z" fill="#4e342e"/>
+<g transform="translate(70 50) rotate(12)"><rect x="0" y="0" width="22" height="26" rx="2" fill="#8d6e63" ${INK}/><rect x="3" y="4" width="16" height="19" fill="#fff"/><rect x="7" y="-2" width="8" height="5" rx="1" fill="#bdbdbd" ${INK}/><text x="11" y="17" text-anchor="middle" font-size="10" fill="#e53935">★</text></g>`+arm(30,56,200,10,"#4a148c");
+/* Rainy Day: a grumpy cloud raining on the pasar malam */
+RAW["Rainy Day"]=`${[[22,52],[34,62],[46,54],[58,64],[70,54],[82,62],[28,70],[64,72]].map(([x,y])=>`<path d="M${x} ${y} q-3 5 0 7 q3 -2 0 -7Z" fill="#4fc3f7" stroke="#01579b" stroke-width=".8"/>`).join("")}
+<path d="M18 44 Q8 44 10 34 Q12 24 24 26 Q26 12 42 14 Q50 4 62 10 Q76 8 78 22 Q92 22 90 34 Q88 46 76 44Z" fill="#b0bec5" ${INK}/><path d="M24 28 Q30 18 40 18" stroke="#eceff1" stroke-width="3" fill="none" stroke-linecap="round"/>`+kfaceSad(50,32,1.35)+`<path d="M78 4 l-5 10 h5 l-4 9" stroke="#ffd600" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+/* Mamak Uncle: the friendly mamak with a white cap and two swapping cards */
+RAW["Mamak Uncle"]=shd(50,73,26)+`<path d="M26 72 Q24 48 50 46 Q76 48 74 72Z" fill="#fafafa" ${INK}/><path d="M50 48 V70" stroke="#bdbdbd" stroke-width="1.2"/><circle cx="50" cy="56" r="1.2" fill="#9e9e9e"/><circle cx="50" cy="63" r="1.2" fill="#9e9e9e"/>
+<circle cx="50" cy="31" r="17" fill="#b07a50" ${INK}/><path d="M34 22 Q36 10 50 10 Q64 10 66 22 Q50 18 34 22Z" fill="#ffffff" ${INK}/><path d="M38 16 h24 M36 20 h28" stroke="#e0e0e0" stroke-width="1"/>`+kface(50,32,1.3,"smile")+`<path d="M40 38 Q45 34 50 37 Q55 34 60 38 Q55 41 50 39 Q45 41 40 38Z" fill="#212121"/>
+<g transform="translate(6 42) rotate(-14)"><rect width="16" height="22" rx="3" fill="#ffecb3" ${INK}/><text x="8" y="15" text-anchor="middle" font-size="10">🍚</text></g><g transform="translate(78 38) rotate(14)"><rect width="16" height="22" rx="3" fill="#c8e6c9" ${INK}/><text x="8" y="15" text-anchor="middle" font-size="10">🥚</text></g>
+<path d="M24 34 Q30 24 36 26" stroke="#ff7043" stroke-width="2.4" fill="none" stroke-linecap="round" marker-end=""/><path d="M33 22 l4 4 l-5 2" stroke="#ff7043" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 30 Q70 22 64 24" stroke="#ff7043" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M67 20 l-4 4 l5 2" stroke="#ff7043" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* Last-Minute Order: alarm clock buddy with an order slip */
+RAW["Last-Minute Order"]=shd(44,73,26)+`<circle cx="26" cy="14" r="7" fill="#ffca28" ${INK}/><circle cx="62" cy="14" r="7" fill="#ffca28" ${INK}/><path d="M30 66 l-6 6 M58 66 l6 6" stroke="#2b1a0c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="44" cy="42" r="26" fill="#ef5350" ${INK}/><circle cx="44" cy="42" r="20" fill="#fffaf0" ${INK}/><path d="M44 26 V29 M44 55 V58 M28 42 H31 M57 42 H60" stroke="#2b1a0c" stroke-width="1.6" stroke-linecap="round"/>`+kface(44,46,1.2,"open")+`<path d="M44 42 V31 M44 42 L52 36" stroke="#2b1a0c" stroke-width="1.8" stroke-linecap="round" opacity=".35"/>
+<g transform="translate(70 30) rotate(10)"><path d="M0 0 H22 V34 L18 31 L14 34 L10 31 L6 34 L2 31 L0 34Z" fill="#fff" ${INK}/><path d="M4 7 H18 M4 12 H16 M4 17 H18 M4 22 H12" stroke="#90a4ae" stroke-width="1.4" stroke-linecap="round"/><text x="16" y="29" font-size="7" fill="#e53935" font-weight="900">x2</text></g>
+<path d="M14 26 l-6 -4 M12 36 h-8 M74 18 l6 -6" stroke="#2b1a0c" stroke-width="1.8" stroke-linecap="round"/>`;
 /* Banana-leaf wrapped nasi lemak (bungkus) character, used on piles, card backs and logo */
 const BUNGKUS_FACE=`<svg viewBox="0 0 100 90" aria-hidden="true"><ellipse cx="50" cy="84" rx="36" ry="4" fill="#0003"/>${arm(17,62,195,10,"#3f9b3a")}${arm(83,58,-40,12,"#3f9b3a")}
 <path d="M14 72 Q10 40 30 26 L50 8 L70 26 Q90 40 86 72 Q50 86 14 72Z" fill="#3f9b3a" ${INK}/>
@@ -1489,12 +1845,12 @@ const BACK='<div class="cback"></div>';
 const face=t=>`<div class="fcard ${KIND(t)}"><span class="art">${ART[t]}</span><b>${t}</b></div>`;
 const TAG={"Fly":"Attack","Fly Swatter":"Defend","Fan":"Defend","Mak Cik Nasi Lemak":"Boost","Supplier":"Steal","Thief":"Steal","Officer":"Steal","Wholesaler":"Stock up"};
 const slug=t=>t.toLowerCase().replace(/[^a-z]+/g,"-");
-const cardHTML=(c,extra="",attrs="")=>{const k=KIND(c.type);return `<button class="card ${k} t-${slug(c.type)} ${extra}" ${attrs}><span class="cn"><strong>${c.type}</strong>${MALAY[c.type]?`<em class="ml">(${MALAY[c.type]})</em>`:""}</span><span class="art">${ART[c.type]}</span><span class="tagp">${TAG[c.type]||"Ingredient"}</span><small>${DESC[c.type]}</small></button>`};
+const cardHTML=(c,extra="",attrs="")=>{const k=KIND(c.type);return `<button class="card ${k} t-${slug(c.type)} ${extra}${/rar-/.test(extra)?"":rarCls(c.type)}" ${attrs}><i class="rfx"></i><span class="cn"><strong>${c.type}</strong>${MALAY[c.type]?`<em class="ml">(${MALAY[c.type]})</em>`:""}</span><span class="art">${ART[c.type]}</span><span class="tagp">${TAG[c.type]||"Ingredient"}</span><small>${DESC[c.type]}</small></button>`};
 
 /* ---------- settings ---------- */
-const S={bots:"3",difficulty:"normal",sound:true,music:true,volume:.7,speed:"normal"};
+const S={bots:"3",difficulty:"normal",sound:true,music:true,volume:.7,speed:"normal",mode:"v2",play:"quick"};
 try{const saved=JSON.parse(localStorage.getItem("nasiLemakSettings")||"null");if(saved)Object.assign(S,saved);else if(matchMedia("(prefers-reduced-motion: reduce)").matches)S.speed="fast"}catch(e){}
-if(!AI[S.difficulty])S.difficulty="normal";if(!BOTS_TXT[S.bots])S.bots="3";if(!(S.speed in SPEED))S.speed="normal";
+if(!AI[S.difficulty])S.difficulty="normal";if(!BOTS_TXT[S.bots])S.bots="3";if(!(S.speed in SPEED))S.speed="normal";if(!MODE_TXT[S.mode])S.mode="v2";
 const saveSettings=()=>{try{localStorage.setItem("nasiLemakSettings",JSON.stringify(S))}catch(e){}};
 const F=()=>SPEED[S.speed];
 
@@ -1558,8 +1914,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*F())));
 const botWait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*PACE[S.speed])));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let uid=0;const mk=type=>({id:"c"+(uid++),type});
-function buildDeck(){const d=[];ING.forEach(x=>{for(let i=0;i<10;i++)d.push(mk(x))});ACT.forEach(x=>d.push(mk(x)));return shuffle(d)}
-const score=p=>p.packs.reduce((n,x)=>n+(x.fly?0:x.points),0);
+function buildDeck(){const d=[];ING.forEach(x=>{for(let i=0;i<10;i++)d.push(mk(x))});ACT.forEach(x=>d.push(mk(x)));if(GM==="v2"){SPECIAL.forEach(x=>{for(let i=0;i<SPC_N[x];i++)d.push(mk(x))});ACT2.forEach(([x,n])=>{for(let i=0;i<n;i++)d.push(mk(x))})}return shuffle(d)}
+const pv=x=>Math.max(0,x.points+(x.bonus||0)-(x.review||0));
+const score=p=>p.packs.reduce((n,x)=>n+(x.fly?0:pv(x)),0);
 const typesIn=p=>ING.filter(t=>p.hand.some(c=>c.type===t));
 const count=(p,t)=>p.hand.filter(c=>c.type===t).length;
 const find=(p,t)=>p.hand.find(c=>c.type===t);
@@ -1568,9 +1925,9 @@ const V=(p,v)=>p.human?v:v+"s";
 const tn=p=>p.human?"you":p.name;
 const pos=p=>p.human?"your":p.name+"'s";
 const pi=p=>players.indexOf(p);
-const clean=p=>p.packs.map((x,k)=>[x,k]).filter(([x])=>!x.fly);
-const bestClean=p=>{const c=clean(p).sort((a,b)=>b[0].points-a[0].points);return c.length?c[0][1]:-1};
-const bestFly=p=>{let k=-1;p.packs.forEach((x,i)=>{if(x.fly&&(k<0||x.points>p.packs[k].points))k=i});return k};
+const clean=p=>p.packs.map((x,k)=>[x,k]).filter(([x])=>!x.fly&&!x.boxed);
+const bestClean=p=>{const c=clean(p).sort((a,b)=>pv(b[0])-pv(a[0]));return c.length?c[0][1]:-1};
+const bestFly=p=>{let k=-1;p.packs.forEach((x,i)=>{if(x.fly&&(k<0||pv(x)>pv(p.packs[k])))k=i});return k};
 function log(s){const el=$("log"),d=document.createElement("div"),who=/^(You|Your)\b/.test(s)?players[0]:players.slice(1).find(p=>s.startsWith(p.name));d.className="le";
  d.innerHTML=`<span class="lav">${who?AVATARS[who.av]:"🍛"}</span><span></span>`;d.lastChild.textContent=s;el.prepend(d);while(el.children.length>80)el.lastChild.remove()}
 function setStatus(s){$("status").textContent=s}
@@ -1589,7 +1946,7 @@ async function banner(text,color){if(!F())return;const b=$("banner");b.textConte
 function confetti(){if(!F())return;const cols=["#f5b82e","#d23a2e","#4caf3f","#fff5dc","#2f80c9","#d9467a"];for(let i=0;i<90;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.setProperty("--r",(Math.random()*900-450)+"deg");c.style.animationDuration=(2+Math.random()*2.2)+"s";c.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
 
 /* ---------- state ---------- */
-let drawn=false,t0=0,players=[],market=[],discard=[],nasi=[],current=0,actions=0,gameOver=false,busy=false,started=false,thinking=false,selId=null,gid=0,fresh=null,hit=null,glow=new Set(),noProgress=true;
+let G=null,tourShown=false,drawn=false,t0=0,players=[],market=[],discard=[],nasi=[],current=0,actions=0,gameOver=false,busy=false,started=false,thinking=false,selId=null,gid=0,fresh=null,hit=null,glow=new Set(),noProgress=true;
 const cardEl=c=>c&&(document.querySelector(`#hand [data-id="${c.id}"]`)||document.querySelector(`#hand [data-ids~="${c.id}"]`));
 const handR=p=>p.human?R($("hand")):R($("hand-"+pi(p)));
 const avR=p=>p.human?R($("av-0")):R($("av-"+pi(p)));
@@ -1598,12 +1955,13 @@ const originOf=(p,c)=>(p.human&&R(cardEl(c)))||avR(p);
 function removeCard(p,c){const i=p.hand.indexOf(c);if(i>=0)p.hand.splice(i,1);return c}
 function refill(){if(!market.length&&discard.length){market=shuffle(discard);discard=[];log("The discard pile is shuffled into a new Market deck.")}}
 
-function setupTable(){uid=0;applyProf();shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,Number(S.bots)).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
+function setupTable(){uid=0;GM=T?T.mode:S.mode;applyProf();shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,nBots()).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
  market=buildDeck();discard=[];nasi=shuffle([...Array(10)].map(()=>({points:1})).concat([...Array(5)].map(()=>({points:2}))));
+ assignPersonalities();setupExtras();
  $("rivals").style.gridTemplateColumns=`repeat(${players.length-1},minmax(0,1fr))`}
 function init(){
- gid++;setupTable();t0=0;$("infoTime").textContent="0:00";
- current=0;actions=0;selId=null;started=false;gameOver=false;busy=false;thinking=false;noProgress=true;fresh=hit=null;
+ gid++;if(!keepT){T=null;BOSSG=null;delete PERS.boss}keepT=false;setupTable();t0=0;$("infoTime").textContent="0:00";
+ current=0;actions=0;selId=null;started=false;G={cooks:0,recipes:0,recipeIds:new Set(),swats:0,flies:0,steals:0};tourShown=false;gameOver=false;busy=false;thinking=false;noProgress=true;fresh=hit=null;
  ["rulesModal","chooseModal","endModal","settingsModal"].forEach(id=>$(id).hidden=true);$("startModal").hidden=false;syncProfBox();
  $("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`);setStatus("Open your stall to deal the cards.");syncSettingsUI();render();
 }
@@ -1611,11 +1969,12 @@ function init(){
 /* ---------- render ---------- */
 const hotHTML=()=>{const t=Date.now()/1000;return `<span class="hot">${[0,.8,1.6].map(o=>`<i style="animation-delay:-${((t+o)%2.4).toFixed(2)}s"></i>`).join("")}</span>`};
 function packHTML(x,i,k){const f=fresh&&fresh.p===i&&fresh.k===k,h=hit&&hit.p===i&&hit.k===k;
- return `<div class="pack${x.fly?" fly":""}${x.cold?" cold":""}${f?" fresh":""}${h?" hit":""}" data-p="${i}" data-k="${k}" title="${x.points}-point pack${x.fly?" with a Fly (scores 0)":""}">${BUNGKUS}<b>${x.points}</b>${x.fly?`<span class="bug">${BUG}</span>`:x.cold?"":hotHTML()}${f?'<i class="steam"></i><i class="steam s2"></i><i class="steam s3"></i>':""}</div>`}
+ const rc=x.recipe&&RECIPES.find(q=>q.id===x.recipe);
+ return `<div class="pack${x.fly?" fly":""}${x.cold?" cold":""}${f?" fresh":""}${h?" hit":""}${rc?" rcp":""}${x.boxed?" boxed":""}${x.review?" rev":""}" data-p="${i}" data-k="${k}" title="${pv(x)}-point pack${rc?" ("+rc.name+")":""}${x.boxed?", sealed for delivery":""}${x.review?", bad review":""}${x.fly?" with a Fly (scores 0)":""}">${BUNGKUS}<b>${pv(x)}</b>${rc?'<i class="rstar">★</i>':""}${x.boxed?'<i class="pbox">📦</i>':""}${x.fly?`<span class="bug">${BUG}</span>`:x.cold?"":hotHTML()}${f?'<i class="steam"></i><i class="steam s2"></i><i class="steam s3"></i>':""}</div>`}
 function render(){
  if(!players.length)return;
  $("rivals").innerHTML=players.slice(1).map((p,j)=>{const i=j+1,on=current===i&&started&&!gameOver,s=score(p);
-  return `<article class="stall${on?" active":""}" id="stall-${i}" style="--c:${p.c}"><div class="aw"><span class="nm"><b>${p.name}</b><span class="tg">${p.tag}</span>${on&&thinking?'<span class="think">Thinking<i>.</i><i>.</i><i>.</i></span>':""}</span></div><div class="booth"><div class="av" id="av-${i}">${avFor(p)}</div><div class="badge"><b>${s}</b><span>Point${s===1?"":"s"}</span></div></div><div class="counter"><div class="st-hand" id="hand-${i}">${Array.from({length:Math.min(p.hand.length,10)},()=>`<span class="mini">${BACK}</span>`).join("")}<em>${p.hand.length} card${p.hand.length===1?"":"s"}</em></div><div class="packs" id="packs-${i}">${p.packs.map((x,k)=>packHTML(x,i,k)).join("")||'<span class="empty">No packs yet</span>'}</div></div></article>`}).join("");
+  return `<article class="stall${on?" active":""}${p.bossDef?" boss":""}" id="stall-${i}" style="--c:${p.c}"><div class="aw"><span class="nm" title="${p.pers?PERS[p.pers].name+": "+PERS[p.pers].blurb:""}"><b>${p.name}</b><span class="tg">${p.tag}</span>${on&&thinking?'<span class="think">Thinking<i>.</i><i>.</i><i>.</i></span>':""}</span></div><div class="booth">${p.pers?`<span class="pbadge" title="${PERS[p.pers].name}: ${PERS[p.pers].blurb}">${PERS[p.pers].icon}<em>${PERS[p.pers].name}</em></span>`:""}<div class="av" id="av-${i}">${avFor(p)}</div><div class="badge"><b>${s}</b><span>Point${s===1?"":"s"}</span></div></div><div class="counter"><div class="st-hand" id="hand-${i}">${Array.from({length:Math.min(p.hand.length,10)},()=>`<span class="mini">${BACK}</span>`).join("")}<em>${p.hand.length} card${p.hand.length===1?"":"s"}</em></div><div class="packs" id="packs-${i}">${p.packs.map((x,k)=>packHTML(x,i,k)).join("")||'<span class="empty">No packs yet</span>'}</div></div></article>`}).join("");
  const me=players[0],myTurn=current===0&&started&&!gameOver;
  $("av-0").innerHTML=players[0]?avFor(players[0]):AVATARS[0];
  {const s=score(me),fl=me.packs.filter(x=>x.fly).length;$("myScore").innerHTML=`${s}<small>Point${s===1?"":"s"}</small>`;$("myPacksN").textContent=me.packs.length+(fl?` (${fl} with Fly)`:"")}
@@ -1623,28 +1982,31 @@ function render(){
  $("packs-0").innerHTML=me.packs.map((x,k)=>packHTML(x,0,k)).join("")||'<span class="empty">Your first pack is waiting to be cooked.</span>';
  $("handCount").textContent=`${me.hand.length} of 10`+(me.hand.length>10?" (over!)":"");
  const lock=!myTurn||busy;
+ const PLAY=myTurn&&!busy&&actions>0&&drawn,useCls=t=>!PLAY||isIng(t)?"":canPlay(me,t)?" usable":" nouse";
  $("hand").classList.toggle("locked",!myTurn);
  {const n=me.hand.length,m=(n-1)/2,st=n>1?Math.min(2,16/n):0;$("hand").style.setProperty("--n",Math.max(n,1));
  const grp=!(innerWidth>=1000&&innerHeight>=620);$("hand").classList.toggle("grp",grp);
  if(grp&&me.hand.length){const G=[];me.hand.forEach(c=>{let g=G.find(x=>x.t===c.type);if(!g)G.push(g={t:c.type,cs:[]});g.cs.push(c)});
   const g=G.length,cmp=innerWidth<600||innerHeight<500,cols1=5,cols=Math.max(cols1,Math.ceil(g/2));const H=$("hand");H.style.setProperty("--cols",cols);H.classList.toggle("r2",cmp);
-  H.innerHTML=G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":""),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")+(g>5&&i===Math.ceil(g/2)-1?`<i class="brk"></i>`:"")}).join("");const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86)}
- else $("hand").innerHTML=me.hand.map((c,k)=>cardHTML(c,(selId===c.id?"sel ":"")+(glow.has(c.id)?"newcard":""),`data-id="${c.id}" aria-pressed="${selId===c.id}" style="--r:${((k-m)*st).toFixed(2)}deg;--y:${(Math.pow(k-m,2)*st*.5).toFixed(1)}px"`)).join("")||'<span class="empty">'+(started?"No cards in hand.":"Cards are dealt when you open your stall.")+'</span>';}
+  H.innerHTML=G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":"")+useCls(rep.type),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")+(g>5&&i===Math.ceil(g/2)-1?`<i class="brk"></i>`:"")}).join("");const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86)}
+ else $("hand").innerHTML=me.hand.map((c,k)=>cardHTML(c,(selId===c.id?"sel ":"")+(glow.has(c.id)?"newcard":"")+useCls(c.type),`data-id="${c.id}" aria-pressed="${selId===c.id}" style="--r:${((k-m)*st).toFixed(2)}deg;--y:${(Math.pow(k-m,2)*st*.5).toFixed(1)}px"`)).join("")||'<span class="empty">'+(started?"No cards in hand.":"Cards are dealt when you open your stall.")+'</span>';}
  $("deckN").textContent=market.length;$("nasiN").textContent=nasi.length;$("discN").textContent=discard.length;
  $("deckPile").style.visibility=market.length?"visible":"hidden";
  $("nasiPile").innerHTML=nasi.length?BUNGKUS_FACE:"";
  const top=discard[discard.length-1];$("discardPile").innerHTML=top?face(top.type):"";
  $("turnLabel").textContent=gameOver?"Game over":!started?"Ready to open":current===0?"Your Turn!":players[current].name+"'s turn";
  $("turnPanel").classList.toggle("yours",myTurn);$("step1").classList.toggle("done",myTurn&&drawn);$("step2").classList.toggle("now",myTurn&&drawn&&actions>0);$("step2").classList.toggle("done",myTurn&&drawn&&actions===0);$("step3").classList.toggle("now",myTurn&&drawn&&actions===0);
- $("pips").innerHTML=myTurn?'<span>Actions</span>'+[0,1,2].map(i=>`<i class="pip${i<actions?" on":""}"></i>`).join(""):"";
- const sel=me.hand.find(c=>c.id===selId),selAct=sel&&!ING.includes(sel.type);
+ $("pips").innerHTML=myTurn?'<span>Actions</span>'+[...Array(Math.max(3,actions)).keys()].map(i=>`<i class="pip${i<actions?" on":""}${i>2?" xtra":""}"></i>`).join(""):"";
+ const sel=me.hand.find(c=>c.id===selId),selAct=sel&&isAct(sel.type);
  const can=myTurn&&!busy&&actions>0;
  $("cookBtn").disabled=!can||!canCook(me)||!nasi.length;
  $("tradeBtn").disabled=!can;
  $("playBtn").disabled=!can||!selAct;
- $("playName").textContent=selAct?(sel.type==="Mak Cik Nasi Lemak"?"Mak Cik":sel.type):"Action Card";
+ $("playName").textContent=selAct?(SHORT[sel.type]||sel.type):"Action Card";
  $("endBtn").disabled=!myTurn||busy;
- $("hint").textContent=sel?"Tap the card again to put it back":started&&!gameOver?"Tap a card to see what it does":"";
+ $("hint").textContent=sel?"Tap the card again to put it back":myTurn&&drawn&&!busy?cookHint(me):started&&!gameOver?"Tap a card to see what it does":"";
+ $("cookBtn").title=started&&!gameOver?cookHint(me):"";
+ $("infoTarget").textContent=TARGET();document.querySelectorAll(".tgtN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?6:5);$("infoMode").textContent=MODE_TXT[GM][0]+(T?` · Round ${T.round}/${T.max}`:BOSSG?" · Boss":"");$("recipeBtn").classList.toggle("ready",myTurn&&drawn&&!busy&&recipesFor(me).length>0&&typesIn(me).length===5);
  const dc=$("diffChip");dc.className="chip "+S.difficulty;dc.textContent=DIFF_TXT[S.difficulty][0];
  $("soundBtn").innerHTML=S.sound?SND_ON:SND_OFF;$("soundBtn").setAttribute("aria-pressed",S.sound);$("musicBtn").innerHTML=S.music?MUS_ON:MUS_OFF;$("musicBtn").setAttribute("aria-pressed",S.music);
  fresh=hit=null;
@@ -1668,9 +2030,9 @@ const CUT={
  "Wholesaler":{word:"BORONG!",col:"#8d5a2b",sfx:"thud",dur:1400,frames:[{transform:"translateY(-80vh)",opacity:1},{transform:"translateY(0) scaleY(1)",offset:.3,easing:"ease-in"},{transform:"translateY(10px) scaleY(.8) scaleX(1.1)",offset:.36},{transform:"translateY(-18px) scaleY(1.05)",offset:.46},{transform:"translateY(0) scale(1)",offset:.56},{transform:"translateY(0) scale(1)",offset:.82,opacity:1},{transform:"translateY(0) scale(.6)",opacity:0}]},
  "Mak Cik Nasi Lemak":{word:"MAK CIK!",col:"#d81b60",sfx:"sparkle",dur:1900,frames:[{transform:"scale(.35) rotate(-30deg)",opacity:0},{transform:"scale(1.1) rotate(6deg)",offset:.28,opacity:1},{transform:"scale(1) rotate(0)",offset:.4},{transform:"scale(1) rotate(-6deg)",offset:.55},{transform:"scale(1) rotate(6deg)",offset:.68},{transform:"scale(1) rotate(0)",offset:.82,opacity:1},{transform:"scale(.4) rotate(0)",opacity:0}]},
  "Fan":{word:"WHOOSH!",col:"#c62828",sfx:"fan",dur:1300,frames:[{transform:"scale(.35) rotate(-180deg)",opacity:0},{transform:"scale(1.08) rotate(0)",offset:.3,opacity:1},{transform:"scale(1) rotate(-15deg)",offset:.45},{transform:"scale(1) rotate(15deg)",offset:.58},{transform:"scale(1) rotate(-15deg)",offset:.7},{transform:"scale(1) rotate(0)",offset:.82,opacity:1},{transform:"translateX(60vw) scale(.6) rotate(30deg)",opacity:0}]}};
-async function cutIn(p,type){const c=CUT[type];if(!F()||!c)return;const el=$("cutin"),dur=c.dur*F();
- el.querySelector(".ci-actor").innerHTML=ART[type];const w=el.querySelector(".ci-word");w.textContent=c.word;w.style.color="#ffe082";w.style.setProperty("--wc",c.col);
- el.querySelector(".ci-cap").textContent=`${p.human?"You play":p.name+" plays"} ${type}${MALAY[type]?" ("+MALAY[type]+")":""}`;
+async function cutIn(p,type,o={}){const c=o.cut||CUT[type];if(!F()||!c)return;const el=$("cutin"),dur=c.dur*F();
+ el.querySelector(".ci-actor").innerHTML=o.art||ART[type];const w=el.querySelector(".ci-word");w.textContent=c.word;w.style.color="#ffe082";w.style.setProperty("--wc",c.col);
+ el.querySelector(".ci-cap").textContent=o.cap||`${p.human?"You play":p.name+" plays"} ${type}${MALAY[type]&&MALAY[type]!==type?" ("+MALAY[type]+")":""}`;
  el.hidden=false;Sfx.play(c.sfx);
  const fade=anim(el,[{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:dur,fill:"both"});
  anim(el.querySelector(".ci-burst"),[{transform:"scale(.3) rotate(0)"},{transform:"scale(1) rotate(20deg)",offset:.3},{transform:"scale(1.1) rotate(40deg)"}],{duration:dur,fill:"both"});
@@ -1678,13 +2040,14 @@ async function cutIn(p,type){const c=CUT[type];if(!F()||!c)return;const el=$("cu
  anim(w,[{transform:"translate(-50%,0) scale(0) rotate(-12deg)",opacity:0},{transform:"translate(-50%,0) scale(0) rotate(-12deg)",opacity:0,offset:.2},{transform:"translate(-50%,0) scale(1.25) rotate(-6deg)",opacity:1,offset:.32},{transform:"translate(-50%,0) scale(1) rotate(-6deg)",opacity:1,offset:.4},{transform:"translate(-50%,0) scale(1) rotate(-6deg)",opacity:1,offset:.85},{transform:"translate(-50%,0) scale(1.3) rotate(-6deg)",opacity:0}],{duration:dur,fill:"both"});
  await fade;el.hidden=true}
 async function playCard(p,c){const a=originOf(p,c);removeCard(p,c);discard.push(c);if(p.human)selId=null;render();Sfx.play("play");await flyTo(face(c.type),a,R($("discardPile")),{w:70,h:98,dur:430,rot:10,end:.85});await cutIn(p,c.type);return a}
-async function claimPack(p){if(!nasi.length){log("No Nasi Lemak cards remain.");return}const n=nasi.pop();p.packs.push({points:n.points,fly:false});const k=p.packs.length-1;fresh={p:pi(p),k};render();Sfx.play("cook");floatText(packR(p,k),"+"+n.points);log(`${nm(p)} ${V(p,"cook")} a ${n.points}-point Nasi Lemak!`);shout(p,"cook");noProgress=false;checkWin(p)}
-async function execCook(p,types,mak){const cards=types.map(t=>find(p,t));if(mak)cards.push(mak);const rects=cards.map(c=>originOf(p,c));
+async function claimPack(p,rec){if(!nasi.length){log("No Nasi Lemak cards remain.");return}const n=nasi.pop(),wok=p.bossDef&&p.bossDef.wok?1:0,b=(rec?rec.bonus:0)+wok;p.packs.push({points:n.points,bonus:b,recipe:rec&&rec.bonus?rec.id:null,fly:false});const k=p.packs.length-1;fresh={p:pi(p),k};render();Sfx.play("cook");floatText(packR(p,k),"+"+(n.points+b));p.held=0;
+ if(rec&&rec.bonus)log(`${nm(p)} ${V(p,"cook")} ${rec.name}: a ${n.points}-point pack +${b} bonus!`);else if(wok)log(`${nm(p)} cooks a ${n.points}-point pack in the Golden Wok: +1 bonus!`);else log(`${nm(p)} ${V(p,"cook")} a ${n.points}-point Nasi Lemak!`);shout(p,b?"recipe":"cook");if(p.human&&G){G.cooks++;if(rec&&rec.bonus){G.recipes++;G.recipeIds.add(rec.id)}}noProgress=false;checkWin(p)}
+async function execCook(p,types,mak,rec){const cards=types.map(t=>find(p,t));if(rec&&!mak)rec.need.forEach(t=>{const x=p.hand.find(y=>y.type===t&&!cards.includes(y));if(x)cards.push(x)});else rec=null;if(mak)cards.push(mak);const rects=cards.map(c=>originOf(p,c));
  cards.forEach(c=>{removeCard(p,c);discard.push(c)});if(p.human)selId=null;render();
  if(mak)await cutIn(p,"Mak Cik Nasi Lemak");const dest=R($("packs-"+pi(p)));if(mak)log(`${nm(p)} ${V(p,"use")} Mak Cik's shortcut with ${types.join(", ")}.`);
  await Promise.all(cards.map((c,i)=>flyTo(face(c.type),rects[i],dest,{delay:i*80,dur:560,end:.35,rot:(i-2)*14,arc:-70})));
- await claimPack(p);await wait(450)}
-async function execFly(p,c,t,k){const a=await playCard(p,c);Sfx.play("fly");await flyBug(a,packR(t,k));t.packs[k].fly=true;t.packs[k].cold=true;hit={p:pi(t),k};render();Sfx.play("splat");floatText(packR(t,k),"−"+t.packs[k].points,"#ff8a80");log(`${nm(p)} ${V(p,"send")} a Fly onto ${pos(t)} ${t.packs[k].points}-point pack!`);shout(p,"fly");shout(t,"hit",500);await wait(350)}
+ if(rec&&rec.bonus)await cutInRecipe(p,rec);await claimPack(p,rec);await wait(450)}
+async function execFly(p,c,t,k){const a=await playCard(p,c);Sfx.play("fly");await flyBug(a,packR(t,k));t.packs[k].fly=true;t.packs[k].cold=true;hit={p:pi(t),k};render();Sfx.play("splat");floatText(packR(t,k),"−"+pv(t.packs[k]),"#ff8a80");log(`${nm(p)} ${V(p,"send")} a Fly onto ${pos(t)} ${pv(t.packs[k])}-point pack!`);if(p.human&&G)G.flies++;shout(p,"fly");shout(t,"hit",500);await wait(350)}
 /* ---------- v19: swatter impact pop + fan blow-away ---------- */
 const POW=w=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${[...Array(24)].map((_,i)=>{const a=i*Math.PI/12,r=i%2?30:48;return (i?"L":"M")+(50+Math.cos(a)*r).toFixed(1)+" "+(50+Math.sin(a)*r).toFixed(1)}).join("")}Z" fill="#ffeb3b" stroke="#2b1a0c" stroke-width="4" stroke-linejoin="round"/><path d="${[...Array(24)].map((_,i)=>{const a=i*Math.PI/12+.13,r=i%2?22:36;return (i?"L":"M")+(50+Math.cos(a)*r).toFixed(1)+" "+(50+Math.sin(a)*r).toFixed(1)}).join("")}Z" fill="#ff7043"/><text x="50" y="59" text-anchor="middle" font-family="Arial Black,system-ui,sans-serif" font-weight="900" font-size="25" fill="#fff" stroke="#2b1a0c" stroke-width="2.5" paint-order="stroke">${w}</text></svg>`;
 const DIZZY=`<svg viewBox="0 0 40 34" aria-hidden="true">${BUG.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}<g stroke="#2b1a0c" stroke-width="2.4" stroke-linecap="round"><path d="M10 13 l5 5 M15 13 l-5 5 M25 13 l5 5 M30 13 l-5 5"/></g></svg>`;
@@ -1707,8 +2070,8 @@ async function blowAway(a,b){if(!F()||!a||!b){return}
  const bug=flyer(DIZZY,"bugfly",42,36),n=22,fr=[],cx=(a.x+b.x)/2,cy=Math.min(a.y,b.y)-Math.max(110,Math.abs(b.x-a.x)*.25);
  for(let i=0;i<=n;i++){const t=i/n,x=(1-t)*(1-t)*a.x+2*(1-t)*t*cx+t*t*b.x,y=(1-t)*(1-t)*a.y+2*(1-t)*t*cy+t*t*b.y;fr.push({transform:`translate(${(x-21).toFixed(0)}px,${(y-18).toFixed(0)}px) rotate(${(dir*t*1080).toFixed(0)}deg) scale(${(1+Math.sin(t*Math.PI)*.35).toFixed(2)})`})}
  await anim(bug,fr,{duration:1050*F(),easing:"ease-in-out",fill:"both"});bug.remove();await fa}
-async function execSwat(p,c,k){await playCard(p,c);const r=packR(p,k);const sw=swatAt(r);await wait(380);Sfx.play("swat");p.packs[k].fly=false;hit={p:pi(p),k};render();const sp=swatPop(r);await sw;await sp;floatText(r,"+"+p.packs[k].points,"#b9f6ca");log(`${nm(p)} ${V(p,"swat")} the Fly off ${p.human?"your":"their"} pack.`);shout(p,"swat");checkWin(p);await wait(300)}
-async function execFan(p,c,k,t,k2){await playCard(p,c);const a=packR(p,k);p.packs[k].fly=false;render();Sfx.play("fan");await blowAway(a,packR(t,k2));t.packs[k2].fly=true;t.packs[k2].cold=true;hit={p:pi(t),k:k2};render();Sfx.play("splat");log(`${nm(p)} ${V(p,"fan")} a Fly over to ${pos(t)} pack.`);shout(p,"fan");shout(t,"hit",500);checkWin(p);await wait(300)}
+async function execSwat(p,c,k){await playCard(p,c);const r=packR(p,k);const sw=swatAt(r);await wait(380);Sfx.play("swat");p.packs[k].fly=false;hit={p:pi(p),k};render();const sp=swatPop(r);await sw;await sp;floatText(r,"+"+pv(p.packs[k]),"#b9f6ca");if(p.human&&G)G.swats++;log(`${nm(p)} ${V(p,"swat")} the Fly off ${p.human?"your":"their"} pack.`);shout(p,"swat");checkWin(p);await wait(300)}
+async function execFan(p,c,k,t,k2){await playCard(p,c);const a=packR(p,k);p.packs[k].fly=false;render();Sfx.play("fan");await blowAway(a,packR(t,k2));t.packs[k2].fly=true;t.packs[k2].cold=true;hit={p:pi(t),k:k2};render();Sfx.play("splat");log(`${nm(p)} ${V(p,"fan")} a Fly over to ${pos(t)} pack.`);if(p.human&&G)G.swats++;shout(p,"fan");shout(t,"hit",500);checkWin(p);await wait(300)}
 async function transfer(moves){/* moves: [{from,to,card,show}] */
  const legs=moves.map(m=>({...m,a:m.from.human?(R(cardEl(m.card))||handR(m.from)):handR(m.from)}));
  legs.forEach(m=>{removeCard(m.from,m.card);m.to.hand.push(m.card)});
@@ -1716,13 +2079,13 @@ async function transfer(moves){/* moves: [{from,to,card,show}] */
  if(legs.length)Sfx.play("steal");
  await Promise.all(legs.map((m,i)=>flyTo(m.show?face(m.card.type):BACK,m.a,m.to.human?R(cardEl(m.card))||handR(m.to):handR(m.to),{delay:i*130,dur:560,w:m.show?54:40,h:m.show?76:56,end:.8,rot:m.show?0:12})));
  setTimeout(()=>glow.clear(),1500)}
-async function execSupplier(p,c,type){await playCard(p,c);shout(p,"supplier");const moves=[];players.filter(q=>q!==p).forEach(q=>q.hand.filter(x=>x.type===type).forEach(x=>moves.push({from:q,to:p,card:x,show:true})));await transfer(moves);robbed(moves);log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Supplier collects ${moves.length} ${type} from rival stalls.`)}
-async function execWholesaler(p,c){await playCard(p,c);shout(p,"wholesaler");const got=[];for(let i=0;i<3;i++){refill();if(!market.length)break;const x=market.pop();const keep=ING.includes(x.type);render();Sfx.play("draw");
+async function execSupplier(p,c,type){await playCard(p,c);shout(p,"supplier");const moves=[];players.filter(q=>q!==p).forEach(q=>q.hand.filter(x=>x.type===type).forEach(x=>moves.push({from:q,to:p,card:x,show:true})));await transfer(moves);robbed(moves);if(p.human&&G)G.steals+=moves.length;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Supplier collects ${moves.length} ${type} from rival stalls.`)}
+async function execWholesaler(p,c){await playCard(p,c);shout(p,"wholesaler");const got=[];for(let i=0;i<3;i++){refill();if(!market.length)break;const x=market.pop();const keep=isIng(x.type);render();Sfx.play("draw");
   if(keep){await flyTo(face(x.type),R($("deckPile")),handR(p),{w:58,h:82,dur:520,end:.8});p.hand.push(x);got.push(x.type);if(p.human)glow=new Set([x.id])}else{await flyTo(face(x.type),R($("deckPile")),R($("discardPile")),{w:58,h:82,dur:420});discard.push(x)}render()}
  log(`${nm(p)} ${V(p,"visit")} the wholesaler`+(got.length?`: ${got.join(", ")}.`:" but find no ingredients."));if(p.human)setStatus(`The Wholesaler revealed 3 cards; you kept ${got.length} ingredient${got.length===1?"":"s"}.`)}
-async function execThief(p,c){await playCard(p,c);shout(p,"thief");const moves=players.filter(q=>q!==p&&q.hand.length).map(q=>({from:q,to:p,card:q.hand[Math.floor(Math.random()*q.hand.length)],show:p.human||q.human}));await transfer(moves);robbed(moves);log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Thief steals a card from ${moves.length} stall${moves.length===1?"":"s"}.`)}
-async function execOfficer(p,c,t,cards){await playCard(p,c);shout(p,"officer");await transfer(cards.map(x=>({from:t,to:p,card:x,show:p.human||t.human})));shout(t,"robbed",300);log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Officer inspects ${pos(t)} hand and confiscates ${cards.length} card${cards.length===1?"":"s"}.`)}
-function checkWin(p){if(!gameOver&&score(p)>=5)finishGame(p)}
+async function execThief(p,c){await playCard(p,c);shout(p,"thief");const moves=players.filter(q=>q!==p&&q.hand.length).map(q=>({from:q,to:p,card:q.hand[Math.floor(Math.random()*q.hand.length)],show:p.human||q.human}));await transfer(moves);robbed(moves);if(p.human&&G)G.steals+=moves.length;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Thief steals a card from ${moves.length} stall${moves.length===1?"":"s"}.`)}
+async function execOfficer(p,c,t,cards){await playCard(p,c);shout(p,"officer");await transfer(cards.map(x=>({from:t,to:p,card:x,show:p.human||t.human})));shout(t,"robbed",300);if(p.human&&G)G.steals+=cards.length;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Officer inspects ${pos(t)} hand and confiscates ${cards.length} card${cards.length===1?"":"s"}.`)}
+function checkWin(p){if(!gameOver&&score(p)>=TARGET())finishGame(p)}
 function trimHand(p){let n=0;while(p.hand.length>10){let i=p.hand.length-1;if(p.human||S.difficulty==="hard"){let best=-1,bc=1;ING.forEach(t=>{const k=count(p,t);if(k>bc){bc=k;best=t}});if(best!==-1)i=p.hand.findIndex(c=>c.type===best)}discard.push(p.hand.splice(i,1)[0]);n++}
  if(n)log(`${nm(p)} ${V(p,"discard")} ${n} card${n>1?"s":""} to keep to the 10-card hand limit.`)}
 
@@ -1759,9 +2122,9 @@ function planHard(p){/* aggressive and strategic: targets the leader, takes exac
  const sc=score(p),types=typesIn(p),lack=ING.filter(t=>!types.includes(t)),fk=bestFly(p),sw=find(p,"Fly Swatter"),fan=find(p,"Fan"),fly=find(p,"Fly"),mak=find(p,"Mak Cik Nasi Lemak");
  const threats=players.filter(q=>q!==p&&clean(q).length).sort((a,b)=>score(b)-score(a)||(b.human?1:0)-(a.human?1:0));
  const lead=threats[0];
- if(nasi.length&&sc>=4){if(types.length===5)return{a:"cook",types:ING.slice()};if(mak&&types.length>=3)return{a:"cook",types:makTypes(p,true),mak}}
- if(fk>=0&&sw&&sc+p.packs[fk].points>=5)return{a:"swat",c:sw,k:fk};
- if(fly&&lead&&score(lead)>=3)return{a:"fly",c:fly,t:lead,k:bestClean(lead)};
+ if(nasi.length&&sc>=TARGET()-1){if(types.length===5)return{a:"cook",types:ING.slice()};if(mak&&types.length>=3)return{a:"cook",types:makTypes(p,true),mak}}
+ if(fk>=0&&sw&&sc+pv(p.packs[fk])>=TARGET())return{a:"swat",c:sw,k:fk};
+ if(fly&&lead&&score(lead)>=TARGET()-2)return{a:"fly",c:fly,t:lead,k:bestClean(lead)};
  if(fk>=0&&fan&&lead)return{a:"fan",c:fan,k:fk,t:lead,k2:bestClean(lead)};
  if(fk>=0&&sw)return{a:"swat",c:sw,k:fk};
  if(types.length===5&&nasi.length)return{a:"cook",types:ING.slice()};
@@ -1798,33 +2161,36 @@ async function execBotTrade(p,q,give,want){p.traded=true;if(q.human&&!$("chooseM
  if(ok){await transfer([{from:p,to:q,card:g,show:true},{from:q,to:p,card:w,show:true}]);Sfx.play("trade");log(`${q.human?"You accept":q.name+" accepts"}: ${give} for ${want}.`);shout(q,"yes",200);setTimeout(()=>emote(p,"joy",2600),200);if(q.human)setStatus(`Deal done: you got ${give} from ${p.name}.`)}
  else{Sfx.play("error");floatText(q.human?handR(q):avR(q),"No deal","#ffb0a5");log(`${q.human?"You decline":q.name+" declines"} the trade.`);shout(q,"no",200);if(q.human)shout(p,"sulk",400);if(q.human)setStatus(`You kept your ${want}.`)}
  await wait(300)}
-async function runPlan(p,x){if(x.a==="trade")return execBotTrade(p,x.t,x.give,x.want);switch(x.a){case"swat":return execSwat(p,x.c,x.k);case"fan":return execFan(p,x.c,x.k,x.t,x.k2);case"fly":return execFly(p,x.c,x.t,x.k);case"cook":return execCook(p,x.types,x.mak);case"whole":return execWholesaler(p,x.c);case"thief":return execThief(p,x.c);case"supp":return execSupplier(p,x.c,x.type);case"off":return execOfficer(p,x.c,x.t,x.cards)}}
-async function botTurn(p){const id=gid,prof=AI[S.difficulty];actions=3;thinking=false;render();Sfx.play("turn");setStatus(`${p.name} is at the stall. Watch the table.`);await banner(p.name+"'s turn",p.c);if(id!==gid)return;await botWait(350);if(id!==gid)return;
- await drawCards(p,2);log(`${p.name} draws 2 cards.`);if(Math.random()<.3)shout(p,"turn");thinking=true;render();
- p.traded=false;let used=0,guard=0;
- while(used<prof.max&&guard++<12&&!gameOver&&id===gid){setStatus(`${p.name} is thinking…`);await botWait(prof.think);if(id!==gid||gameOver)return;
+async function runPlan(p,x){if(x.a==="trade")return execBotTrade(p,x.t,x.give,x.want);switch(x.a){case"swat":return execSwat(p,x.c,x.k);case"fan":return execFan(p,x.c,x.k,x.t,x.k2);case"fly":return execFly(p,x.c,x.t,x.k);case"cook":return execCook(p,x.types,x.mak,x.mak?null:bestRecipe(p));case"whole":return execWholesaler(p,x.c);case"thief":return execThief(p,x.c);case"supp":return execSupplier(p,x.c,x.type);case"off":return execOfficer(p,x.c,x.t,x.cards);case"teh":return execTeh(p,x.c);case"last":return execLast(p,x.c);case"deliv":return execDeliv(p,x.c,x.k);case"hungry":return execHungry(p,x.c,x.t,x.k);case"critic":return execCritic(p,x.c,x.t,x.k);case"rain":return execRain(p,x.c);case"mamak":return execMamak(p,x.c,x.cards)}}
+async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty];actions=3;thinking=false;render();Sfx.play("turn");setStatus(`${p.name} is at the stall. Watch the table.`);await banner(p.name+"'s turn",p.c);if(id!==gid)return;await botWait(350);if(id!==gid)return;
+ {const dn=p.bossDef&&p.bossDef.draw||2;await drawCards(p,dn);log(`${p.name} draws ${dn} cards.`)}if(Math.random()<.3)shout(p,"turn");thinking=true;render();
+ p.traded=false;let used=0,guard=0;const pmax=p.bossDef&&p.bossDef.acts||prof.max,rain=p.rain?1:0;p.rain=0;p.extra=0;p._hold=false;if(rain){log(`The rain slows ${p.name} down: 1 fewer action this turn.`);shout(p,"wet")}
+ while(used<pmax-rain+p.extra&&guard++<16&&!gameOver&&id===gid){setStatus(`${p.name} is thinking…`);await botWait(prof.think);if(id!==gid||gameOver)return;
   if(prof.idle&&Math.random()<prof.idle){log(`${p.name} takes a teh tarik break.`);shout(p,"tea");break}
-  const d=S.difficulty,plan=d==="easy"?planEasy(p):d==="hard"?planHard(p):planNormal(p);if(!plan)break;
-  thinking=false;render();await runPlan(p,plan);used++;await botWait(550);if(id!==gid||gameOver)return;actions=3-used;if(!gameOver){thinking=true;render()}}
- thinking=false;render()}
+  const plan=botPlan(p);if(!plan)break;
+  thinking=false;render();await runPlan(p,plan);used++;await botWait(550);if(id!==gid||gameOver)return;actions=Math.max(0,pmax-rain+p.extra-used);if(!gameOver){thinking=true;render()}}
+ if(p._hold)p.held=(p.held||0)+1;thinking=false;render()}
 
 /* ---------- turn flow ---------- */
 async function endOfTurn(p){trimHand(p);noProgress=false;log(`${nm(p)} ${p.human?"end":"ends"} the turn.`);render();if(nasi.length===0){finishGame();return false}return true}
 async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(current===0){await beginHumanTurn();return}
   await botTurn(players[current]);if(id!==gid||gameOver)return;if(!(await endOfTurn(players[current])))return;await botWait(500)}}
-async function beginHumanTurn(){const id=gid;busy=true;actions=3;selId=null;drawn=false;render();Sfx.play("yours");await banner("Your turn","#3f9b3a");if(id!==gid)return;await drawCards(players[0],2);if(id!==gid||gameOver)return;busy=false;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render()}
+async function beginHumanTurn(){const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await drawCards(me,2);if(id!==gid||gameOver)return;
+ if(!tourShown&&!tourDone()){tourShown=true;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render();await tour();if(id!==gid||gameOver)return}
+ busy=false;drawn=true;setStatus(wet?"Rainy Day! You have only 2 actions this turn.":"Your turn: take up to 3 actions, then end your turn.");render()}
 async function dealOpening(){const id=gid;busy=true;render();for(let r=0;r<5;r++){for(const p of players){refill();const c=market.pop();if(!c)continue;
   if(p.human){p.hand.push(c);render();dealIn([c])}else{flyTo(BACK,R($("deckPile")),handR(p),{w:36,h:50,dur:380,end:.6,arc:-20}).then(()=>{if(id===gid)render()});p.hand.push(c)}
   Sfx.play("draw");await wait(95);if(id!==gid)return}}
  await wait(400);render()}
 function finishGame(w=null){if(gameOver)return;gameOver=true;busy=false;thinking=false;const best=Math.max(...players.map(score));const ws=w?[w]:players.filter(p=>score(p)===best);
  const msg=ws.length===1?`${ws[0].human?"You win":ws[0].name+" wins"} with ${score(ws[0])} points!`:`It's a tie at ${best} points!`;setStatus(msg);log("Game over. "+msg);render();
- const youWon=ws.includes(players[0]);ws.forEach(p=>shout(p,"win",300));if(youWon)players.slice(1).forEach((p,i)=>shout(p,"lose",600+i*250));
+ const youWon=ws.includes(players[0]);const ex=started?extraRewards(ws):null;const prog=started?recordGame(ws):null;if(prog&&prog.levelUp){PG.freePacks++;savePG();ex.lines.push(["Level-up gift","🎁 free card pack"])}ws.forEach(p=>shout(p,"win",300));if(youWon)players.slice(1).forEach((p,i)=>shout(p,"lose",600+i*250));
  setTimeout(()=>{Sfx.play(youWon?"win":"lose");if(youWon)confetti();
   $("endTitle").textContent=ws.length>1?"It's a tie!":youWon?"Your stall wins!":ws[0].name+" wins!";
   $("endText").textContent=youWon?(ws.length>1?"You share the crown tonight.":"The queue at your stall stretches down the street. Sedap!"):`Better luck next time. Difficulty: ${DIFF_TXT[S.difficulty][0]}.`;
+  $("endMascot").innerHTML=youWon?BUNGKUS_FACE:BUNGKUS_SAD;$("endMascot").className="endmascot "+(youWon?"win":"lose");$("endXP").innerHTML=extraHTML(ex)+endXPHTML(prog);$("againBtn").textContent=T&&!T.done?"Next round":"Play again";if(ex&&ex.tour&&ex.tour.final)$("endTitle").textContent=ex.tour.champ.human?"Night Market Champion!":ex.tour.champ.name+" is the champion";else if(BOSSG&&youWon&&ws.length===1)$("endTitle").textContent=`You beat ${BOSSG.name}!`;syncStartPG();
   const order=players.map((p,i)=>({p,i})).sort((a,b)=>score(b.p)-score(a.p));
-  $("endRank").innerHTML=order.map(({p,i})=>`<div class="${ws.includes(p)?"top":""}"><span class="oav">${AVATARS[p.av]}</span><b>${p.name}</b><span>${score(p)} pts</span></div>`).join("");
+  $("endRank").innerHTML=order.map(({p,i})=>`<div class="${ws.includes(p)?"top":""}"><span class="oav">${AVATARS[p.av]}</span><b>${p.name}${p.pers?`<small>${PERS[p.pers].icon} ${PERS[p.pers].name}</small>`:""}</b><span>${score(p)} pts</span></div>`).join("");
   $("endModal").hidden=false},(700*F())+150)}
 
 /* ---------- your actions ---------- */
@@ -1837,21 +2203,23 @@ function choose(title,text,opts,o={}){$("chooseCancel").hidden=!!o.noCancel;retu
  const wrap=document.createElement("div");wrap.className="opts";opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.innerHTML=o.html||"";const s=document.createElement("span");s.textContent=o.label;b.appendChild(s);b.onclick=()=>{done(o.value)};wrap.appendChild(b)});body.appendChild(wrap);
  const extra=$("chooseActions").querySelectorAll(".extra");extra.forEach(e=>e.remove());
  $("chooseCancel").onclick=()=>done(null);$("chooseModal").hidden=false;function done(v){$("chooseModal").hidden=true;res(v)}})}
-function chooseMany(title,text,items,max,exact,pre=[]){/* items: [{html,value}] */return new Promise(res=>{$("chooseTitle").textContent=title;const body=$("chooseBody");body.innerHTML="";const p=document.createElement("p");p.textContent=text;body.appendChild(p);
+function chooseMany(title,text,items,max,exact,pre=[],verb="Take"){/* items: [{html,value}] */return new Promise(res=>{$("chooseTitle").textContent=title;const body=$("chooseBody");body.innerHTML="";const p=document.createElement("p");p.textContent=text;body.appendChild(p);
  const wrap=document.createElement("div");wrap.className=items[0]&&items[0].card?"ccards":"opts";let picked=new Set(pre);const ok=document.createElement("button");ok.className="btn gold extra";
- const upd=()=>{wrap.querySelectorAll("[data-v]").forEach(b=>{const on=picked.has(b.dataset.v);b.setAttribute("aria-pressed",on);b.classList.toggle("sel",on)});ok.disabled=exact?picked.size!==max:false;ok.textContent=exact?(items[0]&&items[0].card?`Take these ${max}`:`Cook with these ${max}`):`Take ${picked.size} card${picked.size===1?"":"s"}`};
+ const upd=()=>{wrap.querySelectorAll("[data-v]").forEach(b=>{const on=picked.has(b.dataset.v);b.setAttribute("aria-pressed",on);b.classList.toggle("sel",on)});ok.disabled=exact?picked.size!==max:!picked.size;ok.textContent=exact?(items[0]&&items[0].card?`Take these ${max}`:`Cook with these ${max}`):`${verb} ${picked.size} card${picked.size===1?"":"s"}`};
  items.forEach(it=>{const t=document.createElement("template");t.innerHTML=it.html.trim();const b=t.content.firstChild;b.dataset.v=it.value;b.onclick=()=>{if(picked.has(it.value))picked.delete(it.value);else if(picked.size<max)picked.add(it.value);else if(max===1){picked=new Set([it.value])}Sfx.play("select");upd()};wrap.appendChild(b)});
  body.appendChild(wrap);const acts=$("chooseActions");acts.querySelectorAll(".extra").forEach(e=>e.remove());acts.prepend(ok);upd();
  ok.onclick=()=>done([...picked]);$("chooseCancel").onclick=()=>done(null);$("chooseModal").hidden=false;function done(v){$("chooseModal").hidden=true;ok.remove();res(v)}})}
 const stallOpt=(p,extra)=>({label:`${p.name} · ${score(p)} pts${extra?" · "+extra:""}`,value:pi(p),html:`<span class="oav">${AVATARS[p.av]}</span>`});
 const ingOpt=t=>({label:t,value:t,html:`<span class="oart ing">${ART[t]}</span>`});
 async function humanCook(){const me=players[0],types=typesIn(me),mak=find(me,"Mak Cik Nasi Lemak");
- if(types.length===5){await execCook(me,ING.slice());return true}
+ if(types.length===5){const rs=recipesFor(me).sort((a,b)=>b.bonus-a.bonus);let rec=null;
+  if(rs.length){const v=await choose("Choose a recipe","You have special ingredients. Add them for bonus points, or save them for later.",[...rs.map(r=>({label:`${r.name}: +${r.bonus} bonus`,value:r.id,html:r.need.map(t=>`<span class="oart spc">${ART[t]}</span>`).join("")})),{label:"Classic Nasi Lemak (no bonus)",value:"classic",html:`<span class="oart ing t-rice">${ART["Rice"]}</span>`}]);if(v===null)return false;rec=RECIPES.find(r=>r.id===v&&r.bonus)||null}
+  await execCook(me,ING.slice(),null,rec);return true}
  if(mak&&types.length>=3)return humanMak(mak);return false}
 async function humanMak(mak){const me=players[0],types=typesIn(me);if(types.length<3){setStatus("Mak Cik needs 3 different ingredients.");Sfx.play("error");return false}
  const pre=makTypes(me,true);const res=await chooseMany("Mak Cik's shortcut","Pick 3 different ingredients to cook with. Mak Cik is discarded too.",types.map(t=>({html:`<button class="opt"><span class="oart ing">${ART[t]}</span><span>${t} ×${count(me,t)}</span></button>`,value:t})),3,true,pre);
  if(!res)return false;await execCook(me,res,mak);return true}
-async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId);if(!c||ING.includes(c.type))return false;const others=players.slice(1);
+async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId);if(!c||isIng(c.type))return false;const others=players.slice(1);
  if(c.type==="Fly"){const ts=others.filter(p=>clean(p).length);if(!ts.length){setStatus("No rival has a clean pack to target.");Sfx.play("error");return false}
   const v=await choose("Send a Fly","The Fly lands on that stall's best clean pack.",ts.map(p=>stallOpt(p)));if(v===null)return false;const t=players[v];await execFly(me,c,t,bestClean(t));setStatus(`Your Fly landed on ${t.name}'s pack!`);return true}
  if(c.type==="Fly Swatter"){const k=bestFly(me);if(k<0){setStatus("You have no Fly to swat.");Sfx.play("error");return false}await execSwat(me,c,k);return true}
@@ -1861,6 +2229,17 @@ async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId
  if(c.type==="Supplier"){const v=await choose("Call the Supplier","Every rival must give you all of theirs.",ING.map(ingOpt));if(v===null)return false;await execSupplier(me,c,v);return true}
  if(c.type==="Wholesaler"){await execWholesaler(me,c);return true}
  if(c.type==="Thief"){if(!others.some(p=>p.hand.length)){setStatus("No rival has cards to steal.");return false}await execThief(me,c);return true}
+ if(c.type==="Teh Tarik"){await execTeh(me,c);return true}
+ if(c.type==="Last-Minute Order"){if(!market.length&&!discard.length){setStatus("The deck is empty.");Sfx.play("error");return false}await execLast(me,c);return true}
+ if(c.type==="Rainy Day"){await execRain(me,c);return true}
+ if(c.type==="Food Delivery"){const ks=clean(me).map(([x,k])=>k);if(!ks.length){setStatus(whyNot[c.type]);Sfx.play("error");return false}let k=bestClean(me);
+  if(ks.length>1){const v=await choose("Food Delivery","Seal one of your packs. Flies, Fans, Food Critics and Hungry Customers can't touch it.",ks.map(k=>({label:packLabel(me.packs[k]),value:k,html:`<span class="oart def">${BUNGKUS}</span>`})));if(v===null)return false;k=v}await execDeliv(me,c,k);return true}
+ if(c.type==="Hungry Customer"){const ts=others.filter(p=>clean(p).length);if(!ts.length){setStatus(whyNot[c.type]);Sfx.play("error");return false}
+  const v=await choose("Send a Hungry Customer","The customer takes that stall's cheapest open pack to your stall.",ts.map(p=>stallOpt(p,"takes a "+pv(p.packs[cheapK(p)])+"-pt pack")));if(v===null)return false;const t=players[v];await execHungry(me,c,t,cheapK(t));return true}
+ if(c.type==="Food Critic"){const ts=others.filter(p=>criticK(p)>=0);if(!ts.length){setStatus(whyNot[c.type]);Sfx.play("error");return false}
+  const v=await choose("Send the Food Critic","A bad review knocks 1 point off that stall's best open pack worth 2 or more.",ts.map(p=>stallOpt(p,"best pack "+pv(p.packs[criticK(p)])+" pts")));if(v===null)return false;const t=players[v];await execCritic(me,c,t,criticK(t));return true}
+ if(c.type==="Mamak Uncle"){const pool=me.hand.filter(x=>x!==c);if(!pool.length||!(market.length||discard.length)){setStatus(whyNot[c.type]);Sfx.play("error");return false}
+  const res=await chooseMany("Mamak Uncle","Pick up to 2 cards to swap for new ones from the deck.",pool.map(x=>({card:true,html:cardHTML(x),value:x.id})),2,false,[],"Swap");if(!res||!res.length)return false;await execMamak(me,c,pool.filter(x=>res.includes(x.id)));return true}
  if(c.type==="Officer"){const ts=others.filter(p=>p.hand.length);if(!ts.length){setStatus("No rival has cards in hand.");Sfx.play("error");return false}
   const v=await choose("Send the Officer","Inspect a rival's hand and take 2 cards.",ts.map(p=>stallOpt(p,p.hand.length+" cards")));if(v===null)return false;const t=players[v];
   const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,t.hand.length)===1?"the card":"2 cards"} to confiscate.`,t.hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,t.hand.length),true);if(res===null)return false;
@@ -1902,10 +2281,10 @@ async function humanTrade(){const me=players[0];if(!typesIn(me).length){setStatu
  return true}
 
 /* ---------- settings UI ---------- */
-function syncSettingsUI(){document.querySelectorAll('[data-seg]').forEach(el=>{const key=el.dataset.seg,txt=key==="difficulty"?DIFF_TXT:key==="bots"?BOTS_TXT:SPEED_TXT;el.innerHTML=Object.keys(txt).map(k=>`<button data-v="${k}" aria-pressed="${S[key]===k}">${txt[k][0]}<small>${txt[k][1]}</small></button>`).join("")});
+function syncSettingsUI(){document.querySelectorAll('[data-seg]').forEach(el=>{const key=el.dataset.seg,txt=key==="difficulty"?DIFF_TXT:key==="bots"?BOTS_TXT:key==="mode"?MODE_TXT:key==="play"?PLAY_TXT:SPEED_TXT;el.innerHTML=Object.keys(txt).map(k=>`<button data-v="${k}" aria-pressed="${S[key]===k}">${txt[k][0]}<small>${txt[k][1]}</small></button>`).join("")});
  document.querySelectorAll('[data-switch="sound"]').forEach(b=>b.setAttribute("aria-checked",S.sound));document.querySelectorAll('[data-switch="music"]').forEach(b=>b.setAttribute("aria-checked",S.music));$("volume").value=Math.round(S.volume*100);$("volume").disabled=!S.sound&&!S.music;
  $("diffNote").textContent=started&&!gameOver?"Changes apply from the next rival move.":"Applies to all three rival stalls."}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-seg] button");if(!b)return;const key=b.parentElement.dataset.seg;S[key]=b.dataset.v;saveSettings();if(key==="bots"&&!started){setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`)}Sfx.play("select");if(key==="difficulty"&&started&&!gameOver)log(`Rivals now play on ${DIFF_TXT[S.difficulty][0]}.`);syncSettingsUI();render()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-seg] button");if(!b)return;const key=b.parentElement.dataset.seg;S[key]=b.dataset.v;saveSettings();if((key==="bots"||key==="mode")&&!started){setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`)}Sfx.play("select");if(key==="difficulty"&&started&&!gameOver)log(`Rivals now play on ${DIFF_TXT[S.difficulty][0]}.`);syncSettingsUI();render()});
 const toggleMusic=()=>{S.music=!S.music;saveSettings();syncSettingsUI();render();Music.sync()};
 document.querySelectorAll('[data-switch="music"]').forEach(b=>b.onclick=toggleMusic);$("musicBtn").onclick=toggleMusic;
 document.querySelectorAll('[data-switch="sound"]').forEach(b=>b.onclick=()=>{S.sound=!S.sound;saveSettings();syncSettingsUI();render();if(S.sound)Sfx.play("select")});
@@ -1947,7 +2326,7 @@ const avFor=p=>avMood(p.av,p.mood&&Date.now()<p.moodT?p.mood:null);
 function emote(p,m,ms=2400){if(!p||!m||gameOver&&m!=="joy"&&m!=="sad")return;p.mood=m;p.moodT=Date.now()+ms;const el=$("av-"+pi(p));if(el){el.innerHTML=avFor(p);el.classList.remove("emo","emo-joy","emo-cheeky","emo-angry","emo-sad","emo-shock","emo-sus","emo-meh","emo-calm","emo-happy");void el.offsetWidth;el.classList.add("emo","emo-"+m)}
  clearTimeout(p._mt);p._mt=setTimeout(()=>{p.mood=null;const e=$("av-"+pi(p));if(e){e.innerHTML=avFor(p);e.classList.remove("emo","emo-"+m)}},ms)}
 function shout(p,ev,delay=0){if(!p||!LINES[ev])return;if(p.human){if(MOOD[ev])setTimeout(()=>emote(p,MOOD[ev],2400),delay);return}const id=gid;setTimeout(()=>{if(id!==gid)return;const a=avR(p);if(!a)return;
- let el=bubbles.get(p);if(el)el.remove();el=document.createElement("div");el.className="bubble";el.textContent=LINES[ev][Math.floor(Math.random()*LINES[ev].length)];document.body.appendChild(el);bubbles.set(p,el);
+ let el=bubbles.get(p);if(el)el.remove();el=document.createElement("div");el.className="bubble";{const PL=p.pers&&PERS[p.pers].lines[ev],L=PL&&Math.random()<.6?PL:LINES[ev];el.textContent=L[Math.floor(Math.random()*L.length)]}document.body.appendChild(el);bubbles.set(p,el);
  const w=el.offsetWidth,h=el.offsetHeight,left=Math.min(Math.max(8,a.x-w/2),innerWidth-w-8),top=Math.max(8,a.y-a.h/2-h-10);
  el.style.left=left+"px";el.style.top=top+"px";el.style.setProperty("--tx",Math.min(Math.max(14,a.x-left),w-14)+"px");
  const life=2300+el.textContent.length*25;emote(p,MOOD[ev],life+260);setTimeout(()=>{el.classList.add("out");setTimeout(()=>{el.remove();if(bubbles.get(p)===el)bubbles.delete(p)},260)},life)},delay)}
@@ -1958,7 +2337,7 @@ function updatePeek(){const pk=$("peek"),me=players[0],c=me&&me.hand.find(x=>x.i
  if(!c||!el||gameOver||!$("chooseModal").hidden){pk.hidden=true;peekId=null;return}
  const k=KIND(c.type),myTurn=current===0&&started&&!gameOver;
  if(peekId!==c.id){pk.className="peek "+k;pk.querySelector(".pk-art").innerHTML=ART[c.type];pk.querySelector(".pk-kind").textContent=KLABEL[k];pk.querySelector(".pk-name").textContent=c.type;pk.querySelector(".pk-ml").textContent=MALAY[c.type]||"";pk.querySelector(".pk-desc").textContent=DESC[c.type]}
- pk.querySelector(".pk-tip").textContent=ING.includes(c.type)?`You hold ${count(me,c.type)}. Cook needs one of each of the 5.`:myTurn?(actions>0?"Tap Play to use it. Costs 1 action.":"No actions left this turn."):"You can play this on your turn.";
+ pk.querySelector(".pk-tip").textContent=ING.includes(c.type)?`You hold ${count(me,c.type)}. Cook needs one of each of the 5.`:SPECIAL.includes(c.type)?"Add it when you cook all 5 basics. See the recipe book.":myTurn?(actions>0?(canPlay(me,c.type)?(c.type==="Teh Tarik"?"Tap Play. It's free and gives +1 action.":"Tap Play to use it. Costs 1 action."):(whyNot[c.type]||"Can't be played right now.")):"No actions left this turn."):"You can play this on your turn.";
  const fresh=pk.hidden||peekId!==c.id;pk.hidden=false;peekId=c.id;placePeek(el);
  if(fresh&&F())anim(pk,[{transform:"translateY(10px) scale(.85)",opacity:0},{transform:"none",opacity:1}],{duration:180,easing:"ease-out"})}
 function placePeek(el){const pk=$("peek"),r=el.getBoundingClientRect(),w=pk.offsetWidth,h=pk.offsetHeight,m=10;
@@ -1975,21 +2354,21 @@ $("hand").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(
 $("cookBtn").onclick=()=>human(humanCook);
 $("playBtn").onclick=()=>human(playSelected);
 $("tradeBtn").onclick=()=>human(humanTrade);
-$("endBtn").onclick=async()=>{if(current!==0||gameOver||busy||!started)return;busy=true;selId=null;const ok=await endOfTurn(players[0]);if(ok)await nextTurns()};
+$("endBtn").onclick=async()=>{if(current!==0||gameOver||busy||!started)return;if(actions>0&&canCook(players[0])&&nasi.length){busy=true;render();const v=await choose("End your turn?","You can still cook a Nasi Lemak this turn.",[{label:"Keep playing",value:0},{label:"End turn anyway",value:1}],{noCancel:true});busy=false;render();if(!v)return}busy=true;selId=null;const ok=await endOfTurn(players[0]);if(ok)await nextTurns()};
 var PROF=null;try{PROF=JSON.parse(sessionStorage.getItem("nlProfile")||"null")}catch(e){}if(PROF&&(!PROF.name||!PROF.g))PROF=null;
 var gPick=null;
 function applyProf(){if(PROF){YOU.name=PROF.name;YOU.av=SELF_AV[PROF.g]>=0?SELF_AV[PROF.g]:0}const t=document.getElementById("mineTitle");if(t)t.textContent=PROF?PROF.name+"'s Stall":"Your Stall";if(players&&players[0]&&PROF){players[0].name=YOU.name;players[0].av=YOU.av}}
 function syncProfBox(){const b=$("profBox");if(!b)return;b.hidden=!!PROF;$("profErr").hidden=true;if(!$("gavM").innerHTML){$("gavM").innerHTML=AVATARS[SELF_AV.m];$("gavF").innerHTML=AVATARS[SELF_AV.f]}document.querySelectorAll(".gbtn").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.g===gPick)))}
 document.querySelectorAll(".gbtn").forEach(x=>x.onclick=()=>{gPick=x.dataset.g;Sfx.play&&Sfx.play("tap");syncProfBox()});
 $("pName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pName").blur();if(gPick)$("startBtn").click()}});
-$("startBtn").onclick=async()=>{if(!PROF){const n=$("pName").value.replace(/[<>&"'`\\]/g,"").trim().replace(/\s+/g," ").slice(0,14);if(!n||!gPick){$("profErr").hidden=false;(!n?$("pName"):document.querySelector(".gbtn")).focus();return}PROF={name:n,g:gPick};try{sessionStorage.setItem("nlProfile",JSON.stringify(PROF))}catch(e){}applyProf();render()}Sfx.unlock();$("startModal").hidden=true;t0=Date.now();if(players.length!==1+Number(S.bots)){setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`)}started=true;Music.sync();const id=gid;syncSettingsUI();await dealOpening();if(id!==gid)return;current=0;await beginHumanTurn()};
+$("startBtn").onclick=async()=>{if(!PROF){const n=$("pName").value.replace(/[<>&"'`\\]/g,"").trim().replace(/\s+/g," ").slice(0,14);if(!n||!gPick){$("profErr").hidden=false;(!n?$("pName"):document.querySelector(".gbtn")).focus();return}PROF={name:n,g:gPick};try{sessionStorage.setItem("nlProfile",JSON.stringify(PROF))}catch(e){}applyProf();render()}if(!(await prePlay()))return;Sfx.unlock();$("startModal").hidden=true;t0=Date.now();if(players.length!==1+nBots()){setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`)}started=true;log("Tonight's rivals: "+players.slice(1).map(p=>`${p.name} the ${PERS[p.pers].name}`).join(", ")+".");Music.sync();const id=gid;syncSettingsUI();await introFx();if(id!==gid)return;await dealOpening();if(id!==gid)return;current=0;await beginHumanTurn()};
 async function askNew(){if(noProgress||gameOver||!started){init();return}const v=await choose("Start a new game?","Your current game will be lost.",[{label:"Yes, new game",value:1},{label:"Keep playing",value:0}]);if(v)init()}
 $("newBtn").onclick=askNew;
 $("logBtn").onclick=()=>document.body.classList.toggle("showlog");$("logClose").onclick=()=>document.body.classList.remove("showlog");
 $("rulesBtn").onclick=()=>$("rulesModal").hidden=false;$("startRules").onclick=()=>$("rulesModal").hidden=false;$("closeRules").onclick=()=>$("rulesModal").hidden=true;
-$("againBtn").onclick=()=>init();$("endClose").onclick=()=>$("endModal").hidden=true;$("endSettings").onclick=()=>{$("endModal").hidden=true;init();openSettings()};
+$("againBtn").onclick=()=>{if(T&&!T.done){T.round++;T.next=true;keepT=true;init();$("startBtn").click()}else init()};$("endClose").onclick=()=>$("endModal").hidden=true;$("endSettings").onclick=()=>{$("endModal").hidden=true;init();openSettings()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("chooseModal").hidden&&!$("chooseCancel").hidden){$("chooseCancel").click();return}if(!$("rulesModal").hidden)$("rulesModal").hidden=true;else if(!$("settingsModal").hidden)$("settingsModal").hidden=true}});
-{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","Action cards","Trading","Rivals and difficulty"],pages=[[]];
+{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","Action cards","Trading","Rivals and difficulty","Pasar Malam 2.0","Special recipes","Tournaments, bosses and collecting"],pages=[[]];
 [...R.children].filter(e=>e.tagName!=="H2"&&e!==mrow).forEach(e=>{if(e.tagName==="H3"&&starts.includes(e.textContent))pages.push([]);pages[pages.length-1].push(e)});
 const divs=pages.map(g=>{const d=document.createElement("div");d.className="rpage";g.forEach(e=>d.appendChild(e));R.insertBefore(d,mrow);return d});
 const pg=document.createElement("div");pg.className="rpager";pg.innerHTML=`<button class="btn" id="rPrev">&lsaquo; Back</button><span class="dots">${divs.map(()=>"<i></i>").join("")}</span><button class="btn" id="rNext">Next &rsaquo;</button>`;R.insertBefore(pg,mrow);
@@ -2019,6 +2398,316 @@ new MutationObserver(()=>{if(!$("rulesModal").hidden)show(0)}).observe($("rulesM
 const fmtT=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 setInterval(()=>{if(started&&!gameOver&&t0)$("infoTime").textContent=fmtT(Date.now()-t0)},1000);
 {const PLATE=`<svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="80" rx="96" ry="28" fill="#0005"/><ellipse cx="100" cy="74" rx="94" ry="30" fill="#f4f4f0"/><ellipse cx="100" cy="72" rx="78" ry="23" fill="#fff"/><path d="M28 74 C60 52 140 52 172 74 C140 90 60 90 28 74Z" fill="#3f9b3a"/><g transform="translate(52 6) scale(.95)">${RAW["Rice"]}</g><g transform="translate(4 34) scale(.62)">${RAW["Sambal Bilis"]}</g><g transform="translate(112 30) scale(.62)">${RAW["Egg"]}</g><g transform="translate(118 50) scale(.5)">${RAW["Cucumber"]}</g><g transform="translate(34 58) scale(.45)">${RAW["Peanuts"]}</g></svg>`;document.querySelectorAll(".plateArt").forEach(e=>e.innerHTML=PLATE);document.querySelectorAll(".mascot").forEach(e=>e.innerHTML=BUNGKUS_FACE);["Egg","Sambal Bilis","Cucumber"].forEach((t,i)=>{const e=document.querySelector(".deco .s"+(i+1));if(e)e.innerHTML=`<svg viewBox="0 0 100 76">${RAW[t]}</svg>`})}
+Object.assign(LINES,{
+ teh:["Teh tarik kurang manis, satu!","Ahh, segar! Energy full!","Tarik, tarik, tarik!"],
+ last:["Boss, add two more!","Last order, cepat!","Tapau extra, can?"],
+ deliv:["Delivery sealed, nobody touch!","Bungkus siap, hantar!","Safe and sound in the box!"],
+ hungry:["This customer loves my stall lah!","Come, come, eat here!","Your customer, now mine!"],
+ critic:["Hmm… two stars only.","Too salty lah this one.","My review: not so sedap."],
+ rain:["Alamak, hujan! Not for me ah.","Rain, rain, slow them down!","Bring umbrella or not?"],
+ wet:["Aiyo, basah!","Rain again?!","My stall leaking lah!"],
+ mamak:["Mamak, tukar sikit!","Roti canai one, cards two!","New cards, fresh fresh!"],
+ recipe:["Special recipe, extra sedap!","Wah, premium bungkus!","Fuyoh, this one five-star!"]});
+Object.assign(MOOD,{teh:"calm",last:"joy",deliv:"joy",hungry:"cheeky",critic:"sus",rain:"cheeky",wet:"sad",mamak:"happy",recipe:"joy"});
+Object.assign(CUT,{
+ "Teh Tarik":{word:"SLURP!",col:"#8d5a2b",sfx:"sparkle",dur:1300,frames:CUT["Mak Cik Nasi Lemak"].frames},
+ "Food Delivery":{word:"VROOM!",col:"#e65100",sfx:"honk",dur:1400,frames:CUT.Supplier.frames},
+ "Hungry Customer":{word:"LAPAR!",col:"#6d4c41",sfx:"sneak",dur:1500,frames:CUT.Thief.frames},
+ "Food Critic":{word:"HMMM…",col:"#4a148c",sfx:"whistle",dur:1400,frames:CUT.Officer.frames},
+ "Rainy Day":{word:"HUJAN!",col:"#0277bd",sfx:"thud",dur:1400,frames:CUT.Wholesaler.frames},
+ "Mamak Uncle":{word:"TUKAR!",col:"#2e7d32",sfx:"sparkle",dur:1300,frames:CUT.Officer.frames},
+ "Last-Minute Order":{word:"ORDER!",col:"#c62828",sfx:"honk",dur:1200,frames:CUT.Officer.frames}});
+Object.assign(TAG,{"Ayam Goreng":"Special","Rendang":"Special","Special Sambal":"Special","Teh Tarik":"Boost","Food Delivery":"Protect","Hungry Customer":"Steal","Food Critic":"Attack","Rainy Day":"Attack","Mamak Uncle":"Swap","Last-Minute Order":"Draw"});
+const BUNGKUS_SAD=BUNGKUS_FACE.replace(kface(50,38,1.7,"open"),kfaceSad(50,38,1.7));
+/* ================= v2.0: recipes, new cards, personalities, progression ================= */
+const others=p=>players.filter(q=>q!==p);
+const recipesFor=p=>RECIPES.filter(r=>r.bonus&&r.need.every(t=>count(p,t)>=1));
+const bestRecipe=p=>recipesFor(p).sort((a,b)=>b.bonus-a.bonus)[0]||null;
+const criticK=t=>{let k=-1;t.packs.forEach((x,i)=>{if(!x.fly&&!x.boxed&&pv(x)>=2&&(k<0||pv(x)>pv(t.packs[k])))k=i});return k};
+const cheapK=t=>{const c=clean(t).sort((a,b)=>pv(a[0])-pv(b[0]));return c.length?c[0][1]:-1};
+const leader=p=>others(p).sort((a,b)=>score(b)-score(a)||(b.human?1:0)-(a.human?1:0))[0];
+const packLabel=x=>{const r=x.recipe&&RECIPES.find(q=>q.id===x.recipe);return `${pv(x)}-point pack${r?" ("+r.name+")":""}`};
+function junk(p,ex,n){const out=[],seen={};p.hand.forEach(x=>{if(x===ex||out.length>=n)return;if(ING.includes(x.type)){seen[x.type]=(seen[x.type]||0)+1;if(seen[x.type]>1)out.push(x)}});return out}
+function canPlay(p,t){const o=others(p);switch(t){
+ case"Fly":case"Hungry Customer":return o.some(q=>clean(q).length);
+ case"Fly Swatter":return bestFly(p)>=0;
+ case"Fan":return bestFly(p)>=0&&o.some(q=>clean(q).length);
+ case"Mak Cik Nasi Lemak":return nasi.length>0&&typesIn(p).length>=3;
+ case"Thief":case"Officer":return o.some(q=>q.hand.length);
+ case"Wholesaler":case"Last-Minute Order":return market.length+discard.length>0;
+ case"Food Delivery":return clean(p).length>0;
+ case"Food Critic":return o.some(q=>criticK(q)>=0);
+ case"Mamak Uncle":return p.hand.length>1&&market.length+discard.length>0;
+ default:return true}}
+const whyNot={"Fly":"No rival has an open pack to land on.","Hungry Customer":"No rival has an open pack to take.","Fly Swatter":"You have no Fly to swat.","Fan":"You need a Fly on your pack and a rival with an open pack.","Mak Cik Nasi Lemak":"Mak Cik needs 3 different ingredients.","Thief":"No rival has cards.","Officer":"No rival has cards.","Food Delivery":"You need a clean pack to seal.","Food Critic":"No rival has an open pack worth 2 or more.","Mamak Uncle":"You need another card to swap."};
+function cookHint(me){if(!nasi.length)return "The Nasi Lemak pile is empty.";
+ if(typesIn(me).length===5){const r=bestRecipe(me);return r?`Ready to cook ${r.name} (+${r.bonus} bonus)!`:"Ready to cook! Tap Make Nasi Lemak."}
+ if(canCook(me))return "Mak Cik can cook with 3 of your ingredients.";
+ const miss=ING.filter(t=>!count(me,t));return `To cook you still need: ${miss.join(", ")}`}
+
+/* ---------- new card executors (shared by you and the bots) ---------- */
+async function execTeh(p,c){await playCard(p,c);shout(p,"teh");if(p.human)actions+=2;else p.extra=(p.extra||0)+2;floatText(avR(p),"+1 action","#b9f6ca");Sfx.play("sparkle");log(`${nm(p)} ${V(p,"sip")} a Teh Tarik: a free action and 1 extra.`)}
+async function execLast(p,c){await playCard(p,c);shout(p,"last");log(`${nm(p)} ${V(p,"place")} a Last-Minute Order and ${p.human?"draw":"draws"} 2 cards.`);await drawCards(p,2)}
+async function execDeliv(p,c,k){await playCard(p,c);const x=p.packs[k];x.boxed=true;hit={p:pi(p),k};render();Sfx.play("thud");const r=packR(p,k);if(r){sparks(r,6,["#ffcc80","#fff","#ffb300"]);floatText(r,"Sealed!","#ffe082")}log(`${nm(p)} ${V(p,"seal")} a ${pv(x)}-point pack for delivery. Nothing can touch it now.`);shout(p,"deliv");await wait(300)}
+async function execHungry(p,c,t,k){await playCard(p,c);const a=packR(t,k),x=t.packs.splice(k,1)[0];render();Sfx.play("steal");
+ await flyTo(BUNGKUS,a,R($("packs-"+pi(p)))||avR(p),{w:48,h:44,dur:650,arc:-70,end:1});p.packs.push(x);const nk=p.packs.length-1;fresh={p:pi(p),k:nk};render();floatText(packR(p,nk),"+"+pv(x));
+ log(`A Hungry Customer carries ${pos(t)} ${pv(x)}-point pack over to ${p.human?"your":p.name+"'s"} stall!`);shout(p,"hungry");shout(t,"robbed",400);if(p.human)G.steals++;checkWin(p);await wait(300)}
+async function execCritic(p,c,t,k){await playCard(p,c);const x=t.packs[k];x.review=(x.review||0)+1;hit={p:pi(t),k};render();Sfx.play("error");floatText(packR(t,k),"−1 ★","#ff8a80");
+ log(`${nm(p)} ${V(p,"send")} a Food Critic to ${pos(t)} stall. Bad review: that pack is now worth ${pv(x)}.`);shout(p,"critic");shout(t,"hit",500);await wait(350)}
+function rainFx(){if(!F())return;const el=document.createElement("div");el.className="rainfx";el.innerHTML=[...Array(46)].map(()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(.45+Math.random()*.35).toFixed(2)}s"></i>`).join("");document.body.appendChild(el);setTimeout(()=>el.remove(),1600*Math.max(F(),.6))}
+async function execRain(p,c){await playCard(p,c);const ts=others(p);ts.forEach(q=>{q.rain=1;floatText(avR(q),"−1 action","#b3e5fc")});rainFx();Sfx.play("fan");
+ log(`${nm(p)} ${V(p,"bring")} a Rainy Day. ${p.human?"Every rival loses":"Everyone else loses"} 1 action next turn.`);shout(p,"rain");ts.forEach((q,i)=>shout(q,"wet",450+i*220));await wait(600)}
+async function execMamak(p,c,cards){await playCard(p,c);const a=handR(p);cards.forEach(x=>{removeCard(p,x);discard.push(x)});render();
+ if(cards.length)await Promise.all(cards.map((x,i)=>flyTo(p.human?face(x.type):BACK,a,R($("discardPile")),{w:44,h:62,dur:380,delay:i*120})));
+ log(`${nm(p)} ${V(p,"swap")} ${cards.length} card${cards.length>1?"s":""} at Mamak Uncle's.`);shout(p,"mamak");await drawCards(p,cards.length)}
+
+/* ---------- recipe cut-in ---------- */
+function cutInRecipe(p,rec){return cutIn(p,null,{cut:{word:rec.word,col:rec.col,sfx:"sparkle",dur:1700,frames:CUT["Mak Cik Nasi Lemak"].frames},art:`<div class="rc-actor">${rec.need.map(t=>ART[t]).join("")}</div>`,cap:`${p.human?"You cook":p.name+" cooks"} ${rec.name} (+${rec.bonus} bonus)`})}
+
+/* ---------- AI personalities ---------- */
+const mv={
+ cook:p=>typesIn(p).length===5&&nasi.length?{a:"cook",types:ING.slice()}:null,
+ mak:p=>{const m=find(p,"Mak Cik Nasi Lemak"),n=typesIn(p).length;return m&&n>=3&&n<5&&nasi.length?{a:"cook",types:makTypes(p,true),mak:m}:null},
+ swat:p=>{const c=find(p,"Fly Swatter"),k=bestFly(p);return c&&k>=0?{a:"swat",c,k}:null},
+ fly:(p,t)=>{const c=find(p,"Fly");if(!c)return null;if(!t){const ts=others(p).filter(q=>clean(q).length);t=ts.length?pick(ts):null}return t&&clean(t).length?{a:"fly",c,t,k:bestClean(t)}:null},
+ fanTo:(p,t)=>{const c=find(p,"Fan"),k=bestFly(p);if(!c||k<0)return null;if(!t){const ts=others(p).filter(q=>clean(q).length);t=ts.length?pick(ts):null}return t&&clean(t).length?{a:"fan",c,k,t,k2:bestClean(t)}:null},
+ whole:p=>{const c=find(p,"Wholesaler");return c&&(market.length||discard.length)?{a:"whole",c}:null},
+ thief:p=>{const c=find(p,"Thief");return c&&others(p).some(q=>q.hand.length)?{a:"thief",c}:null},
+ supp:p=>{const c=find(p,"Supplier");if(!c)return null;const lack=ING.filter(t=>!count(p,t));const cs=(lack.length?lack:ING).map(t=>[t,others(p).reduce((n,q)=>n+count(q,t),0)]).sort((a,b)=>b[1]-a[1]);return cs[0][1]?{a:"supp",c,type:cs[0][0]}:null},
+ off:(p,focus)=>{const c=find(p,"Officer");if(!c)return null;const ts=others(p).filter(q=>q.hand.length);if(!ts.length)return null;
+  const want=[...(focus==="special"?SPECIAL.filter(t=>!count(p,t)):[]),...ING.filter(t=>!count(p,t)),...SPECIAL,"Mak Cik Nasi Lemak","Fly Swatter","Fly"];
+  const val=q=>q.hand.reduce((n,x)=>n+(want.includes(x.type)?1:0),0);const t=ts.sort((a,b)=>val(b)-val(a)||b.hand.length-a.hand.length)[0];const cards=[];
+  for(const w of want){if(cards.length>=2)break;const x=t.hand.find(y=>y.type===w&&!cards.includes(y));if(x)cards.push(x)}for(const x of t.hand){if(cards.length>=2)break;if(!cards.includes(x))cards.push(x)}return{a:"off",c,t,cards}},
+ teh:p=>{const c=find(p,"Teh Tarik");return c?{a:"teh",c}:null},
+ last:p=>{const c=find(p,"Last-Minute Order");return c&&p.hand.length<=8&&(market.length||discard.length)?{a:"last",c}:null},
+ deliv:p=>{const c=find(p,"Food Delivery");if(!c)return null;const k=bestClean(p);return k>=0&&pv(p.packs[k])>=2?{a:"deliv",c,k}:null},
+ hungry:(p,t)=>{const c=find(p,"Hungry Customer");if(!c)return null;if(!t)t=others(p).filter(q=>clean(q).length).sort((a,b)=>score(b)-score(a))[0];return t&&cheapK(t)>=0?{a:"hungry",c,t,k:cheapK(t)}:null},
+ critic:(p,t)=>{const c=find(p,"Food Critic");if(!c)return null;if(!t)t=others(p).filter(q=>criticK(q)>=0).sort((a,b)=>score(b)-score(a))[0];return t&&criticK(t)>=0?{a:"critic",c,t,k:criticK(t)}:null},
+ rain:p=>{const c=find(p,"Rainy Day");return c?{a:"rain",c}:null},
+ mamak:p=>{const c=find(p,"Mamak Uncle");if(!c||!(market.length||discard.length))return null;const cards=junk(p,c,2);return cards.length?{a:"mamak",c,cards}:null}};
+const allMoves=p=>Object.values(mv).map(f=>f(p)).filter(Boolean);
+function persPlan(p,noCook){const o=others(p),lead=leader(p);
+ const first=(...fs)=>{for(const f of fs){const m=f();if(m&&!(noCook&&m.a==="cook"))return m}return null};
+ switch(p.pers){
+  case"makcik":return first(()=>mv.cook(p),()=>mv.mak(p),()=>mv.last(p),()=>mv.whole(p),()=>planTrade(p),()=>mv.mamak(p));
+  case"strat":return first(()=>recipesFor(p).length?mv.cook(p):null,()=>mv.deliv(p),()=>mv.off(p,"special"),()=>mv.supp(p),()=>mv.mamak(p),()=>mv.last(p));
+  case"licik":return first(()=>mv.thief(p),()=>mv.hungry(p),()=>mv.off(p),()=>mv.fly(p,pick(o.filter(q=>clean(q).length).concat([null]))),()=>mv.critic(p));
+  case"lucky":{if(Math.random()<.45){const all=allMoves(p).filter(m=>!(noCook&&m.a==="cook"));return all.length?pick(all):null}return null}
+  case"boss":case"queen":if(!lead||score(lead)<1)return null;return first(()=>mv.fly(p,lead),()=>mv.critic(p,lead),()=>mv.hungry(p,lead),()=>mv.fanTo(p,lead),()=>score(lead)>=TARGET()-2?mv.rain(p):null)}
+ return null}
+function holdCook(p){if(p.pers!=="strat"||GM!=="v2"||recipesFor(p).length||nasi.length<=4||score(p)>=TARGET()-2||(p.held||0)>=2||p.hand.length>9)return false;p._hold=true;return true}
+function newCardPlan(p){if(S.difficulty==="easy"&&Math.random()<.4)return null;const lead=leader(p);
+ return mv.last(p)||mv.deliv(p)||(lead&&score(lead)>=2?mv.critic(p,lead):null)||(lead&&score(lead)>0?mv.hungry(p,lead):null)||(lead&&score(lead)>=TARGET()-3?mv.rain(p):null)||mv.mamak(p)||null}
+function botPlan(p){const d=p.bossDef?"hard":S.difficulty,teh=mv.teh(p);if(teh&&(d!=="easy"||Math.random()<.5))return teh;
+ let plan=null;if(p.pers&&Math.random()<{easy:.35,normal:.6,hard:.8}[d])plan=persPlan(p);
+ if(plan&&plan.a!=="cook"&&mv.cook(p)&&p.pers!=="strat"&&Math.random()<{easy:.5,normal:.75,hard:.9}[d])plan=mv.cook(p);
+ if(!plan)plan=d==="easy"?planEasy(p):d==="hard"?planHard(p):planNormal(p);
+ if(plan&&plan.a==="cook"&&!plan.mak&&holdCook(p))plan=persPlan(p,true)||newCardPlan(p);
+ if(!plan)plan=newCardPlan(p);return plan}
+function assignPersonalities(){const pool=shuffle(Object.keys(PERS).filter(k=>k!=="boss"));players.slice(1).forEach(p=>{const g=(AV3[p.av]||{}).g;let i=pool.findIndex(k=>PERS[k].g===g);if(i<0)i=pool.findIndex(k=>PERS[k].g==="x");if(i<0)i=0;p.pers=pool.splice(i,1)[0];p.stallTag=p.tag;p.tag=PERS[p.pers].icon+" "+PERS[p.pers].name})}
+
+/* ---------- progression: XP, levels, badges, daily challenge, stats ---------- */
+const PKEY="nlProgress";
+const PG=Object.assign({xp:0,games:0,wins:0,losses:0,ties:0,streak:0,best:0,pts:0,hi:0,packs:0,recipes:0,swats:0,steals:0,royale:0,dailies:0,ach:{},rcp:{},back:"classic",daily:null},(()=>{try{return JSON.parse(localStorage.getItem(PKEY)||"null")||{}}catch(e){return{}}})());
+const savePG=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PG))}catch(e){}};
+const lvlOf=xp=>{let L=1,need=100,acc=0;while(xp>=acc+need){acc+=need;L++;need=100*L}return{L,into:xp-acc,need}};
+const ACH=[
+ {id:"first",icon:"🏪",name:"Buka Kedai",desc:"Win your first game.",t:P=>P.wins>=1},
+ {id:"sambal",icon:"🌶️",name:"Sambal Master",desc:"Cook 10 Nasi Lemak packs.",t:P=>P.packs>=10,prog:P=>[P.packs,10]},
+ {id:"steady",icon:"🔥",name:"Steady Lah!",desc:"Win 3 games in a row.",t:P=>P.best>=3,prog:P=>[P.streak,3]},
+ {id:"flyhunter",icon:"🪰",name:"Fly Hunter",desc:"Remove 5 Flies from your packs.",t:P=>P.swats>=5,prog:P=>[P.swats,5]},
+ {id:"chef",icon:"🧑‍🍳",name:"Master Chef",desc:"Win a game in which you cooked a special recipe.",t:(P,R)=>!!(R&&R.won&&R.G.recipes>0)},
+ {id:"king",icon:"👑",name:"Night Market King",desc:"Win 20 games.",t:P=>P.wins>=20,prog:P=>[P.wins,20]},
+ {id:"royale",icon:"💎",name:"Royal Kitchen",desc:"Cook a Nasi Lemak Royale.",t:P=>P.royale>=1},
+ {id:"collector",icon:"📖",name:"Recipe Collector",desc:"Cook all four special recipes.",t:P=>RECIPES.filter(r=>r.bonus).every(r=>P.rcp[r.id]),prog:P=>[RECIPES.filter(r=>r.bonus&&P.rcp[r.id]).length,4]},
+ {id:"hard",icon:"💪",name:"Tahan Lasak",desc:"Win on Hard difficulty.",t:(P,R)=>!!(R&&R.won&&R.diff==="hard")},
+ {id:"full",icon:"🎪",name:"Full Market",desc:"Win against 3 rivals.",t:(P,R)=>!!(R&&R.won&&R.bots===3)},
+ {id:"fast",icon:"⚡",name:"Fast Food",desc:"Win in under 5 minutes.",t:(P,R)=>!!(R&&R.won&&R.secs<300)},
+ {id:"hands",icon:"🤚",name:"Fast Hands",desc:"Take 15 cards or packs from rivals.",t:P=>P.steals>=15,prog:P=>[P.steals,15]},
+ {id:"spotless",icon:"✨",name:"Spotless Stall",desc:"Win with no Fly on any of your packs.",t:(P,R)=>!!(R&&R.won&&R.flyFree)},
+ {id:"regular",icon:"📅",name:"Daily Regular",desc:"Complete 5 daily challenges.",t:P=>P.dailies>=5,prog:P=>[P.dailies,5]}];
+const DAILY=[
+ {id:"win",text:"Win a game",t:R=>R.won},
+ {id:"cook3",text:"Cook 3 Nasi Lemak packs in one game",t:R=>R.G.cooks>=3},
+ {id:"recipe",text:"Cook a special recipe (2.0 mode)",t:R=>R.G.recipes>=1},
+ {id:"swat2",text:"Remove 2 Flies from your packs in one game",t:R=>R.G.swats>=2},
+ {id:"steal4",text:"Take 4 cards or packs from rivals in one game",t:R=>R.G.steals>=4},
+ {id:"full",text:"Win against 3 rivals",t:R=>R.won&&R.bots===3},
+ {id:"hard",text:"Win on Hard",t:R=>R.won&&R.diff==="hard"},
+ {id:"pts4",text:"Finish a game with 4 or more points",t:R=>R.score>=4},
+ {id:"fly3",text:"Send 3 Flies in one game",t:R=>R.G.flies>=3}];
+const BACKS=[{id:"classic",name:"Banana Leaf",lvl:1},{id:"batik",name:"Batik",lvl:2},{id:"pandan",name:"Pandan",lvl:3},{id:"lantern",name:"Night Lantern",lvl:5},{id:"songket",name:"Gold Songket",lvl:8}];
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+function dailyNow(){const k=todayKey();if(!PG.daily||PG.daily.date!==k){let h=7;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;PG.daily={date:k,id:DAILY[h%DAILY.length].id,done:false};savePG()}return Object.assign({def:DAILY.find(d=>d.id===PG.daily.id)||DAILY[0]},PG.daily)}
+function applyBack(){if(!BACKS.some(b=>b.id===PG.back&&b.lvl<=lvlOf(PG.xp).L))PG.back="classic";document.body.dataset.back=PG.back}
+function recordGame(ws){const me=players[0];if(!G)return null;const won=ws.length===1&&ws[0]===me,tie=ws.length>1&&ws.includes(me);
+ const R={won,tie,diff:S.difficulty,bots:players.length-1,mode:GM,secs:t0?(Date.now()-t0)/1000:9999,score:score(me),G,flyFree:me.packs.length>0&&!me.packs.some(x=>x.fly)};
+ const before=lvlOf(PG.xp).L;PG.games++;if(won){PG.wins++;PG.streak++;PG.best=Math.max(PG.best,PG.streak)}else{PG.streak=0;if(tie)PG.ties++;else PG.losses++}
+ PG.pts+=R.score;PG.hi=Math.max(PG.hi,R.score);PG.packs+=G.cooks;PG.recipes+=G.recipes;G.recipeIds.forEach(id=>PG.rcp[id]=1);if(G.recipeIds.has("royale"))PG.royale++;PG.swats+=G.swats;PG.steals+=G.steals;
+ const mult={easy:.8,normal:1,hard:1.4}[R.diff]||1,lines=[];let xp=0;const add=(n,l)=>{n=Math.round(n);if(!n)return;xp+=n;lines.push([l,n])};
+ add(20*mult,"Game played");if(won)add(50*mult,"Victory");else if(tie)add(25*mult,"Shared win");if(R.score)add(R.score*10*mult,`${R.score} point${R.score>1?"s":""} scored`);if(G.recipes)add(G.recipes*15,`Special recipe${G.recipes>1?"s":""}`);
+ const d=dailyNow();let daily=null;if(!PG.daily.done&&d.def.t(R)){PG.daily.done=true;PG.dailies++;add(100,"Daily challenge");daily=d.def}
+ const fresh=[];ACH.forEach(a=>{if(!PG.ach[a.id]&&a.t(PG,R)){PG.ach[a.id]=Date.now();fresh.push(a);add(40,"Badge: "+a.name)}});
+ PG.xp+=xp;const lv=lvlOf(PG.xp);savePG();return{xp,lines,fresh,daily,levelUp:lv.L>before?lv.L:0,unlocked:BACKS.filter(b=>b.lvl>before&&b.lvl<=lv.L),lv}}
+const xpBar=lv=>`<div class="xpbar"><i style="width:${Math.round(lv.into/lv.need*100)}%"></i></div><small class="xpt">${lv.into} / ${lv.need} XP to level ${lv.L+1}</small>`;
+function endXPHTML(res){if(!res)return "";const lv=res.lv;
+ return `<div class="xpbox"><div class="xph"><span class="lvb">Lv ${lv.L}</span><b>+${res.xp} XP</b>${res.levelUp?`<span class="lvup">Level up!</span>`:""}</div>${xpBar(lv)}
+ <ul class="xpl">${res.lines.map(([l,n])=>`<li><span>${l}</span><b>+${n}</b></li>`).join("")}</ul>
+ ${res.fresh.length?`<div class="newb">${res.fresh.map(a=>`<span class="bchip"><i>${a.icon}</i>${a.name}</span>`).join("")}</div>`:""}
+ ${res.unlocked.length?`<p class="unl">Unlocked card back: <b>${res.unlocked.map(b=>b.name).join(", ")}</b>. Pick it in Progress.</p>`:""}</div>`}
+function renderProgress(){const lv=lvlOf(PG.xp),d=dailyNow(),wr=PG.games?Math.round(PG.wins/PG.games*100):0,avg=PG.games?(PG.pts/PG.games).toFixed(1):"0";
+ const st=[["Games",PG.games],["Wins",PG.wins],["Losses",PG.losses],["Win rate",wr+"%"],["Avg score",avg],["Best score",PG.hi],["Win streak",PG.streak],["Best streak",PG.best],["Packs cooked",PG.packs],["Special recipes",PG.recipes],["Flies removed",PG.swats],["Cards taken",PG.steals]];
+ $("progBody").innerHTML=`<div class="pghead"><span class="lvb big">Lv ${lv.L}</span><div class="pgx"><b>${players[0]&&players[0].name||"Your stall"}</b>${xpBar(lv)}</div></div>
+ <div class="mrow lnk pglinks"><span class="coins">🪙 ${PG.coins}</span><button class="btn ghost" data-open2="album">🃏 Card album</button><button class="btn ghost" data-open2="stall">🏮 My stall</button></div>
+ <div class="daily${d.done?" done":""}"><span class="dic">${d.done?"✅":"📅"}</span><div><small>Today's challenge · +100 XP</small><b>${d.def.text}</b></div></div>
+ <h3>Statistics</h3><div class="stgrid">${st.map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join("")}</div>
+ <h3>Achievements <small>${Object.keys(PG.ach).filter(k=>ACH.some(a=>a.id===k)).length} of ${ACH.length}</small></h3><div class="achgrid">${ACH.map(a=>{const on=!!PG.ach[a.id],pr=!on&&a.prog?a.prog(PG):null;return `<div class="ach${on?" on":""}"><i>${a.icon}</i><div><b>${a.name}</b><small>${a.desc}</small>${pr?`<div class="xpbar sm"><i style="width:${Math.min(100,Math.round(pr[0]/pr[1]*100))}%"></i></div>`:""}</div></div>`}).join("")}</div>
+ <h3>Card backs</h3><div class="backs">${BACKS.map(b=>{const lock=b.lvl>lv.L;return `<button class="bk-opt${PG.back===b.id?" on":""}" data-back="${b.id}" ${lock?"disabled":""}><span class="bk-prev" data-back="${b.id}"><span class="cback"></span></span><small>${lock?"🔒 Level "+b.lvl:b.name}</small></button>`}).join("")}</div>
+ <div class="mrow"><button class="btn ghost" id="pgReset">Reset progress</button></div>`;
+ $("progBody").querySelectorAll(".bk-opt").forEach(b=>b.onclick=()=>{PG.back=b.dataset.back;savePG();applyBack();Sfx.play("select");renderProgress()});
+ $("pgReset").onclick=async()=>{$("progressModal").hidden=true;const v=await choose("Reset all progress?","Your XP, level, badges and statistics will be cleared. This can't be undone.",[{label:"Yes, reset",value:1},{label:"Keep my progress",value:0}]);if(v){const keep={};Object.keys(PG).forEach(k=>delete PG[k]);Object.assign(PG,{xp:0,games:0,wins:0,losses:0,ties:0,streak:0,best:0,pts:0,hi:0,packs:0,recipes:0,swats:0,steals:0,royale:0,dailies:0,ach:{},rcp:{},back:"classic",daily:null},keep);ensureV3();savePG();applyStall();applyBack()}syncStartPG();renderProgress();$("progressModal").hidden=false}}
+const openProgress=()=>{renderProgress();$("progressModal").hidden=false};
+function syncStartPG(){const el=$("startPG");if(!el)return;const lv=lvlOf(PG.xp),d=dailyNow();el.innerHTML=`<span class="lvb">Lv ${lv.L}</span><span class="spg-d">${d.done?"✅ Daily done":"📅 "+d.def.text}</span><span class="coins sm">🪙 ${PG.coins||0}</span><button class="minibtn lt" id="startProg" type="button">Progress</button><button class="minibtn lt" data-open2="album" type="button">Album</button><button class="minibtn lt" data-open2="stall" type="button">Stall</button>`;$("startProg").onclick=openProgress}
+
+/* ---------- recipe book & deck guide ---------- */
+function renderRecipes(){const mode=started?GM:S.mode,me=players[0],live=started&&!gameOver&&me;
+ const chip=(t)=>{const have=live&&count(me,t)>0;return `<span class="rb-i ${KIND(t)}${live?(have?" have":" miss"):""}" title="${t}${live?(have?" (you have it)":" (missing)"):""}">${ART[t]}</span>`};
+ const list=RECIPES.filter(r=>mode==="v2"||!r.bonus);
+ $("recipeBody").innerHTML=`<p>Every pack needs the 5 basic ingredients. In 2.0 mode, add special ingredients when you cook for bonus points. One recipe per pack, and a Fly still makes the whole pack score 0.</p>
+ <div class="rbook">${list.map(r=>{const need=ING.concat(r.need),miss=live?need.filter(t=>!count(me,t)):[];return `<div class="rb${live&&!miss.length?" ready":""}"><div class="rb-h"><b>${r.name}</b><span class="rb-b">${r.bonus?"+"+r.bonus+" bonus":"1–2 pts"}</span></div><div class="rb-row">${need.map(chip).join("")}</div><small>${r.desc}${live?(miss.length?` <em>Missing: ${miss.join(", ")}</em>`:" <em class=ok>You can cook this now!</em>"):""}</small></div>`}).join("")}</div>
+ <p class="sub">Mak Cik's shortcut cooks with any 3 different basic ingredients, but never earns a recipe bonus.${mode==="v2"?"":" Switch to 2.0 mode in Settings to unlock the special recipes."}</p>`}
+const openRecipes=()=>{renderRecipes();$("recipeModal").hidden=false};
+function renderDeck(){const mode=started?GM:S.mode,cnt={};ING.forEach(t=>cnt[t]=10);ACT.forEach(t=>cnt[t]=(cnt[t]||0)+1);if(mode==="v2"){SPECIAL.forEach(t=>cnt[t]=SPC_N[t]);ACT2.forEach(([t,n])=>cnt[t]=n)}
+ const groups=[["Ingredients","ing"],["Special ingredients (2.0)","spc"],["Attack","atk"],["Defence","def"],["Action","act"]];const total=Object.values(cnt).reduce((a,b)=>a+b,0);
+ $("deckBody").innerHTML=`<p>The Market deck has <b>${total} cards</b> in ${mode==="v2"?"2.0":"Classic"} mode. Played cards go to the discard pile, which is reshuffled when the deck runs out.</p>${groups.map(([g,k])=>{const ts=Object.keys(cnt).filter(t=>KIND(t)===k);if(!ts.length)return "";return `<h3>${g}</h3><div class="dg">${ts.map(t=>`<div class="dgi"><span class="oart ${k} t-${slug(t)}">${ART[t]}</span><div><b>${t}</b>${MALAY[t]&&MALAY[t]!==t?` <i>(${MALAY[t]})</i>`:""}<span class="dq">×${cnt[t]}</span><small>${HELP[t]||DESC[t]}</small></div></div>`).join("")}</div>`}).join("")}`}
+const openDeck=()=>{renderDeck();$("deckModal").hidden=false};
+
+/* ---------- first-time tutorial ---------- */
+const TOUR=[
+ {sel:"#hand",html:()=>"These are your cards. Tap a card to see what it does. Action cards that <b>glow</b> can be played right now."},
+ {sel:"#turnPanel",html:()=>"Each turn you draw 2 cards automatically, then take up to <b>3 actions</b>: cook, trade or play an action card."},
+ {sel:"#cookBtn",html:()=>"Collect one each of Rice, Egg, Peanuts, Sambal Bilis and Cucumber, then tap here to cook a pack worth 1 or 2 points. The tip above your cards tells you what you're still missing."},
+ {sel:"#recipeBtn",v2:1,html:()=>"In 2.0 mode, add <b>Ayam Goreng</b>, <b>Rendang</b> or <b>Special Sambal</b> when you cook for bonus points. The recipe book shows every combo."},
+ {sel:"#rivals",html:()=>"Each rival has a personality. <b>Sambal Queen</b> hunts the leader, <b>Si Licik</b> loves to steal and <b>Mak Cik Pro</b> cooks fast."},
+ {sel:"#endBtn",html:()=>`When you're done, end your turn. The first stall to <b>${TARGET()} points</b> wins. Selamat berniaga!`}];
+const tourDone=()=>{try{return !!localStorage.getItem("nlTutorialDone")}catch(e){return true}};
+function tour(){return new Promise(res=>{const steps=TOUR.filter(s=>(!s.v2||GM==="v2")&&R(document.querySelector(s.sel)));if(!steps.length){res();return}let i=0;
+ const ov=document.createElement("div");ov.id="tour";ov.innerHTML=`<div class="tspot"></div><div class="tbox" role="dialog" aria-live="polite"><div class="tstep"></div><p class="ttxt"></p><div class="tbtns"><button class="btn ghost tskip">Skip</button><button class="btn gold tnext">Next</button></div></div>`;document.body.appendChild(ov);
+ const show=()=>{const s=steps[i],el=document.querySelector(s.sel),r=el.getBoundingClientRect(),pad=6,sp=ov.querySelector(".tspot");Object.assign(sp.style,{left:r.left-pad+"px",top:r.top-pad+"px",width:r.width+pad*2+"px",height:r.height+pad*2+"px"});
+  ov.querySelector(".tstep").textContent=`Tip ${i+1} of ${steps.length}`;ov.querySelector(".ttxt").innerHTML=s.html();ov.querySelector(".tnext").textContent=i===steps.length-1?"Let's go!":"Next";
+  const b=ov.querySelector(".tbox"),bw=b.offsetWidth,bh=b.offsetHeight;let top=r.bottom+14;if(top+bh>innerHeight-8)top=r.top-bh-14;if(top<8)top=Math.max(8,innerHeight/2-bh/2);b.style.top=top+"px";b.style.left=Math.min(Math.max(8,r.left+r.width/2-bw/2),innerWidth-bw-8)+"px"};
+ const end=()=>{ov.remove();removeEventListener("resize",show);try{localStorage.setItem("nlTutorialDone","1")}catch(e){}res()};
+ ov.querySelector(".tnext").onclick=()=>{Sfx.play("select");if(++i>=steps.length)end();else show()};ov.querySelector(".tskip").onclick=end;addEventListener("resize",show);show()})}
+
+/* ---------- wiring for the new screens ---------- */
+$("recipeBtn").onclick=openRecipes;$("progBtn").onclick=openProgress;
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".overlay:not(#startModal)").forEach(o=>{if(o.id!=="chooseModal")o.hidden=true});({recipes:openRecipes,deck:openDeck,progress:openProgress,album:()=>openAlbum(),stall:()=>openStall()})[b.dataset.open]()});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).hidden=true);
+$("replayTour").onclick=async()=>{try{localStorage.removeItem("nlTutorialDone")}catch(e){}$("rulesModal").hidden=true;if(started&&!gameOver&&current===0&&!busy&&drawn){busy=true;render();await tour();busy=false;render()}else setStatus("The tutorial will play at the start of your next turn.")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")["recipeModal","deckModal","progressModal"].forEach(id=>$(id).hidden=true)});
+applyBack();syncStartPG();
+/* ================= v2.1: card collection & rarity, tournament, boss battles, food stalls ================= */
+function ensureV3(){const D={coins:0,coll:{},eq:{},freePacks:1,legPacks:0,stall:{awn:"none",sign:"none",deco:"none",tbl:"none"},owned:{},bossWins:{},tours:0,tourWins:0};
+ for(const k in D)if(PG[k]===undefined)PG[k]=JSON.parse(JSON.stringify(D[k]))}ensureV3();
+const RAR=[{id:"common",name:"Common"},{id:"rare",name:"Rare",dup:5},{id:"epic",name:"Epic",dup:15},{id:"legend",name:"Legendary",dup:50}];
+const COLL_TYPES=[...ING,...SPECIAL,...new Set(ACT),...ACT2.map(a=>a[0])];
+const PACK_COST=60;
+function rarCls(t){const r=PG.eq&&PG.eq[t];return r&&r!=="common"&&PG.coll[t]&&PG.coll[t][r]?" rar-"+r:""}
+const collCount=()=>COLL_TYPES.reduce((n,t)=>n+Object.keys(PG.coll[t]||{}).length,0);
+
+/* ---------- card packs ---------- */
+function openPack(legend){const out=[];for(let i=0;i<3;i++){const r=Math.random();const tier=legend&&i===0?"legend":r<.06?"legend":r<.3?"epic":"rare";const type=pick(COLL_TYPES);
+  const own=PG.coll[type]=PG.coll[type]||{};if(own[tier]){const n=RAR.find(x=>x.id===tier).dup;PG.coins+=n;out.push({type,tier,dup:n})}else{own[tier]=1;out.push({type,tier,isNew:true})}}
+ savePG();return out}
+function showPack(res){$("packBody").innerHTML=`<div class="pk3">${res.map((c,i)=>`<div class="pkc" style="animation-delay:${i*.35}s">${cardHTML({type:c.type},"rar-"+c.tier)}<b class="pkl ${c.tier}">${c.isNew?"NEW ":""}${RAR.find(r=>r.id===c.tier).name}</b><small>${c.dup?`Duplicate: +${c.dup} 🪙`:"Added to your album"}</small></div>`).join("")}</div>`;
+ $("packModal").hidden=false;Sfx.play(res.some(c=>c.tier==="legend")?"win":"sparkle");if(res.some(c=>c.tier==="legend"))setTimeout(confetti,900)}
+function buyPack(){let legend=false;if(PG.legPacks>0){PG.legPacks--;legend=true}else if(PG.freePacks>0)PG.freePacks--;else if(PG.coins>=PACK_COST)PG.coins-=PACK_COST;else return;
+ const res=openPack(legend);$("albumModal").hidden=true;showPack(res)}
+
+/* ---------- album ---------- */
+function renderAlbum(){const total=COLL_TYPES.length*3,can=PG.legPacks||PG.freePacks||PG.coins>=PACK_COST;
+ const lbl=PG.legPacks?`Open boss pack (${PG.legPacks})`:PG.freePacks?`Open free pack (${PG.freePacks})`:`Buy a pack · 🪙 ${PACK_COST}`;
+ $("albumBody").innerHTML=`<div class="alb-top"><span class="coins">🪙 ${PG.coins}</span><span class="alb-n"><b>${collCount()}</b> / ${total} designs</span><button class="btn gold" id="albBuy" ${can?"":"disabled"}>${lbl}</button></div>
+ <p class="sub">Each pack holds 3 card designs: Rare, Epic or Legendary. Tap a design you own to use it on that card. Rarity is only a look and never changes what a card does. Duplicates turn into coins.</p>
+ <div class="alb">${COLL_TYPES.map(t=>`<div class="alb-row"><b>${t}</b><div class="alb-sl">${RAR.map(r=>{const own=r.id==="common"||(PG.coll[t]||{})[r.id],on=(PG.eq[t]||"common")===r.id;
+  return `<button class="alb-c ${KIND(t)} t-${slug(t)} rar-${r.id}${own?"":" locked"}${on?" on":""}" data-t="${t}" data-r="${r.id}" ${own?"":"disabled"} title="${r.name} ${t}"><span class="oart">${own?ART[t]:""}</span><i class="rfx"></i><small>${own?(on?"✓ ":"")+r.name:"🔒 "+r.name}</small></button>`}).join("")}</div></div>`).join("")}</div>`;
+ $("albBuy").onclick=()=>{Sfx.play("select");buyPack()};
+ $("albumBody").querySelectorAll(".alb-c:not(.locked)").forEach(b=>b.onclick=()=>{PG.eq[b.dataset.t]=b.dataset.r;savePG();Sfx.play("select");renderAlbum();render()})}
+const openAlbum=()=>{renderAlbum();$("albumModal").hidden=false};
+
+/* ---------- customizable food stall ---------- */
+const STALL={
+ awn:{label:"Awning",items:[{id:"none",name:"No awning",cost:0},{id:"red",name:"Pasar Red",cost:60,a:"#d23a2e",b:"#fff5dc"},{id:"blue",name:"Sky Blue",cost:60,a:"#2f80c9",b:"#e3f2fd"},{id:"pandan",name:"Pandan Green",cost:80,a:"#43a047",b:"#dcedc8"},{id:"batik",name:"Batik Purple",cost:120,a:"#6a1b9a",b:"#f5b82e"},{id:"gold",name:"Gold Royale",cost:250,a:"#f5b82e",b:"#7a5200",lvl:5}]},
+ sign:{label:"Signboard",items:[{id:"none",name:"Classic",cost:0},{id:"wood",name:"Kampung Wood",cost:50,a:"#bcaaa4",b:"#795548",t:"#fff8e6"},{id:"neon",name:"Neon Pink",cost:90,a:"#ff80ab",b:"#c2185b",t:"#fff"},{id:"jade",name:"Jade",cost:90,a:"#80cbc4",b:"#00796b",t:"#fff"},{id:"gold",name:"Golden Sign",cost:200,a:"#fff176",b:"#f9a825",t:"#4a2a10",lvl:4}]},
+ deco:{label:"Decoration",items:[{id:"none",name:"Nothing",cost:0},{id:"lantern",name:"Red Lantern",cost:50,e:"🏮"},{id:"plant",name:"Pot Plant",cost:50,e:"🪴"},{id:"lights",name:"Fairy Lights",cost:80,e:"✨"},{id:"cat",name:"Lucky Cat",cost:120,e:"🐈"},{id:"crown",name:"Champion Crown",cost:0,e:"👑",need:"tour"}]},
+ tbl:{label:"Counter",items:[{id:"none",name:"Plain wood",cost:0},{id:"check",name:"Red Gingham",cost:60,bg:"repeating-conic-gradient(#d23a2e 0 25%,#fff5dc 0 50%) 0 0/12px 12px"},{id:"leaf",name:"Banana Leaf",cost:70,bg:"repeating-linear-gradient(100deg,#2e7d32 0 6px,#43a047 6px 12px)"},{id:"songket",name:"Songket Gold",cost:150,bg:"repeating-linear-gradient(45deg,#ffd54f 0 3px,#b8860b 3px 6px,#7a5200 6px 9px)",lvl:3}]}};
+const sItem=(c,id)=>STALL[c].items.find(i=>i.id===id)||STALL[c].items[0];
+const owns=(c,i)=>i.cost===0&&!i.need||PG.owned[c+":"+i.id]||(i.need==="tour"&&PG.tourWins>0);
+function applyStall(){const b=document.body,st=PG.stall,aw=sItem("awn",st.awn),sg=sItem("sign",st.sign),dc=sItem("deco",st.deco),tb=sItem("tbl",st.tbl);
+ b.classList.toggle("st-awn",aw.id!=="none");b.style.setProperty("--awnA",aw.a||"#0000");b.style.setProperty("--awnB",aw.b||"#0000");
+ b.classList.toggle("st-sign",sg.id!=="none");b.style.setProperty("--signA",sg.a||"#0000");b.style.setProperty("--signB",sg.b||"#0000");b.style.setProperty("--signT",sg.t||"#4a2a10");
+ b.classList.toggle("st-tbl",tb.id!=="none");b.style.setProperty("--tbl",tb.bg||"none");const d=$("mineDeco");if(d)d.textContent=dc.e||""}
+function renderStall(){const lv=lvlOf(PG.xp).L,st=PG.stall,aw=sItem("awn",st.awn),sg=sItem("sign",st.sign),dc=sItem("deco",st.deco),tb=sItem("tbl",st.tbl);
+ $("stallBody").innerHTML=`<div class="alb-top"><span class="coins">🪙 ${PG.coins}</span><span class="alb-n">Earn coins by playing. Tournaments and bosses pay the most.</span></div>
+ <div class="sprev"><div class="sp-awn" style="background:${aw.id==="none"?"#6d4122":`repeating-linear-gradient(90deg,${aw.a} 0 16px,${aw.b} 16px 32px)`}"></div><div class="sp-body"><span class="sp-sign" style="${sg.id==="none"?"":`background:linear-gradient(${sg.a},${sg.b});color:${sg.t}`}">${PROF?PROF.name+"'s Stall":"My Stall"}</span><span class="sp-av">${AVATARS[players[0]?players[0].av:0]}</span><span class="sp-deco">${dc.e||""}</span></div><div class="sp-tbl" style="${tb.bg?"background:"+tb.bg:""}">${BUNGKUS}${BUNGKUS}${BUNGKUS}</div></div>
+ ${Object.keys(STALL).map(c=>`<h3>${STALL[c].label}</h3><div class="sitems">${STALL[c].items.map(i=>{const own=owns(c,i),on=st[c]===i.id,lock=i.lvl&&lv<i.lvl,needT=i.need==="tour"&&!PG.tourWins;
+  const prev=c==="awn"?`<span class="si-p" style="background:${i.a?`repeating-linear-gradient(90deg,${i.a} 0 8px,${i.b} 8px 16px)`:"#6d4122"}"></span>`:c==="sign"?`<span class="si-p" style="background:${i.a?`linear-gradient(${i.a},${i.b})`:"linear-gradient(#ffd77a,#f0a83a)"}"></span>`:c==="deco"?`<span class="si-p e">${i.e||"–"}</span>`:`<span class="si-p" style="background:${i.bg||"#8a5a32"}"></span>`;
+  const act=on?"In use":own?"Use":needT?"Win a tournament":lock?`🔒 Level ${i.lvl}`:`🪙 ${i.cost}`;
+  return `<button class="si${on?" on":""}" data-c="${c}" data-i="${i.id}" ${on||(!own&&(needT||lock||PG.coins<i.cost))?"disabled":""}>${prev}<b>${i.name}</b><small>${act}</small></button>`}).join("")}</div>`).join("")}`;
+ $("stallBody").querySelectorAll(".si:not([disabled])").forEach(b=>b.onclick=()=>{const c=b.dataset.c,i=sItem(c,b.dataset.i);if(!owns(c,i)){if(PG.coins<i.cost)return;PG.coins-=i.cost;PG.owned[c+":"+i.id]=1;Sfx.play("trade")}else Sfx.play("select");PG.stall[c]=i.id;savePG();applyStall();renderStall()})}
+const openStall=()=>{renderStall();$("stallModal").hidden=false};
+
+/* ---------- tournament & bosses ---------- */
+let T=null,keepT=false,BOSSG=null;
+const LOCS=[{id:"kampung",name:"Kampung Food Stall"},{id:"kl",name:"Kuala Lumpur Night Market"},{id:"penang",name:"Penang Hawker Centre"},{id:"melaka",name:"Melaka Street Market"}];
+const PLAY_TXT={quick:["Quick game","One match"],tour:["Tournament","3 rounds"],boss:["Boss battle","1-on-1"]};
+if(!PLAY_TXT[S.play])S.play="quick";
+const BOSSES=[
+ {id:"datuk",name:"Datuk Sambal",title:"Sambal Tycoon",av:"m1",abil:"Draws 3 cards every turn.",draw:3,coins:120,lines:{turn:["My lorry never runs out of stock!","Datuk always has more!"],win:["Datuk Sambal is still number one!"],lose:["Impossible! Who taught you?"]}},
+ {id:"wok",name:"Towkay Wok",title:"Golden Wok",av:"c1",abil:"Every pack he cooks is worth +1, and he starts with a 1-point pack.",wok:1,startPack:1,coins:160,lines:{turn:["My golden wok never fails!","Fire! More fire!"],cook:["Wok hei, extra point!"],win:["The Golden Wok wins again!"]}},
+ {id:"legenda",name:"Mak Long Legenda",title:"Hawker Legend",av:"f1",abil:"Takes 4 actions and draws 3 cards every turn.",acts:4,draw:3,coins:220,lines:{turn:["Fifty years at this market, nak.","Watch how a legend cooks."],win:["Practise more, then come back!"]}}];
+const bossAv=b=>Math.max(0,AV3.findIndex(o=>o.k===b.av));
+const bossOpen=i=>i===0||!!PG.bossWins[BOSSES[i-1].id];
+const nBots=()=>T?T.n:BOSSG?1:Number(S.bots);
+function setupExtras(){if(T){if(T.rivals)players.slice(1).forEach((p,i)=>Object.assign(p,T.rivals[i]));else T.rivals=players.slice(1).map(p=>({name:p.name,c:p.c,av:p.av,pers:p.pers,tag:p.tag,stallTag:p.stallTag}))}
+ if(BOSSG&&players[1]){const p=players[1];Object.assign(p,{name:BOSSG.name,av:bossAv(BOSSG),pers:"boss",tag:"👑 "+BOSSG.title,bossDef:BOSSG,c:"#b8860b"});if(BOSSG.startPack)p.packs.push({points:1,bonus:0,fly:false})}
+ const loc=T?LOCS[T.locs[T.round-1]]:null;document.body.dataset.loc=loc?loc.id:""}
+async function prePlay(){if(T&&T.next){T.next=false;return true}
+ T=null;BOSSG=null;delete PERS.boss;
+ if(S.play==="boss"){const v=await choose("Choose a boss","Beat a famous hawker one-on-one. Bosses always play on Hard and have special powers.",BOSSES.map((b,i)=>{const open=bossOpen(i);
+   return{label:open?`${b.name}, the ${b.title}: ${b.abil}${PG.bossWins[b.id]?" ✓ Beaten":""}`:`🔒 ${b.name}: beat ${BOSSES[i-1].name} first`,value:open?i:-1,html:`<span class="oav">${AVATARS[bossAv(b)]}</span>`}}));
+  if(v===null||v<0)return false;BOSSG=BOSSES[v];PERS.boss={name:BOSSG.title,icon:"👑",g:"x",blurb:BOSSG.abil,lines:BOSSG.lines}}
+ else if(S.play==="tour")T={round:1,max:3,n:Number(S.bots),mode:S.mode,pts:[],gp:[],rivals:null,locs:shuffle([0,1,2,3]).slice(0,3),done:false};
+ setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`);render();return true}
+async function introFx(){if(T){const L=LOCS[T.locs[T.round-1]];log(`Tournament round ${T.round} of ${T.max} at the ${L.name}.`);await banner(`Round ${T.round}: ${L.name}`,"#6a1b9a")}
+ if(BOSSG){log(`BOSS BATTLE! ${BOSSG.name}, the ${BOSSG.title}: ${BOSSG.abil}`);Sfx.play("whistle");await banner(`Boss: ${BOSSG.name}!`,"#b8860b");shout(players[1],"turn",100)}}
+function extraRewards(ws){const me=players[0],won=ws.length===1&&ws[0]===me,sc=score(me),lines=[];let coins=10+sc*5+(won?25:ws.includes(me)?12:0);lines.push(["Market takings",coins]);const ex={lines,coins:0};
+ if(T){const s=players.map(score),order=players.map((p,i)=>i).sort((a,b)=>s[b]-s[a]),award=[5,3,2,1];let lastS=null,lastA=0;
+  order.forEach((i,r)=>{const a=s[i]===lastS?lastA:award[r];lastS=s[i];lastA=a;T.pts[i]=(T.pts[i]||0)+a;T.gp[i]=(T.gp[i]||0)+s[i]});
+  ex.tour={round:T.round,max:T.max,rows:players.map((p,i)=>({p,i,tp:T.pts[i]||0,gp:T.gp[i]||0})).sort((a,b)=>b.tp-a.tp||b.gp-a.gp)};
+  if(T.round>=T.max){T.done=true;PG.tours++;const champ=ex.tour.rows[0];ex.tour.final=true;ex.tour.champ=champ.p;if(champ.i===0){PG.tourWins++;coins+=150;PG.freePacks++;lines.push(["Night Market Champion!",150]);lines.push(["Champion's prize","🎁 free card pack"])}}}
+ if(BOSSG&&won){const first=!PG.bossWins[BOSSG.id];PG.bossWins[BOSSG.id]=(PG.bossWins[BOSSG.id]||0)+1;coins+=BOSSG.coins;lines.push([`Beat ${BOSSG.name}`,BOSSG.coins]);PG.legPacks++;lines.push(["Boss prize","🎁 pack with a Legendary card"]);ex.boss={first,next:BOSSES[BOSSES.indexOf(BOSSG)+1]}}
+ PG.coins+=coins;ex.coins=coins;savePG();return ex}
+function extraHTML(ex){if(!ex)return "";let h=`<div class="xpbox"><div class="xph"><span class="coins">🪙 +${ex.coins}</span><b>coins</b><span class="ctot">Total: ${PG.coins}</span></div><ul class="xpl">${ex.lines.map(([l,n])=>`<li><span>${l}</span><b>${typeof n==="number"?"+"+n+" 🪙":n}</b></li>`).join("")}</ul>`;
+ if(ex.boss&&ex.boss.first&&ex.boss.next)h+=`<p class="unl">New boss unlocked: <b>${ex.boss.next.name}</b>!</p>`;
+ if(PG.freePacks||PG.legPacks)h+=`<div class="mrow"><button class="btn gold" data-open2="album">Open card pack${PG.freePacks+PG.legPacks>1?"s":""} (${PG.freePacks+PG.legPacks})</button></div>`;h+=`</div>`;
+ if(ex.tour)h=`<div class="xpbox tourbox"><div class="xph"><b>🏆 Tournament ${ex.tour.final?"final standings":`after round ${ex.tour.round} of ${ex.tour.max}`}</b></div><ol class="tstand">${ex.tour.rows.map((r,k)=>`<li class="${k===0?"top":""}"><span class="oav">${AVATARS[r.p.av]}</span><b>${r.p.human?"You":r.p.name}</b><span>${r.tp} pts</span><small>${r.gp} game pts</small></li>`).join("")}</ol><p class="sub">Round points: 1st 5, 2nd 3, 3rd 2, 4th 1. Ties broken by total game points.</p></div>`+h;
+ return h}
+
+/* ---------- extra badges ---------- */
+ACH.push(
+ {id:"champ",icon:"🏆",name:"Night Market Champion",desc:"Win a tournament.",t:P=>P.tourWins>=1},
+ {id:"slayer",icon:"⚔️",name:"Giant Slayer",desc:"Beat a boss.",t:P=>Object.keys(P.bossWins||{}).length>=1},
+ {id:"legend",icon:"🐉",name:"Legenda Pasar",desc:"Beat all three bosses.",t:P=>BOSSES.every(b=>(P.bossWins||{})[b.id])},
+ {id:"album20",icon:"🃏",name:"Card Collector",desc:"Collect 20 card designs.",t:()=>collCount()>=20,prog:()=>[collCount(),20]},
+ {id:"legcard",icon:"🌟",name:"Legendary Find",desc:"Own a Legendary card design.",t:P=>COLL_TYPES.some(t=>(P.coll[t]||{}).legend)},
+ {id:"decor",icon:"🏮",name:"Proud Owner",desc:"Buy 3 stall decorations.",t:P=>Object.keys(P.owned||{}).length>=3,prog:P=>[Object.keys(P.owned||{}).length,3]});
+
+/* ---------- wiring ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open2]");if(!b)return;document.querySelectorAll(".overlay:not(#startModal):not(#chooseModal)").forEach(o=>o.hidden=true);({album:openAlbum,stall:openStall,progress:openProgress,recipes:openRecipes,deck:openDeck})[b.dataset.open2]()});
+$("packAgain").onclick=()=>{$("packModal").hidden=true;openAlbum()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")["albumModal","stallModal","packModal"].forEach(id=>$(id).hidden=true)});
+applyStall();syncStartPG();
 init();
 }
 </script>
