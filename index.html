@@ -984,9 +984,9 @@ body.bmicro .aw b{font-size:11px}
 body.bmicro .info{display:none}
 body.bmicro .acts .btn{min-height:32px}
 /* ===== v23: grouped hand tiles on phones/tablets ===== */
-.hand.grp{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));grid-auto-rows:auto;align-content:center;gap:8px 6px;justify-items:center;align-items:center;overflow:visible;padding:10px 4px 4px}
-.hand.grp .card{--cw0:calc((100cqw - 8px - (var(--cols,4) - 1)*6px)/var(--cols,4));--ch:min(calc((100cqh - 24px)/2),calc(var(--cw0)/var(--ar,.76)),200px);--tw:calc(var(--ch)*var(--ar,.76));height:var(--ch);width:var(--tw);margin:0!important;transform:none;flex:none;padding:4px}
-.hand.grp.r2{--ar:1.2}
+.hand.grp{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:10px 6px;overflow:visible;padding:10px 4px 4px}
+.hand.grp .card{--cw0:calc((100cqw - 8px - (var(--cols,4) - 1)*6px)/var(--cols,4));--ch:min(calc((100cqh - 26px)/2),calc(var(--cw0)/var(--ar,.72)),200px);--tw:calc(var(--ch)*var(--ar,.72));height:var(--ch);width:var(--tw);margin:0!important;transform:none;flex:none;padding:4px}
+.hand.grp.r2{--ar:.72}
 .hand.grp .card.sel{transform:translateY(-6px) scale(1.04);z-index:3}
 .hand.grp .card .cnt{position:absolute;top:-8px;right:-8px;z-index:4;min-width:26px;padding:2px 6px;border-radius:99px;background:#e53935;color:#fff;font:900 13px/1.1 "Arial Black",system-ui,sans-serif;border:2px solid var(--ol);box-shadow:0 2px 0 var(--ol);text-align:center}
 .hand.grp .card strong{font-size:max(10px,min(calc(var(--ch)*.08),calc(var(--tw)*.13)))}
@@ -1011,6 +1011,12 @@ body.bmicro .acts .btn{min-height:32px}
 .stall .aw{position:relative}
 .stall .aw .think{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;padding:1px 8px;border-radius:99px;background:#3a2410e8;border:1.5px solid #ffe08a;z-index:4;font-size:11px;line-height:1.4;pointer-events:none}
 @media (min-width:600px) and (max-width:999px){.mine .packs{min-height:30px}.mine .packs:empty{display:flex}}
+
+.hand.grp.tinyc .card .cn{display:none}
+.hand.grp.tinyc .card .art{margin-top:0}
+.hand.grp.tinyc .card .cnt{min-width:20px;font-size:11px;padding:1px 4px;top:-7px;right:-7px}
+.hand.grp .card .art{display:flex;align-items:center;justify-content:center}
+.hand.grp .brk{flex-basis:100%;height:0}
 </style>
 </head>
 <body>
@@ -1599,8 +1605,8 @@ function render(){
  {const n=me.hand.length,m=(n-1)/2,st=n>1?Math.min(2,16/n):0;$("hand").style.setProperty("--n",Math.max(n,1));
  const grp=!(innerWidth>=1000&&innerHeight>=620);$("hand").classList.toggle("grp",grp);
  if(grp&&me.hand.length){const G=[];me.hand.forEach(c=>{let g=G.find(x=>x.t===c.type);if(!g)G.push(g={t:c.type,cs:[]});g.cs.push(c)});
-  const g=G.length,cmp=innerWidth<600||innerHeight<500,cols1=cmp?4:5,cols=Math.max(cols1,Math.ceil(g/2));const H=$("hand");H.style.setProperty("--cols",cols);H.classList.toggle("r2",cmp);
-  H.innerHTML=G.map(x=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":""),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")}).join("")}
+  const g=G.length,cmp=innerWidth<600||innerHeight<500,cols1=5,cols=Math.max(cols1,Math.ceil(g/2));const H=$("hand");H.style.setProperty("--cols",cols);H.classList.toggle("r2",cmp);
+  H.innerHTML=G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":""),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")+(g>5&&i===Math.ceil(g/2)-1?`<i class="brk"></i>`:"")}).join("");const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86)}
  else $("hand").innerHTML=me.hand.map((c,k)=>cardHTML(c,(selId===c.id?"sel ":"")+(glow.has(c.id)?"newcard":""),`data-id="${c.id}" aria-pressed="${selId===c.id}" style="--r:${((k-m)*st).toFixed(2)}deg;--y:${(Math.pow(k-m,2)*st*.5).toFixed(1)}px"`)).join("")||'<span class="empty">'+(started?"No cards in hand.":"Cards are dealt when you open your stall.")+'</span>';}
  $("deckN").textContent=market.length;$("nasiN").textContent=nasi.length;$("discN").textContent=discard.length;
  $("deckPile").style.visibility=market.length?"visible":"hidden";
