@@ -1017,6 +1017,18 @@ body.bmicro .acts .btn{min-height:32px}
 .hand.grp.tinyc .card .cnt{min-width:20px;font-size:11px;padding:1px 4px;top:-7px;right:-7px}
 .hand.grp .card .art{display:flex;align-items:center;justify-content:center}
 .hand.grp .brk{flex-basis:100%;height:0}
+/* v28: name + character picker */
+.prof{margin:6px 0 10px;padding:12px;border-radius:14px;background:#ffffff12;box-shadow:inset 0 0 0 1.5px #ffffff22}
+.prof .plab{display:block;font-weight:800;font-size:14px;margin:0 0 6px;color:#ffe08a}
+.prof .plab+.pname{margin-bottom:12px}
+.pname{width:100%;box-sizing:border-box;font:700 17px/1.2 system-ui,sans-serif;padding:11px 14px;border-radius:12px;border:2.5px solid var(--ol,#2b1a0c);background:#fff8e6;color:#3a2410;outline:none;box-shadow:inset 0 2px 0 #0001}
+.pname:focus{border-color:#f0b400;box-shadow:0 0 0 3px #ffd54f88}
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtn{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:2.5px solid #ffffff33;background:#ffffff14;color:#fff;font:800 15px system-ui,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.gbtn .gav{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;border:2.5px solid var(--ol,#2b1a0c);background:#fff}
+.gbtn .gav svg{width:100%;height:100%;display:block}
+.gbtn[aria-pressed="true"]{border-color:#ffd54f;background:#ffd54f2e;box-shadow:0 0 0 3px #ffd54f55;transform:translateY(-1px)}
+.perr{margin:8px 0 0;color:#ffab91;font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
@@ -1056,7 +1068,7 @@ body.bmicro .acts .btn{min-height:32px}
  </section>
 
  <section class="mine panel" aria-label="Your stall">
-  <h2>Your Stall</h2>
+  <h2 id="mineTitle">Your Stall</h2>
   <div class="mine-body"><div class="av" id="av-0"></div><div class="pts" id="myScore">0<small>Points</small></div></div>
   <div class="mstats"><span><i class="lg">Completed packs</i><i class="sh">Packs</i>: <b id="myPacksN">0</b></span><span><i class="lg">Cards in hand</i><i class="sh">Hand</i>: <b id="handCount">0</b></span></div>
   <div class="packs big" id="packs-0"></div>
@@ -1102,6 +1114,13 @@ body.bmicro .acts .btn{min-height:32px}
 
 <div class="overlay" id="startModal"><div class="modal">
  <h2>Selamat datang!</h2>
+ <div class="prof" id="profBox">
+  <label class="plab" for="pName">Your name</label>
+  <input id="pName" class="pname" type="text" maxlength="14" placeholder="Type your name" autocomplete="nickname" enterkeyhint="go">
+  <div class="plab">Choose your character</div>
+  <div class="gpick"><button class="gbtn" type="button" data-g="m" aria-pressed="false"><span class="gav" id="gavM"></span><b>Male</b></button><button class="gbtn" type="button" data-g="f" aria-pressed="false"><span class="gav" id="gavF"></span><b>Female</b></button></div>
+  <p class="perr" id="profErr" hidden>Please type your name and pick a character.</p>
+ </div>
  <p>Rival stall owners want the night market crowd. Collect ingredients, cook packs and play action cards. First to <b>5 valid points</b> wins.</p>
  <p>Each turn you draw 2 cards, then take up to 3 actions: cook, trade or play an action card.</p>
  <h3>AI difficulty</h3>
@@ -1435,6 +1454,8 @@ const AV3=(()=>{
  const CAST=[
   /* 0 = you: young hawker, red apron */
   {k:"y0",skin:"tan",bg:["#8ee38f","#3fae4a"],hair:["#7a4422","#3c1d0c"],front:HAIR.swoop,outfit:["#ffffff","#dcdcdc"],outfitX:`<path d="M19 62 V50 Q30 54 41 50 V62Z" fill="#e53935" ${LN}/><path d="M22 50 L19 45 M38 50 L41 45" stroke="#e53935" stroke-width="2.4"/>`},
+  /* 0b = you (female): young hawker, red apron */
+  {k:"y1",g:"f",skin:"tan",bg:["#8ee38f","#3fae4a"],hair:["#7a4422","#3c1d0c"],back:"pony",front:HAIR.fringe,lashes:1,lips:1,earring:1,outfit:["#ffffff","#dcdcdc"],outfitX:`<path d="M19 62 V50 Q30 54 41 50 V62Z" fill="#e53935" ${LN}/><path d="M22 50 L19 45 M38 50 L41 45" stroke="#e53935" stroke-width="2.4"/>`},
   /* Malay */
   {k:"m1",race:"malay",g:"m",style:"trad",skin:"brown",bg:["#f48fb1","#c2185b"],hair:["#2a1a10","#0d0805"],head:"songkok",hw:["#3a3a46","#0e0e14"],outfit:["#1bb5a8","#0b7d73"],collar:`<path d="M24.5 45.5 Q30 48 35.5 45.5 L35 48 Q30 50 25 48Z" fill="#1bb5a8" ${LN}/>`+btns("#ffd54f"),stache:"#1e120a",pool:["Pak Ali","Ahmad","Razak","Pak Mat"],tag:n=>`Warung ${n}`},
   {k:"m2",race:"malay",g:"m",style:"mod",skin:"brown",bg:["#90caf9","#1e6fc0"],hair:["#2e1c10","#0f0905"],front:HAIR.side,outfit:["#ffb74d","#e07b12"],collar:`<path d="M23 45 L30 51 L37 45 L35 44 L30 48 L25 44Z" fill="#fff3e0" ${LN}/>`+btns("#fff",2,52),pool:["Faizal","Hafiz","Azman","Zul","Amir"],tag:n=>`Gerai ${n}`},
@@ -1454,7 +1475,8 @@ const AV3=(()=>{
 const AVATARS=AV3.map(o=>AV3_BUILD(o));
 const AVMOOD={};
 function avMood(i,m){if(!m||m==="happy")return AVATARS[i];const key=i+"/"+m;return AVMOOD[key]||(AVMOOD[key]=AV3_BUILD(AV3[i],m))}
-RIVAL_TYPES.push(...AV3.map((o,i)=>({...o,av:i})).slice(1));
+RIVAL_TYPES.push(...AV3.map((o,i)=>({...o,av:i})).filter(o=>!/^y/.test(o.k)));
+const SELF_AV={m:AV3.findIndex(o=>o.k==="y0"),f:AV3.findIndex(o=>o.k==="y1")};
 const ART={};for(const k in RAW)ART[k]=`<svg viewBox="0 0 100 76" aria-hidden="true">${RAW[k]}</svg>`;
 const BUG='<svg viewBox="0 0 40 34" aria-hidden="true"><g class="wings"><ellipse cx="13" cy="11" rx="10" ry="5.5" transform="rotate(-25 13 11)" fill="#e3f2fd" fill-opacity=".85" stroke="#90caf9"/><ellipse cx="27" cy="11" rx="10" ry="5.5" transform="rotate(25 27 11)" fill="#e3f2fd" fill-opacity=".85" stroke="#90caf9"/></g><path d="M15 20 l-6 4 M15 24 l-6 6 M25 20 l6 4 M25 24 l6 6" stroke="#263238" stroke-width="1.6" fill="none"/><ellipse cx="20" cy="21" rx="7" ry="9" fill="#263238"/><circle cx="20" cy="11" r="5.5" fill="#37474f"/><circle cx="17" cy="10" r="2.6" fill="#d32f2f"/><circle cx="23" cy="10" r="2.6" fill="#d32f2f"/></svg>';
 const BUNGKUS='<svg viewBox="0 0 60 54" aria-hidden="true" class="bk"><ellipse cx="30" cy="50" rx="27" ry="3.5" fill="#0004"/><path d="M4 48 L30 4 L56 48Z" fill="#efdcae"/><path d="M30 4 L56 48 L40 48Z" fill="#d9c08a"/><path d="M4 48 L30 4 L19 48Z" fill="#4caf3f"/><path d="M19 48 L30 4 L24 48Z" fill="#2e7d32"/><path d="M38 20 l6 2 M41 28 l8 1 M44 36 l7 0" stroke="#b39b6a" stroke-width="1.2"/><path d="M10 36 Q30 42 50 36" stroke="#d23a2e" stroke-width="3" fill="none"/></svg>';
@@ -1576,13 +1598,13 @@ const originOf=(p,c)=>(p.human&&R(cardEl(c)))||avR(p);
 function removeCard(p,c){const i=p.hand.indexOf(c);if(i>=0)p.hand.splice(i,1);return c}
 function refill(){if(!market.length&&discard.length){market=shuffle(discard);discard=[];log("The discard pile is shuffled into a new Market deck.")}}
 
-function setupTable(){uid=0;shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,Number(S.bots)).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
+function setupTable(){uid=0;applyProf();shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,Number(S.bots)).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
  market=buildDeck();discard=[];nasi=shuffle([...Array(10)].map(()=>({points:1})).concat([...Array(5)].map(()=>({points:2}))));
  $("rivals").style.gridTemplateColumns=`repeat(${players.length-1},minmax(0,1fr))`}
 function init(){
  gid++;setupTable();t0=0;$("infoTime").textContent="0:00";
  current=0;actions=0;selId=null;started=false;gameOver=false;busy=false;thinking=false;noProgress=true;fresh=hit=null;
- ["rulesModal","chooseModal","endModal","settingsModal"].forEach(id=>$(id).hidden=true);$("startModal").hidden=false;
+ ["rulesModal","chooseModal","endModal","settingsModal"].forEach(id=>$(id).hidden=true);$("startModal").hidden=false;syncProfBox();
  $("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`);setStatus("Open your stall to deal the cards.");syncSettingsUI();render();
 }
 
@@ -1954,7 +1976,13 @@ $("cookBtn").onclick=()=>human(humanCook);
 $("playBtn").onclick=()=>human(playSelected);
 $("tradeBtn").onclick=()=>human(humanTrade);
 $("endBtn").onclick=async()=>{if(current!==0||gameOver||busy||!started)return;busy=true;selId=null;const ok=await endOfTurn(players[0]);if(ok)await nextTurns()};
-$("startBtn").onclick=async()=>{Sfx.unlock();$("startModal").hidden=true;t0=Date.now();if(players.length!==1+Number(S.bots)){setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`)}started=true;Music.sync();const id=gid;syncSettingsUI();await dealOpening();if(id!==gid)return;current=0;await beginHumanTurn()};
+var PROF=null;try{PROF=JSON.parse(sessionStorage.getItem("nlProfile")||"null")}catch(e){}if(PROF&&(!PROF.name||!PROF.g))PROF=null;
+var gPick=null;
+function applyProf(){if(PROF){YOU.name=PROF.name;YOU.av=SELF_AV[PROF.g]>=0?SELF_AV[PROF.g]:0}const t=document.getElementById("mineTitle");if(t)t.textContent=PROF?PROF.name+"'s Stall":"Your Stall";if(players&&players[0]&&PROF){players[0].name=YOU.name;players[0].av=YOU.av}}
+function syncProfBox(){const b=$("profBox");if(!b)return;b.hidden=!!PROF;$("profErr").hidden=true;if(!$("gavM").innerHTML){$("gavM").innerHTML=AVATARS[SELF_AV.m];$("gavF").innerHTML=AVATARS[SELF_AV.f]}document.querySelectorAll(".gbtn").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.g===gPick)))}
+document.querySelectorAll(".gbtn").forEach(x=>x.onclick=()=>{gPick=x.dataset.g;Sfx.play&&Sfx.play("tap");syncProfBox()});
+$("pName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pName").blur();if(gPick)$("startBtn").click()}});
+$("startBtn").onclick=async()=>{if(!PROF){const n=$("pName").value.replace(/[<>&"'`\\]/g,"").trim().replace(/\s+/g," ").slice(0,14);if(!n||!gPick){$("profErr").hidden=false;(!n?$("pName"):document.querySelector(".gbtn")).focus();return}PROF={name:n,g:gPick};try{sessionStorage.setItem("nlProfile",JSON.stringify(PROF))}catch(e){}applyProf();render()}Sfx.unlock();$("startModal").hidden=true;t0=Date.now();if(players.length!==1+Number(S.bots)){setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`)}started=true;Music.sync();const id=gid;syncSettingsUI();await dealOpening();if(id!==gid)return;current=0;await beginHumanTurn()};
 async function askNew(){if(noProgress||gameOver||!started){init();return}const v=await choose("Start a new game?","Your current game will be lost.",[{label:"Yes, new game",value:1},{label:"Keep playing",value:0}]);if(v)init()}
 $("newBtn").onclick=askNew;
 $("logBtn").onclick=()=>document.body.classList.toggle("showlog");$("logClose").onclick=()=>document.body.classList.remove("showlog");
