@@ -1921,6 +1921,14 @@ body.L2 .board>.table>*:not(.evchip):not(.train):not(.hseek){position:relative;z
 body.L2 #topBar>*:not(.hseek){position:relative;z-index:1}
 body.L2 .board>.rivals>.stall{z-index:1}
 @media(prefers-reduced-motion:reduce){.hseek{display:none}}
+
+/* v2.6 the nasi lemak plate is back, beside the logo in the top bar */
+body.L2 #topBar .brand .plateArt{display:block!important;order:2;flex:none;width:clamp(58px,8vw,118px);height:auto!important;max-height:none!important;margin:0 0 0 6px!important;align-self:center;animation:plateBob 3.2s ease-in-out infinite alternate}
+body.L2 #topBar .brand .plateArt svg{width:100%;height:auto;display:block}
+@keyframes plateBob{to{transform:translateY(-2px) rotate(-1.5deg)}}
+@media (max-width:480px){body.L2 #topBar .brand .plateArt{position:absolute;left:0;top:41px;width:52px;margin:0!important}}
+@media (max-width:480px) and (max-height:640px){body.L2 #topBar .brand .plateArt{width:46px}}
+@media(prefers-reduced-motion:reduce){body.L2 #topBar .brand .plateArt{animation:none}}
 </style>
 </head>
 <body>
@@ -4120,23 +4128,26 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
   const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}};
   addEventListener("pointerdown",lock,{once:true});lock()}}
 {const SP=[
-  // host, anchor, edge, position along edge (0-1), ingredient, size, delay
-  [".board>.table","#turnPanel","top",.1,"Egg",24,0],
-  [".board>.table","#turnPanel","top",.9,"Rice",22,4.5],
-  [".board>.table>.pile:nth-of-type(2)","#nasiPile","left",.72,"Cucumber",20,2.2],
-  ["#handSec","#handSec>.mine","bottom",.62,"Peanuts",18,6.5],
-  [".board>.table>.pile:nth-of-type(1)","#deckPile","right",.3,"Sambal Bilis",20,3.4],
-  ["#topBar","#topStat","bottom",.08,"Cucumber",18,8],
+  // all hosted on the board, hiding behind a panel's outer edge: host, anchor, edge, position along edge (0-1), ingredient, size, delay
+  [".board","#topBar","bottom",.22,"Cucumber",22,8],
+  [".board",".board>.rivals","bottom",.8,"Egg",24,0],
+  [".board",".board>.table","bottom",.12,"Rice",24,4.5],
+  [".board","#handSec","bottom",.62,"Peanuts",22,6.5],
+  [".board",".board>.table","left",.55,"Sambal Bilis",24,2.2],
   [".board","#handSec","right",.35,"Egg",26,1.2],
-  [".board",".board>.table","left",.6,"Rice",26,5.6],
-  [".board",".board>.rivals","right",.7,"Peanuts",24,7.4]];
+  [".board",".board>.rivals","right",.6,"Peanuts",24,7.4],
+  [".board","#actBar","left",.5,"Cucumber",22,3.4],
+  [".board","#topBar","right",.6,"Rice",22,5.6]];
  const els=SP.map(([h,a,e,t,ing,sz,dl],i)=>{const d=document.createElement("span");d.className="hseek";d.setAttribute("aria-hidden","true");d.innerHTML=`<span class="pki">${ART[ing]}</span>`;
   const off=Math.round(sz*.78);const dir={top:[0,-off,-8],bottom:[0,off,8],left:[-off,0,-10],right:[off,0,10]}[e];
   d.style.cssText=`--ps:${sz}px;--px:${dir[0]}px;--py:${dir[1]}px;--pr:${dir[2]}deg;--pd:${8+(i%4)*1.5}s;--pdl:-${(9-dl).toFixed(1)}s`;return {d,h,a,e,t,sz}});
  const place=()=>{els.forEach(o=>{const H=document.querySelector(o.h),A=document.querySelector(o.a);if(!H||!A||!A.offsetParent){o.d.style.display="none";return}
   if(o.d.parentNode!==H)H.appendChild(o.d);o.d.style.display="";o.d.style.zIndex="2";if(getComputedStyle(A).position==="static")A.style.position="relative";A.style.zIndex="3";const hr=H.getBoundingClientRect(),ar=A.getBoundingClientRect(),w=o.sz,h=o.sz*.76;
   let x,y;if(o.e==="top"||o.e==="bottom"){x=ar.left+ar.width*o.t-w/2;y=o.e==="top"?ar.top+2:ar.bottom-h-2}else{y=ar.top+ar.height*o.t-h/2;x=o.e==="left"?ar.left+2:ar.right-w-2}
-  o.d.style.left=Math.round(x-hr.left-H.clientLeft)+"px";o.d.style.top=Math.round(y-hr.top-H.clientTop)+"px"})};
+  o.d.style.left=Math.round(x-hr.left-H.clientLeft)+"px";o.d.style.top=Math.round(y-hr.top-H.clientTop)+"px";
+  const gap=parseFloat(getComputedStyle(H).rowGap)||8,full=Math.round(w*.78);let room=full;
+  if(o.e==="left")room=Math.min(full,ar.left-2);else if(o.e==="right")room=Math.min(full,innerWidth-ar.right-2);else room=Math.min(full,gap+1);
+  o.d.style.visibility=room<5?"hidden":"";const dx=o.e==="left"?-room:o.e==="right"?room:0,dy=o.e==="top"?-room:o.e==="bottom"?room:0;o.d.style.setProperty("--px",dx+"px");o.d.style.setProperty("--py",dy+"px")})};
  let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})};
  addEventListener("resize",sched);if(window.ResizeObserver){const ro=new ResizeObserver(sched);[".board",".board>.table","#handSec","#turnPanel","#actBar","#topBar"].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e)})}
  {const _r=render;render=function(){const x=_r.apply(this,arguments);sched();return x}}sched()}
