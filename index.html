@@ -1541,6 +1541,151 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
 @media (min-width:1000px) and (min-height:620px) and (max-height:839px){
  .info ul{gap:3px}.info li{padding:2px 6px!important}.info li>i{font-size:15px}.info li>b{font-size:13px}.info li.i-tg>b{font-size:16px}
 }
+
+/* ===== v2.6 layout L2: top bar / rivals / table + current turn / your hand / action bar ===== */
+body.L2 .board{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important;grid-template-areas:"top" "rivals" "table" "hsec" "acts"!important;gap:8px!important;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))!important;max-width:1180px;margin:0 auto;height:100%}
+body.L2 .board>.tabletop,body.L2 .board>.deco,body.L2 .board>.leaf,body.L2 .board>.info,body.L2 .board>.endwrap,body.L2 .board>.brand,body.L2 .board>.hbtns{display:none!important}
+body.L2::before,body.L2::after{display:none!important}
+body.L2 .l2sec{border:3px solid var(--ol);border-radius:16px;box-shadow:0 4px 0 #0006,inset 0 0 0 2px #ffffff22;min-width:0;min-height:0;position:relative}
+/* top bar */
+body.L2 #topBar{grid-area:top;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:6px 10px;background:linear-gradient(#2b4a63,#1d3447);color:#fff3d6}
+body.L2 #topBar .brand{display:flex!important;flex-direction:row;align-items:center;gap:6px;transform:none;position:static}
+body.L2 #topBar .brand .plateArt,body.L2 #topBar .mascot{display:none!important}
+body.L2 #topBar .logo{font-size:20px!important;transform:none!important;flex-direction:row!important;display:flex!important;align-items:center;gap:4px;line-height:1;margin:0;text-shadow:2px 0 0 #8a2a12,-2px 0 0 #8a2a12,0 2px 0 #8a2a12,0 -2px 0 #8a2a12,0 4px 0 #4d1408}
+body.L2 #topBar .logo .rib{display:none!important}
+body.L2 #topStat{display:flex;justify-content:center;gap:6px;list-style:none;margin:0;padding:0;min-width:0}
+body.L2 #topStat li{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#ffffff1c;border:2px solid #ffffff2a;font:800 13px/1.1 system-ui,sans-serif;white-space:nowrap}
+body.L2 #topStat li i{font-style:normal}
+body.L2 #topStat li .w{display:inline!important;opacity:.75;font-weight:700}
+body.L2 #topStat li b .w{opacity:.75}
+body.L2 #topBar .hbtns{display:flex!important;gap:6px;position:static}
+body.L2 #topBar .hbtns #logBtn,body.L2 #topBar .hbtns #recipeBtn,body.L2 #topBar .hbtns #progBtn,body.L2 #topBar .hbtns #musicBtn{display:none!important}
+body.L2 #helpBtn{--ib:#8a5a32;font:900 18px/1 system-ui,sans-serif;color:#fff}
+/* rivals */
+body.L2 .board>.rivals{grid-area:rivals!important;background:linear-gradient(#f2c98f,#e2ad6c);padding:6px 8px 8px;margin:0!important;align-self:stretch;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;height:auto!important;max-height:none!important}
+body.L2 .board>.rivals::before{content:"RIVALS";position:absolute;left:12px;top:-11px;z-index:3;padding:1px 10px;border-radius:999px;background:#7a4a24;color:#fff3d6;font:900 11px/1.6 system-ui,sans-serif;letter-spacing:.08em;border:2px solid var(--ol)}
+/* table */
+body.L2 .board>.table{grid-area:table!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) auto;grid-template-areas:"deck nasi disc ev" "turn turn turn turn";align-items:center;justify-items:center;gap:8px 10px;padding:10px 10px 8px;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,#0000 2px 26px),linear-gradient(#a8693a,#8a522a);margin:0!important;height:auto!important}
+body.L2 .table>.pile:nth-of-type(1){grid-area:deck}body.L2 .table>.pile:nth-of-type(2){grid-area:nasi}body.L2 .table>.pile:nth-of-type(3){grid-area:disc}
+body.L2 .table>.pile{display:flex!important;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:12px;background:#00000022;width:100%;min-width:0}
+body.L2 .table .pl{color:#fff3d6;font:800 12px/1.2 system-ui,sans-serif;text-align:center}
+body.L2 .table .pl .w{display:inline!important}
+
+body.L2 .table .evchip{grid-area:ev}
+body.L2 .table #cookPrompt{position:absolute!important;left:50%!important;top:6px!important;transform:translateX(-50%)!important;z-index:6}
+body.L2 .table>.turn{grid-area:turn;width:100%;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px!important;margin:0!important;border-radius:12px;background:linear-gradient(#ffe39a,#f6cf68)!important;border:2px solid var(--ol)!important;box-shadow:0 3px 0 #0005!important;color:#3b2415!important;min-height:0!important;height:auto!important;outline:0!important}
+body.L2 .table>.turn .tp-head{display:flex!important;align-items:center;gap:10px;justify-content:center;width:100%;margin:0;padding:0;background:none!important;border:0!important}
+body.L2 .table>.turn #turnLabel{font:900 17px/1.15 "Trebuchet MS",system-ui,sans-serif;color:#3b2415!important;text-shadow:none!important}
+body.L2 .table>.turn .steps{display:none!important}
+body.L2 .table>.turn .tsum{justify-content:center;margin:0!important;color:#5a3a1a!important;font-size:13px}
+body.L2 .table>.turn #roundPill{display:none!important}
+/* your hand */
+body.L2 #handSec{grid-area:hsec;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:4px;padding:6px 8px 6px;background:linear-gradient(#2f6b3a,#22512b);color:#fff3d6}
+body.L2 #handSec>.mine{grid-area:auto!important;display:grid!important;grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"av title packs pts" "av stats packs pts"!important;align-items:center;column-gap:8px;padding:4px 8px!important;margin:0!important;border-radius:12px;background:#00000026!important;border:0!important;box-shadow:none!important;outline:0!important;--av:38px;height:auto!important;min-height:0!important;color:#fff3d6}
+body.L2 #handSec>.mine h2{grid-area:title;font:900 14px/1.1 "Trebuchet MS",system-ui,sans-serif!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:#fff3d6!important;text-align:left}
+body.L2 #handSec>.mine .mine-body{display:contents}
+body.L2 #handSec>.mine .av{grid-area:av}
+body.L2 #handSec>.mine .pts{grid-area:pts}
+body.L2 #handSec>.mine .mstats{grid-area:stats;color:#fff3d6cc;font-size:12px}
+body.L2 #handSec>.mine .packs{grid-area:packs;min-height:0!important;justify-content:flex-start}
+body.L2 #handSec>.handzone{display:flex;flex-direction:column;min-height:0;grid-area:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body.L2 #handSec .hz-head{position:static!important;display:flex!important;align-items:center;gap:8px;padding:0 2px!important;min-height:0!important;pointer-events:auto}
+body.L2 #handSec .hz-head .hh-t{font:900 13px/1 system-ui,sans-serif;letter-spacing:.06em;flex:none}
+body.L2 #handSec .hz-head .hint{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none!important;padding:0!important;font-size:12px!important;opacity:.9}
+body.L2 #handSec .hz-head #hhCount{flex:none;font:800 12px/1 system-ui,sans-serif;padding:3px 8px;border-radius:999px;background:#00000033}
+body.L2 #handSec .hz-head #hhCount.over{background:#d32f2f}
+body.L2 #handSec .hz-swipe{display:none!important}
+body.L2 #handSec .hand{flex:1;min-height:0;padding-top:12px!important}
+/* action bar */
+body.L2 #actBar{grid-area:acts;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:8px;padding:8px;background:linear-gradient(#2b4a63,#1d3447)}
+body.L2 #actBar .btn{min-height:48px;margin:0;padding:6px 8px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;font:900 14px/1.1 "Trebuchet MS",system-ui,sans-serif;border-radius:12px;max-width:none;min-width:0;width:auto;height:auto;white-space:nowrap}
+body.L2 #actBar .btn svg{width:20px;height:20px;flex:none}
+body.L2 #actBar #cookBtn,body.L2 #actBar #tradeBtn,body.L2 #actBar #playBtn{background:linear-gradient(#ffe29a,#f2c35c);color:#3b2415;border:2px solid var(--ol);box-shadow:0 3px 0 var(--ol)}
+body.L2 #actBar .btn:disabled{filter:grayscale(.6) brightness(.85);opacity:.7}
+body.L2 #actBar .long{display:inline}body.L2 #actBar .short{display:none}
+body.L2 #actBar #endBtn{flex:initial}
+body.L2 #actBar #endBtn .elbl{white-space:nowrap}
+@media (max-width:640px){
+ body.L2 #actBar{gap:6px;padding:6px}
+ body.L2 #actBar .long{display:none}body.L2 #actBar .short{display:inline}
+ body.L2 #actBar .btn{flex-direction:column;gap:2px;font-size:12px;min-height:46px;padding:4px}
+ body.L2 #topBar{grid-template-columns:auto 1fr auto;gap:6px;padding:5px 6px}
+ body.L2 #topBar .logo .l2{display:none}
+ body.L2 #topBar .logo{font-size:17px!important}
+ body.L2 #topStat{gap:4px}
+ body.L2 #topStat li{padding:3px 7px;font-size:12px}
+ body.L2 #topStat li .w{display:none!important}
+ 
+ body.L2 .table>.pile{padding:4px 2px}
+ body.L2 .table .pl{font-size:11px}
+ body.L2 .table .pl .w{display:none!important}
+ body.L2 .table>.turn #turnLabel{font-size:15px}
+ body.L2 #handSec>.mine{--av:32px}
+}
+@media (max-width:380px){body.L2 #topBar .logo{display:none!important}}
+/* short landscape phones: two columns */
+@media (orientation:landscape) and (max-height:520px){
+ body.L2 .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rivals hsec" "table hsec" "table acts"!important;gap:6px!important;padding:4px 6px!important;max-width:none}
+ body.L2 #topBar{padding:3px 8px}
+ body.L2 #topBar .icobtn{width:32px;height:32px}
+ body.L2 .board>.rivals{padding:4px 6px 6px}
+ body.L2 .board>.table{align-content:center;padding:6px}
+ 
+ body.L2 #handSec{padding:4px 6px}
+ body.L2 #handSec>.mine{--av:28px;padding:2px 6px!important}
+ body.L2 #actBar{padding:5px;gap:5px}
+ body.L2 #actBar .btn{min-height:38px;font-size:12px}
+ body.L2 #actBar .long{display:none}body.L2 #actBar .short{display:inline}
+}
+/* hand cards sized in proportion with the rivals and the table (tap a card for its details) */
+body.L2 .board{grid-template-rows:auto auto minmax(0,1fr) auto auto!important}
+body.L2 #handSec{grid-template-rows:auto auto auto}
+body.L2 #handSec .hand{flex:none;height:var(--hh,150px)}
+body.L2 .hand.grp.car .card{--ch:calc(var(--hh,150px) - 22px)!important}
+body.L2 .board>.table{align-content:center}
+
+@media (min-width:600px){body.L2{--hh:170px}}
+@media (min-width:1000px) and (min-height:700px){body.L2{--hh:190px}}
+@media (max-height:700px) and (orientation:portrait){body.L2{--hh:128px}}
+@media (orientation:landscape) and (max-height:520px){body.L2 .board{grid-template-rows:auto auto minmax(0,1fr) auto!important}body.L2{--hh:112px}body.L2 #handSec{align-self:start}}
+/* compact top bar + rival cards */
+body.L2 #topBar{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;min-height:0}
+body.L2 #topBar .brand{flex:none}
+body.L2 #topStat{flex:1;justify-content:flex-start}
+body.L2 #topBar .hbtns{flex:none;margin-left:auto}
+body.L2 #topBar .icobtn{width:38px;height:38px}
+body.L2 .board>.rivals{--av:48px!important;align-items:start!important}
+body.L2 .board>.rivals .stall{height:auto!important;max-height:none!important;max-width:none!important;align-self:start!important}
+body.L2 .board>.rivals .stall .booth{flex:none!important;flex-direction:row!important;align-items:flex-end!important;justify-content:center!important;gap:6px!important;padding-top:10px!important}
+body.L2 .board>.rivals .stall .counter{padding:3px 6px 4px;flex:none!important;height:auto!important;min-height:0!important}
+body.L2 .board>.rivals .stall .packs:empty,body.L2 .board>.rivals .stall .packs:has(>.empty:only-child){display:none!important}
+body.L2 .board>.rivals .stall .counter{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+body.L2 .board>.rivals .stall>*{flex:none!important}
+body.L2 .board>.rivals .stall .packs{min-height:0}
+@media (max-width:640px){body.L2 .board>.rivals{--av:38px!important;gap:6px;padding:6px 6px 6px}body.L2 #topBar .icobtn{width:34px;height:34px}body.L2 #topBar .logo{display:none!important}}
+@media (orientation:landscape) and (max-height:520px){body.L2 .board>.rivals{--av:28px!important}body.L2 #topBar .logo{display:none!important}body.L2 #topBar .icobtn{width:30px;height:30px}body.L2 .board>.rivals .stall .aw{padding-bottom:9px}body.L2 .board>.rivals .stall .counter{display:none}body.L2 .table>.turn{padding:3px 8px!important}body.L2 .table>.turn #turnLabel{font-size:14px}}
+@media (max-width:640px){body.L2 .board>.table{padding:8px 8px 6px;gap:6px}body.L2 .table>.turn{padding:4px 8px!important}}
+@media (max-width:640px) and (max-height:760px){}
+@media (orientation:landscape) and (max-height:520px){body.L2 .table .pl .w{display:none!important}}
+@media (orientation:landscape) and (min-height:521px) and (max-height:900px){body.L2{--hh:158px}body.L2 #handSec>.mine{--av:36px}}
+/* table fills its row; pile size from one variable */
+body.L2 .board>.table,body.L2 .board>.rivals,body.L2 #handSec,body.L2 #actBar,body.L2 #topBar{justify-self:stretch!important;align-self:stretch!important;width:auto!important;max-width:none!important}
+body.L2{--sw:clamp(56px,9vh,96px)}
+body.L2 .table .stack.nasi{padding:calc(var(--sw)*.1)!important;grid-template-columns:100%!important}body.L2 .table .stack.nasi svg{width:100%!important;height:auto!important}
+@media (max-width:640px) and (min-height:800px){body.L2{--sw:60px}}
+body.L2 .table .stack{box-sizing:border-box!important;--pw:var(--sw)!important;width:var(--sw)!important;height:calc(var(--sw)*1.38)!important}
+@media (max-width:640px){body.L2{--sw:52px}}
+@media (max-width:640px) and (max-height:760px){body.L2{--sw:46px}}
+@media (orientation:landscape) and (max-height:520px){body.L2{--sw:40px}}
+@media (min-width:600px) and (orientation:portrait){body.L2 .board>.rivals{--av:60px!important}body.L2{--sw:84px;--hh:180px}}
+body.L2 .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"deck nasi disc" "turn turn turn"!important}
+body.L2 .table .evchip{position:absolute!important;right:6px;top:6px;z-index:5;grid-area:auto!important}
+@media (max-width:640px){body.L2 .table .evchip{max-width:46px;padding:3px 4px}body.L2 .table .evchip b,body.L2 .table .evchip small{display:none}}
+body.L2 #handSec .hz-head{min-width:0;overflow:hidden}
+body.L2 #handSec .hz-head .cookrow{flex:0 1 auto;min-width:0;overflow:hidden}
+@media (max-width:420px){body.L2 #handSec .hz-head .hint{display:none!important}body.L2 #handSec .hz-head #hhCount{margin-left:auto}body.L2 #handSec .hz-head .hh-t{font-size:12px}}
+/* the log tab and pause stay on top */
+body.L2 .logbox{z-index:45}
 </style>
 </head>
 <body>
@@ -2372,7 +2517,7 @@ function render(){
  const PLAY=myTurn&&!busy&&actions>0&&drawn,useCls=t=>!PLAY||isIng(t)?"":canPlay(me,t)?" usable":" nouse";
  $("hand").classList.toggle("locked",!myTurn);
  {const n=me.hand.length,m=(n-1)/2,st=n>1?Math.min(2,16/n):0;$("hand").style.setProperty("--n",Math.max(n,1));
- const car=!(innerWidth>=1000&&innerHeight>=620),grp=true;$("hand").classList.toggle("grp",car);$("hand").classList.toggle("car",car);
+ const car=document.body.classList.contains("L2")||!(innerWidth>=1000&&innerHeight>=620),grp=true;$("hand").classList.toggle("grp",car);$("hand").classList.toggle("car",car);
  if(grp&&me.hand.length){const G=[];me.hand.forEach(c=>{let g=G.find(x=>x.t===c.type);if(!g)G.push(g={t:c.type,cs:[]});g.cs.push(c)});
   G.sort((a,b)=>cardOrder(a.t)-cardOrder(b.t)||(a.t<b.t?-1:1));const g=G.length,H=$("hand"),sl=H.scrollLeft;
   setParts(H,G.map((x,i)=>{const s=x.cs.find(c=>c.id===selId),rep=s||x.cs[0],nw=x.cs.some(c=>glow.has(c.id));return cardHTML(rep,(s?"sel ":"")+(nw?"newcard":"")+useCls(rep.type),`data-id="${rep.id}" data-ids="${x.cs.map(c=>c.id).join(" ")}" aria-pressed="${!!s}"`).replace(/<\/button>$/,x.cs.length>1?`<span class="cnt">×${x.cs.length}</span></button>`:"</button>")}),"");H.classList.toggle("r2",H.clientHeight<200);const f=H.querySelector(".card");H.classList.toggle("tinyc",!!f&&f.offsetHeight<86);H.scrollLeft=sl;const nc=H.querySelector(".card.newcard");if(nc&&H.scrollWidth>H.clientWidth){const a=nc.offsetLeft,b=a+nc.offsetWidth;if(a<H.scrollLeft||b>H.scrollLeft+H.clientWidth)H.scrollTo({left:a-(H.clientWidth-nc.offsetWidth)/2,behavior:"smooth"})}carEdge()}
@@ -3613,6 +3758,20 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
   if(best<=0)lt="Nobody yet";else if(top.length>1)lt=`Tie at ${best} pts`;else{me=!!top[0].human;lt=`${me?"You":top[0].name} · ${best} pt${best>1?"s":""}`}}
  const L=$("infoLead");if(L.textContent!==lt)L.textContent=lt;L.parentElement.classList.toggle("me",me);
  }catch(e){}return out}}
+
+// ---- v2.6 layout L2 (Eddy's mockup): build the five sections from the existing pieces ----
+{const B=document.body,board=document.querySelector(".board");B.classList.add("L2");
+ const sec=(id,cls)=>{const d=document.createElement(id==="handSec"?"section":"div");d.id=id;d.className="l2sec "+(cls||"");return d};
+ const top=sec("topBar");const brand=document.querySelector(".board>.brand"),hb=document.querySelector(".board>.hbtns");
+ const ul=document.createElement("ul");ul.id="topStat";["i-rd","i-tg","i-tm"].forEach(c=>{const li=document.querySelector(".info li."+c);if(li)ul.appendChild(li)});
+ const help=document.createElement("button");help.className="icobtn";help.id="helpBtn";help.setAttribute("aria-label","How to play");help.title="How to play";help.textContent="?";help.onclick=()=>{$("rulesModal").hidden=false};
+ hb.insertBefore(help,$("settingsBtn"));top.append(brand,ul,hb);board.insertBefore(top,board.querySelector(".rivals"));
+ document.querySelector(".board>.rivals").classList.add("l2sec");
+ const tbl=document.querySelector(".board>.table");tbl.classList.add("l2sec");tbl.appendChild($("turnPanel"));
+ const hs=sec("handSec");const mine=document.querySelector(".board>.mine"),hz=document.querySelector(".board>.handzone");board.insertBefore(hs,hz);hs.append(mine,hz);
+ const hh=hz.querySelector(".hz-head");const t=document.createElement("span");t.className="hh-t";t.textContent="YOUR HAND";hh.prepend(t);const c=document.createElement("span");c.id="hhCount";hh.appendChild(c);
+ const ab=sec("actBar");ab.append($("cookBtn"),$("tradeBtn"),$("playBtn"),$("endBtn"));board.appendChild(ab);
+ const _r=render;render=function(){const out=_r.apply(this,arguments);try{const me=players[0];if(me){const n=me.hand.length,mx=handMax(me),txt=`${n} / ${mx} cards`;if(c.textContent!==txt)c.textContent=txt;c.classList.toggle("over",n>mx)}}catch(e){}return out}}
 applyStall();syncStartPG();
 init();
 }
