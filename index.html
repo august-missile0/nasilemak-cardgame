@@ -1694,6 +1694,33 @@ body.L2 #handSec .hz-head .cookrow{flex:0 1 auto;min-width:0;overflow:hidden}
 @media (max-width:420px){body.L2 #handSec .hz-head .hint{display:none!important}body.L2 #handSec .hz-head #hhCount{margin-left:auto}body.L2 #handSec .hz-head .hh-t{font-size:12px}}
 /* the log tab and pause stay on top */
 body.L2 .logbox{z-index:45}
+
+/* v2.6 tidy settings */
+#scrInfo{display:none!important}
+#settingsModal .modal.setm{display:block!important;width:min(640px,100%)}
+.setm .shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.setm .shead h2{margin:0}
+.setm .sclose{width:36px;height:36px;font:900 16px/1 system-ui,sans-serif;color:#fff;--ib:#5a3a1a}
+.setm .sgrid{display:grid;grid-template-columns:1fr;gap:10px}
+.setm .scard{background:#00000026;border:2px solid #ffffff1c;border-radius:14px;padding:10px 12px 12px;min-width:0}
+.setm .scard h3{display:flex;align-items:baseline;gap:6px;margin:0 0 8px;font-size:15px}
+.setm .scard h3 i{font-style:normal}
+.setm .scard h3 small{margin-left:auto}
+.setm .srow{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px;margin-top:8px}
+.setm .srow:first-of-type{margin-top:0}
+.setm .srow.tg{grid-template-columns:minmax(0,1fr) auto}
+.setm .srow.vol{grid-template-columns:110px minmax(0,1fr) auto}
+.setm .slab{font:800 14px/1.2 system-ui,sans-serif;color:var(--cream)}
+.setm .slab small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.setm .seg{margin:0}
+.setm .snote{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--muted)}
+.setm #volume{width:100%;margin:0}
+.setm .tsnd{min-height:32px;padding:2px 12px;font-size:12px}
+.setm .sfoot{display:flex!important;justify-content:center;gap:10px;margin-top:12px}
+.setm .sfoot .btn{min-width:140px}
+@media (max-width:520px){.setm .srow:not(.tg){grid-template-columns:1fr;gap:6px}.setm .srow.vol{grid-template-columns:minmax(0,1fr) auto}.setm .srow.vol .slab{grid-column:1/-1}.setm .scard{padding:9px 10px 10px}}
+@media (min-width:900px),(orientation:landscape) and (max-height:620px){#settingsModal .modal.setm{width:min(880px,100%)}.setm .sgrid{grid-template-columns:1fr 1fr;align-items:stretch}.setm .scard:nth-child(1),.setm .scard:nth-child(4){grid-column:1/-1}.setm .scard:nth-child(4){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;align-items:center}.setm .scard:nth-child(4) h3{grid-column:1/-1}.setm .scard:nth-child(4) .srow{margin-top:0}.setm .scard:nth-child(4) .srow.vol{grid-template-columns:auto minmax(0,1fr) auto}}
+@media (orientation:landscape) and (max-height:620px){.setm .scard{padding:7px 10px 8px}.setm .scard h3{margin-bottom:5px;font-size:14px}.setm .srow{margin-top:5px}.setm .snote{margin-top:5px}.setm .sfoot{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -1861,27 +1888,30 @@ body.L2 .logbox{z-index:45}
  </div></div>
 </div></div>
 
-<div class="overlay" id="settingsModal" hidden><div class="modal">
- <h2>Settings</h2>
- <h3>Game mode</h3>
- <div class="seg" data-seg="mode"></div>
- <p class="sub">Applies when you start a new game. 2.0 adds new cards, a recipe menu (1 to 3 points a pack) and market events, and the target becomes 6 points.</p>
- <div class="toggle"><span>Market events (2.0 mode)</span><button class="switch" role="switch" data-switch="events" aria-label="Market events"></button></div>
- <h3>AI difficulty</h3>
- <div class="seg" data-seg="difficulty"></div>
- <p class="sub" id="diffNote">Changes apply from the next rival turn.</p>
- <h3>Number of AI rivals</h3>
- <div class="seg" data-seg="bots"></div>
- <p class="sub" id="botsNote">Applies when you start a new game.</p>
- <h3>Game speed</h3>
- <p class="note" style="margin:-4px 0 8px;color:var(--muted);font-size:13px">How fast rivals take their turns and how long animations play.</p>
- <div class="seg" data-seg="speed"></div>
- <h3>Sound</h3>
- <div class="toggle"><span>Sound effects</span><button class="switch" role="switch" data-switch="sound" aria-label="Sound effects"></button></div>
- <div class="toggle"><span>Background music</span><button class="switch" role="switch" data-switch="music" aria-label="Background music"></button></div>
- <div class="toggle"><label for="volume">Volume</label><button class="btn ghost tsnd" id="testSound">Test sound</button></div>
- <input type="range" id="volume" min="0" max="100" step="5">
- <div class="mrow"><button class="btn gold" id="settingsDone">Done</button><button class="btn ghost" id="settingsNew">New game</button><button class="btn ghost" id="settingsRules" hidden>How to play</button></div>
+<div class="overlay" id="settingsModal" hidden><div class="modal setm">
+ <div class="shead"><h2>⚙️ Settings</h2><button class="icobtn sclose" id="settingsX" aria-label="Close settings">✕</button></div>
+ <div class="sgrid">
+ <section class="scard"><h3><i>🎮</i>Match <small>for your next new game</small></h3>
+  <div class="srow"><span class="slab">Game mode</span><div class="seg" data-seg="mode"></div></div>
+  <div class="srow"><span class="slab">AI rivals</span><div class="seg" data-seg="bots"></div></div>
+  <div class="srow tg"><span class="slab">Market events <small>2.0 mode only</small></span><button class="switch" role="switch" data-switch="events" aria-label="Market events"></button></div>
+  <p class="snote">2.0 adds new cards, the recipe menu (1 to 3 points a pack) and market events, with a 6-point target. <span id="botsNote">Applies when you start a new game.</span></p>
+ </section>
+ <section class="scard"><h3><i>🤖</i>Rival difficulty</h3>
+  <div class="seg" data-seg="difficulty"></div>
+  <p class="snote" id="diffNote">Changes apply from the next rival turn.</p>
+ </section>
+ <section class="scard"><h3><i>⏩</i>Game speed</h3>
+  <div class="seg" data-seg="speed"></div>
+  <p class="snote">How fast rivals play and how long animations last.</p>
+ </section>
+ <section class="scard"><h3><i>🔊</i>Sound</h3>
+  <div class="srow tg"><span class="slab">Sound effects</span><button class="switch" role="switch" data-switch="sound" aria-label="Sound effects"></button></div>
+  <div class="srow tg"><span class="slab">Background music</span><button class="switch" role="switch" data-switch="music" aria-label="Background music"></button></div>
+  <div class="srow vol"><label class="slab" for="volume">Volume</label><input type="range" id="volume" min="0" max="100" step="5"><button class="btn ghost tsnd" id="testSound">Test</button></div>
+ </section>
+ </div>
+ <div class="mrow sfoot"><button class="btn gold" id="settingsDone">Done</button><button class="btn ghost" id="settingsNew">New game</button><button class="btn ghost" id="settingsRules" hidden>How to play</button></div>
 </div></div>
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
@@ -3781,6 +3811,7 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  const hh=hz.querySelector(".hz-head");const t=document.createElement("span");t.className="hh-t";t.textContent="YOUR HAND";hh.prepend(t);const c=document.createElement("span");c.id="hhCount";hh.appendChild(c);
  const ab=sec("actBar");ab.append($("cookBtn"),$("tradeBtn"),$("playBtn"),$("endBtn"));board.appendChild(ab);
  const _r=render;render=function(){const out=_r.apply(this,arguments);try{const me=players[0];if(me){const n=me.hand.length,mx=handMax(me),txt=`${n} / ${mx} cards`;if(c.textContent!==txt)c.textContent=txt;c.classList.toggle("over",n>mx)}}catch(e){}return out}}
+$("settingsX").onclick=()=>{$("settingsModal").hidden=true};
 applyStall();syncStartPG();
 init();
 }
