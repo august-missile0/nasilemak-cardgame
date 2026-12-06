@@ -19,7 +19,7 @@ There's nothing to install or build.
 - **Online:** open the [GitHub Pages link](https://august-missile0.github.io/nasilemak-cardgame/).
 - **Offline:** download `index.html` and open it in Chrome, Safari, Edge or Firefox. It needs no internet connection.
 
-Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on. A match in progress is saved too: at the start of each of your turns, from **Settings › Save game**, and when you switch away from the app. Pick **Continue saved game** on the start screen to carry on.
+Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on. A match in progress is saved too: at the start of each of your turns, from **Pause menu › Save game**, and when you switch away from the app. Pick **Continue saved game** on the start screen to carry on.
 
 ## How to play
 
@@ -27,15 +27,15 @@ Your progress (XP, coins, achievements, card album and stall items) is saved in 
 
 **On your turn:**
 
-1. **Draw.** You get 2 cards from the Market deck automatically.
+1. **Draw.** The Market Deck glows when your turn starts. Tap it to draw 2 cards.
 2. **Take up to 3 actions:**
    - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack. In 2.0 mode you pick a recipe from the menu below. A glowing COOK prompt appears whenever you can cook.
    - **Play an action card:** tap the card, then tap Play.
    - **Trade:** the trade window opens with the best rival (switch rival at the top). Choose what you'll give and ask for up to 2 cards back. They accept or refuse depending on how much the deal helps them.
    - **Drag and drop:** drag a card up to play it, an ingredient onto your stall to cook, or onto a rival to trade it.
-3. **End your turn.** If you hold more than 10 cards, you choose which to discard.
+3. **End your turn.** The turn box shows the round and how many actions you have left. When they run out, an End Turn box pops up; you can also end early with the End Turn button. If you hold more than 10 cards, you choose which to discard.
 
-Your hand is always sorted (basics, specials, attack, defence, action) with duplicates stacked as ×N. The Cook row above it shows which basics you hold, and the tip shows what your closest recipes still need.
+Your hand is always sorted (basics, specials, attack, defence, action) with duplicates stacked and a ×N badge on the card's top-right corner. The Cook row above it shows which basics you hold, and the tip shows what your closest recipes still need.
 
 The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out first, the turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row, the market closes and the highest score wins. Ties are possible.
 
@@ -76,7 +76,7 @@ In Classic mode a pack is worth 1 or 2 points, which you find out when you claim
 
 ### Market events (2.0 mode)
 
-A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch events off in Settings.
+A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch events off in Settings (Pause menu › Game settings).
 
 | Event | Effect |
 | --- | --- |
@@ -85,6 +85,12 @@ A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch eve
 | 🏮 Night Market Festival | Special recipes score +1. |
 | 🎁 Supplier Promotion | The Supplier card names two ingredients. |
 | ⭐ Recipe of the Day | One featured special recipe scores +1. |
+
+## Pause menu and recent log
+
+The gear button pauses the game (rivals and the clock stop) and opens the pause menu. It groups everything in one place: **Game** (Save game, Match stats, Discard pile, New game), **Guides** (How to play, Recipe book, Deck guide, Replay tutorial), **Collection** (Progress, Card album, My stall) and **Settings** (Game settings, sound, music). Screens you open from it return to it when closed; press Resume to carry on. Escape also opens and closes it, and the game pauses itself when you switch away from the app.
+
+The recent log is tucked away on the right edge. Tap the small arrow tab to slide it in or out; a red dot on the tab means there are new entries. Short messages appear briefly as a toast near the top of the screen.
 
 ## Features
 

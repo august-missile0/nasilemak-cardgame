@@ -382,9 +382,9 @@ button.hs:not(:disabled):hover{background:#ffffff14}
  body::before{content:"";position:fixed;left:0;right:0;top:0;height:30px;z-index:0;pointer-events:none;background:linear-gradient(#0000 9px,#0009 9px 10.5px,#0000 10.5px),radial-gradient(circle at 26px 17px,#ffe1a1 0 4px,#ffb84d55 5px,#0000 12px) 0 0/52px 30px repeat-x}
  body::after{content:"";position:fixed;left:0;right:0;top:0;height:30px;z-index:0;pointer-events:none;background:radial-gradient(circle at 26px 17px,#ff8a65 0 4px,#ff704355 5px,#0000 12px) 26px 0/52px 30px repeat-x;animation:twinkle 2.6s ease-in-out infinite alternate}
  .board{gap:10px 14px;padding:14px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));
-  grid-template-columns:clamp(200px,17vw,250px) minmax(0,1fr) clamp(250px,21vw,310px) clamp(190px,16vw,240px);
+  grid-template-columns:clamp(200px,17vw,250px) minmax(0,1fr) clamp(250px,21vw,310px);
   grid-template-rows:auto auto minmax(min-content,1fr) minmax(150px,1fr);
-  grid-template-areas:"brand rivals rivals icons" "info table turn log" "mine table turn log" "hand hand hand end"}
+  grid-template-areas:"brand rivals icons" "info table turn" "mine table turn" "hand hand end"}
  .board>.tabletop{grid-row:2/-1;margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) -12px;border-radius:40px 40px 0 0}
  .leaf{display:block;position:fixed;z-index:0;pointer-events:none;width:clamp(120px,14vw,220px);opacity:.95}
  .leaf.l1{left:-30px;bottom:-30px}
@@ -988,7 +988,7 @@ body.bmicro .acts .btn{min-height:32px}
 .hand.grp .card{--cw0:calc((100cqw - 8px - (var(--cols,4) - 1)*6px)/var(--cols,4));--ch:min(calc((100cqh - 26px)/2),calc(var(--cw0)/var(--ar,.72)),200px);--tw:calc(var(--ch)*var(--ar,.72));height:var(--ch);width:var(--tw);margin:0!important;transform:none;flex:none;padding:4px}
 .hand.grp.r2{--ar:.72}
 .hand.grp .card.sel{transform:translateY(-6px) scale(1.04);z-index:3}
-.hand.grp .card .cnt{position:absolute;top:-8px;right:-8px;z-index:4;min-width:26px;padding:2px 6px;border-radius:99px;background:#e53935;color:#fff;font:900 13px/1.1 "Arial Black",system-ui,sans-serif;border:2px solid var(--ol);box-shadow:0 2px 0 var(--ol);text-align:center}
+.hand .card .cnt{position:absolute;top:-8px;right:-8px;z-index:4;min-width:26px;padding:2px 6px;border-radius:99px;background:#e53935;color:#fff;font:900 13px/1.1 "Arial Black",system-ui,sans-serif;border:2px solid var(--ol);box-shadow:0 2px 0 var(--ol);text-align:center}
 .hand.grp .card strong{font-size:max(10px,min(calc(var(--ch)*.08),calc(var(--tw)*.13)))}
 .hand.grp .card .ml{font-size:max(9px,min(calc(var(--ch)*.06),calc(var(--tw)*.1)))}
 .hand.grp .card .tagp{font-size:max(9px,min(calc(var(--ch)*.058),calc(var(--tw)*.1)))}
@@ -1014,7 +1014,7 @@ body.bmicro .acts .btn{min-height:32px}
 
 .hand.grp.tinyc .card .cn{display:none}
 .hand.grp.tinyc .card .art{margin-top:0}
-.hand.grp.tinyc .card .cnt{min-width:20px;font-size:11px;padding:1px 4px;top:-7px;right:-7px}
+.hand.tinyc .card .cnt{min-width:20px;font-size:11px;padding:1px 4px;top:-7px;right:-7px}
 .hand.grp .card .art{display:flex;align-items:center;justify-content:center}
 .hand.grp .brk{flex-basis:100%;height:0}
 /* v28: name + character picker */
@@ -1241,7 +1241,7 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
 .hand.grp.car .card{--ch:max(60px,min(calc(100cqh - 24px),380px));--tw:calc(var(--ch)*.72);scroll-snap-align:center}
 .hand.grp.car .card:first-child{margin-left:auto!important}
 .hand.grp.car .card:last-child{margin-right:auto!important}
-.hand.grp.car .card .cnt{top:-9px;right:-7px;min-width:30px;font-size:14px;padding:2px 7px}
+.hand.car .card .cnt{top:-9px;right:-7px;min-width:30px;font-size:14px;padding:2px 7px}
 .hand.grp.car .card.sel{transform:translateY(-5px) scale(1.03)}
 .hand.grp.car.fl{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 34px);mask-image:linear-gradient(90deg,#0000 0,#000 34px)}
 .hand.grp.car.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000 100%)}
@@ -1455,6 +1455,72 @@ body.dragging{cursor:grabbing;user-select:none}
 @media (max-width:480px){.evchip b{display:none}.evchip{padding:5px}.evchip i{font-size:18px}}
 
 
+
+/* v2.6 pause menu */
+.pausem{width:min(620px,100%)}
+.pausem h2{margin-bottom:2px}
+.pausem .pzgo{width:100%;min-height:52px;font-size:18px;margin:10px 0 2px}
+.pausem .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pausem .pgrid .btn{min-height:44px;padding:6px 8px;font-size:14px;white-space:normal;line-height:1.15}
+.pausem .pzsec h3{margin:14px 0 6px}
+.pausem .pzsec .sub{margin:6px 0 0}
+@media (max-width:620px){.pausem .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:520px) and (orientation:landscape){
+ .pausem{width:min(820px,100%)!important;display:grid!important;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start}
+ .pausem>h2,.pausem>p.sub,.pausem>.pzgo{grid-column:1/-1}
+ .pausem .pzgo{min-height:40px;font-size:16px;margin:4px 0 0}
+ .pausem .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .pausem .pgrid .btn{min-height:34px;font-size:13px}
+ .pausem .pzsec h3{margin:8px 0 4px}
+}
+body.paused .app{filter:saturate(.6)}
+
+/* v2.6 recent log: slide-out drawer on the right */
+.logbox,body.showlog .logbox{display:flex!important;flex-direction:column;position:fixed!important;grid-area:auto;left:auto!important;right:0!important;bottom:auto!important;top:clamp(64px,18vh,170px);height:min(60vh,520px);max-height:calc(100dvh - 90px)!important;width:min(300px,82vw);z-index:45;padding:10px 10px 10px 12px;border-radius:14px 0 0 14px;contain:none;background:repeating-linear-gradient(0deg,#ffffff05 0 2px,#0000 2px 11px),linear-gradient(#5b3a22,#3b2415);box-shadow:inset 0 0 0 2px #ffffff22;transform:translateX(100%);transition:transform .28s ease,box-shadow .28s}
+body.showlog .logbox{transform:none;box-shadow:inset 0 0 0 2px #ffffff22,-10px 10px 30px #000a}
+.logbox .logclose,body.showlog .logclose{display:none!important}
+#logBtn{display:none!important}
+.logtab{position:absolute;left:-30px;top:50%;transform:translateY(-50%);width:30px;height:66px;padding:0;border:3px solid var(--ol);border-right:0;border-radius:12px 0 0 12px;background:linear-gradient(#8a5a32,#4a2c18);color:#fff3d6;display:grid;place-items:center;cursor:pointer;box-shadow:-4px 4px 10px #0007;touch-action:manipulation}
+.logtab .arw{font:900 24px/1 system-ui,sans-serif;transition:transform .28s;margin-left:2px}
+body.showlog .logtab .arw{transform:scaleX(-1)}
+.logtab .dot{position:absolute;top:6px;left:5px;width:9px;height:9px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 0 2px #4a2c18;animation:pulse 1.2s ease-in-out infinite alternate}
+.logtab .dot[hidden]{display:none}
+@keyframes pulse{to{transform:scale(1.35)}}
+@media (orientation:landscape) and (max-height:500px){.logbox,body.showlog .logbox{top:52px;height:calc(100dvh - 64px)}.logtab{height:54px;width:26px;left:-26px}}
+@media(prefers-reduced-motion:reduce){.logbox,.logtab .arw{transition:none}.logtab .dot{animation:none}}
+
+/* v2.6 phone fixes */
+@media (max-width:600px){.stbl table{font-size:12px}.stbl th,.stbl td{padding:4px 3px!important}.stbl td small{display:none}.stbl .lg{display:none}.stbl .oav{display:none}}
+@media (max-width:760px){.cookrow{flex:none}.threat{font-size:9px;padding:0 5px;top:-9px;right:2px}}
+@media (orientation:landscape) and (max-height:500px){.evchip{max-width:46px;padding:3px 4px}.evchip b,.evchip small{display:none}.evchip i{font-size:16px}.trhelp{display:none}.trv{margin-bottom:4px}.trvb{padding:2px 6px}}
+
+/* v2.6 tap the market deck to draw */
+.stack.deck .tapdraw{display:none}
+.stack.deck.tapme{cursor:pointer;z-index:6}
+.stack.deck.tapme .cback{animation:deckglow .9s ease-in-out infinite alternate}
+.stack.deck.tapme .tapdraw{display:block;position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;padding:3px 9px;border-radius:999px;background:#ffd54f;color:#3b2415;border:2px solid var(--ol);font:900 12px/1.2 system-ui,sans-serif;box-shadow:0 3px 0 #0006;animation:bob 1.2s ease-in-out infinite;pointer-events:none;z-index:7}
+@keyframes deckglow{from{filter:drop-shadow(0 0 4px #ffd54f) drop-shadow(0 0 2px #fff)}to{filter:drop-shadow(0 0 16px #ffd54f) drop-shadow(0 0 6px #fff8c4) brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.stack.deck.tapme .cback,.stack.deck.tapme .tapdraw{animation:none}.stack.deck.tapme .cback{filter:drop-shadow(0 0 10px #ffd54f)}}
+/* v2.6 turn box: only round and action points; End Turn pops out when actions run out */
+.turn .steps .s1,.turn .steps .s3,.turn .s2h,.turn .steps .n{display:none!important}
+.turn .steps,.turn .steps li{margin:0;padding:0;list-style:none;border:0;background:none;box-shadow:none}
+.turn #status{display:none!important}
+.turn .tsum,.turn .tsum[hidden]{position:static!important;display:flex!important;align-items:center;gap:8px;margin:4px 0 6px!important;font:800 13px/1.2 system-ui,sans-serif;color:inherit}
+.turn #tsumT{display:inline!important}
+.turn #tsumT b{font-size:15px}
+.stoast{position:fixed;left:50%;top:clamp(64px,15vh,150px);transform:translate(-50%,10px);z-index:44;max-width:min(520px,90vw);padding:8px 14px;border-radius:12px;background:#2a1a0fe8;color:#fff3d6;border:2px solid #ffffff33;font:700 14px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 8px 20px #0008;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.stoast.on{opacity:1;transform:translate(-50%,0)}
+.stoast{width:max-content}
+@media (max-width:760px){.hz-head .hint{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (orientation:landscape) and (max-height:500px){.stoast{top:8px;font-size:13px;padding:6px 12px}}
+.endpop{position:fixed;left:50%;bottom:clamp(120px,32vh,300px);transform:translateX(-50%);z-index:46;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:18px;background:linear-gradient(#fff8e1,#ffe9a8);border:3px solid var(--ol);box-shadow:0 0 0 3px #fff6,0 8px 0 var(--ol),0 20px 40px #000a;animation:eppop .45s cubic-bezier(.2,1.6,.4,1)}
+.endpop[hidden]{display:none}
+.endpop{width:max-content;max-width:94vw;font-size:16px}body .endpop .btn.end{white-space:nowrap}
+@media (min-width:600px) and (min-height:800px){body .endpop{padding:16px 18px 16px 24px;gap:18px}body .endpop .ep-t b{font-size:22px}body .endpop .ep-t small{font-size:14px}body .endpop .btn.end{min-height:58px;font-size:20px;padding:10px 24px}}
+.endpop .ep-t{display:flex;flex-direction:column;color:#3b2415}.endpop .ep-t b{font:900 17px/1.15 "Trebuchet MS",system-ui,sans-serif}.endpop .ep-t small{font-size:12px;opacity:.75}
+.endpop .btn.end{position:static;min-height:48px;min-width:0;width:auto;height:auto;padding:8px 18px;font-size:17px;flex-direction:row;animation:none}
+@keyframes eppop{0%{transform:translateX(-50%) scale(.4);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@media (orientation:landscape) and (max-height:500px){.endpop{bottom:auto;top:50%;transform:translate(-50%,-50%);animation:none}.endpop .ep-t small{display:none}}
 </style>
 </head>
 <body>
@@ -1479,7 +1545,7 @@ body.dragging{cursor:grabbing;user-select:none}
   <button class="icobtn tr" id="progBtn" aria-label="Progress and achievements" title="Progress and achievements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/></svg></button>
   <button class="icobtn" id="soundBtn" aria-label="Toggle sound"></button>
   <button class="icobtn" id="musicBtn" aria-label="Toggle music"></button>
-  <button class="icobtn" id="settingsBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="icobtn" id="settingsBtn" aria-label="Pause menu" title="Pause menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </div>
 
  <section class="rivals" id="rivals" aria-label="Rival stalls"></section>
@@ -1505,7 +1571,7 @@ body.dragging{cursor:grabbing;user-select:none}
  </section>
 
  <section class="table" aria-label="Market">
-  <div class="pile"><div class="stack deck" id="deckPile" title="Market deck"><div class="cback"></div><span class="lbl">Market<br>Deck</span></div><span class="pl"><b id="deckN">0</b><span class="w"> cards left</span></span></div>
+  <div class="pile"><div class="stack deck" id="deckPile" title="Market deck" role="button" tabindex="-1" aria-label="Market deck"><span class="tapdraw" aria-hidden="true">Tap to draw</span><div class="cback"></div><span class="lbl">Market<br>Deck</span></div><span class="pl"><b id="deckN">0</b><span class="w"> cards left</span></span></div>
   <div class="pile"><div class="stack nasi" id="nasiPile" title="Nasi Lemak pile"></div><span class="pl"><span class="w">Nasi Lemak Pile<br></span>(<b id="nasiN">15</b> left)</span></div>
   <div class="pile"><div class="stack disc" id="discardPile" title="Discards"></div><span class="pl"><span class="w">Discards </span><b id="discN">0</b></span></div>
   <button class="evchip" id="evChip" hidden></button>
@@ -1525,10 +1591,11 @@ body.dragging{cursor:grabbing;user-select:none}
    <li class="s3" id="step3"><span class="n">3.</span><span class="lbl">End Turn</span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg></li>
   </ol>
   <p id="status" aria-live="polite"></p>
+  <div class="endpop" id="endPop" hidden><span class="ep-t"><b>No actions left</b><small>Your turn is done.</small></span><button class="btn end" id="endPopBtn">✓ End Turn</button></div>
   <p class="tsum" id="tsum" hidden><span class="rpill" id="roundPill" hidden></span><span id="tsumT"></span></p>
  </section>
 
- <section class="logbox" aria-label="Recent log"><h2>Recent Log</h2><button class="minibtn logstats" id="statsBtn2" title="Match stats">📊 Stats</button><button class="icobtn logclose" id="logClose" aria-label="Close log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="log"></div></section>
+ <section class="logbox" aria-label="Recent log"><h2>Recent Log</h2><button class="minibtn logstats" id="statsBtn2" title="Match stats">📊 Stats</button><button class="icobtn logclose" id="logClose" aria-label="Close log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="log"></div><button class="logtab" id="logTab" aria-label="Show recent log" aria-expanded="false"><span class="arw">‹</span><i class="dot" hidden></i></button></section>
 
  <section class="handzone" aria-label="Your hand">
   <div class="hz-head"><span class="cookrow" id="cookRow" hidden></span><span class="hint" id="hint"></span><span class="hz-swipe" aria-hidden="true">&lsaquo; swipe &rsaquo;</span></div>
@@ -1591,11 +1658,36 @@ body.dragging{cursor:grabbing;user-select:none}
  <div class="mrow"><button class="btn gold" onclick="this.closest('.overlay').hidden=true">Back to the game</button></div>
 </div></div>
 
+<div class="overlay" id="pauseModal" hidden><div class="modal pausem">
+ <h2 id="pzTitle">⏸️ Game paused</h2>
+ <p class="sub" id="pzInfo"></p>
+ <button class="btn gold pzgo" id="pzResume">▶ Resume game</button>
+ <div class="pzsec"><h3>Game</h3><div class="pgrid">
+  <button class="btn ghost" id="saveBtn">💾 Save game</button>
+  <button class="btn ghost" id="pzStats">📊 Match stats</button>
+  <button class="btn ghost" id="pzDisc">🗑️ Discard pile</button>
+  <button class="btn red" id="pzNew">🔄 New game</button>
+ </div><p class="sub" id="saveNote">Your game is also saved at the start of each of your turns.</p></div>
+ <div class="pzsec"><h3>Guides</h3><div class="pgrid">
+  <button class="btn ghost" id="pzRules">📖 How to play</button>
+  <button class="btn ghost" data-open="recipes">🍛 Recipe book</button>
+  <button class="btn ghost" data-open="deck">🃏 Deck guide</button>
+  <button class="btn ghost" id="pzTour">👆 Replay tutorial</button>
+ </div></div>
+ <div class="pzsec"><h3>Collection</h3><div class="pgrid">
+  <button class="btn ghost" data-open="progress">🏆 Progress</button>
+  <button class="btn ghost" data-open="album">🎴 Card album</button>
+  <button class="btn ghost" data-open="stall">🏪 My stall</button>
+ </div></div>
+ <div class="pzsec"><h3>Settings</h3><div class="pgrid">
+  <button class="btn ghost" id="pzSettings">⚙️ Game settings</button>
+  <button class="btn ghost" id="pzSound"></button>
+  <button class="btn ghost" id="pzMusic"></button>
+ </div></div>
+</div></div>
+
 <div class="overlay" id="settingsModal" hidden><div class="modal">
  <h2>Settings</h2>
- <div class="mrow top"><button class="btn red" id="settingsNew">New game</button><button class="btn ghost" id="saveBtn">Save game</button><button class="btn ghost" id="settingsRules">How to play</button></div>
- <p class="sub" id="saveNote">Your game is also saved at the start of each of your turns.</p>
- <div class="mrow top lnk"><button class="btn ghost" data-open="recipes">Recipe book</button><button class="btn ghost" data-open="deck">Deck guide</button><button class="btn ghost" data-open="progress">Progress</button><button class="btn ghost" data-open="album">Card album</button><button class="btn ghost" data-open="stall">My stall</button></div>
  <h3>Game mode</h3>
  <div class="seg" data-seg="mode"></div>
  <p class="sub">Applies when you start a new game. 2.0 adds new cards, a recipe menu (1 to 3 points a pack) and market events, and the target becomes 6 points.</p>
@@ -1614,7 +1706,7 @@ body.dragging{cursor:grabbing;user-select:none}
  <div class="toggle"><span>Background music</span><button class="switch" role="switch" data-switch="music" aria-label="Background music"></button></div>
  <div class="toggle"><label for="volume">Volume</label><button class="btn ghost tsnd" id="testSound">Test sound</button></div>
  <input type="range" id="volume" min="0" max="100" step="5">
- <div class="mrow"><button class="btn gold" id="settingsDone">Done</button></div>
+ <div class="mrow"><button class="btn gold" id="settingsDone">Done</button><button class="btn ghost" id="settingsNew">New game</button><button class="btn ghost" id="settingsRules" hidden>How to play</button></div>
 </div></div>
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
@@ -2174,7 +2266,8 @@ const Music=(()=>{let ctx=null,out=null,echo=null,timer=null,on=false,step=0,nex
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
-const wait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*F())));
+let PAUSED=false,PZ=[];const pauseGate=()=>PAUSED?new Promise(r=>PZ.push(r)):null;
+const wait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*F()))).then(pauseGate);
 const botWait=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms*(hurry?Math.min(PACE[S.speed],.15):PACE[S.speed]))));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let uid=0;const mk=type=>({id:"c"+(uid++),type});
@@ -2447,7 +2540,7 @@ async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty];ac
 async function endOfTurn(p){trimHand(p);noProgress=false;log(`${nm(p)} ${p.human?"end":"ends"} the turn.`);render();if(nasi.length===0){finishGame();return false}return true}
 async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(current===0){await beginHumanTurn();return}
   await botTurn(players[current]);if(id!==gid||gameOver)return;if(!(await endOfTurn(players[current])))return;await botWait(500)}}
-async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await drawCards(me,2);if(id!==gid||gameOver)return;
+async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await tapDeck(id);if(id!==gid||gameOver)return;await drawCards(me,2);if(id!==gid||gameOver)return;
  if(!tourShown&&!tourDone()){tourShown=true;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render();await tour();if(id!==gid||gameOver)return}
  busy=false;drawn=true;setStatus(wet?"Rainy Day! You have only 2 actions this turn.":"Your turn: take up to 3 actions, then end your turn.");render()}
 async function dealOpening(){const id=gid;busy=true;render();for(let r=0;r<5;r++){for(const p of players){refill();const c=market.pop();if(!c)continue;
@@ -2530,7 +2623,7 @@ function tradeBuilder(t,pre){return new Promise(res=>{const me=players[0],give={
  $("chooseTitle").textContent=`Trade with ${t.name}`;$("chooseCancel").hidden=false;const body=$("chooseBody");
  const ok=document.createElement("button");ok.className="btn gold extra";const acts=$("chooseActions");acts.querySelectorAll(".extra").forEach(e=>e.remove());acts.prepend(ok);
  const draw=()=>{const nGive=Object.values(give).reduce((a,b)=>a+b,0);$("chooseTitle").textContent=`Trade with ${t.name}`;
-  body.innerHTML=`${players.length>2?`<div class="trv">${players.slice(1).map(q=>`<button class="trvb${q===t?" on":""}" data-rv="${pi(q)}" style="--c:${q.c}"><span class="oav">${AVATARS[q.av]}</span><b>${q.name}</b><small>${q.hand.length} cards</small></button>`).join("")}</div>`:""}<p>Tap your ingredients to offer them (tap again to add more, and past your total to reset), then pick up to 2 ingredients you want. ${t.name} decides.</p>
+  body.innerHTML=`${players.length>2?`<div class="trv">${players.slice(1).map(q=>`<button class="trvb${q===t?" on":""}" data-rv="${pi(q)}" style="--c:${q.c}"><span class="oav">${AVATARS[q.av]}</span><b>${q.name}</b><small>${q.hand.length} cards</small></button>`).join("")}</div>`:""}<p class="trhelp">Tap your ingredients to offer them (tap again to add more, and past your total to reset), then pick up to 2 ingredients you want. ${t.name} decides.</p>
   <div class="hstrip"><div class="hs-t">You give</div><div class="hs-row">${ING.map(x=>{const n=count(me,x),g=give[x]||0;return `<button class="hs pickg${n?"":" miss"}${g?" give":""}" data-g="${x}" ${n?"":"disabled"}><span class="oart ing">${ART[x]}</span><b>${g?g+" of "+n:n}</b><small>${g?"Giving":n?x:"None"}</small></button>`}).join("")}</div></div>
   <div class="hstrip"><div class="hs-t">You want</div><div class="hs-row">${ING.map(x=>{const n=count(me,x),w=want.has(x),off=!!give[x];return `<button class="hs pickw${w?" get":""}${!n&&!w?" need":""}" data-w="${x}" ${off?"disabled":""}><span class="oart ing">${ART[x]}</span><b>${w?"+1":n}</b><small>${w?"Wanted":off?"Offering":n?x:"Missing"}</small></button>`}).join("")}</div></div>`;
   ok.disabled=!nGive||!want.size;ok.textContent=nGive&&want.size?`Offer ${nGive} for ${want.size}`:"Pick both sides";
@@ -2677,7 +2770,7 @@ $("hand").addEventListener("scroll",carEdge,{passive:true});addEventListener("re
  addEventListener("resize",later);addEventListener("orientationchange",()=>setTimeout(fitBoard,250));if(window.visualViewport)visualViewport.addEventListener("resize",later);
  if(window.ResizeObserver)new ResizeObserver(later).observe(document.querySelector(".board"));fitBoard();setTimeout(fitBoard,400);setTimeout(fitBoard,1500);if(window.ResizeObserver){const ro=new ResizeObserver(later);[".rivals",".mine",".turn",".handzone"].forEach(q=>{const e=document.querySelector(".board "+q);if(e)ro.observe(e)})}}
 const fmtT=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-setInterval(()=>{if(!document.hidden&&started&&!gameOver&&t0)$("infoTime").textContent=fmtT(Date.now()-t0)},1000);
+setInterval(()=>{if(!document.hidden&&started&&!gameOver&&t0&&!PAUSED)$("infoTime").textContent=fmtT(Date.now()-t0)},1000);
 {const PLATE=`<svg viewBox="0 0 200 110" aria-hidden="true"><ellipse cx="100" cy="80" rx="96" ry="28" fill="#0005"/><ellipse cx="100" cy="74" rx="94" ry="30" fill="#f4f4f0"/><ellipse cx="100" cy="72" rx="78" ry="23" fill="#fff"/><path d="M28 74 C60 52 140 52 172 74 C140 90 60 90 28 74Z" fill="#3f9b3a"/><g transform="translate(52 6) scale(.95)">${RAW["Rice"]}</g><g transform="translate(4 34) scale(.62)">${RAW["Sambal Bilis"]}</g><g transform="translate(112 30) scale(.62)">${RAW["Egg"]}</g><g transform="translate(118 50) scale(.5)">${RAW["Cucumber"]}</g><g transform="translate(34 58) scale(.45)">${RAW["Peanuts"]}</g></svg>`;document.querySelectorAll(".plateArt").forEach(e=>e.innerHTML=PLATE);document.querySelectorAll(".mascot").forEach(e=>e.innerHTML=BUNGKUS_FACE);["Egg","Sambal Bilis","Cucumber"].forEach((t,i)=>{const e=document.querySelector(".deco .s"+(i+1));if(e)e.innerHTML=`<svg viewBox="0 0 100 76">${RAW[t]}</svg>`})}
 Object.assign(LINES,{
  teh:["Teh tarik kurang manis, satu!","Ahh, segar! Energy full!","Tarik, tarik, tarik!"],
@@ -3268,10 +3361,10 @@ function afterCook(p,n){if(p.packs.length>n){const x=p.packs[p.packs.length-1];S
  execThief=wrapSteal(execThief);execOfficer=wrapSteal(execOfficer);execSupplier=wrapSteal(execSupplier);execHungry=wrapSteal(execHungry)}
 {const _f=playCard;playCard=async function(p,c){mst(p).played++;return _f(p,c)}}
 const fmtClock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-function openStats(){const info=[`⏱️ ${t0?fmtClock(Date.now()-t0):"0:00"}`,`🃏 ${market.length} cards in the deck`,`🍛 ${nasi.length} packs left`];if(modeTag())info.unshift(modeTag());if(started&&EVT&&eventsOn())info.push(evDef(EVT).icon+" "+evDef(EVT).name);
+function openStats(){document.body.classList.remove("showlog");const info=[`⏱️ ${t0?fmtClock(Date.now()-t0):"0:00"}`,`🃏 ${market.length} cards in the deck`,`🍛 ${nasi.length} packs left`];if(modeTag())info.unshift(modeTag());if(started&&EVT&&eventsOn())info.push(evDef(EVT).icon+" "+evDef(EVT).name);
  if(started&&!CHM&&STALE!==null&&STALE>0)info.push(`😴 ${STALE} quiet round${STALE>1?"s":""}`);
  const order=players.slice().sort((a,b)=>score(b)-score(a));
- $("statsBody").innerHTML=`<p class="sub">${info.join(" · ")}</p><div class="stbl"><table><thead><tr><th>Stall</th><th>Points</th><th title="Packs cooked">Cooked</th><th title="Special recipes cooked">Specials</th><th title="Flies sent">Flies</th><th title="Attacks taken">Hit</th><th title="Cards or packs taken from rivals">Taken</th><th title="Cards in hand">Hand</th></tr></thead><tbody>${order.map(p=>{const s=mst(p);return `<tr${p.human?' class="me"':""}><td><span class="oav">${AVATARS[p.av]}</span><b>${p.human?"You":p.name}</b>${p.pers&&PERS[p.pers]?`<small>${PERS[p.pers].icon} ${PERS[p.pers].name}</small>`:""}</td><td><b>${score(p)}</b></td><td>${s.cooks}${s.cookPts?` <small>(${s.cookPts} pts)</small>`:""}</td><td>${s.recipes}</td><td>${s.flies}</td><td>${s.hits}</td><td>${s.steals}</td><td>${p.hand.length}</td></tr>`}).join("")}</tbody></table></div>`;
+ $("statsBody").innerHTML=`<p class="sub">${info.join(" · ")}</p><div class="stbl"><table><thead><tr><th>Stall</th><th>Points</th><th title="Packs cooked">Cook<span class="lg">ed</span></th><th title="Special recipes cooked">Spec<span class="lg">ials</span></th><th title="Flies sent">Flies</th><th title="Attacks taken">Hit</th><th title="Cards or packs taken from rivals">Taken</th><th title="Cards in hand">Hand</th></tr></thead><tbody>${order.map(p=>{const s=mst(p);return `<tr${p.human?' class="me"':""}><td><span class="oav">${AVATARS[p.av]}</span><b>${p.human?"You":p.name}</b>${p.pers&&PERS[p.pers]?`<small>${PERS[p.pers].icon} ${PERS[p.pers].name}</small>`:""}</td><td><b>${score(p)}</b></td><td>${s.cooks}${s.cookPts?` <small>(${s.cookPts} pts)</small>`:""}</td><td>${s.recipes}</td><td>${s.flies}</td><td>${s.hits}</td><td>${s.steals}</td><td>${p.hand.length}</td></tr>`}).join("")}</tbody></table></div>`;
  $("statsModal").hidden=false}
 function openDiscards(){const g=new Map();for(let i=discard.length-1;i>=0;i--){const t=discard[i].type;if(!g.has(t))g.set(t,{t,n:0});g.get(t).n++}
  $("discBody").innerHTML=`<p class="sub">${discard.length} card${discard.length===1?"":"s"} discarded · ${market.length} left in the Market deck. When the deck runs out, the discards are shuffled into a new one.</p>`+(discard.length?`<div class="dg">${[...g.values()].map((e,k)=>`<div class="dgi"><span class="oart ${KIND(e.t)} t-${slug(e.t)}">${ART[e.t]}</span><div><b>${e.t}</b><span class="dq">×${e.n}</span><small>${k===0?"Last discarded · ":""}${KLABEL[KIND(e.t)]}</small></div></div>`).join("")}</div>`:`<p>Nothing discarded yet.</p>`);
@@ -3349,7 +3442,7 @@ function recipeTracker(me){if(!me)return[];if(GM!=="v2")return[{name:"Nasi Lemak
  return RECIPES.map(r=>{let miss=recNeed(r).filter(t=>!count(me,t));
   if(r.id==="classic"&&miss.length&&count(me,"Mak Cik Nasi Lemak")&&ING.filter(t=>count(me,t)).length>=3)miss=[];if(CHL&&CHL.fine&&r.pts<2)return null;return{name:r.name,pts:r.pts+(r.id===dailyRecipeId()?1:0),miss,id:r.id}}).filter(Boolean).sort((a,b)=>a.miss.length-b.miss.length||b.pts-a.pts)}
 {const _ch=cookHint;cookHint=function(me){const h=_ch(me);if(GM!=="v2"||!nasi.length||/^Ready/.test(h))return h;
- const tr=recipeTracker(me).filter(x=>x.miss.length).slice(0,2);return tr.map(x=>`${x.name} (${x.pts}): need ${x.miss.join(", ")}`).join("  ·  ")||h}}
+ const tr=recipeTracker(me).filter(x=>x.miss.length).slice(0,innerWidth<760?1:2);return tr.map(x=>`${x.name} (${x.pts}): need ${x.miss.join(", ")}`).join("  ·  ")||h}}
 /* 14. turn summary */
 function turnSummary(){if(!(current===0&&started&&!gameOver&&drawn&&!busy))return "";const me=players[0];
  let cook;if(GM==="v2"){const os=cookOptions(me);cook=os.length?`Can cook: ${os[0].rec.name} (${os[0].pts} pt${os[0].pts>1?"s":""})${os.length>1?` +${os.length-1} more`:""}`:"No recipe ready yet"}else cook=canCook(me)?"Can cook a Nasi Lemak pack":"Not ready to cook";
@@ -3430,6 +3523,65 @@ $("cookPrompt").onclick=()=>human(humanCook);
 $("evChip").onclick=()=>{if(EVT&&eventsOn()){const d=evDef(EVT);setStatus(`${d.icon} ${d.name}: ${evDesc(EVT)} (${EVT.left} round${EVT.left===1?"":"s"} left)`)}};
 $("newBtn").onclick=()=>askNew();
 
+
+// ---- v2.6 pause menu: the settings button pauses the game and opens this menu ----
+const inGame=()=>started&&!gameOver;
+const anyOverlay=()=>[...document.querySelectorAll(".overlay")].some(o=>!o.hidden);
+let PZ_HOLD=false;
+function pzInfo(){const me=players[0],bits=[];if(modeTag())bits.push(modeTag());if(t0)bits.push("⏱️ "+fmtT(Date.now()-t0));if(me&&inGame())bits.push(`🏆 You: ${score(me)}${TARGET()>=99?"":"/"+TARGET()} points`);
+ $("pzTitle").textContent=inGame()?"⏸️ Game paused":"☰ Menu";$("pzResume").textContent=inGame()?"▶ Resume game":"Back";$("pzInfo").textContent=inGame()?(bits.join(" · ")||"Take a break. Nothing moves until you resume."):"Guides, collection and settings.";
+ $("pzSound").textContent=(S.sound?"🔊":"🔇")+" Sound: "+(S.sound?"on":"off");$("pzMusic").textContent=(S.music?"🎵":"🔕")+" Music: "+(S.music?"on":"off");
+ $("pzTour").disabled=!inGame();$("pzDisc").disabled=!started;$("pzStats").disabled=!started}
+function pauseGame(){if(inGame()&&!PAUSED){PAUSED=true;PZ.pause=Date.now();document.body.classList.add("paused")}}
+function resumeGame2(){const was=PAUSED;PAUSED=false;document.body.classList.remove("paused");if(was&&PZ.pause&&t0)t0+=Date.now()-PZ.pause;PZ.pause=0;const q=PZ.splice(0);q.forEach(r=>r());$("pauseModal").hidden=true}
+function openPause(){document.body.classList.remove("showlog");pauseGame();pzInfo();document.querySelectorAll(".overlay").forEach(o=>{if(o.id!=="pauseModal"&&o.id!=="startModal")o.hidden=true});$("pauseModal").hidden=false}
+$("settingsBtn").onclick=openPause;
+$("pzResume").onclick=resumeGame2;
+$("pzStats").onclick=()=>{$("pauseModal").hidden=true;openStats()};
+$("pzDisc").onclick=()=>{$("pauseModal").hidden=true;openDiscards()};
+$("pzNew").onclick=()=>{$("pauseModal").hidden=true;askNew()};
+$("pzRules").onclick=()=>{$("pauseModal").hidden=true;$("rulesModal").hidden=false};
+$("pzSettings").onclick=()=>{$("pauseModal").hidden=true;openSettings()};
+$("pzSound").onclick=()=>{$("soundBtn").click();pzInfo()};
+$("pzMusic").onclick=()=>{$("musicBtn").click();pzInfo()};
+$("pzTour").onclick=()=>{PZ_HOLD=true;resumeGame2();PZ_HOLD=false;$("replayTour").click()};
+$("settingsDone").onclick=()=>{$("settingsModal").hidden=true};
+// any screen opened from the pause menu comes back to it when closed
+{let q=false;const mo=new MutationObserver(()=>{if(q)return;q=true;queueMicrotask(()=>{q=false;if(PAUSED&&!PZ_HOLD&&!anyOverlay()){if(inGame()){pzInfo();$("pauseModal").hidden=false}else resumeGame2()}})});
+ document.querySelectorAll(".overlay").forEach(o=>mo.observe(o,{attributes:true,attributeFilter:["hidden"]}))}
+// the AI difficulty chip also pauses while you change settings
+$("diffChip").onclick=()=>{pauseGame();openSettings()};
+// new game / leaving the table always unpauses
+{const _i=init;init=function(){if(PAUSED)resumeGame2();return _i.apply(this,arguments)}}
+// Escape opens or closes the pause menu; going to the background pauses
+window.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("pauseModal").hidden){e.stopImmediatePropagation();resumeGame2()}else if(!anyOverlay()&&!document.body.classList.contains("showlog")&&inGame()&&!document.querySelector(".tourtip,.tour-tip")){e.stopImmediatePropagation();openPause()}},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&inGame()&&!PAUSED&&!anyOverlay())openPause()});
+
+// ---- v2.6 recent log drawer ----
+{const tab=$("logTab"),dot=tab.querySelector(".dot");const sync=()=>{const o=document.body.classList.contains("showlog");tab.setAttribute("aria-expanded",o);tab.setAttribute("aria-label",o?"Hide recent log":"Show recent log");if(o)dot.hidden=true};
+ tab.onclick=e=>{e.stopPropagation();document.body.classList.toggle("showlog");sync()};
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(()=>{if(started&&!document.body.classList.contains("showlog"))dot.hidden=false}).observe($("log"),{childList:true});
+ document.addEventListener("pointerdown",e=>{if(document.body.classList.contains("showlog")&&!e.target.closest(".logbox")&&!e.target.closest(".overlay"))document.body.classList.remove("showlog")})}
+
+// ---- v2.6 tap the market deck to draw your 2 cards ----
+let DECK_RES=null;
+function tapDeck(id){const d=$("deckPile");return new Promise(res=>{if(!market.length&&!discard.length){res();return}
+ DECK_RES=()=>{DECK_RES=null;d.classList.remove("tapme");d.tabIndex=-1;res()};d.classList.add("tapme");d.tabIndex=0;setStatus("Tap the Market Deck to draw 2 cards.");
+ const chk=()=>{if(!DECK_RES)return;if(id!==gid||gameOver){DECK_RES();return}setTimeout(chk,300)};chk()})}
+$("deckPile").addEventListener("click",()=>{if(DECK_RES&&!PAUSED){Sfx.play("select");DECK_RES()}});
+$("deckPile").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&DECK_RES){e.preventDefault();DECK_RES()}});
+// ---- v2.6 status messages float as a short toast instead of filling the turn box ----
+{const st=document.createElement("div");st.className="stoast";st.setAttribute("aria-live","polite");document.body.appendChild(st);let tm=0;
+ const _ss=setStatus;setStatus=function(m){_ss(m);if(!m||!started){st.classList.remove("on");return}st.textContent=m;st.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>st.classList.remove("on"),m.length>60?4200:2800)}}
+// ---- v2.6 turn box line + End Turn pop-out ----
+{const _r=render;render=function(){const out=_r.apply(this,arguments);try{
+ const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=me&&me.rain?2:3;
+ const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Draw 2 cards from the Market Deck":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
+ if(tt.innerHTML!==txt)tt.innerHTML=txt;$("tsum").hidden=!txt&&$("roundPill").hidden;
+ const show=mine&&drawn&&!busy&&actions<=0&&!anyOverlay()&&!DECK_RES;const ep=$("endPop");if(ep.hidden===show)ep.hidden=!show;
+ }catch(e){}return out}}
+document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").hidden=true;$("endBtn").click()};
 applyStall();syncStartPG();
 init();
 }
