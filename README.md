@@ -21,6 +21,10 @@ There's nothing to install or build.
 
 Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on. A match in progress is saved too: at the start of each of your turns, from **Pause menu › Save game**, and when you switch away from the app. Pick **Continue saved game** on the start screen to carry on.
 
+## Starting a game
+
+Opening the link shows a welcome screen with a big **Start Game** button (and **Continue saved game** if you have one). Next you type your name and pick a character, then you choose the game: play type (Quick, Tournament, Boss, Survival, Championship, Challenge), 2.0 or Classic rules, rival difficulty and the number of rivals. After a match, Play again and New game go straight to the game choice.
+
 ## How to play
 
 **Goal:** be the first stall to reach the target score in valid points: **6 in 2.0 mode**, 5 in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.

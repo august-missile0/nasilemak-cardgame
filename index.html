@@ -1721,6 +1721,39 @@ body.L2 .logbox{z-index:45}
 @media (max-width:520px){.setm .srow:not(.tg){grid-template-columns:1fr;gap:6px}.setm .srow.vol{grid-template-columns:minmax(0,1fr) auto}.setm .srow.vol .slab{grid-column:1/-1}.setm .scard{padding:9px 10px 10px}}
 @media (min-width:900px),(orientation:landscape) and (max-height:620px){#settingsModal .modal.setm{width:min(880px,100%)}.setm .sgrid{grid-template-columns:1fr 1fr;align-items:stretch}.setm .scard:nth-child(1),.setm .scard:nth-child(4){grid-column:1/-1}.setm .scard:nth-child(4){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;align-items:center}.setm .scard:nth-child(4) h3{grid-column:1/-1}.setm .scard:nth-child(4) .srow{margin-top:0}.setm .scard:nth-child(4) .srow.vol{grid-template-columns:auto minmax(0,1fr) auto}}
 @media (orientation:landscape) and (max-height:620px){.setm .scard{padding:7px 10px 8px}.setm .scard h3{margin-bottom:5px;font-size:14px}.setm .srow{margin-top:5px}.setm .snote{margin-top:5px}.setm .sfoot{margin-top:8px}}
+
+/* v2.6 start flow: welcome -> name & character -> game mode */
+#startModal .modal.wiz{display:block!important;width:min(560px,100%);padding-top:18px}
+.wiz .stp[hidden]{display:none!important}
+.wiz .stp{animation:stpIn .28s ease-out}
+@keyframes stpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wiz .w1{text-align:center}
+.wiz .wlogo{display:flex!important;flex-direction:column;align-items:center;margin:4px auto 2px;font-size:clamp(40px,11vw,60px)!important;line-height:.9;transform:rotate(-3deg)}
+.wiz .wlogo .rib{display:block!important;margin-top:8px;font-size:16px}
+.wiz .wart{width:clamp(96px,26vw,140px);margin:10px auto 2px;filter:drop-shadow(0 8px 10px #0007);animation:bob 2.6s ease-in-out infinite}
+.wiz .wart svg{width:100%;height:auto;display:block}
+.wiz .w1 h2{margin:6px 0 4px;font-size:clamp(18px,4.6vw,22px)}
+.wiz .w1>p{margin:0 auto 12px;max-width:440px;line-height:1.45;color:#e2ecdf}
+.wiz .bigstart{display:flex;margin:6px auto 10px;min-width:min(280px,100%);min-height:60px;font-size:22px;justify-content:center;gap:10px;animation:pulseBtn 1.8s ease-in-out infinite}
+@keyframes pulseBtn{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.wiz .w1 .resume{margin:0 auto 10px;max-width:420px}
+.wiz .w1 .startpg{justify-content:center;text-align:left}
+.wiz .w1 .wlinks{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.wiz .shd{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.wiz .shd h2{margin:0;flex:1;font-size:20px}
+.wiz .sdots{display:flex;gap:5px}.wiz .sdots i{width:9px;height:9px;border-radius:50%;background:#ffffff33}.wiz .sdots i.on{background:var(--gold)}
+.wiz .w2 .prof{display:block!important;margin:0}
+.wiz .w2 .gpick{margin-bottom:6px}
+.wiz .snav{display:flex;gap:10px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.wiz .snav .btn{min-width:120px}
+.wiz .snav .grow{flex:1}
+.wiz .w3 h3{margin:12px 0 6px}
+.wiz .w3 .toggle{margin-top:6px}
+.wiz .w3 .mrow{margin-top:14px;display:flex!important;flex-wrap:wrap;gap:8px}
+.wiz .w3 .mrow>#wizBack3{flex:none;min-width:96px}.wiz .w3 .mrow>#startBtn{flex:1 1 55%;min-height:52px;font-size:18px}.wiz .w3 .mrow>#firstBtn{flex:1 1 100%}.wiz .w3 .mrow>#startRules,.wiz .w3 .mrow>[data-open]{flex:1 1 40%}
+#startModal:has(.w1:not([hidden])){background:radial-gradient(circle at 50% 30%,#1d4a2cf2,#040a08fa)}
+@media(prefers-reduced-motion:reduce){.wiz .bigstart,.wiz .wart,.wiz .stp{animation:none}}
+@media (orientation:landscape) and (max-height:520px){.wiz .wlogo{font-size:34px!important}.wiz .wart{width:70px;margin-top:4px}.wiz .w1>p{margin-bottom:6px;font-size:13px}.wiz .bigstart{min-height:46px;font-size:18px;margin:4px auto 6px}}
 </style>
 </head>
 <body>
@@ -1839,7 +1872,7 @@ body.L2 .logbox{z-index:45}
  <div class="seg" data-seg="bots"></div>
  <div class="toggle" style="margin-top:12px"><span>Sound effects</span><button class="switch" role="switch" data-switch="sound" aria-label="Sound effects"></button></div>
  <div class="toggle"><span>Background music</span><button class="switch" role="switch" data-switch="music" aria-label="Background music"></button></div>
- <div class="mrow"><button class="btn gold" id="startBtn">Open my stall</button><button class="btn green" id="firstBtn" hidden title="1 rival on Easy, no market events">Easy first match</button><button class="btn ghost" id="startRules">How to play</button><button class="btn ghost" data-open="recipes">Recipes</button></div>
+ <div class="mrow"><button class="btn gold" id="startBtn">Open my stall ▶</button><button class="btn green" id="firstBtn" hidden title="1 rival on Easy, no market events">Easy first match</button><button class="btn ghost" id="startRules">How to play</button><button class="btn ghost" data-open="recipes">Recipes</button></div>
 </div></div>
 
 <div class="overlay" id="rivalModal" hidden><div class="modal">
@@ -3812,6 +3845,37 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  const ab=sec("actBar");ab.append($("cookBtn"),$("tradeBtn"),$("playBtn"),$("endBtn"));board.appendChild(ab);
  const _r=render;render=function(){const out=_r.apply(this,arguments);try{const me=players[0];if(me){const n=me.hand.length,mx=handMax(me),txt=`${n} / ${mx} cards`;if(c.textContent!==txt)c.textContent=txt;c.classList.toggle("over",n>mx)}}catch(e){}return out}}
 $("settingsX").onclick=()=>{$("settingsModal").hidden=true};
+
+// ---- v2.6 start flow: welcome, then name & character, then game mode ----
+{const M=document.querySelector("#startModal .modal");M.classList.add("wiz");
+ const kids=[...M.children];const h2=M.querySelector("h2"),prof=$("profBox"),spg=$("startPG"),res=$("resumeBox"),intro=M.querySelector(":scope>p");
+ const mk=(c)=>{const d=document.createElement("div");d.className="stp "+c;return d};
+ const w1=mk("w1"),w2=mk("w2"),w3=mk("w3");
+ const logo=document.querySelector(".logo").cloneNode(true);logo.classList.add("wlogo");logo.removeAttribute("id");
+ const art=document.createElement("div");art.className="wart";art.setAttribute("aria-hidden","true");
+ h2.textContent="Welcome to the Pasar Malam!";
+ const go=document.createElement("button");go.className="btn gold bigstart";go.id="wizStart";go.innerHTML="▶ Start Game";
+ const links=document.createElement("div");links.className="wlinks";const hr=document.createElement("button");hr.className="btn ghost";hr.textContent="How to play";hr.onclick=()=>{$("rulesModal").hidden=false};links.append(hr);
+ w1.append(logo,art,h2,intro,go,res,spg,links);
+ const dots=n=>`<span class="sdots">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+ const hd2=document.createElement("div");hd2.className="shd";hd2.innerHTML=`<h2>Who's cooking tonight?</h2>${dots(2)}`;
+ const nav2=document.createElement("div");nav2.className="snav";nav2.innerHTML=`<button class="btn ghost" id="wizBack2">‹ Back</button><button class="btn gold grow" id="wizNext2">Next ›</button>`;
+ w2.append(hd2,prof,nav2);
+ const hd3=document.createElement("div");hd3.className="shd";hd3.innerHTML=`<h2>Choose your game</h2>${dots(3)}`;
+ w3.append(hd3);kids.forEach(k=>{if(![h2,prof,spg,res,intro].includes(k))w3.appendChild(k)});
+ const mrow=w3.querySelector(".mrow");const back3=document.createElement("button");back3.className="btn ghost";back3.id="wizBack3";back3.textContent="‹ Back";mrow.prepend(back3);
+ M.append(w1,w2,w3);
+ let step=1;const show=n=>{step=n;w1.hidden=n!==1;w2.hidden=n!==2;w3.hidden=n!==3;M.scrollTop=0;if(n===1&&!art.innerHTML){const sv=$("nasiPile").querySelector("svg");if(sv)art.innerHTML=sv.outerHTML}if(n===2){if(PROF){$("pName").value=$("pName").value||PROF.name;gPick=gPick||PROF.g}syncProfBox();prof.hidden=false;setTimeout(()=>{if(!$("pName").value)$("pName").focus()},50)}};
+ window.NLwizShow=show;
+ go.onclick=()=>{Sfx.unlock&&Sfx.unlock();Sfx.play&&Sfx.play("select");show(2)};
+ $("wizBack2").onclick=()=>show(1);$("wizBack3").onclick=()=>show(2);
+ $("wizNext2").onclick=()=>{const n=$("pName").value.replace(/[<>&"'`\\]/g,"").trim().replace(/\s+/g," ").slice(0,14);if(!n||!gPick){$("profErr").hidden=false;(!n?$("pName"):document.querySelector(".gbtn")).focus();Sfx.play&&Sfx.play("error");return}
+  PROF={name:n,g:gPick};try{sessionStorage.setItem("nlProfile",JSON.stringify(PROF))}catch(e){}applyProf();render();Sfx.play&&Sfx.play("select");show(3)};
+ $("pName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.stopImmediatePropagation();e.preventDefault();$("wizNext2").click()}},true);
+ {const _sp=syncProfBox;syncProfBox=function(){_sp();if(step===2)prof.hidden=false}}
+ // first visit in this tab: welcome screen; later games (Play again / New game): straight to game choice
+ let first=true;new MutationObserver(()=>{if(!$("startModal").hidden){show(first?1:(PROF?3:2));first=false}}).observe($("startModal"),{attributes:true,attributeFilter:["hidden"]});
+ show(1);first=false;setTimeout(()=>{if(step===1&&!art.innerHTML){const sv=$("nasiPile").querySelector("svg");if(sv)art.innerHTML=sv.outerHTML}},0)}
 applyStall();syncStartPG();
 init();
 }
