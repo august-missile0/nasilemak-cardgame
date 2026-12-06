@@ -36,7 +36,8 @@ Opening the link shows a welcome screen with a big **Start Game** button (and **
    - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack. In 2.0 mode you pick a recipe from the menu below. A glowing COOK prompt appears whenever you can cook.
    - **Play an action card:** tap the card, then tap Play.
    - **Trade:** the trade window opens with the best rival (switch rival at the top). Choose what you'll give and ask for up to 2 cards back. They accept or refuse depending on how much the deal helps them.
-   - **Drag and drop:** drag a card up to play it, an ingredient onto your stall to cook, or onto a rival to trade it.
+   - **Drag and drop:** drag an action card out of your hand to use it (drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to target), an ingredient onto your stall to cook, or an ingredient onto a rival to trade it.
+   - **Card view:** tap any card to see what it does. Action cards have a **Use card** button there.
 3. **End your turn.** The turn box shows the round and how many actions you have left. When they run out, an End Turn box pops up; you can also end early with the End Turn button. If you hold more than 10 cards, you choose which to discard.
 
 Your hand is always sorted (basics, specials, attack, defence, action) with duplicates stacked and a ×N badge on the card's top-right corner. The Cook row above it shows which basics you hold, and the tip shows what your closest recipes still need.
