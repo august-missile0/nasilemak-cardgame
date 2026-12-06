@@ -1873,6 +1873,33 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
 .modal.rules h4{margin:12px 0 4px;font-size:15px}
 .modal.rules .ctable td{text-align:left}
 .rpager .btn{white-space:nowrap;min-width:0;padding-left:14px;padding-right:14px}
+
+/* v2.6 portrait phones: the table keeps its natural height (never squeezed under the hand); the stall, rivals and action bar get compact on short screens */
+@media (orientation:portrait){body.L2 .board{grid-template-rows:auto auto auto minmax(0,1fr) auto!important}body.L2 #handSec{align-self:stretch;align-content:start}}
+@media (orientation:portrait) and (max-height:760px){
+ body.L2{--hh:112px;--sw:42px}
+ body.L2 #actBar{padding:5px 8px calc(5px + env(safe-area-inset-bottom))!important}
+ body.L2 #actBar .btn{min-height:42px!important;font-size:15px!important}
+ body.L2 #actBar .btn svg{width:18px!important;height:18px!important;padding:5px}
+ body.L2 #handSec{padding:4px 6px!important;gap:2px!important}
+ body.L2 #handSec>.mine{--av:30px;padding-top:2px!important;padding-bottom:2px!important}
+ body.L2 .board>.rivals{--av:40px!important}
+ body.L2 .table>.turn{padding:3px 8px!important}
+ body.L2 .board>.table{padding:6px 8px 6px!important;gap:5px!important}
+}
+@media (orientation:portrait) and (max-height:640px){body.L2{--hh:98px;--sw:36px}body.L2 .board>.rivals .stall .counter{display:none!important}body.L2 #actBar .btn{min-height:38px!important}}
+@media (orientation:portrait) and (max-height:700px){body.L2 .table>.turn:has(#cookPrompt:not([hidden])) .tsum{display:none!important}body.L2 #turnPanel #cookPrompt{padding:4px 8px!important;margin-top:3px!important}body.L2 #turnPanel #cookPrompt small{display:none!important}}
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 .table>.turn:has(#cookPrompt:not([hidden])){display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px}
+ body.L2 .table>.turn:has(#cookPrompt:not([hidden])) .tp-head{width:auto!important}
+ body.L2 .table>.turn:has(#cookPrompt:not([hidden])) #turnLabel{display:none}
+ body.L2 .table>.turn:has(#cookPrompt:not([hidden])) .tsum{display:none!important}
+ body.L2 #turnPanel #cookPrompt{margin:0!important;padding:5px 8px!important;gap:5px}
+ body.L2 #turnPanel #cookPrompt b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.L2 #turnPanel #cookPrompt::before{font-size:15px}
+ body.L2 #turnPanel #cookPrompt small{display:none!important}
+ body.L2 #handSec .hz-head{display:none!important}
+}
 </style>
 </head>
 <body>
