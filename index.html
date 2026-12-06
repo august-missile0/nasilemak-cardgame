@@ -1754,6 +1754,32 @@ body.L2 .logbox{z-index:45}
 #startModal:has(.w1:not([hidden])){background:radial-gradient(circle at 50% 30%,#1d4a2cf2,#040a08fa)}
 @media(prefers-reduced-motion:reduce){.wiz .bigstart,.wiz .wart,.wiz .stp{animation:none}}
 @media (orientation:landscape) and (max-height:520px){.wiz .wlogo{font-size:34px!important}.wiz .wart{width:70px;margin-top:4px}.wiz .w1>p{margin-bottom:6px;font-size:13px}.wiz .bigstart{min-height:46px;font-size:18px;margin:4px auto 6px}}
+
+/* v2.6 top bar: mascot + logo with the mode name */
+body.L2 #topBar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand stats icons";align-items:center;column-gap:12px;row-gap:4px;padding:6px 10px}
+body.L2 #topBar .brand{grid-area:brand;display:flex!important;align-items:center;gap:8px;min-width:0}
+body.L2 #topStat{grid-area:stats;justify-content:center}
+body.L2 #topBar .hbtns{grid-area:icons;margin:0}
+body.L2 #topBar .mascot{display:block!important;position:static!important;width:44px!important;height:44px;margin:0!important;transform:none!important;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0008)}
+body.L2 #topBar .mascot svg{width:100%;height:100%;display:block}
+body.L2 #topBar .logo{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;font-size:21px!important;line-height:.95!important;min-width:0}
+body.L2 #topBar .logo .l2{display:inline!important}
+body.L2 #topBar .logo{display:grid!important;grid-template-columns:max-content minmax(0,1fr);justify-items:start;justify-content:start;column-gap:5px;row-gap:3px}body.L2 #topBar .logo .rib{grid-column:1/-1;justify-self:start}body.L2 #topBar .logo .rib::before,body.L2 #topBar .logo .rib::after{display:none!important}body.L2 #topBar .mascot{order:-1}
+body.L2 #topBar .logo .rib{display:block!important;margin:0!important;padding:2px 9px!important;font:900 11px/1.3 "Trebuchet MS",system-ui,sans-serif!important;border-radius:7px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 #0006;transform:none}
+@media (min-width:1000px) and (min-height:621px){body.L2 #topBar .logo{font-size:27px!important}body.L2 #topBar .mascot{width:54px!important;height:54px}body.L2 #topBar .logo .rib{font-size:12.5px!important}}
+@media (max-width:640px){
+ body.L2 #topBar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand icons" "stats stats";padding:5px 8px 6px}
+ body.L2 #topBar .logo{font-size:17px!important}
+ body.L2 #topBar .mascot{width:36px!important;height:36px}
+ body.L2 #topBar .logo .rib{max-width:52vw;font-size:10px!important}
+ body.L2 #topStat{justify-content:center}
+}
+@media (orientation:landscape) and (max-height:520px){
+ body.L2 #topBar{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand stats icons";padding:2px 8px}
+ body.L2 #topBar .logo{grid-template-columns:auto auto auto!important;align-items:center;font-size:15px!important}body.L2 #topBar .logo .rib{grid-column:auto!important;margin-left:4px!important}
+ body.L2 #topBar .mascot{width:28px!important;height:28px}
+ body.L2 #topBar .logo .rib{font-size:10px!important;max-width:190px}
+}
 </style>
 </head>
 <body>
@@ -3876,6 +3902,15 @@ $("settingsX").onclick=()=>{$("settingsModal").hidden=true};
  // first visit in this tab: welcome screen; later games (Play again / New game): straight to game choice
  let first=true;new MutationObserver(()=>{if(!$("startModal").hidden){show(first?1:(PROF?3:2));first=false}}).observe($("startModal"),{attributes:true,attributeFilter:["hidden"]});
  show(1);first=false;setTimeout(()=>{if(step===1&&!art.innerHTML){const sv=$("nasiPile").querySelector("svg");if(sv)art.innerHTML=sv.outerHTML}},0)}
+
+// ---- v2.6 top bar: mascot and the current mode name under the logo ----
+{const m=document.querySelector("#topBar .mascot");if(m&&typeof BUNGKUS_FACE!=="undefined")m.innerHTML=BUNGKUS_FACE;
+ const rib=document.querySelector("#topBar .logo .rib");const PLAY_TXT={quick:"🍛 Quick Game",tour:"🏆 Tournament",boss:"👑 Boss Battle",survival:"🌙 Survival",champ:"🥇 Championship",challenge:"🎯 Challenge"};
+ const modeName=()=>{const rules=MODE_TXT[started?GM:S.mode][0];let m;
+  if(T)m=`🏆 Tournament · Round ${T.round}/${T.max}`;else if(BOSSG)m=`👑 Boss: ${BOSSG.name}`;else if(SV)m=`🌙 Survival · Night ${SV.night}`;
+  else if(CHM)m=`🥇 Championship · R${Math.min(CHM.max,Math.max(1,CHM.round))}/${CHM.max}`;else if(CHL)m=`${CHL.icon} ${CHL.name}`;else m=PLAY_TXT[S.play]||PLAY_TXT.quick;
+  return m+" · "+rules};
+ const _r=render;render=function(){const out=_r.apply(this,arguments);try{const t=modeName();if(rib&&rib.textContent!==t){rib.textContent=t;rib.title=t}const tg=$("infoTarget");if(TARGET()>=99&&tg.textContent!=="top score"){tg.textContent="top score";tg.parentElement.firstChild&&0}}catch(e){}return out}}
 applyStall();syncStartPG();
 init();
 }
