@@ -1385,8 +1385,7 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
 #evBanner small{font:900 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffe082}
 #evBanner b{font:900 clamp(20px,4vw,30px)/1.1 "Arial Black",system-ui,sans-serif;text-shadow:2px 2px 0 #0006}
 #evBanner em{font-style:normal;font-size:12px;opacity:.85}
-.logbox{position:relative}.logstats{position:absolute;right:10px;top:8px;z-index:2}
-@media (max-width:999px){.logstats{right:52px}}
+.logbox{position:relative}
 .threat{position:absolute;right:4px;top:-11px;z-index:3;padding:1px 8px;border-radius:999px;background:var(--tc,#d32f2f);color:#fff;font:800 11px/1.5 system-ui,sans-serif;white-space:nowrap;border:2px solid var(--ol,#2b1a0c);pointer-events:none}
 .sigpop{position:fixed;z-index:42;pointer-events:none;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--c,#d23a2e);color:#fff;font:900 13px/1.2 system-ui,sans-serif;border:3px solid var(--ol,#2b1a0c);box-shadow:0 4px 0 #0006;white-space:nowrap;text-shadow:1px 1px 0 #0006}
 .sigpop i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff5dc;font-style:normal;font-size:14px;text-shadow:none}
@@ -1932,7 +1931,7 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
   <p class="tsum" id="tsum" hidden><span class="rpill" id="roundPill" hidden></span><span id="tsumT"></span></p>
  </section>
 
- <section class="logbox" aria-label="Recent log"><h2>Recent Log</h2><button class="minibtn logstats" id="statsBtn2" title="Match stats">📊 Stats</button><button class="icobtn logclose" id="logClose" aria-label="Close log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="log"></div><button class="logtab" id="logTab" aria-label="Show recent log" aria-expanded="false"><span class="arw">‹</span><i class="dot" hidden></i></button></section>
+ <section class="logbox" aria-label="Recent log"><h2>Recent Log</h2><button class="icobtn logclose" id="logClose" aria-label="Close log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="log"></div><button class="logtab" id="logTab" aria-label="Show recent log" aria-expanded="false"><span class="arw">‹</span><i class="dot" hidden></i></button></section>
 
  <section class="handzone" aria-label="Your hand">
   <div class="hz-head"><span class="cookrow" id="cookRow" hidden></span><span class="hint" id="hint"></span><span class="hz-swipe" aria-hidden="true">&lsaquo; swipe &rsaquo;</span></div>
@@ -3766,7 +3765,7 @@ function achLiveCheck(){if(!started||gameOver||!G||!players.length)return;const 
 /* ---------- render hooks, finish hooks and wiring ---------- */
 {const _r=render;render=function(){_r();if(!players.length)return;renderEvent();renderThreats();if(started&&!gameOver)setTimeout(achLiveCheck,0)}}
 {const _fg=finishGame;finishGame=function(w){const r=_fg(w);if(gameOver)clearSave();return r}}
-$("statsBtn").onclick=openStats;$("statsBtn2").onclick=openStats;$("discardPile").onclick=openDiscards;$("discardPile").style.cursor="pointer";$("discardPile").title="Discards: tap to see every card in the pile";
+$("statsBtn").onclick=openStats;$("discardPile").onclick=openDiscards;$("discardPile").style.cursor="pointer";$("discardPile").title="Discards: tap to see every card in the pile";
 $("firstBtn").onclick=()=>{FIRST_MATCH=true;$("startBtn").click()};
 document.querySelectorAll('[data-switch="events"]').forEach(b=>b.onclick=()=>{S.events=S.events===false;saveSettings();syncEvSwitch();Sfx.play("select");render()});
 function syncEvSwitch(){document.querySelectorAll('[data-switch="events"]').forEach(b=>b.setAttribute("aria-checked",S.events!==false))}
