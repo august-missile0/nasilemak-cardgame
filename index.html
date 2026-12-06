@@ -1900,6 +1900,14 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
  body.L2 #turnPanel #cookPrompt small{display:none!important}
  body.L2 #handSec .hz-head{display:none!important}
 }
+
+/* v2.6 portrait only on phones and tablets: in landscape a rotate screen covers the game (the Android app is locked to portrait) */
+#rotGate{display:none;position:fixed;inset:0;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#2b4a63,#13202c);color:#fff3d1;font:800 18px/1.35 "Trebuchet MS",system-ui,sans-serif}
+#rotGate .rg-ph{width:58px;height:96px;border:5px solid #ffe29a;border-radius:12px;position:relative;animation:rgTurn 2.2s ease-in-out infinite}
+#rotGate .rg-ph::after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#ffe29a}
+#rotGate small{font-weight:600;font-size:14px;opacity:.85;max-width:320px}
+@keyframes rgTurn{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
+@media (orientation:landscape){html.touchdev #rotGate{display:flex}html.touchdev body{overflow:hidden}}
 </style>
 </head>
 <body>
@@ -2099,7 +2107,7 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
  <p>You run a nasi lemak stall at the night market, competing against 1 to 3 rival hawkers. Collect ingredients, cook packs of Nasi Lemak and be the first stall to reach <b><span class="tgtN">5</span> valid points</b>: 6 points in 2.0 mode and 5 points in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
  <p><b>Two rule sets.</b> <b>Classic</b> is the original game with 77 cards. <b>2.0</b> keeps everything from Classic and adds special ingredients, new action cards, a recipe menu with fixed points and market events. You choose the mode when you open your stall.</p>
  <h4>The game screen</h4>
- <p>From top to bottom: the <b>top bar</b> shows the round, the target, the time and the sound, help and pause buttons. Below it are your <b>rivals</b>, with their points, cards and cooked packs. The <b>table</b> holds the Market Deck, the Nasi Lemak pile, the discard pile and the Current Turn banner. Then comes <b>your stall</b>, with your points and your hand, and at the bottom the <b>action bar</b> with Trade and End Turn. The recent log slides in from the arrow tab on the right edge.</p>
+ <p>From top to bottom: the <b>top bar</b> shows the round, the target, the time and the sound, help and pause buttons. Below it are your <b>rivals</b>, with their points, cards and cooked packs. The <b>table</b> holds the Market Deck, the Nasi Lemak pile, the discard pile and the Current Turn banner. Then comes <b>your stall</b>, with your points and your hand, and at the bottom the <b>action bar</b> with Trade and End Turn. The recent log slides in from the arrow tab on the right edge. On phones and tablets the game is played in portrait; turning the device sideways pauses it until you rotate back.</p>
  <h4>Setting up</h4>
  <p>Everyone starts with 5 cards, and you go first. The Nasi Lemak pile holds 15 packs. In Classic mode, 10 packs are worth 1 point and 5 are worth 2, and you only find out a pack's value when you claim it. In 2.0 mode the recipe you cook decides the points, and the pile only limits how many packs can be cooked.</p>
 
@@ -4090,6 +4098,14 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
  h.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
  h.addEventListener("wheel",e=>{if(h.scrollWidth-h.clientWidth>4&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){h.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
  if(window.ResizeObserver)new ResizeObserver(upd).observe(h);new MutationObserver(()=>requestAnimationFrame(upd)).observe(h,{childList:true,subtree:false});upd()}
+{const touch=matchMedia("(pointer:coarse)").matches&&!matchMedia("(pointer:fine)").matches;
+ if(touch){document.documentElement.classList.add("touchdev");
+  const g=document.createElement("div");g.id="rotGate";g.setAttribute("role","alertdialog");g.setAttribute("aria-label","Rotate to portrait");g.innerHTML=`<div class="rg-ph"></div><div>Please turn your device upright</div><small>Nasi Lemak is played in portrait mode on phones and tablets. Your game is paused until you rotate back.</small>`;document.body.appendChild(g);
+  const land=()=>matchMedia("(orientation:landscape)").matches;
+  const chk=()=>{if(land()){try{const p=$("pauseModal");if(started&&!gameOver&&p&&p.hidden&&![...document.querySelectorAll(".overlay")].some(o=>!o.hidden))openPause()}catch(e){}}};
+  addEventListener("resize",chk);addEventListener("orientationchange",chk);
+  const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}};
+  addEventListener("pointerdown",lock,{once:true});lock()}}
 applyStall();syncStartPG();
 init();
 }
