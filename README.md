@@ -2,7 +2,7 @@
 
 > The night market is buzzing and hungry customers are lining up! Fire up your stall, cook the tastiest nasi lemak in town and outsmart your rival hawkers. Reach 6 valid points first to become the star of the pasar malam.
 
-A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 3 AI rivals. Collect ingredients, cook packs of nasi lemak, trade with rival stalls, and send a Fly over to spoil their food. Everything comes in one HTML file. It works offline in any modern browser, on a phone, tablet or desktop.
+A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 3 AI rivals. Its gameplay follows **Nasi Lemak Rivals**, the PS Vita edition of the same game. Collect ingredients, cook packs of nasi lemak, trade with rival stalls, and send a Fly over to spoil their food. Everything comes in one HTML file. It works offline in any modern browser, on a phone, tablet or desktop.
 
 **▶ [Play it now](https://august-missile0.github.io/nasilemak-cardgame/)**
 
@@ -19,7 +19,7 @@ There's nothing to install or build.
 - **Online:** open the [GitHub Pages link](https://august-missile0.github.io/nasilemak-cardgame/).
 - **Offline:** download `index.html` and open it in Chrome, Safari, Edge or Firefox. It needs no internet connection.
 
-Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on.
+Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on. A match in progress is saved too: at the start of each of your turns, from **Settings › Save game**, and when you switch away from the app. Pick **Continue saved game** on the start screen to carry on.
 
 ## How to play
 
@@ -29,12 +29,15 @@ Your progress (XP, coins, achievements, card album and stall items) is saved in 
 
 1. **Draw.** You get 2 cards from the Market deck automatically.
 2. **Take up to 3 actions:**
-   - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack.
+   - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack. In 2.0 mode you pick a recipe from the menu below. A glowing COOK prompt appears whenever you can cook.
    - **Play an action card:** tap the card, then tap Play.
-   - **Trade:** pick a rival, choose what you'll give, and ask for up to 2 cards back. They accept or refuse depending on how much the deal helps them.
-3. **End your turn.**
+   - **Trade:** the trade window opens with the best rival (switch rival at the top). Choose what you'll give and ask for up to 2 cards back. They accept or refuse depending on how much the deal helps them.
+   - **Drag and drop:** drag a card up to play it, an ingredient onto your stall to cook, or onto a rival to trade it.
+3. **End your turn.** If you hold more than 10 cards, you choose which to discard.
 
-The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out first, the turn finishes and the highest valid score wins. Ties are possible.
+Your hand is always sorted (basics, specials, attack, defence, action) with duplicates stacked as ×N. The Cook row above it shows which basics you hold, and the tip shows what your closest recipes still need.
+
+The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out first, the turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row, the market closes and the highest score wins. Ties are possible.
 
 ### Action cards
 
@@ -57,25 +60,42 @@ The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out f
 
 The in-game **Deck guide** lists every card and how many are in the deck.
 
-### Special recipes (2.0 mode)
+### Recipe menu (2.0 mode)
 
-When you cook with all 5 basic ingredients, you can add special ingredients for bonus points. You get one recipe per pack. Mak Cik's shortcut never earns a bonus, and a Fly still makes the whole pack score 0.
+In 2.0 mode the recipe you cook sets the pack's points. The Nasi Lemak pile only limits how many packs can be cooked. A Fly still makes the whole pack score 0.
 
-| Recipe | Add to the 5 basics | Bonus |
+| Recipe | Ingredients | Points |
 | --- | --- | --- |
-| Ayam Special | Ayam Goreng | +1 |
-| Rendang Special | Rendang | +1 |
-| Sambal Extra | Special Sambal | +1 |
-| Nasi Lemak Royale | Ayam Goreng + Rendang | +2 |
+| Classic Nasi Lemak | All 5 basics, or any 3 different basics + the Mak Cik card | 1 |
+| Ayam Special | 5 basics + Ayam Goreng | 2 |
+| Rendang Special | 5 basics + Rendang (rare) | 2 |
+| Sambal Special | 5 basics + Special Sambal | 2 |
+| Nasi Lemak Royale | Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal | 3 |
+
+In Classic mode a pack is worth 1 or 2 points, which you find out when you claim it.
+
+### Market events (2.0 mode)
+
+A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch events off in Settings.
+
+| Event | Effect |
+| --- | --- |
+| ⏰ Lunch Rush | The first stall to cook gets +1 point. |
+| 📦 Ingredient Shortage | One basic ingredient is sold out at the market. |
+| 🏮 Night Market Festival | Special recipes score +1. |
+| 🎁 Supplier Promotion | The Supplier card names two ingredients. |
+| ⭐ Recipe of the Day | One featured special recipe scores +1. |
 
 ## Features
 
-- **Two modes.** Classic keeps the original rules exactly (target 5). 2.0 adds new action cards, special ingredients and bonus recipes (target 6).
+- **Two rule sets.** Classic keeps the original rules exactly (target 5). 2.0 adds new action cards, special ingredients, a 1-to-3-point recipe menu and market events (target 6).
+- **Six ways to play.** Quick game, Tournament, Boss battle, Night Market Survival (endless nights, one loss ends the run), Cooking Championship (8 rounds, most points wins) and Challenge Mode (6 challenges such as Rainy Season and Fine Dining). New players get an Easy first match.
 - **Three difficulty levels.** On Easy, rivals take it slow and accept most trades. On Hard, they gang up on the leader and only take deals that clearly help them.
-- **Rival personalities** on top of difficulty: Mak Cik Pro cooks fast, Pak Cik Strategist saves up for recipes, Si Licik steals and attacks, Uncle Lucky is unpredictable, and Sambal Queen always targets the leader.
+- **Rival personalities** on top of difficulty, each with a signature move and a pop-up tag when they use it: Mak Cik Pro cooks fast, Pak Cik Strategist saves up for big recipes, Si Licik steals and attacks, Uncle Lucky is unpredictable, and Sambal Queen hunts the leader.
+- **Know your rivals.** Threat badges warn when a stall is close to winning. Tap a stall for its details, tap the discard pile to see every card in it, and open 📊 Stats for match statistics.
 - **Tournaments.** Play 3 rounds at different markets, scored 5/3/2/1 by finishing place, to become Night Market Champion.
 - **Boss battles.** Take on famous hawkers with special powers, one on one. Beat one to unlock the next.
-- **Progression.** Earn XP to level up and unlock card backs. Collect achievement badges and take on a daily challenge.
+- **Progression.** Earn XP to level up and unlock card backs. Collect achievement badges, which pop up the moment you earn them, and take on a daily challenge.
 - **Card album.** Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does.
 - **My Stall.** Customise your stall with awnings, signboards, decorations and counters.
 - **Built for touch.** Phones and tablets get a swipeable hand and a layout sized for small screens, and it plays well on a desktop too.
