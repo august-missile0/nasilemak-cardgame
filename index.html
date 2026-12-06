@@ -1948,6 +1948,22 @@ body.L2 #topBar .brand .plateArt svg{width:100%;height:auto;display:block}
  body.L2 .board>.rivals .stall .aw .nm{font-size:18px}
  body.L2 .board>.rivals .stall .counter{padding:6px 10px 8px!important;font-size:15px}
 }
+/* v2.6 packs never wrap into a tall column or spill out of a shop: when space is short they squeeze together and overlap */
+body.L2 #handSec>.mine .packs,body.L2 .board>.rivals .stall .packs{flex-wrap:nowrap!important;overflow:visible!important;min-width:0}
+body.L2 .board>.rivals .stall .counter .packs{flex:0 1 auto!important;max-width:100%}
+body.L2 #handSec>.mine .packs>.pack{flex:0 1 34px!important;min-width:12px;width:34px;height:32px}
+body.L2 #handSec>.mine .packs>.pack>svg.bk{width:34px!important;height:32px!important;max-width:none!important;flex:none}
+body.L2 .board>.rivals .stall .packs>.pack{flex:0 1 calc(var(--ph)*1.09)!important;min-width:9px}
+body.L2 .board>.rivals .stall .packs>.pack>svg.bk{width:calc(var(--ph)*1.09)!important;height:var(--ph)!important;max-width:none!important;flex:none}
+body.L2 #handSec>.mine .packs>.pack>b,body.L2 .board>.rivals .stall .packs>.pack>b{z-index:2}
+body.L2 #handSec>.mine .packs{gap:4px!important}
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 .board>.rivals .stall .counter{flex-wrap:nowrap!important}
+ body.L2 .board>.rivals .stall .counter .st-hand{flex:none}
+ body.L2 .board>.rivals .stall .counter .threat{flex:0 1 auto;min-width:0}
+ body.L2 .board>.rivals .stall .counter .packs{flex:0 1 auto!important;margin-left:auto}
+}
+@media (orientation:landscape) and (max-height:820px){body.L2 .table .pile .pl .w br{display:none}body.L2 .table .pile .pl .w::after{content:" "}}
 </style>
 </head>
 <body>
