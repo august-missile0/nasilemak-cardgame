@@ -4066,7 +4066,7 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  const L=$("infoLead");if(L.textContent!==lt)L.textContent=lt;L.parentElement.classList.toggle("me",me);
  }catch(e){}return out}}
 
-// ---- v2.6 layout L2 (Eddy's mockup): build the five sections from the existing pieces ----
+// ---- v2.6 layout L2 (from the mockup): build the five sections from the existing pieces ----
 {const B=document.body,board=document.querySelector(".board");B.classList.add("L2");
  const sec=(id,cls)=>{const d=document.createElement(id==="handSec"?"section":"div");d.id=id;d.className="l2sec "+(cls||"");return d};
  const top=sec("topBar");const brand=document.querySelector(".board>.brand"),hb=document.querySelector(".board>.hbtns");
