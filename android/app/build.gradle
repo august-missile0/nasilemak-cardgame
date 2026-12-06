@@ -1,0 +1,32 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.nasilemak.game"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.nasilemak.game"
+        minSdk 21
+        targetSdk 34
+        versionCode 26
+        versionName "2.6"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // signed with the debug key so it installs directly for testing
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    sourceSets { main { assets.srcDirs = ["build/gameAssets"] } }
+}
+
+// the game itself is the repository's index.html, copied in at build time
+def copyGame = tasks.register("copyGame", Copy) {
+    from(rootProject.file("../index.html"))
+    into(layout.buildDirectory.dir("gameAssets"))
+}
+tasks.named("preBuild") { dependsOn(copyGame) }

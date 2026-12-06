@@ -122,3 +122,7 @@ docs/screenshots/     Images used in this README
 ```
 
 The game has no dependencies, frameworks or build step. To change it, edit `index.html` and reload the page.
+
+## Android APK
+
+The `android/` folder wraps the game in a full-screen Android app (Android 5.0 or newer, phones and tablets). GitHub builds it automatically whenever `index.html` or the app changes: open the **Actions** tab, choose the latest **Android APK** run and download **NasiLemak-apk**. The app keeps your progress and saved games, pauses the match when you leave it, and uses the back button to close menus (press it twice to exit). Test builds are signed with a temporary key, so uninstall the old version before installing a new one.
