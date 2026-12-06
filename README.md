@@ -90,6 +90,8 @@ A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch eve
 
 The gear button pauses the game (rivals and the clock stop) and opens the pause menu. It groups everything in one place: **Game** (Save game, Match stats, Discard pile, New game), **Guides** (How to play, Recipe book, Deck guide, Replay tutorial), **Collection** (Progress, Card album, My stall) and **Settings** (Game settings, sound, music). Screens you open from it return to it when closed; press Resume to carry on. Escape also opens and closes it, and the game pauses itself when you switch away from the app.
 
+On larger screens the Tonight's Match panel (top left) shows the target score, time, round, mode, rival difficulty and who is leading. Its old buttons now live in the pause menu.
+
 The recent log is tucked away on the right edge. Tap the small arrow tab to slide it in or out; a red dot on the tab means there are new entries. Short messages appear briefly as a toast near the top of the screen.
 
 ## Features

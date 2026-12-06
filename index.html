@@ -1521,6 +1521,26 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
 .endpop .btn.end{position:static;min-height:48px;min-width:0;width:auto;height:auto;padding:8px 18px;font-size:17px;flex-direction:row;animation:none}
 @keyframes eppop{0%{transform:translateX(-50%) scale(.4);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
 @media (orientation:landscape) and (max-height:500px){.endpop{bottom:auto;top:50%;transform:translate(-50%,-50%);animation:none}.endpop .ep-t small{display:none}}
+
+/* v2.6 rebuilt Game Info: a match scoreboard (the old buttons live in the pause menu) */
+.info .info-btns,.info .info-btns[hidden]{display:none!important}
+@media (min-width:1000px) and (min-height:620px){
+ .info ul{display:grid!important;grid-template-columns:1fr 1fr;gap:5px;margin-top:2px}
+ .info li{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i l" "i v";column-gap:6px;align-items:center;padding:4px 7px!important;border-radius:10px;background:#ffffffa0;border:2px solid #e2c58f!important;color:var(--ink);min-width:0}
+ .info li>i{grid-area:i;width:auto!important;font-size:18px}
+ .info li>.w{grid-area:l;display:block!important;font:800 10px/1.1 system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.04em;color:#8a6a40}
+ .info li>b{grid-area:v;display:block;font:900 15px/1.15 "Trebuchet MS",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .info li>b .w{display:inline!important;font:800 12px/1 system-ui,sans-serif;color:#8a6a40}
+ .info li.i-tg,.info li.i-ld{grid-column:1/-1}
+ .info li.i-tg{order:-1}.info li.i-pl{display:none!important}.info li.i-md,.info li.i-df{order:2}.info li.i-ld{order:3}
+ .info li.i-tg{background:linear-gradient(#ffe082,#ffc94d);border-color:#c8922c!important}
+ .info li.i-tg>b{font-size:20px}
+ .info li.i-ld.me{background:linear-gradient(#c8f0b8,#a5df8e);border-color:#5aa548!important}
+ .info .chip{min-height:20px;padding:1px 9px;font-size:12px;max-width:100%}.info li.i-df>b{overflow:visible}
+}
+@media (min-width:1000px) and (min-height:620px) and (max-height:839px){
+ .info ul{gap:3px}.info li{padding:2px 6px!important}.info li>i{font-size:15px}.info li>b{font-size:13px}.info li.i-tg>b{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1551,15 +1571,17 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
  <section class="rivals" id="rivals" aria-label="Rival stalls"></section>
 
  <section class="info panel" aria-label="Game info">
-  <h2 class="plate">Game Info</h2>
+  <h2 class="plate">Tonight's Match</h2>
   <ul>
-   <li class="i-pl"><i>👥</i><span class="w">Players:&nbsp;</span><b id="infoPlayers">4</b></li>
-   <li><i>⏱️</i><span class="w">Time:&nbsp;</span><b id="infoTime">0:00</b></li>
-   <li><i>🏆</i><span class="w">Target:&nbsp;</span><b><span id="infoTarget">5</span><span class="w"> Points</span></b></li>
-   <li class="i-ai"><i>🍛</i><span class="w">Mode:&nbsp;</span><b id="infoMode">2.0</b></li>
-   <li class="i-ai"><i>🤖</i><span class="w">Rivals:&nbsp;</span><button class="chip normal" id="diffChip" title="Change AI difficulty">Normal</button></li>
+   <li class="i-tm"><i>⏱️</i><span class="w">Time</span><b id="infoTime">0:00</b></li>
+   <li class="i-tg"><i>🏆</i><span class="w">First to</span><b><span id="infoTarget">5</span><span class="w"> points</span></b></li>
+   <li class="i-ai i-rd"><i>🔁</i><span class="w">Round</span><b id="infoRound">–</b></li>
+   <li class="i-pl"><i>👥</i><span class="w">Stalls</span><b id="infoPlayers">4</b></li>
+   <li class="i-ai i-md"><i>🍛</i><span class="w">Mode</span><b id="infoMode">2.0</b></li>
+   <li class="i-ai i-df"><i>🤖</i><span class="w">Rivals</span><b><button class="chip normal" id="diffChip" title="Change AI difficulty">Normal</button></b></li>
+   <li class="i-ai i-ld"><i>👑</i><span class="w">Leading</span><b id="infoLead">–</b></li>
   </ul>
-  <div class="info-btns"><button class="minibtn" id="rulesBtn">How to play</button><button class="minibtn" data-open="deck">Deck guide</button><button class="minibtn" id="statsBtn">Match stats</button><button class="minibtn" id="newBtn">New game</button></div>
+  <div class="info-btns" hidden><button class="minibtn" id="rulesBtn">How to play</button><button class="minibtn" data-open="deck">Deck guide</button><button class="minibtn" id="statsBtn">Match stats</button><button class="minibtn" id="newBtn">New game</button></div>
  </section>
 
  <section class="mine panel" aria-label="Your stall">
@@ -3582,6 +3604,15 @@ $("deckPile").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&
  const show=mine&&drawn&&!busy&&actions<=0&&!anyOverlay()&&!DECK_RES;const ep=$("endPop");if(ep.hidden===show)ep.hidden=!show;
  }catch(e){}return out}}
 document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").hidden=true;$("endBtn").click()};
+
+// ---- v2.6 Game Info scoreboard: round and leader ----
+{const _r=render;render=function(){const out=_r.apply(this,arguments);try{
+ const rmax=CHM?CHM.max:CHL&&CHL.rounds?CHL.rounds:0,rn=started&&RND>0?(rmax?Math.min(rmax,RND):RND):0;
+ const rt=rn?rn+(rmax?" of "+rmax:""):"–";if($("infoRound").textContent!==rt)$("infoRound").textContent=rt;
+ let lt="–",me=false;if(started&&players.length){const best=Math.max(...players.map(score));const top=players.filter(p=>score(p)===best);
+  if(best<=0)lt="Nobody yet";else if(top.length>1)lt=`Tie at ${best} pts`;else{me=!!top[0].human;lt=`${me?"You":top[0].name} · ${best} pt${best>1?"s":""}`}}
+ const L=$("infoLead");if(L.textContent!==lt)L.textContent=lt;L.parentElement.classList.toggle("me",me);
+ }catch(e){}return out}}
 applyStall();syncStartPG();
 init();
 }
