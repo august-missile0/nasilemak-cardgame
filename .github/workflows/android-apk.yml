@@ -1,0 +1,41 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["index.html", "android/**", ".github/workflows/android-apk.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build APK
+        run: gradle -p android assembleRelease --no-daemon
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk NasiLemakCardGame-v2.6.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NasiLemak-apk
+          path: NasiLemakCardGame-v2.6.apk
+          retention-days: 30
+      - name: Attach APK and game file to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp index.html nasi_lemak_card_game_v2_6.html
+          gh release upload "${{ github.event.release.tag_name }}" NasiLemakCardGame-v2.6.apk nasi_lemak_card_game_v2_6.html --clobber --repo "${{ github.repository }}"
