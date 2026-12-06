@@ -3037,7 +3037,7 @@ $("settingsNew").onclick=()=>{$("settingsModal").hidden=true;askNew()};
 
 /* ---------- rival shout-outs ---------- */
 const LINES={
- cook:["Siap! Nasi lemak special!","Wah, sedap lah this one!","Fuyoh, steaming hot!","One more bungkus, boleh!","Sambal power!","Queue up, queue up!"],
+ cook:["Siap! Nasi lemak panas!","Wah, sedap lah this one!","Fuyoh, steaming hot!","One more bungkus, boleh!","Sambal power!","Queue up, queue up!"],
  fly:["Sorry ah, lalat lost way!","Buzz buzz, nice pack you got!","Eh, lalat likes your nasi lah!","Hehe, no hard feelings ya!","Special delivery: one lalat!"],
  fan:["Whoosh! Go there lah, lalat!","Kipas power! Bye bye lalat!","Not my problem anymore!"],
  hit:["Aiyoh! Lalat again!","Who send this lalat?!","Alamak, my nasi!","Wei! Not fair lah!","Shoo! Shoo! Go away!"],
@@ -3055,8 +3055,8 @@ const LINES={
  sulk:["Aiyo, no deal ah…","Okay lah, your loss.","Sombong betul!"],
  tea:["Teh tarik dulu…","Rest a while, can?","Slow-slow lah, no rush."],
  turn:["My turn! Tengok sini!","Okay okay, let me think…","Watch and learn!","Jom, cari duit!"],
- win:["Champion of the pasar malam!","Ngam-ngam 5 points!","Tapau victory!","Siapa lagi? Me lah!"],
- lose:["Aiyo, kalah again!","Next time I win you!","Wah, you terror lah!","Okay, you belanja teh tarik."]};
+ win:["Champion of the pasar malam!","Ngam-ngam, I made it!","Tapau victory!","Siapa lagi? Me lah!"],
+ lose:["Aiyo, kalah again!","Next time I win you!","Wah, you terror lah!","Okay lah, I belanja teh tarik."]};
 const bubbles=new Map();
 const MOOD={cook:"joy",fly:"cheeky",fan:"cheeky",hit:"angry",swat:"joy",robbed:"sad",thief:"cheeky",officer:"sus",supplier:"joy",wholesaler:"joy",offer:"cheeky",yes:"joy",no:"meh",reject:"angry",lack:"shock",sulk:"sad",tea:"calm",turn:"happy",win:"joy",lose:"sad"};
 const avFor=p=>avMood(p.av,p.mood&&Date.now()<p.moodT?p.mood:null);
@@ -3152,8 +3152,15 @@ Object.assign(LINES,{
  rain:["Alamak, hujan! Not for me ah.","Rain, rain, slow them down!","Bring umbrella or not?"],
  wet:["Aiyo, basah!","Rain again?!","My stall leaking lah!"],
  mamak:["Mamak, tukar sikit!","Roti canai one, cards two!","New cards, fresh fresh!"],
- recipe:["Special recipe, extra sedap!","Wah, premium bungkus!","Fuyoh, this one five-star!"]});
-Object.assign(MOOD,{teh:"calm",last:"joy",deliv:"joy",hungry:"cheeky",critic:"sus",rain:"cheeky",wet:"sad",mamak:"happy",recipe:"joy"});
+ recipe:["Special recipe, extra sedap!","Wah, premium bungkus!","Fuyoh, this one five-star!"],
+ review:["Two stars?! You never even taste!","Aiyo, my rating drop!","Fake review lah!","Who invite this critic?"],
+ lostpack:["Hey! That customer was mine!","Come back, my nasi lemak!","My pack also kena sapu?!"],
+ ev_rush:["Lunch rush! Cook fast, cook fast!","Customers coming, siap sedia!","First pack is mine!"],
+ ev_short:["Habis stock?! Alamak!","Where to find now?","Supplier lari, ke?"],
+ ev_fest:["Pesta! Special recipe time!","Lanterns up, sambal up!","Festival night, extra sedap!"],
+ ev_promo:["Lorry double load!","Promotion! Supplier on fire!","Borong, borong!"],
+ ev_recday:["Today's special, I cook first!","Menu of the day, mine lah!","Chef's special coming up!"]});
+Object.assign(MOOD,{review:"angry",lostpack:"sad",ev_rush:"happy",ev_short:"shock",ev_fest:"joy",ev_promo:"joy",ev_recday:"happy",teh:"calm",last:"joy",deliv:"joy",hungry:"cheeky",critic:"sus",rain:"cheeky",wet:"sad",mamak:"happy",recipe:"joy"});
 Object.assign(CUT,{
  "Teh Tarik":{word:"SLURP!",col:"#8d5a2b",sfx:"sparkle",dur:1300,frames:CUT["Mak Cik Nasi Lemak"].frames},
  "Food Delivery":{word:"VROOM!",col:"#e65100",sfx:"honk",dur:1400,frames:CUT.Supplier.frames},
@@ -3196,9 +3203,9 @@ async function execLast(p,c){await playCard(p,c);shout(p,"last");log(`${nm(p)} $
 async function execDeliv(p,c,k){await playCard(p,c);const x=p.packs[k];x.boxed=true;hit={p:pi(p),k};render();Sfx.play("thud");const r=packR(p,k);if(r){sparks(r,6,["#ffcc80","#fff","#ffb300"]);floatText(r,"Sealed!","#ffe082")}log(`${nm(p)} ${V(p,"seal")} a ${pv(x)}-point pack for delivery. Nothing can touch it now.`);shout(p,"deliv");await wait(300)}
 async function execHungry(p,c,t,k){await playCard(p,c);const a=packR(t,k),x=t.packs.splice(k,1)[0];render();Sfx.play("steal");
  await flyTo(BUNGKUS,a,R($("packs-"+pi(p)))||avR(p),{w:48,h:44,dur:650,arc:-70,end:1});p.packs.push(x);const nk=p.packs.length-1;fresh={p:pi(p),k:nk};render();floatText(packR(p,nk),"+"+pv(x));
- log(`A Hungry Customer carries ${pos(t)} ${pv(x)}-point pack over to ${p.human?"your":p.name+"'s"} stall!`);shout(p,"hungry");shout(t,"robbed",400);if(p.human)G.steals++;checkWin(p);await wait(300)}
+ log(`A Hungry Customer carries ${pos(t)} ${pv(x)}-point pack over to ${p.human?"your":p.name+"'s"} stall!`);shout(p,"hungry");shout(t,"lostpack",400);if(p.human)G.steals++;checkWin(p);await wait(300)}
 async function execCritic(p,c,t,k){await playCard(p,c);const x=t.packs[k];x.review=(x.review||0)+1;hit={p:pi(t),k};render();Sfx.play("error");floatText(packR(t,k),"−1 ★","#ff8a80");
- log(`${nm(p)} ${V(p,"send")} a Food Critic to ${pos(t)} stall. Bad review: that pack is now worth ${pv(x)}.`);shout(p,"critic");shout(t,"hit",500);await wait(350)}
+ log(`${nm(p)} ${V(p,"send")} a Food Critic to ${pos(t)} stall. Bad review: that pack is now worth ${pv(x)}.`);shout(p,"critic");shout(t,"review",500);await wait(350)}
 function rainFx(){if(!F())return;const el=document.createElement("div");el.className="rainfx";el.innerHTML=[...Array(46)].map(()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(.45+Math.random()*.35).toFixed(2)}s"></i>`).join("");document.body.appendChild(el);setTimeout(()=>el.remove(),1600*Math.max(F(),.6))}
 async function execRain(p,c){await playCard(p,c);const ts=others(p);ts.forEach(q=>{q.rain=1;floatText(avR(q),"−1 action","#b3e5fc")});rainFx();Sfx.play("fan");
  log(`${nm(p)} ${V(p,"bring")} a Rainy Day. ${p.human?"Every rival loses":"Everyone else loses"} 1 action next turn.`);shout(p,"rain");ts.forEach((q,i)=>shout(q,"wet",450+i*220));await wait(600)}
@@ -3602,7 +3609,7 @@ async function eventTick(){if(EVT_SKIP){EVT_SKIP=false;return}if(!eventsOn()||ga
  if(EVT){EVT.left--;if(EVT.left<=0){const d=evDef(EVT);log(`${d.icon} ${d.name} is over.`);EVT=null;render();await banner("Event over: "+d.name,"#5d4037")}}
  if(!EVT&&ROUND>=nextEvt){const pool=EVENTS.filter(e=>e.id!==lastEvt),d=pool[Math.floor(Math.random()*pool.length)];
   EVT={id:d.id,left:EV_LEN,claimed:null};if(d.id==="short")EVT.ing=ING[Math.floor(Math.random()*ING.length)];if(d.id==="recday")EVT.rec=DAILY_MENU[Math.floor(Math.random()*DAILY_MENU.length)];
-  lastEvt=d.id;nextEvt=ROUND+(SV&&SV.night>=3?2:3)+Math.floor(Math.random()*2);log(`${d.icon} Market event: ${d.name}! ${evDesc(EVT)}`);render();await eventBanner(EVT)}}
+  lastEvt=d.id;nextEvt=ROUND+(SV&&SV.night>=3?2:3)+Math.floor(Math.random()*2);log(`${d.icon} Market event: ${d.name}! ${evDesc(EVT)}`);render();await eventBanner(EVT);{const rv=players.filter(q=>!q.human);if(rv.length)shout(rv[Math.floor(Math.random()*rv.length)],"ev_"+d.id,200)}}}
 {const _b=beginHumanTurn;beginHumanTurn=async function(){const id=gid;await eventTick();if(id!==gid||gameOver)return;return _b()}}
 {const _d=drawCards;drawCards=async function(p,n){if(evActive("short")){const t=EVT.ing;let guard=0;
   const realPop=market.pop.bind(market),mk=market;mk.pop=function(){let c=realPop();while(c&&c.type===t&&guard<40&&mk.length){guard++;mk.unshift(c);c=realPop()}return c};
