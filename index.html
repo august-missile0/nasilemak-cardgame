@@ -1788,6 +1788,74 @@ body.L2 #topBar .logo .rib{display:block!important;margin:0!important;padding:2p
 body.dragging .stall.tgtok{filter:drop-shadow(0 0 6px #ffd54f) drop-shadow(0 0 14px #ffb300)!important;transform:translateY(-3px) scale(1.03)}
 body.dragging .stall.tgtno{opacity:.45}
 .stall.droptg.tgtok{transform:translateY(-5px) scale(1.07)!important}
+
+/* v2.6 cook prompt lives in the Current Turn banner; Cook button glows */
+body.L2 #turnPanel #cookPrompt,body.L2 .table #cookPrompt{position:static!important;transform:none!important;left:auto!important;top:auto!important;display:flex;flex-direction:row!important;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 0;padding:6px 12px;border-radius:12px;animation:cpGlow 1.4s ease-in-out infinite alternate}
+body.L2 #turnPanel #cookPrompt[hidden]{display:none!important}
+body.L2 #turnPanel #cookPrompt::before{content:"🍳";font-size:18px}
+body.L2 #turnPanel #cookPrompt b{font-size:clamp(13px,2.2vw,17px)}
+body.L2 #turnPanel #cookPrompt small{display:inline!important;font-size:12px;opacity:.9}
+body.L2 #turnPanel #cookPrompt small::before{content:"· "}
+@keyframes cpGlow{from{box-shadow:0 0 0 0 #ffd54f00,0 3px 0 #a2500c}to{box-shadow:0 0 14px 2px #ffd54fcc,0 3px 0 #a2500c}}
+body.L2 #actBar #cookBtn.ready{background:linear-gradient(#ffd25a,#f39c1a)!important;color:#fff!important;text-shadow:0 1px 0 #a2500c;animation:cpGlow 1.4s ease-in-out infinite alternate}
+@media (orientation:landscape) and (max-height:520px){body.L2 #turnPanel #cookPrompt{padding:3px 8px;margin-top:2px}body.L2 #turnPanel #cookPrompt small{display:none!important}}
+@media(prefers-reduced-motion:reduce){body.L2 #turnPanel #cookPrompt,body.L2 #actBar #cookBtn.ready{animation:none}}
+
+/* v2.6 action bar: Cook and Play leave the bar (cook strip + card view replace them); Trade and End Turn redesigned */
+body.L2 #actBar #cookBtn,body.L2 #actBar #playBtn{display:none!important}
+body.L2 #actBar{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;gap:10px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;background:linear-gradient(#2b4a63,#1d3447);border-top:3px solid var(--ol)}
+body.L2 #actBar .btn{min-height:52px!important;border-radius:999px!important;flex-direction:row!important;gap:10px!important;font:900 16px/1 "Trebuchet MS",system-ui,sans-serif!important;padding:6px 18px 6px 8px!important;justify-content:flex-start!important;letter-spacing:.2px}
+body.L2 #actBar .btn svg{width:22px!important;height:22px!important;flex:none;box-sizing:content-box;padding:7px;border-radius:50%}
+body.L2 #actBar .long{display:none!important}body.L2 #actBar .short,body.L2 #actBar .elbl{display:inline!important;flex:1;text-align:center}
+body.L2 #actBar #tradeBtn{background:linear-gradient(#fff3d1,#f6d58a)!important;color:#3b2415!important;border:3px solid var(--ol)!important;box-shadow:0 4px 0 var(--ol),inset 0 2px 0 #fff8!important}
+body.L2 #actBar #tradeBtn svg{background:#3b2415;color:#ffe29a}
+body.L2 #actBar #endBtn{background:linear-gradient(#ffb347,#f0761e)!important;color:#fff!important;text-shadow:0 2px 0 #a24a0c;border:3px solid var(--ol)!important;box-shadow:0 4px 0 var(--ol),inset 0 2px 0 #fff6!important}
+body.L2 #actBar #endBtn svg{background:#fff;color:#f0761e}
+body.L2 #actBar .btn:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--ol)!important}
+body.L2 #actBar .btn:disabled{filter:grayscale(.75) brightness(.85)!important;opacity:.65!important}
+@media (orientation:landscape) and (max-height:520px){body.L2 #actBar{padding:5px 10px!important}body.L2 #actBar .btn{min-height:40px!important;font-size:14px!important;padding:3px 14px 3px 5px!important}body.L2 #actBar .btn svg{width:18px!important;height:18px!important;padding:5px}}
+@media (min-width:900px){body.L2 #actBar{grid-template-columns:minmax(0,260px) minmax(0,340px)!important;justify-content:center}}
+
+/* v2.6 rival status sits in the counter row, never over the packs */
+body.L2 .board>.rivals .stall .counter .threat{position:static!important;order:1;margin:0 0 0 auto;align-self:center;font-size:10px;line-height:1.4;padding:0 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+body.L2 .board>.rivals .stall .counter .st-hand{order:0}
+body.L2 .board>.rivals .stall .counter .packs{order:2}
+
+/* v2.6 table tidy: pile counts clear of the card stacks; cleaner turn banner; short desktop screens fit */
+body.L2 .table .pile .pl{margin-top:12px!important;position:relative;z-index:2;color:#fff3d1!important;text-shadow:0 1px 0 #3b2415,0 0 4px #3b2415;line-height:1.25}
+body.L2 .table .pile .pl b{color:#fff!important}
+body.L2 .table>.turn .tp-head{box-shadow:none!important}
+body.L2 .table>.turn .pips span{display:none!important}
+@media (orientation:landscape) and (min-height:521px) and (max-height:820px){body.L2{--sw:clamp(44px,6.4vh,56px);--hh:138px}body.L2 .table>.turn{padding-top:4px!important;padding-bottom:4px!important}body.L2 .table .pile .pl{margin-top:9px!important}}
+
+@media (orientation:landscape) and (min-width:900px) and (min-height:521px) and (max-height:820px){body.L2 .board>.table{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(300px,1.6fr)!important;grid-template-areas:"deck nasi disc turn"!important;align-items:center!important}body.L2{--sw:clamp(50px,8vh,72px)}}
+
+/* v2.6 Rainy Day: rain falls behind the board until the round comes back to whoever played it */
+#rainBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s ease;background:linear-gradient(180deg,#0d2a4acc,#12385f99 45%,#0277bd55)}
+#rainBg.on{opacity:1}
+#rainBg i{position:absolute;top:-20vh;width:2px;height:var(--dl,22px);border-radius:2px;background:linear-gradient(#e1f5fe00,#b3e5fcdd);transform:rotate(12deg);animation:rainFall var(--dd,.8s) linear infinite;animation-delay:var(--dy,0s)}
+#rainBg b{position:absolute;bottom:4px;width:14px;height:4px;border-radius:50%;border:2px solid #b3e5fc99;border-top:0;opacity:0;animation:rainSplash var(--dd,1s) ease-out infinite;animation-delay:var(--dy,0s)}
+#rainBg .cl{position:absolute;left:-10%;right:-10%;top:-40px;height:120px;background:radial-gradient(60px 40px at 10% 60%,#455a64,#0000 70%),radial-gradient(80px 50px at 30% 50%,#546e7a,#0000 70%),radial-gradient(70px 45px at 55% 60%,#455a64,#0000 70%),radial-gradient(90px 50px at 78% 50%,#546e7a,#0000 70%),radial-gradient(60px 40px at 95% 60%,#455a64,#0000 70%);opacity:.85;animation:rainCloud 14s ease-in-out infinite alternate}
+@keyframes rainFall{to{transform:translate(-22vh,125vh) rotate(12deg)}}
+@keyframes rainSplash{0%,70%{opacity:0;transform:scale(.3)}80%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+@keyframes rainCloud{to{transform:translateX(4%)}}
+body.raining .board{position:relative;z-index:1}
+body.raining .board>.table{box-shadow:inset 0 0 0 2px #81d4fa66,0 0 18px #4fc3f755}
+@media(prefers-reduced-motion:reduce){#rainBg i,#rainBg b,#rainBg .cl{animation:none}#rainBg i{display:none}}
+
+/* wide screens: cook strip sits beside the turn info, so the banner stays one row tall */
+@media (min-width:900px){body.L2 .table>.turn:has(#cookPrompt:not([hidden])){display:grid!important;grid-template-columns:minmax(200px,auto) minmax(0,1fr);grid-template-areas:"h c" "s c";align-items:center;column-gap:16px}
+ body.L2 .table>.turn:has(#cookPrompt:not([hidden])) .tp-head{grid-area:h}
+ body.L2 .table>.turn:has(#cookPrompt:not([hidden])) .tsum{grid-area:s;justify-content:center}
+ body.L2 .table>.turn:has(#cookPrompt:not([hidden])) #cookPrompt{grid-area:c;margin:0!important;align-self:stretch}}
+@media (orientation:landscape) and (min-width:900px) and (min-height:521px) and (max-height:820px){body.L2 .table>.turn:has(#cookPrompt:not([hidden])){grid-template-columns:auto minmax(0,1fr);column-gap:10px}body.L2 .table>.turn #cookPrompt small{display:none!important}}
+#rainBg i{width:2.5px;background:linear-gradient(#e1f5fe00,#e1f5fe)}
+
+@media (orientation:landscape) and (min-width:900px) and (min-height:521px) and (max-height:820px){body.L2 .table>.turn:has(#cookPrompt:not([hidden])){display:flex!important;flex-direction:column}body.L2 .table>.turn:has(#cookPrompt:not([hidden])) #cookPrompt{margin-top:4px!important}}
+body.raining .board>.table{overflow:hidden}
+.train{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden;border-radius:inherit;background:linear-gradient(#0d2a4a33,#0277bd22)}.train i{position:absolute;top:-30px;width:2.5px;height:20px;border-radius:2px;background:linear-gradient(#ffffff00,#ffffffe6);transform:rotate(12deg);animation:tFall var(--dd,.7s) linear infinite;animation-delay:var(--dy,0s)}@keyframes tFall{to{top:105%;margin-left:-40px}}
+body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.train i{display:none}}
 </style>
 </head>
 <body>
@@ -2810,7 +2878,7 @@ async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty];ac
 
 /* ---------- turn flow ---------- */
 async function endOfTurn(p){trimHand(p);noProgress=false;log(`${nm(p)} ${p.human?"end":"ends"} the turn.`);render();if(nasi.length===0){finishGame();return false}return true}
-async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(current===0){await beginHumanTurn();return}
+async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(RAIN_BY===current){RAIN_BY=null;syncRain()}if(current===0){await beginHumanTurn();return}
   await botTurn(players[current]);if(id!==gid||gameOver)return;if(!(await endOfTurn(players[current])))return;await botWait(500)}}
 async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await tapDeck(id);if(id!==gid||gameOver)return;await drawCards(me,2);if(id!==gid||gameOver)return;
  if(!tourShown&&!tourDone()){tourShown=true;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render();await tour();if(id!==gid||gameOver)return}
@@ -3087,7 +3155,7 @@ function canPlay(p,t){const o=others(p);switch(t){
  default:return true}}
 const whyNot={"Fly":"No rival has an open pack to land on.","Hungry Customer":"No rival has an open pack to take.","Fly Swatter":"You have no Fly to swat.","Fan":"You need a Fly on your pack and a rival with an open pack.","Mak Cik Nasi Lemak":"Mak Cik needs 3 different ingredients.","Thief":"No rival has cards.","Officer":"No rival has cards.","Food Delivery":"You need a clean pack to seal.","Food Critic":"No rival has an open pack worth 2 or more.","Mamak Uncle":"You need another card to swap."};
 function cookHint(me){if(!nasi.length)return "The Nasi Lemak pile is empty.";
- if(typesIn(me).length===5){const r=bestRecipe(me);return r?`Ready to cook ${r.name} (+${r.bonus} bonus)!`:"Ready to cook! Tap Make Nasi Lemak."}
+ if(typesIn(me).length===5){const r=bestRecipe(me);return r?`Ready to cook ${r.name} (+${r.bonus} bonus)!`:"Ready to cook! Tap the glowing cook strip."}
  if(canCook(me))return "Mak Cik can cook with 3 of your ingredients.";
  const miss=ING.filter(t=>!count(me,t));return `To cook you still need: ${miss.join(", ")}`}
 
@@ -3788,7 +3856,7 @@ function renderTable2(){const me=players[0],myTurn=current===0&&started&&!gameOv
  {const row=$("cookRow");const on=started&&!gameOver&&me;row.hidden=!on;if(on){const sp=SPECIAL.filter(t=>count(me,t)>0);
   setH(row,`<b>Cook:</b>${ING.map(t=>{const has=count(me,t)>0,so=evActive("short")&&EVT.ing===t;return `<span class="cr ${has?"have":"miss"}${so?" sold":""}" title="${t}${has?"":" (missing)"}${so?" (sold out)":""}">${ART[t]}${has?"<i>✓</i>":""}</span>`}).join("")}${sp.length?`<b>+</b>${sp.map(t=>`<span class="cr spc" title="${t}">${ART[t]}</span>`).join("")}`:""}`)}}
  {const cp=$("cookPrompt"),can=myTurn&&drawn&&!busy&&actions>0&&nasi.length&&canCook(me);cp.hidden=!can;
-  if(can){const o=GM==="v2"&&cookOptions(me)[0];setH(cp,o?`<b>${o.rec.name.toUpperCase()}!</b><small>${o.pts} point${o.pts>1?"s":""}${o.daily?" · ★ featured +1":""}${o.shortcut?" · Mak Cik's shortcut":""}</small>`:`<b>COOK NASI LEMAK!</b><small>1 or 2 points</small>`)}}
+  if(can){const o=GM==="v2"&&cookOptions(me)[0];setH(cp,o?`<b>${o.rec.name.toUpperCase()}!</b><small>${o.pts} point${o.pts>1?"s":""}${o.daily?" · ★ featured +1":""}${o.shortcut?" · Mak Cik's shortcut":""}</small>`:`<b>COOK NASI LEMAK!</b><small>Classic pack · 1 or 2 points</small>`)}$("cookBtn").classList.toggle("ready",!!can)}
  {const rp=$("roundPill"),rmax=CHM?CHM.max:CHL&&CHL.rounds?CHL.rounds:0,rn=started&&RND>0?(rmax?Math.min(rmax,RND):RND):0;rp.hidden=!rn;if(rn)rp.textContent="Round "+rn+(rmax?"/"+rmax:"")}
  {const t=turnSummary(),tt=$("tsumT");$("tsum").hidden=!t&&$("roundPill").hidden;if(tt.textContent!==t)tt.textContent=t}}
 {const _r=render;render=function(){_r();if(players.length)renderTable2()}}
@@ -3931,6 +3999,23 @@ function dragLab(t,tg){if(TGT[t]){if(tg&&tg.k==="rival"){const p=players[tg.i];r
  if(b.hidden===show){b.hidden=!show;if(c&&!pk.hidden)placePeek(cardEl(c))}if(show)b.textContent=TGT[c.type]?"✋ Use card · pick a rival":"✋ Use card"}}
 $("pkUse").addEventListener("pointerdown",e=>e.stopPropagation());
 $("pkUse").addEventListener("click",e=>{e.stopPropagation();$("peek").hidden=true;human(playSelected)});
+$("turnPanel").appendChild($("cookPrompt"));
+{const t=TOUR.find(s=>s.sel==="#cookBtn");if(t){const h=t.html;t.sel="#turnPanel";t.html=()=>h().replace("then tap here to cook","then tap the glowing cook strip that appears here")}
+ const d=TOUR.find(s=>s.sel==="#turnPanel"&&s!==t);if(d)d.html=()=>"Each turn, tap the glowing Market Deck to draw 2 cards, then take up to <b>3 actions</b>: cook, trade, or tap an action card and choose <b>Use card</b>.";
+ const h0=TOUR.find(s=>s.sel==="#hand");if(h0)h0.html=()=>"These are your cards. Tap a card to see what it does. Action cards that <b>glow</b> can be used right now from the card view, or dragged out of your hand."}
+let RAIN_BY=null;
+function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q=>q&&q.rain));let el=$("rainBg");
+ if(on&&!el){el=document.createElement("div");el.id="rainBg";el.setAttribute("aria-hidden","true");
+  el.innerHTML=`<div class="cl"></div>`+[...Array(70)].map(()=>`<i style="left:${(Math.random()*125).toFixed(1)}%;--dd:${(.55+Math.random()*.5).toFixed(2)}s;--dy:-${(Math.random()*1.2).toFixed(2)}s;--dl:${14+Math.random()*16|0}px"></i>`).join("")+[...Array(14)].map(()=>`<b style="left:${(Math.random()*100).toFixed(1)}%;--dd:${(.8+Math.random()*.6).toFixed(2)}s;--dy:-${(Math.random()*1.4).toFixed(2)}s"></b>`).join("");
+  document.body.insertBefore(el,document.body.firstChild);requestAnimationFrame(()=>el.classList.add("on"))}
+ else if(on&&el&&!el.classList.contains("on"))el.classList.add("on");
+ else if(!on&&el&&el.classList.contains("on")){el.classList.remove("on");setTimeout(()=>{const e=$("rainBg");if(e&&!e.classList.contains("on"))e.remove()},900)}
+ document.body.classList.toggle("raining",on);
+ const tb=document.querySelector(".board>.table");let tr=tb&&tb.querySelector(".train");
+ if(on&&tb&&!tr){tr=document.createElement("div");tr.className="train";tr.setAttribute("aria-hidden","true");tr.innerHTML=[...Array(34)].map(()=>`<i style="left:${(Math.random()*110).toFixed(1)}%;--dd:${(.5+Math.random()*.45).toFixed(2)}s;--dy:-${(Math.random()*1).toFixed(2)}s"></i>`).join("");tb.appendChild(tr)}
+ else if(!on&&tr)tr.remove()}
+{const _er=execRain;execRain=async function(p,c){RAIN_BY=players.indexOf(p);syncRain();return _er(p,c)}}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);if(!started||gameOver)RAIN_BY=null;syncRain();return x}}
 applyStall();syncStartPG();
 init();
 }

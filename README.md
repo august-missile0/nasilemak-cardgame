@@ -33,8 +33,8 @@ Opening the link shows a welcome screen with a big **Start Game** button (and **
 
 1. **Draw.** The Market Deck glows when your turn starts. Tap it to draw 2 cards.
 2. **Take up to 3 actions:**
-   - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack. In 2.0 mode you pick a recipe from the menu below. A glowing COOK prompt appears whenever you can cook.
-   - **Play an action card:** tap the card, then tap Play.
+   - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack. In 2.0 mode you pick a recipe from the menu below. Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe and its points. Tap it to cook.
+   - **Play an action card:** tap the card and choose **Use card**, or drag it out of your hand.
    - **Trade:** the trade window opens with the best rival (switch rival at the top). Choose what you'll give and ask for up to 2 cards back. They accept or refuse depending on how much the deal helps them.
    - **Drag and drop:** drag an action card out of your hand to use it (drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to target), an ingredient onto your stall to cook, or an ingredient onto a rival to trade it.
    - **Card view:** tap any card to see what it does. Action cards have a **Use card** button there.
@@ -61,7 +61,7 @@ The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out f
 | *2.0:* Teh Tarik | Free to play, and gives you 1 extra action. |
 | *2.0:* Food Critic (Pengkritik) | A rival's best open pack worth 2+ loses 1 point for good. |
 | *2.0:* Food Delivery (Penghantaran) | Seals a clean pack so Flies, Fans, Critics and Customers can't touch it. |
-| *2.0:* Rainy Day (Hari Hujan) | Every rival has 1 fewer action on their next turn. |
+| *2.0:* Rainy Day (Hari Hujan) | Every rival has 1 fewer action on their next turn. Rain falls behind the board until play comes back round to whoever played it. |
 
 The in-game **Deck guide** lists every card and how many are in the deck.
 
@@ -95,7 +95,7 @@ A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch eve
 
 The gear button pauses the game (rivals and the clock stop) and opens the pause menu. It groups everything in one place: **Game** (Save game, Match stats, Discard pile, New game), **Guides** (How to play, Recipe book, Deck guide, Replay tutorial), **Collection** (Progress, Card album, My stall) and **Settings** (Game settings, sound, music). Screens you open from it return to it when closed; press Resume to carry on. Escape also opens and closes it, and the game pauses itself when you switch away from the app.
 
-The game screen is stacked in five sections on every device: a **top bar** (round, target, time, sound, help and the pause/settings button), the **rivals** (avatar, name, points and cards for each stall), the **table** (Market Deck, Nasi Lemak pile, discards and a Current Turn banner showing your actions left), **your hand** (your stall's points and packs, the Cook row and an `N / 10 cards` count) and the **action bar** (Make Nasi Lemak, Trade, Play Action Card, End Turn). On short landscape phones the sections sit in two columns. Hand cards are kept small; tap a card to see its details.
+The game screen is stacked in five sections on every device: a **top bar** (round, target, time, sound, help and the pause/settings button), the **rivals** (avatar, name, points and cards for each stall), the **table** (Market Deck, Nasi Lemak pile, discards and a Current Turn banner showing your actions left, plus the cook strip when you can cook), **your hand** (your stall's points and packs, the Cook row and an `N / 10 cards` count) and the **action bar** (Trade and End Turn). On short landscape phones the sections sit in two columns. Hand cards are kept small; tap a card to see its details.
 
 The recent log is tucked away on the right edge. Tap the small arrow tab to slide it in or out; a red dot on the tab means there are new entries. Short messages appear briefly as a toast near the top of the screen.
 
