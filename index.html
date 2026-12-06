@@ -1908,6 +1908,19 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
 #rotGate small{font-weight:600;font-size:14px;opacity:.85;max-width:320px}
 @keyframes rgTurn{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
 @media (orientation:landscape){html.touchdev #rotGate{display:flex}html.touchdev body{overflow:hidden}}
+
+
+/* v2.6 hide-and-seek: tiny basic ingredients hide behind panels and peek out now and then */
+.hseek{position:absolute;z-index:0;width:var(--ps,24px);pointer-events:none;transition:none}
+.hseek svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 #0004)}
+.hseek .pki{display:block;animation:peekA var(--pd,9s) ease-in-out infinite;animation-delay:var(--pdl,0s)}
+@keyframes peekA{0%,58%{transform:translate(0,0) rotate(0)}64%,72%{transform:translate(var(--px),var(--py)) rotate(var(--pr,0deg))}75%{transform:translate(calc(var(--px)*.9),calc(var(--py)*.9)) rotate(calc(var(--pr,0deg)*-1))}78%,84%{transform:translate(var(--px),var(--py)) rotate(var(--pr,0deg))}90%,100%{transform:translate(0,0) rotate(0)}}
+body.L2 #handSec>.mine{z-index:3}body.L2 #handSec>.handzone{z-index:1}#handSec>.hseek{z-index:2}
+body.L2 #actBar>.btn{position:relative;z-index:1}
+body.L2 .board>.table>*:not(.evchip):not(.train):not(.hseek){position:relative;z-index:1}
+body.L2 #topBar>*:not(.hseek){position:relative;z-index:1}
+body.L2 .board>.rivals>.stall{z-index:1}
+@media(prefers-reduced-motion:reduce){.hseek{display:none}}
 </style>
 </head>
 <body>
@@ -4106,6 +4119,27 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
   addEventListener("resize",chk);addEventListener("orientationchange",chk);
   const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}};
   addEventListener("pointerdown",lock,{once:true});lock()}}
+{const SP=[
+  // host, anchor, edge, position along edge (0-1), ingredient, size, delay
+  [".board>.table","#turnPanel","top",.1,"Egg",24,0],
+  [".board>.table","#turnPanel","top",.9,"Rice",22,4.5],
+  [".board>.table>.pile:nth-of-type(2)","#nasiPile","left",.72,"Cucumber",20,2.2],
+  ["#handSec","#handSec>.mine","bottom",.62,"Peanuts",18,6.5],
+  [".board>.table>.pile:nth-of-type(1)","#deckPile","right",.3,"Sambal Bilis",20,3.4],
+  ["#topBar","#topStat","bottom",.08,"Cucumber",18,8],
+  [".board","#handSec","right",.35,"Egg",26,1.2],
+  [".board",".board>.table","left",.6,"Rice",26,5.6],
+  [".board",".board>.rivals","right",.7,"Peanuts",24,7.4]];
+ const els=SP.map(([h,a,e,t,ing,sz,dl],i)=>{const d=document.createElement("span");d.className="hseek";d.setAttribute("aria-hidden","true");d.innerHTML=`<span class="pki">${ART[ing]}</span>`;
+  const off=Math.round(sz*.78);const dir={top:[0,-off,-8],bottom:[0,off,8],left:[-off,0,-10],right:[off,0,10]}[e];
+  d.style.cssText=`--ps:${sz}px;--px:${dir[0]}px;--py:${dir[1]}px;--pr:${dir[2]}deg;--pd:${8+(i%4)*1.5}s;--pdl:-${(9-dl).toFixed(1)}s`;return {d,h,a,e,t,sz}});
+ const place=()=>{els.forEach(o=>{const H=document.querySelector(o.h),A=document.querySelector(o.a);if(!H||!A||!A.offsetParent){o.d.style.display="none";return}
+  if(o.d.parentNode!==H)H.appendChild(o.d);o.d.style.display="";o.d.style.zIndex="2";if(getComputedStyle(A).position==="static")A.style.position="relative";A.style.zIndex="3";const hr=H.getBoundingClientRect(),ar=A.getBoundingClientRect(),w=o.sz,h=o.sz*.76;
+  let x,y;if(o.e==="top"||o.e==="bottom"){x=ar.left+ar.width*o.t-w/2;y=o.e==="top"?ar.top+2:ar.bottom-h-2}else{y=ar.top+ar.height*o.t-h/2;x=o.e==="left"?ar.left+2:ar.right-w-2}
+  o.d.style.left=Math.round(x-hr.left-H.clientLeft)+"px";o.d.style.top=Math.round(y-hr.top-H.clientTop)+"px"})};
+ let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})};
+ addEventListener("resize",sched);if(window.ResizeObserver){const ro=new ResizeObserver(sched);[".board",".board>.table","#handSec","#turnPanel","#actBar","#topBar"].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e)})}
+ {const _r=render;render=function(){const x=_r.apply(this,arguments);sched();return x}}sched()}
 applyStall();syncStartPG();
 init();
 }
