@@ -1855,6 +1855,18 @@ body.raining .board>.table{overflow:hidden}
 .train{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden;border-radius:inherit;background:linear-gradient(#0d2a4a33,#0277bd22)}.train i{position:absolute;top:-30px;width:2.5px;height:20px;border-radius:2px;background:linear-gradient(#ffffff00,#ffffffe6);transform:rotate(12deg);animation:tFall var(--dd,.7s) linear infinite;animation-delay:var(--dy,0s)}@keyframes tFall{to{top:105%;margin-left:-40px}}
 body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.train i{display:none}}
+
+/* v2.6 hand scrolling: arrows on PC, phone and tablet whenever the hand overflows; mouse wheel scrolls sideways */
+.handzone{position:relative}
+.hscr{position:absolute;z-index:6;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:3px solid var(--ol,#2b1a0c);background:linear-gradient(#fff3d1,#f6c75a);color:#3b2415;display:grid;place-items:center;box-shadow:0 3px 0 var(--ol,#2b1a0c),0 0 0 4px #0003;cursor:pointer;padding:0;transition:opacity .2s,transform .15s}
+.hscr svg{width:20px;height:20px}
+.hscr.l{left:4px}.hscr.r{right:4px}
+.hscr[hidden]{display:none}
+.hscr:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ol,#2b1a0c)}
+.handzone.ovl #hand{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 34px);mask-image:linear-gradient(90deg,#0000 0,#000 34px)}
+.handzone.ovr #hand{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000)}
+.handzone.ovl.ovr #hand{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 34px,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#0000 0,#000 34px,#000 calc(100% - 34px),#0000)}
+@media (orientation:landscape) and (max-height:520px){.hscr{width:30px;height:30px;margin-top:-15px}.hscr svg{width:16px;height:16px}}
 </style>
 </head>
 <body>
@@ -4015,6 +4027,15 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
  else if(!on&&tr)tr.remove()}
 {const _er=execRain;execRain=async function(p,c){RAIN_BY=players.indexOf(p);syncRain();return _er(p,c)}}
 {const _r=render;render=function(){const x=_r.apply(this,arguments);if(!started||gameOver)RAIN_BY=null;syncRain();return x}}
+{const h=$("hand"),z=h.parentElement,mk=(c,d,lab)=>{const b=document.createElement("button");b.className="hscr "+c;b.type="button";b.setAttribute("aria-label",lab);b.hidden=true;b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;z.appendChild(b);return b};
+ const L=mk("l","M15 5l-7 7 7 7","Scroll hand left"),Rt=mk("r","M9 5l7 7-7 7","Scroll hand right");
+ const step=()=>Math.max(120,h.clientWidth*.75);
+ L.onclick=()=>h.scrollBy({left:-step(),behavior:"smooth"});Rt.onclick=()=>h.scrollBy({left:step(),behavior:"smooth"});
+ const upd=()=>{const max=h.scrollWidth-h.clientWidth,ov=max>4,a=ov&&h.scrollLeft>4,b=ov&&h.scrollLeft<max-4;L.hidden=!a;Rt.hidden=!b;z.classList.toggle("ovl",a);z.classList.toggle("ovr",b);
+  if(ov){const t=h.offsetTop+h.offsetHeight/2+"px";L.style.top=t;Rt.style.top=t}};
+ h.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
+ h.addEventListener("wheel",e=>{if(h.scrollWidth-h.clientWidth>4&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){h.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+ if(window.ResizeObserver)new ResizeObserver(upd).observe(h);new MutationObserver(()=>requestAnimationFrame(upd)).observe(h,{childList:true,subtree:false});upd()}
 applyStall();syncStartPG();
 init();
 }
