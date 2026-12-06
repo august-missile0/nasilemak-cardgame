@@ -1957,6 +1957,8 @@ body.L2 .board>.rivals .stall .packs>.pack{flex:0 1 calc(var(--ph)*1.09)!importa
 body.L2 .board>.rivals .stall .packs>.pack>svg.bk{width:calc(var(--ph)*1.09)!important;height:var(--ph)!important;max-width:none!important;flex:none}
 body.L2 #handSec>.mine .packs>.pack>b,body.L2 .board>.rivals .stall .packs>.pack>b{z-index:2}
 body.L2 #handSec>.mine .packs{gap:4px!important}
+body.L2 #handSec>.mine .packs>.pack:last-child{flex-shrink:0!important}
+body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;padding-top:6px}
 @media (orientation:portrait) and (max-height:760px){
  body.L2 .board>.rivals .stall .counter{flex-wrap:nowrap!important}
  body.L2 .board>.rivals .stall .counter .st-hand{flex:none}
@@ -1964,6 +1966,8 @@ body.L2 #handSec>.mine .packs{gap:4px!important}
  body.L2 .board>.rivals .stall .counter .packs{flex:0 1 auto!important;margin-left:auto}
 }
 @media (orientation:landscape) and (max-height:820px){body.L2 .table .pile .pl .w br{display:none}body.L2 .table .pile .pl .w::after{content:" "}}
+@media (orientation:portrait) and (max-width:640px){body.L2 #handSec>.mine .mstats{flex-direction:column!important;align-items:flex-start!important;gap:0!important;line-height:1.2!important;font-size:11.5px!important}body.L2 #handSec>.mine .packs{justify-content:flex-end!important}}
+@media (orientation:portrait) and (max-width:640px){body.L2 #handSec>.mine .mstats{font-size:10.5px!important;line-height:1.08!important}body.L2 #handSec>.mine h2{font-size:13px!important;line-height:1!important}body.L2 #handSec>.mine{row-gap:1px!important}}
 </style>
 </head>
 <body>
