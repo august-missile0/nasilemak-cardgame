@@ -1907,7 +1907,7 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
 #rotGate .rg-ph::after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#ffe29a}
 #rotGate small{font-weight:600;font-size:14px;opacity:.85;max-width:320px}
 @keyframes rgTurn{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
-@media (orientation:landscape){html.touchdev #rotGate{display:flex}html.touchdev body{overflow:hidden}}
+html.touchdev.rotland #rotGate{display:flex}html.touchdev.rotland body{overflow:hidden}
 
 
 /* v2.1 hide-and-seek: tiny basic ingredients hide behind panels and peek out now and then */
@@ -1968,6 +1968,92 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
 @media (orientation:landscape) and (max-height:820px){body.L2 .table .pile .pl .w br{display:none}body.L2 .table .pile .pl .w::after{content:" "}}
 @media (orientation:portrait) and (max-width:640px){body.L2 #handSec>.mine .mstats{flex-direction:column!important;align-items:flex-start!important;gap:0!important;line-height:1.2!important;font-size:11.5px!important}body.L2 #handSec>.mine .packs{justify-content:flex-end!important}}
 @media (orientation:portrait) and (max-width:640px){body.L2 #handSec>.mine .mstats{font-size:10.5px!important;line-height:1.08!important}body.L2 #handSec>.mine h2{font-size:13px!important;line-height:1!important}body.L2 #handSec>.mine{row-gap:1px!important}}
+/* v2.1 your stall is its own panel between the table and your hand, so its awning, signboard, decoration and counter show */
+body.L2.mst .board{grid-template-areas:"top" "rivals" "table" "mine" "hsec" "acts"!important;grid-template-rows:auto auto minmax(0,1fr) auto auto auto!important}
+@media (orientation:portrait){body.L2.mst .board{grid-template-rows:auto auto 1fr auto auto auto!important}}
+@media (orientation:landscape) and (max-height:520px){body.L2.mst .board{grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}}
+body.L2 #myStall{grid-area:mine;position:relative;z-index:1;padding:0;border-radius:16px;overflow:visible;background:repeating-linear-gradient(0deg,#ffffff07 0 2px,#0000 2px 12px),linear-gradient(#9a6236,#73451f);border:3px solid var(--ol,#2b1a0c);box-shadow:inset 0 0 0 2px #d39a5e,0 6px 14px #0006;--aw1:#2e7d32;--aw2:#fff3d6}
+body.L2.st-awn #myStall{--aw1:var(--awnA);--aw2:var(--awnB)}
+body.L2 #myStall::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:var(--awh,18px);border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,var(--aw1) 0 22px,var(--aw2) 22px 44px);border:3px solid var(--ol,#2b1a0c);border-bottom-width:0;pointer-events:none}
+body.L2 #myStall::after{content:"";position:absolute;left:0;right:0;top:calc(var(--awh,18px) - 3px);height:8px;background:radial-gradient(circle at 11px -2px,var(--aw1) 0 10px,#0000 11px) 0 0/44px 8px repeat-x,radial-gradient(circle at 33px -2px,var(--aw2) 0 10px,#0000 11px) 0 0/44px 8px repeat-x;pointer-events:none;filter:drop-shadow(0 2px 0 #0004)}
+body.L2 #myStall>.mine{position:relative;display:grid!important;grid-template-columns:auto minmax(0,max-content) minmax(0,1fr) auto!important;grid-template-areas:"av title packs pts" "av stats packs pts"!important;align-items:center;column-gap:10px;row-gap:2px;margin:0!important;padding:calc(var(--awh,18px) + 9px) 12px 8px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;height:auto!important;max-height:none!important;color:#fff3d6;--av:46px;width:auto!important;max-width:none!important}
+body.L2 #myStall>.mine::before{display:none!important}
+body.L2 #myStall>.mine .mine-body{display:contents}
+body.L2 #myStall>.mine .av{grid-area:av}
+body.L2 #myStall>.mine .pts{grid-area:pts}
+body.L2 #myStall>.mine h2{grid-area:title;justify-self:start;margin:0!important;padding:2px 10px!important;font:900 15px/1.15 "Trebuchet MS",system-ui,sans-serif!important;color:#4a2a10!important;background:linear-gradient(#ffe7b0,#f2c47a)!important;border:2px solid var(--ol,#2b1a0c)!important;border-radius:8px!important;box-shadow:0 2px 0 #0005!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.L2.st-sign #myStall>.mine h2{background:linear-gradient(var(--signA),var(--signB))!important;color:var(--signT)!important}
+body.L2 #myStall>.mine .mstats{grid-area:stats;display:flex!important;flex-direction:row!important;gap:10px;margin:0!important;padding:0!important;background:none!important;color:#fff3d6dd!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap}
+body.L2 #myStall>.mine .mstats b{color:#fff!important}
+body.L2 #myStall>.mine .packs{grid-area:packs;justify-self:stretch;display:flex!important;flex-wrap:nowrap!important;align-items:flex-end;justify-content:center;gap:4px;min-width:0;min-height:40px!important;height:auto!important;padding:4px 8px 3px!important;border-radius:10px;background:#00000030;box-shadow:inset 0 0 0 2px #0003;overflow:clip!important;overflow-clip-margin:8px}
+body.L2.st-tbl #myStall>.mine .packs{background:var(--tbl)!important}
+body.L2 #myStall>.mine .packs>.pack{flex:0 1 34px!important;min-width:12px;width:34px;height:32px}
+body.L2 #myStall>.mine .packs>.pack:last-child{flex-shrink:0!important}
+body.L2 #myStall>.mine .packs>.pack>svg.bk{width:34px!important;height:32px!important;max-width:none!important}
+body.L2 #myStall>.mine .packs>.pack>b{z-index:2}
+body.L2 #myStall>.mine .packs .empty{color:#fff3d6aa;font-size:12px;align-self:center}
+body.L2 #myStall .mdeco{position:absolute!important;right:auto!important;left:calc(var(--av,46px) + 16px);top:2px!important;font-size:22px!important;z-index:3}
+body.L2 #myStall .mdeco{left:auto!important;right:10px!important;top:-6px!important;font-size:26px!important}
+body.L2 #handSec{grid-template-rows:auto minmax(0,1fr)!important}
+body.L2.mst .board>.table{min-height:auto!important}
+body.L2.mst .board{grid-template-rows:auto auto 1fr auto auto auto!important}
+@media (orientation:landscape) and (max-height:520px){body.L2.mst .board{grid-template-rows:auto auto 1fr auto!important}}
+body.L2 #myStall::after{left:3px;right:3px}
+@media (max-width:640px){
+ body.L2 #myStall>.mine{grid-template-columns:auto minmax(0,max-content) minmax(0,1fr) auto!important;column-gap:8px;padding:calc(var(--awh,18px) + 7px) 8px 6px!important;--av:38px}
+ body.L2 #myStall>.mine h2{font-size:13px!important;padding:1px 8px!important}
+ body.L2 #myStall>.mine .mstats{flex-direction:column!important;gap:0!important;font-size:10.5px!important;line-height:1.15!important}
+ body.L2 #myStall>.mine .packs{min-height:36px!important;padding:3px 4px 2px!important}
+ body.L2 #myStall .mdeco{font-size:22px!important;right:6px!important;top:-5px!important}
+}
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 #myStall{--awh:12px}
+ body.L2 #myStall::after{height:5px}
+ body.L2 #myStall>.mine{--av:32px;padding-top:calc(var(--awh) + 5px)!important;padding-bottom:4px!important}
+ body.L2 #myStall>.mine .packs{min-height:32px!important}
+ body.L2 #myStall>.mine .packs>.pack{height:28px}body.L2 #myStall>.mine .packs>.pack>svg.bk{width:30px!important;height:28px!important}
+}
+@media (min-width:600px) and (orientation:portrait){body.L2 #myStall{--awh:22px}body.L2 #myStall>.mine{--av:60px}body.L2 #myStall>.mine h2{font-size:18px!important}body.L2 #myStall>.mine .mstats{font-size:14px!important}body.L2 #myStall .mdeco{font-size:34px!important}}
+/* v2.1 stall split: keep everything fitting */
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 .board{gap:5px!important}
+ body.L2{--sw:38px}
+ body.L2 #myStall{--awh:10px}
+ body.L2 #myStall::after{height:4px}
+ body.L2 #myStall>.mine{grid-template-areas:"av title packs pts" "av stats packs pts"!important;padding:calc(var(--awh) + 4px) 8px 3px!important;row-gap:1px}
+ body.L2 #myStall>.mine .mstats>span:first-child{display:none}
+ body.L2 #myStall>.mine .pts{transform:scale(.9);transform-origin:right center}
+}
+@media (orientation:portrait) and (max-height:640px){body.L2{--sw:34px}}
+@media (orientation:landscape) and (min-width:900px){
+ body.L2 #myStall{--awh:13px}
+ body.L2 #myStall>.mine{--av:40px;padding:calc(var(--awh) + 7px) 12px 6px!important}
+ body.L2 #myStall>.mine .packs{min-height:36px!important;padding-block:2px!important}
+ body.L2 .board>.table{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(300px,1.6fr)!important;grid-template-areas:"deck nasi disc turn"!important;align-items:center!important}
+}
+@media (orientation:portrait) and (max-width:640px){
+ body.L2 #myStall{--awh:10px}
+ body.L2 #myStall::after{height:4px}
+ body.L2 #myStall>.mine{--av:34px;padding:calc(var(--awh) + 4px) 8px 3px!important;row-gap:1px}
+ body.L2 #myStall>.mine .mstats>span:first-child{display:none}
+}
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 .board{gap:4px!important}
+ body.L2 .board>.table{padding:4px 8px!important}
+ body.L2 .table .pile .pl{margin-top:6px!important}
+}
+@media (min-width:600px) and (orientation:portrait){body.L2{--sw:clamp(80px,9vh,124px)}body.L2 #myStall{--awh:16px}body.L2 #myStall>.mine{--av:48px;padding:calc(var(--awh) + 7px) 12px 6px!important}}
+@media (orientation:landscape) and (min-width:900px){
+ body.L2 #myStall{--awh:10px}
+ body.L2 #myStall::after{height:5px}
+ body.L2 #myStall>.mine{grid-template-columns:auto auto auto minmax(0,1fr) auto!important;grid-template-areas:"av title stats packs pts"!important;--av:36px;padding:calc(var(--awh) + 5px) 12px 4px!important}
+ body.L2 #myStall>.mine .mstats{flex-direction:row!important}
+ body.L2 #myStall>.mine .pts{transform:scale(.88);transform-origin:right center}
+ body.L2 #myStall>.mine .packs{min-height:34px!important}
+}
+@media (orientation:landscape) and (min-width:900px){body.L2 #myStall>.mine .pts{font-size:20px!important;line-height:1!important;padding:3px 10px!important;min-width:0!important;transform:none!important}body.L2 #myStall>.mine .pts small{font-size:10px!important}}
+body.L2 #myStall .mdeco{right:calc(var(--av,46px) + 40px)!important;top:-24px!important;font-size:32px!important;z-index:5}
+@media (max-width:640px){body.L2 #myStall .mdeco{right:62px!important;top:-12px!important;font-size:26px!important}}
 </style>
 </head>
 <body>
@@ -2158,7 +2244,7 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
   <div class="srow vol"><label class="slab" for="volume">Volume</label><input type="range" id="volume" min="0" max="100" step="5"><button class="btn ghost tsnd" id="testSound">Test</button></div>
  </section>
  </div>
- <div class="mrow sfoot"><button class="btn gold" id="settingsDone">Done</button><button class="btn ghost" id="settingsNew">New game</button><button class="btn ghost" id="settingsRules" hidden>How to play</button></div>
+ <div class="mrow sfoot"><button class="btn gold" id="settingsDone">Done</button><button class="btn ghost" id="settingsRules" hidden>How to play</button></div>
 </div></div>
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
@@ -2248,6 +2334,7 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
  <p><b>Saving.</b> Your game saves automatically at the start of each of your turns, and you can save at any moment from the pause menu. Continue it from the start screen.</p>
  <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does.</p>
  <p><b>My stall.</b> Spend coins on awnings, signboards, decorations and counters for your own stall.</p>
+ <p><b>Phones and tablets.</b> The game is played upright, in portrait. If you turn your device sideways, a <b>Please turn your device upright</b> message covers the screen and your game pauses. Turn the device back upright and tap Resume to carry on. Opening the keyboard, for example to type your name, doesn't count as turning the device.</p>
  <p><b>Progress.</b> Every game earns XP. Level up to unlock new card backs, collect achievement badges and try the daily challenge.</p>
  <p><b>Tip:</b> save a Fly Swatter for when you're close to winning, because rivals will target the leader.</p>
  <div class="mrow"><button class="btn gold" id="closeRules">Back to the game</button><button class="btn ghost" id="replayTour">Replay tutorial</button></div>
@@ -3128,7 +3215,7 @@ const openSettings=()=>{syncSettingsUI();$("settingsModal").hidden=false};
 $("settingsBtn").onclick=openSettings;$("diffChip").onclick=openSettings;
 $("settingsDone").onclick=()=>$("settingsModal").hidden=true;
 $("settingsRules").onclick=()=>{$("settingsModal").hidden=true;$("rulesModal").hidden=false};
-$("settingsNew").onclick=()=>{$("settingsModal").hidden=true;askNew()};
+
 
 /* ---------- rival shout-outs ---------- */
 const LINES={
@@ -4075,7 +4162,7 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  hb.insertBefore(help,$("settingsBtn"));top.append(brand,ul,hb);board.insertBefore(top,board.querySelector(".rivals"));
  document.querySelector(".board>.rivals").classList.add("l2sec");
  const tbl=document.querySelector(".board>.table");tbl.classList.add("l2sec");tbl.appendChild($("turnPanel"));
- const hs=sec("handSec");const mine=document.querySelector(".board>.mine"),hz=document.querySelector(".board>.handzone");board.insertBefore(hs,hz);hs.append(mine,hz);
+ const hs=sec("handSec");const mine=document.querySelector(".board>.mine"),hz=document.querySelector(".board>.handzone");board.insertBefore(hs,hz);const ms=sec("myStall");board.insertBefore(ms,hs);ms.append(mine);hs.append(hz);B.classList.add("mst");
  const hh=hz.querySelector(".hz-head");const t=document.createElement("span");t.className="hh-t";t.textContent="YOUR HAND";hh.prepend(t);const c=document.createElement("span");c.id="hhCount";hh.appendChild(c);
  const ab=sec("actBar");ab.append($("cookBtn"),$("tradeBtn"),$("playBtn"),$("endBtn"));board.appendChild(ab);
  const _r=render;render=function(){const out=_r.apply(this,arguments);try{const me=players[0];if(me){const n=me.hand.length,mx=handMax(me),txt=`${n} / ${mx} cards`;if(c.textContent!==txt)c.textContent=txt;c.classList.toggle("over",n>mx)}}catch(e){}return out}}
@@ -4161,9 +4248,10 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
 {const touch=matchMedia("(pointer:coarse)").matches&&!matchMedia("(pointer:fine)").matches;
  if(touch){document.documentElement.classList.add("touchdev");
   const g=document.createElement("div");g.id="rotGate";g.setAttribute("role","alertdialog");g.setAttribute("aria-label","Rotate to portrait");g.innerHTML=`<div class="rg-ph"></div><div>Please turn your device upright</div><small>Nasi Lemak is played in portrait mode on phones and tablets. Your game is paused until you rotate back.</small>`;document.body.appendChild(g);
-  const land=()=>matchMedia("(orientation:landscape)").matches;
-  const chk=()=>{if(land()){try{const p=$("pauseModal");if(started&&!gameOver&&p&&p.hidden&&![...document.querySelectorAll(".overlay")].some(o=>!o.hidden))openPause()}catch(e){}}};
-  addEventListener("resize",chk);addEventListener("orientationchange",chk);
+  /* use the device's real orientation, not the viewport: the on-screen keyboard shrinks the viewport and must not count as "sideways" */
+  const land=()=>{try{const t=screen.orientation&&screen.orientation.type;if(t)return t.startsWith("landscape")}catch(e){}if(typeof window.orientation==="number")return Math.abs(window.orientation)===90;return screen.width>screen.height};
+  const chk=()=>{document.documentElement.classList.toggle("rotland",land());if(land()){try{const p=$("pauseModal");if(started&&!gameOver&&p&&p.hidden&&![...document.querySelectorAll(".overlay")].some(o=>!o.hidden))openPause()}catch(e){}}};
+  addEventListener("resize",chk);addEventListener("orientationchange",chk);try{screen.orientation&&screen.orientation.addEventListener("change",chk)}catch(e){}chk();
   const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}};
   addEventListener("pointerdown",lock,{once:true});lock()}}
 {const SP=[
