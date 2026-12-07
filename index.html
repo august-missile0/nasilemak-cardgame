@@ -4055,7 +4055,7 @@ const canSaveNow=()=>started&&!gameOver&&current===0&&!busy&&drawn&&!thinking&&$
 {const _rg=resumeGame;resumeGame=async function(){const s=savedGame();if(!s||!s.mid)return _rg();
  const realB=beginHumanTurn,id0=gid+1;beginHumanTurn=async function(){beginHumanTurn=realB;if(gid!==id0)return realB();EVT_SKIP=MODE_SKIP=STALE_SKIP=false;actions=s.mid.actions;drawn=true;busy=false;setStatus(`Your turn: ${actions} action${actions===1?"":"s"} left.`);render()};
  return _rg()}}
-$("saveBtn").onclick=()=>{if(canSaveNow()){saveGame(true);$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else $("saveNote").textContent=started&&!gameOver?"You can save during your own turn.":"Start a game first."};
+$("saveBtn").onclick=()=>{if(canSaveNow()){saveGame(true);$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else if(started&&!gameOver&&current===0&&!drawn&&(savedGame.cache=undefined,savedGame())){$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else $("saveNote").textContent=started&&!gameOver?"You can save during your own turn.":"Start a game first."};
 addEventListener("visibilitychange",()=>{if(document.hidden&&canSaveNow())saveGame(true)});addEventListener("pagehide",()=>{if(canSaveNow())saveGame(true)});
 /* 22. leave-run warning */
 const runName=()=>T&&!T.done?"tournament":SV&&SV.alive?"Survival run":CHM&&!gameOver?"Championship":null;
@@ -4095,7 +4095,7 @@ function pzInfo(){const me=players[0],bits=[];if(modeTag())bits.push(modeTag());
  $("pzTour").disabled=!inGame();$("pzDisc").disabled=!started;$("pzStats").disabled=!started}
 function pauseGame(){if(inGame()&&!PAUSED){PAUSED=true;PZ.pause=Date.now();document.body.classList.add("paused")}}
 function resumeGame2(){const was=PAUSED;PAUSED=false;document.body.classList.remove("paused");if(was&&PZ.pause&&t0)t0+=Date.now()-PZ.pause;PZ.pause=0;const q=PZ.splice(0);q.forEach(r=>r());$("pauseModal").hidden=true}
-function openPause(){document.body.classList.remove("showlog");pauseGame();pzInfo();document.querySelectorAll(".overlay").forEach(o=>{if(o.id!=="pauseModal"&&o.id!=="startModal")o.hidden=true});$("pauseModal").hidden=false}
+function openPause(){document.body.classList.remove("showlog");closePeek();pauseGame();pzInfo();document.querySelectorAll(".overlay").forEach(o=>{if(o.id!=="pauseModal"&&o.id!=="startModal")o.hidden=true});$("pauseModal").hidden=false}
 $("settingsBtn").onclick=openPause;
 $("pzResume").onclick=resumeGame2;
 $("pzStats").onclick=()=>{$("pauseModal").hidden=true;openStats()};
@@ -4115,7 +4115,7 @@ $("diffChip").onclick=()=>{pauseGame();openSettings()};
 // new game / leaving the table always unpauses
 {const _i=init;init=function(){if(PAUSED)resumeGame2();return _i.apply(this,arguments)}}
 // Escape opens or closes the pause menu; going to the background pauses
-window.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("pauseModal").hidden){e.stopImmediatePropagation();resumeGame2()}else if(!anyOverlay()&&!document.body.classList.contains("showlog")&&inGame()&&!document.querySelector(".tourtip,.tour-tip")){e.stopImmediatePropagation();openPause()}},true);
+window.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("pauseModal").hidden){e.stopImmediatePropagation();resumeGame2()}else if(!$("peek").hidden&&!anyOverlay()){e.stopImmediatePropagation();closePeek()}else if(!anyOverlay()&&!document.body.classList.contains("showlog")&&inGame()&&!document.querySelector(".tourtip,.tour-tip")){e.stopImmediatePropagation();openPause()}},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&inGame()&&!PAUSED&&!anyOverlay())openPause()});
 
 // ---- v2.1 recent log drawer ----
@@ -4278,6 +4278,9 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
  let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})};
  addEventListener("resize",sched);if(window.ResizeObserver){const ro=new ResizeObserver(sched);[".board",".board>.table","#handSec","#turnPanel","#actBar","#topBar"].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e)})}
  {const _r=render;render=function(){const x=_r.apply(this,arguments);sched();return x}}sched()}
+// ---- v2.1 card view closes by tapping anywhere else, by Escape, and whenever a menu opens ----
+function closePeek(){if(!selId&&$("peek").hidden)return;selId=null;$("peek").hidden=true;try{render()}catch(e){}}
+document.addEventListener("click",e=>{if($("peek").hidden)return;if(e.target.closest("#peek,#hand,.hscr"))return;closePeek()});
 applyStall();syncStartPG();
 init();
 }
