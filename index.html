@@ -2084,6 +2084,16 @@ body.L2.mst #handSec{min-width:0}
 }
 @media (min-width:600px) and (orientation:portrait){body.L2 #myStall>.mine{--av:56px!important}body.L2 #myStall>.mine h2{font-size:16px!important}body.L2 #myStall>.mine .packs>.pack{flex-basis:32px!important;width:32px;height:30px}body.L2 #myStall>.mine .packs>.pack>svg.bk{width:32px!important;height:30px!important}body.L2 #myStall>.mine .mstats{font-size:13px!important}}
 @media (orientation:landscape) and (min-width:900px){body.L2 #myStall>.mine{--av:48px!important}body.L2 #myStall>.mine .mstats{font-size:12px!important}body.L2 #myStall>.mine .pts{font-size:22px!important}}
+/* v2.1 market event indicator: a readable pill on phones too (icon, name and rounds left) */
+@media (max-width:640px){
+ body.L2 .table .evchip{flex-direction:row!important;gap:4px!important;max-width:none!important;right:6px!important;top:5px!important;padding:2px 8px 2px 6px!important;border-radius:999px!important;font-size:11px!important;line-height:1.2;box-shadow:0 2px 0 #0006,0 0 0 2px #fff6 inset;animation:evPulse 2.4s ease-in-out infinite}
+ body.L2 .table .evchip b{display:inline!important;white-space:nowrap}
+ body.L2 .table .evchip i{font-size:13px!important}
+ body.L2 .table .evchip small{display:inline-grid!important;place-items:center;min-width:16px;height:16px;border-radius:999px;background:#0005;font-size:10px!important;opacity:1!important;padding:0 4px}
+ body.L2 .table .evchip small .w{display:none}
+}
+@keyframes evPulse{0%,100%{transform:none}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body.L2 .table .evchip{animation:none}}
 </style>
 </head>
 <body>
@@ -3842,7 +3852,7 @@ async function eventBanner(e){const d=evDef(e);Sfx.play("sparkle");if(!F())retur
  el.style.setProperty("--ec",d.col);el.innerHTML=`<span class="eb-i">${d.icon}</span><span class="eb-t"><small>Market event</small><b>${d.name}</b><span>${evDesc(e)}</span><em>Lasts ${EV_LEN} rounds</em></span>`;
  el.hidden=false;await anim(el,[{transform:"translate(-50%,-50%) scale(.6)",opacity:0},{transform:"translate(-50%,-50%) scale(1.04)",opacity:1,offset:.12},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.2},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.88},{transform:"translate(-50%,-50%) scale(.9)",opacity:0}],{duration:2600*Math.max(.6,F()),fill:"both"});el.hidden=true}
 function renderEvent(){const c=$("evChip");if(!c)return;const on=started&&!gameOver&&EVT&&eventsOn();c.hidden=!on;if(!on)return;const d=evDef(EVT);
- c.style.setProperty("--ec",d.col);setH(c,`<i>${d.icon}</i><b>${d.name}</b><small>${EVT.left} round${EVT.left===1?"":"s"} left</small>`);c.title=evDesc(EVT)}
+ c.style.setProperty("--ec",d.col);setH(c,`<i>${d.icon}</i><b>${d.name}</b><small>${EVT.left}<span class="w"> round${EVT.left===1?"":"s"} left</span></small>`);c.title=evDesc(EVT)}
 
 /* ---------- 6. rival personalities, made more noticeable ---------- */
 const SIG={makcik:"Cepat-cepat! Cooks fast",strat:"Saving for a special",licik:"Sneaky move!",lucky:"Lucky pick!",queen:"Targets the leader"};
