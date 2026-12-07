@@ -1370,7 +1370,7 @@ body[data-loc=melaka] #locTint{opacity:.5;background:radial-gradient(circle at 5
  .mine .mstats .lg{display:none}.mine .mstats .sh{display:inline}
  .mine .packs:empty{display:none}
 }
-/* ---------- v2.5: Rivals alignment ---------- */
+/* ---------- v2.1: Rivals alignment ---------- */
 .btn.green{background:#4caf3f;color:#fff;box-shadow:0 3px 0 #2e6b26}
 .resume{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:10px 0;padding:10px 12px;border-radius:12px;background:#4caf3f22;border:2px solid #7fe08a66}
 .resume small{opacity:.8;font-size:12px}
@@ -1463,7 +1463,7 @@ body.dragging{cursor:grabbing;user-select:none}
 
 
 
-/* v2.5 pause menu */
+/* v2.1 pause menu */
 .pausem{width:min(620px,100%)}
 .pausem h2{margin-bottom:2px}
 .pausem .pzgo{width:100%;min-height:52px;font-size:18px;margin:10px 0 2px}
@@ -1482,7 +1482,7 @@ body.dragging{cursor:grabbing;user-select:none}
 }
 body.paused .app{filter:saturate(.6)}
 
-/* v2.5 recent log: slide-out drawer on the right */
+/* v2.1 recent log: slide-out drawer on the right */
 .logbox,body.showlog .logbox{display:flex!important;flex-direction:column;position:fixed!important;grid-area:auto;left:auto!important;right:0!important;bottom:auto!important;top:clamp(64px,18vh,170px);height:min(60vh,520px);max-height:calc(100dvh - 90px)!important;width:min(300px,82vw);z-index:45;padding:10px 10px 10px 12px;border-radius:14px 0 0 14px;contain:none;background:repeating-linear-gradient(0deg,#ffffff05 0 2px,#0000 2px 11px),linear-gradient(#5b3a22,#3b2415);box-shadow:inset 0 0 0 2px #ffffff22;transform:translateX(100%);transition:transform .28s ease,box-shadow .28s}
 body.showlog .logbox{transform:none;box-shadow:inset 0 0 0 2px #ffffff22,-10px 10px 30px #000a}
 .logbox .logclose,body.showlog .logclose{display:none!important}
@@ -1496,19 +1496,19 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
 @media (orientation:landscape) and (max-height:500px){.logbox,body.showlog .logbox{top:52px;height:calc(100dvh - 64px)}.logtab{height:54px;width:26px;left:-26px}}
 @media(prefers-reduced-motion:reduce){.logbox,.logtab .arw{transition:none}.logtab .dot{animation:none}}
 
-/* v2.5 phone fixes */
+/* v2.1 phone fixes */
 @media (max-width:600px){.stbl table{font-size:12px}.stbl th,.stbl td{padding:4px 3px!important}.stbl td small{display:none}.stbl .lg{display:none}.stbl .oav{display:none}}
 @media (max-width:760px){.cookrow{flex:none}.threat{font-size:9px;padding:0 5px;top:-9px;right:2px}}
 @media (orientation:landscape) and (max-height:500px){.evchip{max-width:46px;padding:3px 4px}.evchip b,.evchip small{display:none}.evchip i{font-size:16px}.trhelp{display:none}.trv{margin-bottom:4px}.trvb{padding:2px 6px}}
 
-/* v2.5 tap the market deck to draw */
+/* v2.1 tap the market deck to draw */
 .stack.deck .tapdraw{display:none}
 .stack.deck.tapme{cursor:pointer;z-index:6}
 .stack.deck.tapme .cback{animation:deckglow .9s ease-in-out infinite alternate}
 .stack.deck.tapme .tapdraw{display:block;position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;padding:3px 9px;border-radius:999px;background:#ffd54f;color:#3b2415;border:2px solid var(--ol);font:900 12px/1.2 system-ui,sans-serif;box-shadow:0 3px 0 #0006;animation:bob 1.2s ease-in-out infinite;pointer-events:none;z-index:7}
 @keyframes deckglow{from{filter:drop-shadow(0 0 4px #ffd54f) drop-shadow(0 0 2px #fff)}to{filter:drop-shadow(0 0 16px #ffd54f) drop-shadow(0 0 6px #fff8c4) brightness(1.12)}}
 @media(prefers-reduced-motion:reduce){.stack.deck.tapme .cback,.stack.deck.tapme .tapdraw{animation:none}.stack.deck.tapme .cback{filter:drop-shadow(0 0 10px #ffd54f)}}
-/* v2.5 turn box: only round and action points; End Turn pops out when actions run out */
+/* v2.1 turn box: only round and action points; End Turn pops out when actions run out */
 .turn .steps .s1,.turn .steps .s3,.turn .s2h,.turn .steps .n{display:none!important}
 .turn .steps,.turn .steps li{margin:0;padding:0;list-style:none;border:0;background:none;box-shadow:none}
 .turn #status{display:none!important}
@@ -1529,7 +1529,7 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
 @keyframes eppop{0%{transform:translateX(-50%) scale(.4);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
 @media (orientation:landscape) and (max-height:500px){.endpop{bottom:auto;top:50%;transform:translate(-50%,-50%);animation:none}.endpop .ep-t small{display:none}}
 
-/* v2.5 rebuilt Game Info: a match scoreboard (the old buttons live in the pause menu) */
+/* v2.1 rebuilt Game Info: a match scoreboard (the old buttons live in the pause menu) */
 .info .info-btns,.info .info-btns[hidden]{display:none!important}
 @media (min-width:1000px) and (min-height:620px){
  .info ul{display:grid!important;grid-template-columns:1fr 1fr;gap:5px;margin-top:2px}
@@ -1549,7 +1549,7 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
  .info ul{gap:3px}.info li{padding:2px 6px!important}.info li>i{font-size:15px}.info li>b{font-size:13px}.info li.i-tg>b{font-size:16px}
 }
 
-/* ===== v2.5 layout L2: top bar / rivals / table + current turn / your hand / action bar ===== */
+/* ===== v2.1 layout L2: top bar / rivals / table + current turn / your hand / action bar ===== */
 body.L2 .board{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important;grid-template-areas:"top" "rivals" "table" "hsec" "acts"!important;gap:8px!important;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))!important;max-width:1180px;margin:0 auto;height:100%}
 body.L2 .board>.tabletop,body.L2 .board>.deco,body.L2 .board>.leaf,body.L2 .board>.info,body.L2 .board>.endwrap,body.L2 .board>.brand,body.L2 .board>.hbtns{display:none!important}
 body.L2::before,body.L2::after{display:none!important}
@@ -1694,7 +1694,7 @@ body.L2 #handSec .hz-head .cookrow{flex:0 1 auto;min-width:0;overflow:hidden}
 /* the log tab and pause stay on top */
 body.L2 .logbox{z-index:45}
 
-/* v2.5 tidy settings */
+/* v2.1 tidy settings */
 #scrInfo{display:none!important}
 #settingsModal .modal.setm{display:block!important;width:min(640px,100%)}
 .setm .shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
@@ -1721,7 +1721,7 @@ body.L2 .logbox{z-index:45}
 @media (min-width:900px),(orientation:landscape) and (max-height:620px){#settingsModal .modal.setm{width:min(880px,100%)}.setm .sgrid{grid-template-columns:1fr 1fr;align-items:stretch}.setm .scard:nth-child(1),.setm .scard:nth-child(4){grid-column:1/-1}.setm .scard:nth-child(4){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px;align-items:center}.setm .scard:nth-child(4) h3{grid-column:1/-1}.setm .scard:nth-child(4) .srow{margin-top:0}.setm .scard:nth-child(4) .srow.vol{grid-template-columns:auto minmax(0,1fr) auto}}
 @media (orientation:landscape) and (max-height:620px){.setm .scard{padding:7px 10px 8px}.setm .scard h3{margin-bottom:5px;font-size:14px}.setm .srow{margin-top:5px}.setm .snote{margin-top:5px}.setm .sfoot{margin-top:8px}}
 
-/* v2.5 start flow: welcome -> name & character -> game mode */
+/* v2.1 start flow: welcome -> name & character -> game mode */
 #startModal .modal.wiz{display:block!important;width:min(560px,100%);padding-top:18px}
 .wiz .stp[hidden]{display:none!important}
 .wiz .stp{animation:stpIn .28s ease-out}
@@ -1754,7 +1754,7 @@ body.L2 .logbox{z-index:45}
 @media(prefers-reduced-motion:reduce){.wiz .bigstart,.wiz .wart,.wiz .stp{animation:none}}
 @media (orientation:landscape) and (max-height:520px){.wiz .wlogo{font-size:34px!important}.wiz .wart{width:70px;margin-top:4px}.wiz .w1>p{margin-bottom:6px;font-size:13px}.wiz .bigstart{min-height:46px;font-size:18px;margin:4px auto 6px}}
 
-/* v2.5 top bar: mascot + logo with the mode name */
+/* v2.1 top bar: mascot + logo with the mode name */
 body.L2 #topBar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand stats icons";align-items:center;column-gap:12px;row-gap:4px;padding:6px 10px}
 body.L2 #topBar .brand{grid-area:brand;display:flex!important;align-items:center;gap:8px;min-width:0}
 body.L2 #topStat{grid-area:stats;justify-content:center}
@@ -1780,7 +1780,7 @@ body.L2 #topBar .logo .rib{display:block!important;margin:0!important;padding:2p
  body.L2 #topBar .logo .rib{font-size:10px!important;max-width:190px}
 }
 
-/* v2.5 use action cards from the card view; drag onto a rival to target it */
+/* v2.1 use action cards from the card view; drag onto a rival to target it */
 .peek .pk-use{pointer-events:auto;margin-top:6px;min-height:38px;padding:4px 14px;font-size:14px;align-self:flex-start}
 .peek .pk-use[hidden]{display:none}
 .peek .pk-body{display:flex;flex-direction:column}
@@ -1788,7 +1788,7 @@ body.dragging .stall.tgtok{filter:drop-shadow(0 0 6px #ffd54f) drop-shadow(0 0 1
 body.dragging .stall.tgtno{opacity:.45}
 .stall.droptg.tgtok{transform:translateY(-5px) scale(1.07)!important}
 
-/* v2.5 cook prompt lives in the Current Turn banner; Cook button glows */
+/* v2.1 cook prompt lives in the Current Turn banner; Cook button glows */
 body.L2 #turnPanel #cookPrompt,body.L2 .table #cookPrompt{position:static!important;transform:none!important;left:auto!important;top:auto!important;display:flex;flex-direction:row!important;align-items:center;justify-content:center;gap:8px;width:100%;margin:4px 0 0;padding:6px 12px;border-radius:12px;animation:cpGlow 1.4s ease-in-out infinite alternate}
 body.L2 #turnPanel #cookPrompt[hidden]{display:none!important}
 body.L2 #turnPanel #cookPrompt::before{content:"🍳";font-size:18px}
@@ -1800,7 +1800,7 @@ body.L2 #actBar #cookBtn.ready{background:linear-gradient(#ffd25a,#f39c1a)!impor
 @media (orientation:landscape) and (max-height:520px){body.L2 #turnPanel #cookPrompt{padding:3px 8px;margin-top:2px}body.L2 #turnPanel #cookPrompt small{display:none!important}}
 @media(prefers-reduced-motion:reduce){body.L2 #turnPanel #cookPrompt,body.L2 #actBar #cookBtn.ready{animation:none}}
 
-/* v2.5 action bar: Cook and Play leave the bar (cook strip + card view replace them); Trade and End Turn redesigned */
+/* v2.1 action bar: Cook and Play leave the bar (cook strip + card view replace them); Trade and End Turn redesigned */
 body.L2 #actBar #cookBtn,body.L2 #actBar #playBtn{display:none!important}
 body.L2 #actBar{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)!important;gap:10px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom))!important;background:linear-gradient(#2b4a63,#1d3447);border-top:3px solid var(--ol)}
 body.L2 #actBar .btn{min-height:52px!important;border-radius:999px!important;flex-direction:row!important;gap:10px!important;font:900 16px/1 "Trebuchet MS",system-ui,sans-serif!important;padding:6px 18px 6px 8px!important;justify-content:flex-start!important;letter-spacing:.2px}
@@ -1815,12 +1815,12 @@ body.L2 #actBar .btn:disabled{filter:grayscale(.75) brightness(.85)!important;op
 @media (orientation:landscape) and (max-height:520px){body.L2 #actBar{padding:5px 10px!important}body.L2 #actBar .btn{min-height:40px!important;font-size:14px!important;padding:3px 14px 3px 5px!important}body.L2 #actBar .btn svg{width:18px!important;height:18px!important;padding:5px}}
 @media (min-width:900px){body.L2 #actBar{grid-template-columns:minmax(0,260px) minmax(0,340px)!important;justify-content:center}}
 
-/* v2.5 rival status sits in the counter row, never over the packs */
+/* v2.1 rival status sits in the counter row, never over the packs */
 body.L2 .board>.rivals .stall .counter .threat{position:static!important;order:1;margin:0 0 0 auto;align-self:center;font-size:10px;line-height:1.4;padding:0 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 body.L2 .board>.rivals .stall .counter .st-hand{order:0}
 body.L2 .board>.rivals .stall .counter .packs{order:2}
 
-/* v2.5 table tidy: pile counts clear of the card stacks; cleaner turn banner; short desktop screens fit */
+/* v2.1 table tidy: pile counts clear of the card stacks; cleaner turn banner; short desktop screens fit */
 body.L2 .table .pile .pl{margin-top:12px!important;position:relative;z-index:2;color:#fff3d1!important;text-shadow:0 1px 0 #3b2415,0 0 4px #3b2415;line-height:1.25}
 body.L2 .table .pile .pl b{color:#fff!important}
 body.L2 .table>.turn .tp-head{box-shadow:none!important}
@@ -1829,7 +1829,7 @@ body.L2 .table>.turn .pips span{display:none!important}
 
 @media (orientation:landscape) and (min-width:900px) and (min-height:521px) and (max-height:820px){body.L2 .board>.table{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(300px,1.6fr)!important;grid-template-areas:"deck nasi disc turn"!important;align-items:center!important}body.L2{--sw:clamp(50px,8vh,72px)}}
 
-/* v2.5 Rainy Day: rain falls behind the board until the round comes back to whoever played it */
+/* v2.1 Rainy Day: rain falls behind the board until the round comes back to whoever played it */
 #rainBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s ease;background:linear-gradient(180deg,#0d2a4acc,#12385f99 45%,#0277bd55)}
 #rainBg.on{opacity:1}
 #rainBg i{position:absolute;top:-20vh;width:2px;height:var(--dl,22px);border-radius:2px;background:linear-gradient(#e1f5fe00,#b3e5fcdd);transform:rotate(12deg);animation:rainFall var(--dd,.8s) linear infinite;animation-delay:var(--dy,0s)}
@@ -1856,7 +1856,7 @@ body.raining .board>.table{overflow:hidden}
 body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.train i{display:none}}
 
-/* v2.5 hand scrolling: arrows on PC, phone and tablet whenever the hand overflows; mouse wheel scrolls sideways */
+/* v2.1 hand scrolling: arrows on PC, phone and tablet whenever the hand overflows; mouse wheel scrolls sideways */
 .handzone{position:relative}
 .hscr{position:absolute;z-index:6;width:38px;height:38px;margin-top:-19px;border-radius:50%;border:3px solid var(--ol,#2b1a0c);background:linear-gradient(#fff3d1,#f6c75a);color:#3b2415;display:grid;place-items:center;box-shadow:0 3px 0 var(--ol,#2b1a0c),0 0 0 4px #0003;cursor:pointer;padding:0;transition:opacity .2s,transform .15s}
 .hscr svg{width:20px;height:20px}
@@ -1868,13 +1868,13 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
 .handzone.ovl.ovr #hand{-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 34px,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#0000 0,#000 34px,#000 calc(100% - 34px),#0000)}
 @media (orientation:landscape) and (max-height:520px){.hscr{width:30px;height:30px;margin-top:-15px}.hscr svg{width:16px;height:16px}}
 
-/* v2.5 How to play: justified text */
+/* v2.1 How to play: justified text */
 .modal.rules p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 .modal.rules h4{margin:12px 0 4px;font-size:15px}
 .modal.rules .ctable td{text-align:left}
 .rpager .btn{white-space:nowrap;min-width:0;padding-left:14px;padding-right:14px}
 
-/* v2.5 portrait phones: the table keeps its natural height (never squeezed under the hand); the stall, rivals and action bar get compact on short screens */
+/* v2.1 portrait phones: the table keeps its natural height (never squeezed under the hand); the stall, rivals and action bar get compact on short screens */
 @media (orientation:portrait){body.L2 .board{grid-template-rows:auto auto auto minmax(0,1fr) auto!important}body.L2 #handSec{align-self:stretch;align-content:start}}
 @media (orientation:portrait) and (max-height:760px){
  body.L2{--hh:112px;--sw:42px}
@@ -1901,7 +1901,7 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
  body.L2 #handSec .hz-head{display:none!important}
 }
 
-/* v2.5 portrait only on phones and tablets: in landscape a rotate screen covers the game (the Android app is locked to portrait) */
+/* v2.1 portrait only on phones and tablets: in landscape a rotate screen covers the game (the Android app is locked to portrait) */
 #rotGate{display:none;position:fixed;inset:0;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#2b4a63,#13202c);color:#fff3d1;font:800 18px/1.35 "Trebuchet MS",system-ui,sans-serif}
 #rotGate .rg-ph{width:58px;height:96px;border:5px solid #ffe29a;border-radius:12px;position:relative;animation:rgTurn 2.2s ease-in-out infinite}
 #rotGate .rg-ph::after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#ffe29a}
@@ -1910,7 +1910,7 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
 @media (orientation:landscape){html.touchdev #rotGate{display:flex}html.touchdev body{overflow:hidden}}
 
 
-/* v2.5 hide-and-seek: tiny basic ingredients hide behind panels and peek out now and then */
+/* v2.1 hide-and-seek: tiny basic ingredients hide behind panels and peek out now and then */
 .hseek{position:absolute;z-index:0;width:var(--ps,24px);pointer-events:none;transition:none}
 .hseek svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 #0004)}
 .hseek .pki{display:block;animation:peekA var(--pd,9s) ease-in-out infinite;animation-delay:var(--pdl,0s)}
@@ -1922,7 +1922,7 @@ body.L2 #topBar>*:not(.hseek){position:relative;z-index:1}
 body.L2 .board>.rivals>.stall{z-index:1}
 @media(prefers-reduced-motion:reduce){.hseek{display:none}}
 
-/* v2.5 the nasi lemak plate is back, beside the logo in the top bar */
+/* v2.1 the nasi lemak plate is back, beside the logo in the top bar */
 body.L2 #topBar .brand .plateArt{display:block!important;order:2;flex:none;width:clamp(58px,8vw,118px);height:auto!important;max-height:none!important;margin:0 0 0 6px!important;align-self:center;animation:plateBob 3.2s ease-in-out infinite alternate}
 body.L2 #topBar .brand .plateArt svg{width:100%;height:auto;display:block}
 @keyframes plateBob{to{transform:translateY(-2px) rotate(-1.5deg)}}
@@ -1930,7 +1930,7 @@ body.L2 #topBar .brand .plateArt svg{width:100%;height:auto;display:block}
 @media (max-width:480px) and (max-height:640px){body.L2 #topBar .brand .plateArt{width:46px}}
 @media(prefers-reduced-motion:reduce){body.L2 #topBar .brand .plateArt{animation:none}}
 
-/* v2.5 portrait: hand cards keep their size; the stall hugs its content and the spare height goes to the table, with bigger rival stalls and piles on tall phones */
+/* v2.1 portrait: hand cards keep their size; the stall hugs its content and the spare height goes to the table, with bigger rival stalls and piles on tall phones */
 @media (orientation:portrait){
  body.L2 .board{grid-template-rows:auto auto 1fr auto auto!important}
  body.L2 #handSec{align-self:end!important}
@@ -1948,7 +1948,7 @@ body.L2 #topBar .brand .plateArt svg{width:100%;height:auto;display:block}
  body.L2 .board>.rivals .stall .aw .nm{font-size:18px}
  body.L2 .board>.rivals .stall .counter{padding:6px 10px 8px!important;font-size:15px}
 }
-/* v2.5 packs never wrap into a tall column or spill out of a shop: when space is short they squeeze together and overlap */
+/* v2.1 packs never wrap into a tall column or spill out of a shop: when space is short they squeeze together and overlap */
 body.L2 #handSec>.mine .packs,body.L2 .board>.rivals .stall .packs{flex-wrap:nowrap!important;overflow:visible!important;min-width:0}
 body.L2 .board>.rivals .stall .counter .packs{flex:0 1 auto!important;max-width:100%}
 body.L2 #handSec>.mine .packs>.pack{flex:0 1 34px!important;min-width:12px;width:34px;height:32px}
@@ -3556,7 +3556,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-open2]");i
 $("packAgain").onclick=()=>{$("packModal").hidden=true;openAlbum()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")["albumModal","stallModal","packModal"].forEach(id=>$(id).hidden=true)});
 
-/* ================= v2.5: gameplay aligned with Nasi Lemak Rivals (PS Vita) ================= */
+/* ================= v2.1: gameplay aligned with Nasi Lemak Rivals (PS Vita) ================= */
 /* ---------- 1–2. recipe menu: every 2.0 pack scores the points its recipe sets ----------
      Classic Nasi Lemak   all 5 basics, or Mak Cik's shortcut (3 basics + card)   1
      Ayam Special         5 basics + Ayam Goreng                                    2
@@ -3907,7 +3907,7 @@ function syncEvSwitch(){document.querySelectorAll('[data-switch="events"]').forE
 document.addEventListener("keydown",e=>{if(e.key==="Escape")["statsModal","discModal","rivalModal"].forEach(id=>$(id).hidden=true)});
 /* the original wrapped "Play" choices into 3 columns; 6 modes fit in 3 × 2 */
 
-/* ================= v2.5 part 2: Rivals table details (items 13–27) ================= */
+/* ================= v2.1 part 2: Rivals table details (items 13–27) ================= */
 /* 24. hand order: basics, specials, attack, defence, action; duplicates stack with ×N */
 const KRANK={ing:0,spc:1,atk:2,def:3,act:4};
 function cardOrder(t){const i=ING.indexOf(t);if(i>=0)return i;const j=SPECIAL.indexOf(t);if(j>=0)return 10+j;return 20+KRANK[KIND(t)]*100+(ACT.indexOf(t)>=0?ACT.indexOf(t):50)}
@@ -3998,7 +3998,7 @@ $("evChip").onclick=()=>{if(EVT&&eventsOn()){const d=evDef(EVT);setStatus(`${d.i
 $("newBtn").onclick=()=>askNew();
 
 
-// ---- v2.5 pause menu: the settings button pauses the game and opens this menu ----
+// ---- v2.1 pause menu: the settings button pauses the game and opens this menu ----
 const inGame=()=>started&&!gameOver;
 const anyOverlay=()=>[...document.querySelectorAll(".overlay")].some(o=>!o.hidden);
 let PZ_HOLD=false;
@@ -4031,24 +4031,24 @@ $("diffChip").onclick=()=>{pauseGame();openSettings()};
 window.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("pauseModal").hidden){e.stopImmediatePropagation();resumeGame2()}else if(!anyOverlay()&&!document.body.classList.contains("showlog")&&inGame()&&!document.querySelector(".tourtip,.tour-tip")){e.stopImmediatePropagation();openPause()}},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&inGame()&&!PAUSED&&!anyOverlay())openPause()});
 
-// ---- v2.5 recent log drawer ----
+// ---- v2.1 recent log drawer ----
 {const tab=$("logTab"),dot=tab.querySelector(".dot");const sync=()=>{const o=document.body.classList.contains("showlog");tab.setAttribute("aria-expanded",o);tab.setAttribute("aria-label",o?"Hide recent log":"Show recent log");if(o)dot.hidden=true};
  tab.onclick=e=>{e.stopPropagation();document.body.classList.toggle("showlog");sync()};
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});
  new MutationObserver(()=>{if(started&&!document.body.classList.contains("showlog"))dot.hidden=false}).observe($("log"),{childList:true});
  document.addEventListener("pointerdown",e=>{if(document.body.classList.contains("showlog")&&!e.target.closest(".logbox")&&!e.target.closest(".overlay"))document.body.classList.remove("showlog")})}
 
-// ---- v2.5 tap the market deck to draw your 2 cards ----
+// ---- v2.1 tap the market deck to draw your 2 cards ----
 let DECK_RES=null;
 function tapDeck(id){const d=$("deckPile");return new Promise(res=>{if(!market.length&&!discard.length){res();return}
  DECK_RES=()=>{DECK_RES=null;d.classList.remove("tapme");d.tabIndex=-1;res()};d.classList.add("tapme");d.tabIndex=0;setStatus("Tap the Market Deck to draw 2 cards.");
  const chk=()=>{if(!DECK_RES)return;if(id!==gid||gameOver){DECK_RES();return}setTimeout(chk,300)};chk()})}
 $("deckPile").addEventListener("click",()=>{if(DECK_RES&&!PAUSED){Sfx.play("select");DECK_RES()}});
 $("deckPile").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&DECK_RES){e.preventDefault();DECK_RES()}});
-// ---- v2.5 status messages float as a short toast instead of filling the turn box ----
+// ---- v2.1 status messages float as a short toast instead of filling the turn box ----
 {const st=document.createElement("div");st.className="stoast";st.setAttribute("aria-live","polite");document.body.appendChild(st);let tm=0;
  const _ss=setStatus;setStatus=function(m){_ss(m);if(!m||!started){st.classList.remove("on");return}st.textContent=m;st.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>st.classList.remove("on"),m.length>60?4200:2800)}}
-// ---- v2.5 turn box line + End Turn pop-out ----
+// ---- v2.1 turn box line + End Turn pop-out ----
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{
  const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=me&&me.rain?2:3;
  const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Draw 2 cards from the Market Deck":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
@@ -4057,7 +4057,7 @@ $("deckPile").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&
  }catch(e){}return out}}
 document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").hidden=true;$("endBtn").click()};
 
-// ---- v2.5 Game Info scoreboard: round and leader ----
+// ---- v2.1 Game Info scoreboard: round and leader ----
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{
  const rmax=CHM?CHM.max:CHL&&CHL.rounds?CHL.rounds:0,rn=started&&RND>0?(rmax?Math.min(rmax,RND):RND):0;
  const rt=rn?rn+(rmax?" of "+rmax:""):"–";if($("infoRound").textContent!==rt)$("infoRound").textContent=rt;
@@ -4066,7 +4066,7 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  const L=$("infoLead");if(L.textContent!==lt)L.textContent=lt;L.parentElement.classList.toggle("me",me);
  }catch(e){}return out}}
 
-// ---- v2.5 layout L2 (from the mockup): build the five sections from the existing pieces ----
+// ---- v2.1 layout L2 (from the mockup): build the five sections from the existing pieces ----
 {const B=document.body,board=document.querySelector(".board");B.classList.add("L2");
  const sec=(id,cls)=>{const d=document.createElement(id==="handSec"?"section":"div");d.id=id;d.className="l2sec "+(cls||"");return d};
  const top=sec("topBar");const brand=document.querySelector(".board>.brand"),hb=document.querySelector(".board>.hbtns");
@@ -4081,7 +4081,7 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  const _r=render;render=function(){const out=_r.apply(this,arguments);try{const me=players[0];if(me){const n=me.hand.length,mx=handMax(me),txt=`${n} / ${mx} cards`;if(c.textContent!==txt)c.textContent=txt;c.classList.toggle("over",n>mx)}}catch(e){}return out}}
 $("settingsX").onclick=()=>{$("settingsModal").hidden=true};
 
-// ---- v2.5 start flow: welcome, then name & character, then game mode ----
+// ---- v2.1 start flow: welcome, then name & character, then game mode ----
 {const M=document.querySelector("#startModal .modal");M.classList.add("wiz");
  const kids=[...M.children];const h2=M.querySelector("h2"),prof=$("profBox"),spg=$("startPG"),res=$("resumeBox"),intro=M.querySelector(":scope>p");
  const mk=(c)=>{const d=document.createElement("div");d.className="stp "+c;return d};
@@ -4112,7 +4112,7 @@ $("settingsX").onclick=()=>{$("settingsModal").hidden=true};
  let first=true;new MutationObserver(()=>{if(!$("startModal").hidden){show(first?1:(PROF?3:2));first=false}}).observe($("startModal"),{attributes:true,attributeFilter:["hidden"]});
  show(1);first=false;setTimeout(()=>{if(step===1&&!art.innerHTML){const sv=$("nasiPile").querySelector("svg");if(sv)art.innerHTML=sv.outerHTML}},0)}
 
-// ---- v2.5 top bar: mascot and the current mode name under the logo ----
+// ---- v2.1 top bar: mascot and the current mode name under the logo ----
 {const m=document.querySelector("#topBar .mascot");if(m&&typeof BUNGKUS_FACE!=="undefined")m.innerHTML=BUNGKUS_FACE;
  const rib=document.querySelector("#topBar .logo .rib");const PLAY_TXT={quick:"🍛 Quick Game",tour:"🏆 Tournament",boss:"👑 Boss Battle",survival:"🌙 Survival",champ:"🥇 Championship",challenge:"🎯 Challenge"};
  const modeName=()=>{const rules=MODE_TXT[started?GM:S.mode][0];let m;
@@ -4121,7 +4121,7 @@ $("settingsX").onclick=()=>{$("settingsModal").hidden=true};
   return m+" · "+rules};
  const _r=render;render=function(){const out=_r.apply(this,arguments);try{const t=modeName();if(rib&&rib.textContent!==t){rib.textContent=t;rib.title=t}const tg=$("infoTarget");if(TARGET()>=99&&tg.textContent!=="top score"){tg.textContent="top score";tg.parentElement.firstChild&&0}}catch(e){}return out}}
 
-// ---- v2.5 action cards: Use button in the card view, drag onto a rival to pick the target ----
+// ---- v2.1 action cards: Use button in the card view, drag onto a rival to pick the target ----
 var PRESET_TARGET=null;
 const TGT={"Fly":p=>clean(p).length>0,"Fan":p=>clean(p).length>0,"Hungry Customer":p=>clean(p).length>0,"Food Critic":p=>criticK(p)>=0,"Officer":p=>p.hand.length>0};
 function markTargets(t){document.querySelectorAll("#rivals .stall").forEach(st=>{st.classList.remove("tgtok","tgtno");if(!t||!TGT[t])return;const p=players[+st.id.split("-")[1]];if(!p)return;st.classList.add(TGT[t](p)?"tgtok":"tgtno")})}
