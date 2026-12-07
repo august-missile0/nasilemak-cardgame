@@ -2054,6 +2054,36 @@ body.L2 #myStall::after{left:3px;right:3px}
 @media (orientation:landscape) and (min-width:900px){body.L2 #myStall>.mine .pts{font-size:20px!important;line-height:1!important;padding:3px 10px!important;min-width:0!important;transform:none!important}body.L2 #myStall>.mine .pts small{font-size:10px!important}}
 body.L2 #myStall .mdeco{right:calc(var(--av,46px) + 40px)!important;top:-24px!important;font-size:32px!important;z-index:5}
 @media (max-width:640px){body.L2 #myStall .mdeco{right:62px!important;top:-12px!important;font-size:26px!important}}
+/* v2.1 your stall is a box like a rival's stall, on the left of your hand */
+body.L2.mst .board{grid-template-columns:minmax(0,calc((100% - 32px)/3 + 8px)) minmax(0,1fr)!important;grid-template-areas:"top top" "rivals rivals" "table table" "mine hsec" "acts acts"!important;grid-template-rows:auto auto 1fr auto auto!important}
+@media (orientation:landscape){body.L2.mst .board{grid-template-rows:auto auto minmax(0,1fr) auto auto!important}body.L2.mst .board>.table{min-height:auto!important}}
+@media (orientation:landscape) and (max-height:520px){body.L2.mst .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}}
+body.L2 #myStall{align-self:stretch;display:flex;flex-direction:column;min-width:0;--awh:22px!important;border-radius:14px}
+body.L2 #myStall::after{height:7px!important}
+body.L2 #myStall>.mine{flex:1 1 auto;display:grid!important;grid-template-columns:auto auto!important;grid-template-rows:auto 1fr auto auto!important;grid-template-areas:"title title" "av pts" "packs packs" "stats stats"!important;justify-content:center!important;justify-items:center;align-items:center;align-content:space-between;column-gap:8px!important;row-gap:4px!important;padding:calc(var(--awh) - 12px) 6px 6px!important;--av:44px!important}
+body.L2 #myStall>.mine h2{position:relative;z-index:2;justify-self:center!important;max-width:100%;font-size:14px!important;padding:2px 10px!important;text-align:center!important}
+body.L2 #myStall>.mine .av{grid-area:av;justify-self:end}
+body.L2 #myStall>.mine .pts{grid-area:pts;justify-self:start;transform:none!important;font-size:calc(var(--av)*.5)!important;line-height:1!important;padding:3px 8px!important;min-width:0!important}
+body.L2 #myStall>.mine .packs{justify-self:stretch!important;width:100%;box-sizing:border-box;min-height:30px!important;padding:3px 4px 2px!important;border-radius:0 0 8px 8px!important;background:#00000038}
+body.L2 #myStall>.mine .packs>.pack{flex:0 1 26px!important;width:26px;height:25px}
+body.L2 #myStall>.mine .packs>.pack>svg.bk{width:26px!important;height:25px!important}
+body.L2 #myStall>.mine .mstats{grid-area:stats;flex-direction:row!important;justify-content:center;gap:8px!important;font-size:11px!important;text-align:center}
+body.L2 #myStall>.mine .mstats>span:first-child{display:none!important}
+body.L2 #myStall>.mine .mstats .lg{display:none!important}body.L2 #myStall>.mine .mstats .sh{display:inline!important}
+body.L2 #myStall .mdeco{right:6px!important;left:auto!important;top:calc(var(--awh) + 4px)!important;font-size:24px!important}
+body.L2.mst #handSec{min-width:0}
+@media (max-width:640px){
+ body.L2 #myStall{--awh:16px!important}
+ body.L2 #myStall::after{height:5px!important}
+ body.L2 #myStall>.mine{--av:34px!important;padding:calc(var(--awh) - 10px) 4px 4px!important;row-gap:3px!important;column-gap:5px!important}
+ body.L2 #myStall>.mine h2{font-size:11.5px!important;padding:1px 6px!important}
+ body.L2 #myStall>.mine .packs{min-height:26px!important}
+ body.L2 #myStall>.mine .packs>.pack{flex-basis:22px!important;width:22px;height:21px}body.L2 #myStall>.mine .packs>.pack>svg.bk{width:22px!important;height:21px!important}
+ body.L2 #myStall .mdeco{font-size:18px!important;right:3px!important}
+ body.L2 #myStall>.mine .mstats{font-size:10px!important}
+}
+@media (min-width:600px) and (orientation:portrait){body.L2 #myStall>.mine{--av:56px!important}body.L2 #myStall>.mine h2{font-size:16px!important}body.L2 #myStall>.mine .packs>.pack{flex-basis:32px!important;width:32px;height:30px}body.L2 #myStall>.mine .packs>.pack>svg.bk{width:32px!important;height:30px!important}body.L2 #myStall>.mine .mstats{font-size:13px!important}}
+@media (orientation:landscape) and (min-width:900px){body.L2 #myStall>.mine{--av:48px!important}body.L2 #myStall>.mine .mstats{font-size:12px!important}body.L2 #myStall>.mine .pts{font-size:22px!important}}
 </style>
 </head>
 <body>
