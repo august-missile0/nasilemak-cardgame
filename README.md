@@ -109,7 +109,7 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 - **Tournaments.** Play 3 rounds at different markets, scored 5/3/2/1 by finishing place, to become Night Market Champion.
 - **Boss battles.** Take on famous hawkers with special powers, one on one. Beat one to unlock the next.
 - **Progression.** Earn XP to level up and unlock card backs. Collect achievement badges, which pop up the moment you earn them, and take on a daily challenge.
-- **Card album.** Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does.
+- **Card album.** Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Buttons at the top put one rarity on every card you own it for, all at once.
 - **My Stall.** Customise your stall with awnings, signboards, decorations and counters.
 - **Built for touch.** Phones and tablets get a swipeable hand and a layout sized for small screens, and it plays well on a desktop too.
 - **Sound effects, animations and an interactive tutorial**, which you can replay any time from How to play.

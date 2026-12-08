@@ -2220,6 +2220,11 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
  body.L2.mk .table>.turn #cookPrompt{margin:4px 0 0!important;min-width:0}body.L2.mk .table>.turn #cookPrompt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.L2.mk .table>.turn #cookPrompt small{display:none!important}}
 @container (max-height:170px){body.L2.mk .board>.table>.pile .pl{display:none!important}body.L2.mk .board>.table>.pile{padding:2px!important}body.L2.mk .table>.turn{padding-top:3px!important;padding-bottom:3px!important}}
 @media (max-width:640px){body.L2.mk .board>.rivals .stall .counter{flex-wrap:nowrap!important;gap:3px!important;padding:3px 4px!important}body.L2.mk .board>.rivals .stall .counter .st-hand em{font-size:10px}body.L2.mk .board>.rivals .stall .counter .threat{position:absolute!important;top:-8px;right:2px;font-size:9px!important;margin:0!important}body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end;min-width:0}}
+.alb-all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px}.alb-all>span{grid-column:1/-1;font-weight:800;font-size:13px}
+.alb-allb{min-width:0;padding:5px 4px!important;line-height:1.15!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;white-space:nowrap;overflow:hidden;font-size:13px!important;border:2px solid var(--ol,#2b1a0c)!important;border-radius:12px!important;box-shadow:0 3px 0 var(--ol,#2b1a0c)}
+.alb-allb small{display:block!important;position:static!important;opacity:.85;font-size:11px!important;margin:0!important}@media (max-width:420px){.alb-allb{font-size:12px!important}}.alb-allb.on{outline:3px solid #ffd23f}.alb-allb:disabled{opacity:.45}
+.alb-allb.rar-common{background:linear-gradient(#f7efe0,#e2d4b8)!important;color:#3b2415!important}.alb-allb.rar-rare{background:linear-gradient(#7fc4ff,#3b82d6)!important;color:#fff!important}
+.alb-allb.rar-epic{background:linear-gradient(#c792ff,#8b4fc8)!important;color:#fff!important}.alb-allb.rar-legend{background:linear-gradient(#ffe27a,#f0a020)!important;color:#3b2415!important}
 </style>
 </head>
 <body>
@@ -2499,7 +2504,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
  <h3>Pause menu and progress</h3>
  <p><b>Pause menu.</b> Tap the gear button to pause the game. From there you can save, view match stats, check the discard pile, start a new game, open the guides (this page, the recipe book, the deck guide and the tutorial), visit your collection and change the settings.</p>
  <p><b>Saving.</b> Your game saves automatically at the start of each of your turns, and you can save at any moment from the pause menu. Continue it from the start screen.</p>
- <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does.</p>
+ <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Tap a design to use it on one card, or use the <b>Common / Rare / Epic / Legendary</b> buttons at the top to put that rarity on every card you own it for at once.</p>
  <p><b>My stall.</b> Spend coins on awnings, signboards, decorations and counters for your own stall.</p>
  <p><b>Phones and tablets.</b> The game is played upright, in portrait. If you turn your device sideways, a <b>Please turn your device upright</b> message covers the screen and your game pauses. Turn the device back upright and tap Resume to carry on. Opening the keyboard, for example to type your name, doesn't count as turning the device.</p>
  <p><b>Progress.</b> Every game earns XP. Level up to unlock new card backs, collect achievement badges and try the daily challenge.</p>
@@ -3732,10 +3737,12 @@ function renderAlbum(){const total=COLL_TYPES.length*3,can=PG.legPacks||PG.freeP
  const lbl=PG.legPacks?`Open boss pack (${PG.legPacks})`:PG.freePacks?`Open free pack (${PG.freePacks})`:`Buy a pack · ${COIN} ${PACK_COST}`;
  $("albumBody").innerHTML=`<div class="alb-top"><span class="coins">${COIN} ${PG.coins}</span><span class="alb-n"><b>${collCount()}</b> / ${total} designs</span><button class="btn gold" id="albBuy" ${can?"":"disabled"}>${lbl}</button></div>
  <p class="sub">Each pack holds 3 card designs: Rare, Epic or Legendary. Tap a design you own to use it on that card. Rarity is only a look and never changes what a card does. Duplicates turn into coins.</p>
+ <div class="alb-all"><span>Use on all cards:</span>${RAR.map(r=>{const n=r.id==="common"?COLL_TYPES.length:COLL_TYPES.filter(t=>(PG.coll[t]||{})[r.id]).length,all=n&&COLL_TYPES.every(t=>(PG.eq[t]||"common")===r.id||!(r.id==="common"||(PG.coll[t]||{})[r.id]));return `<button class="btn ghost alb-allb rar-${r.id}${all?" on":""}" data-r="${r.id}" ${n?"":"disabled"} title="Use every ${r.name} design you own">${r.name} <small>${n}/${COLL_TYPES.length}</small></button>`}).join("")}</div>
  <div class="alb">${COLL_TYPES.map(t=>`<div class="alb-row"><b>${t}</b><div class="alb-sl">${RAR.map(r=>{const own=r.id==="common"||(PG.coll[t]||{})[r.id],on=(PG.eq[t]||"common")===r.id;
   return `<button class="alb-c ${KIND(t)} t-${slug(t)} rar-${r.id}${own?"":" locked"}${on?" on":""}" data-t="${t}" data-r="${r.id}" ${own?"":"disabled"} title="${r.name} ${t}"><span class="oart">${own?ART[t]:""}</span><i class="rfx"></i><small>${own?(on?"✓ ":"")+r.name:"🔒 "+r.name}</small></button>`}).join("")}</div></div>`).join("")}</div>`;
  $("albBuy").onclick=()=>{Sfx.play("select");buyPack()};
- $("albumBody").querySelectorAll(".alb-c:not(.locked)").forEach(b=>b.onclick=()=>{PG.eq[b.dataset.t]=b.dataset.r;savePG();Sfx.play("select");renderAlbum();render()})}
+ $("albumBody").querySelectorAll(".alb-c:not(.locked)").forEach(b=>b.onclick=()=>{PG.eq[b.dataset.t]=b.dataset.r;savePG();Sfx.play("select");renderAlbum();render()});
+ $("albumBody").querySelectorAll(".alb-allb").forEach(b=>b.onclick=()=>{const r=b.dataset.r,nm=RAR.find(x=>x.id===r).name;let n=0;COLL_TYPES.forEach(t=>{if(r==="common"||(PG.coll[t]||{})[r]){PG.eq[t]=r;n++}});savePG();Sfx.play("select");renderAlbum();render();setStatus(n===COLL_TYPES.length?`${nm} designs are on every card.`:`${nm} designs are on ${n} card${n===1?"":"s"}. The others keep their design until you collect them.`)})}
 const openAlbum=()=>{renderAlbum();$("albumModal").hidden=false};
 
 /* ---------- customizable food stall ---------- */
