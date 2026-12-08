@@ -31,7 +31,7 @@ Opening the link shows a welcome screen with a big **Start Game** button (and **
 
 **On your turn:**
 
-1. **Draw.** The Market Deck glows when your turn starts. Tap it to draw 2 cards.
+1. **Draw.** You draw 2 cards from the Market Deck automatically when your turn starts.
 2. **Take up to 3 actions:**
    - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack. In 2.0 mode you pick a recipe from the menu below. Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe and its points. Tap it to cook.
    - **Play an action card:** tap the card and choose **Use card**, or drag it out of your hand.
@@ -109,7 +109,8 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 - **Tournaments.** Play 3 rounds at different markets, scored 5/3/2/1 by finishing place, to become Night Market Champion.
 - **Boss battles.** Take on famous hawkers with special powers, one on one. Beat one to unlock the next.
 - **Progression.** Earn XP to level up and unlock card backs. Collect achievement badges, which pop up the moment you earn them, and take on a daily challenge.
-- **Card album.** Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Buttons at the top put one rarity on every card you own it for, all at once.
+- **Card album.** Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Buttons at the top put one rarity on every card you own it for, all at once. The album is sorted by card type.
+- **Card symbols.** Every card has a type badge: 🍃 ingredient, ✨ special ingredient, ⭐ action, ⚔️ attack, 🛡️ defence.
 - **My Stall.** Customise your stall with awnings, signboards, decorations and counters.
 - **Built for touch.** Phones and tablets get a swipeable hand and a layout sized for small screens, and it plays well on a desktop too.
 - **Sound effects, animations and an interactive tutorial**, which you can replay any time from How to play.

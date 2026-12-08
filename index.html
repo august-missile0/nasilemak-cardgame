@@ -2225,6 +2225,13 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
 .alb-allb small{display:block!important;position:static!important;opacity:.85;font-size:11px!important;margin:0!important}@media (max-width:420px){.alb-allb{font-size:12px!important}}.alb-allb.on{outline:3px solid #ffd23f}.alb-allb:disabled{opacity:.45}
 .alb-allb.rar-common{background:linear-gradient(#f7efe0,#e2d4b8)!important;color:#3b2415!important}.alb-allb.rar-rare{background:linear-gradient(#7fc4ff,#3b82d6)!important;color:#fff!important}
 .alb-allb.rar-epic{background:linear-gradient(#c792ff,#8b4fc8)!important;color:#fff!important}.alb-allb.rar-legend{background:linear-gradient(#ffe27a,#f0a020)!important;color:#3b2415!important}
+/* v2.2 one symbol and colour per card category on every card */
+.card.ing{--kc:#3fa34d}.card.spc{--kc:#f0a020}.card.act{--kc:#3a7bd5}.card.atk{--kc:#d23a2e}.card.def{--kc:#1f8f8a}
+.card.ing::after{content:"🍃"!important}.card.spc::after{content:"✨"!important}.card.act::after{content:"⭐"!important}.card.atk::after{content:"⚔️"!important}.card.def::after{content:"🛡️"!important}
+.card::after{background:var(--kc,#3fa34d)!important}
+.alb-cat{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font:900 15px/1.2 system-ui,sans-serif;color:#fff3d6}
+.alb-cat i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #2b1a0c;background:var(--kc);font-size:14px}
+.alb-cat small{font-weight:700;opacity:.75;font-size:12px}
 </style>
 </head>
 <body>
@@ -2429,7 +2436,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
  <p>Everyone starts with 5 cards, and you go first. The Nasi Lemak pile holds 15 packs. In Classic mode, 10 packs are worth 1 point and 5 are worth 2, and you only find out a pack's value when you claim it. In 2.0 mode the recipe you cook decides the points, and the pile only limits how many packs can be cooked.</p>
 
  <h3>Your turn</h3>
- <p><b>1. Draw.</b> When your turn starts, the Market Deck glows. Tap it to draw 2 cards.</p>
+ <p><b>1. Draw.</b> When your turn starts, you draw 2 cards from the Market Deck automatically.</p>
  <p><b>2. Take up to 3 actions.</b> The Current Turn banner shows how many actions you have left. Each action below costs 1, and you can mix them in any order:</p>
  <p>&bull; <b>Cook.</b> Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe name and its points. Tap it to cook.<br>&bull; <b>Use an action card.</b> Tap the card to open it, then tap <b>Use card</b>. You can also drag an action card out of your hand. Drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to target.<br>&bull; <b>Trade</b> ingredients with a rival using the Trade button.</p>
  <p><b>3. End your turn.</b> When your actions run out, an End Turn box pops up. You can also tap End Turn early. You may hold up to 10 cards at the end of your turn. If you have more, you choose which ones to discard, and spare duplicates are suggested first.</p>
@@ -2446,6 +2453,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
  <p>Choose wisely between cooking a quick 1-point pack now and waiting for rare ingredients and a bigger score.</p>
 
  <h3>Action cards</h3>
+ <p><b>Card symbols.</b> The badge in the corner of every card shows its type: 🍃 green for ingredients, ✨ gold for special ingredients, ⭐ blue for action cards, ⚔️ red for attacks and 🛡️ teal for defence. The card album is sorted the same way.</p>
  <p>These cards are in both modes. Used cards go to the discard pile, and when the Market Deck runs out, the discard pile is shuffled into a new deck.</p>
  <div class="ctable"><table><thead><tr><th>Action card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
  <tr><td>Fly <i>(Lalat)</i></td><td>8</td><td>Lands on a rival's clean pack of your choice. That pack scores 0.</td></tr>
@@ -3733,13 +3741,14 @@ function buyPack(){let legend=false;if(PG.legPacks>0){PG.legPacks--;legend=true}
  const res=openPack(legend);$("albumModal").hidden=true;showPack(res)}
 
 /* ---------- album ---------- */
+const CATS=[["ing","🍃","Ingredients","#3fa34d"],["spc","✨","Special ingredients","#f0a020"],["act","⭐","Action","#3a7bd5"],["atk","⚔️","Attack","#d23a2e"],["def","🛡️","Defence","#1f8f8a"]];
 function renderAlbum(){const total=COLL_TYPES.length*3,can=PG.legPacks||PG.freePacks||PG.coins>=PACK_COST;
  const lbl=PG.legPacks?`Open boss pack (${PG.legPacks})`:PG.freePacks?`Open free pack (${PG.freePacks})`:`Buy a pack · ${COIN} ${PACK_COST}`;
  $("albumBody").innerHTML=`<div class="alb-top"><span class="coins">${COIN} ${PG.coins}</span><span class="alb-n"><b>${collCount()}</b> / ${total} designs</span><button class="btn gold" id="albBuy" ${can?"":"disabled"}>${lbl}</button></div>
  <p class="sub">Each pack holds 3 card designs: Rare, Epic or Legendary. Tap a design you own to use it on that card. Rarity is only a look and never changes what a card does. Duplicates turn into coins.</p>
  <div class="alb-all"><span>Use on all cards:</span>${RAR.map(r=>{const n=r.id==="common"?COLL_TYPES.length:COLL_TYPES.filter(t=>(PG.coll[t]||{})[r.id]).length,all=n&&COLL_TYPES.every(t=>(PG.eq[t]||"common")===r.id||!(r.id==="common"||(PG.coll[t]||{})[r.id]));return `<button class="btn ghost alb-allb rar-${r.id}${all?" on":""}" data-r="${r.id}" ${n?"":"disabled"} title="Use every ${r.name} design you own">${r.name} <small>${n}/${COLL_TYPES.length}</small></button>`}).join("")}</div>
- <div class="alb">${COLL_TYPES.map(t=>`<div class="alb-row"><b>${t}</b><div class="alb-sl">${RAR.map(r=>{const own=r.id==="common"||(PG.coll[t]||{})[r.id],on=(PG.eq[t]||"common")===r.id;
-  return `<button class="alb-c ${KIND(t)} t-${slug(t)} rar-${r.id}${own?"":" locked"}${on?" on":""}" data-t="${t}" data-r="${r.id}" ${own?"":"disabled"} title="${r.name} ${t}"><span class="oart">${own?ART[t]:""}</span><i class="rfx"></i><small>${own?(on?"✓ ":"")+r.name:"🔒 "+r.name}</small></button>`}).join("")}</div></div>`).join("")}</div>`;
+ <div class="alb">${CATS.map(([k,ic,nm,col])=>{const ts=COLL_TYPES.filter(t=>KIND(t)===k);return ts.length?`<h3 class="alb-cat" style="--kc:${col}"><i>${ic}</i>${nm} <small>${ts.length} cards</small></h3>`+ts.map(t=>`<div class="alb-row"><b>${t}</b><div class="alb-sl">${RAR.map(r=>{const own=r.id==="common"||(PG.coll[t]||{})[r.id],on=(PG.eq[t]||"common")===r.id;
+  return `<button class="alb-c ${KIND(t)} t-${slug(t)} rar-${r.id}${own?"":" locked"}${on?" on":""}" data-t="${t}" data-r="${r.id}" ${own?"":"disabled"} title="${r.name} ${t}"><span class="oart">${own?ART[t]:""}</span><i class="rfx"></i><small>${own?(on?"✓ ":"")+r.name:"🔒 "+r.name}</small></button>`}).join("")}</div></div>`).join(""):""}).join("")}</div>`;
  $("albBuy").onclick=()=>{Sfx.play("select");buyPack()};
  $("albumBody").querySelectorAll(".alb-c:not(.locked)").forEach(b=>b.onclick=()=>{PG.eq[b.dataset.t]=b.dataset.r;savePG();Sfx.play("select");renderAlbum();render()});
  $("albumBody").querySelectorAll(".alb-allb").forEach(b=>b.onclick=()=>{const r=b.dataset.r,nm=RAR.find(x=>x.id===r).name;let n=0;COLL_TYPES.forEach(t=>{if(r==="common"||(PG.coll[t]||{})[r]){PG.eq[t]=r;n++}});savePG();Sfx.play("select");renderAlbum();render();setStatus(n===COLL_TYPES.length?`${nm} designs are on every card.`:`${nm} designs are on ${n} card${n===1?"":"s"}. The others keep their design until you collect them.`)})}
@@ -4300,20 +4309,21 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&inGame()&&
  new MutationObserver(()=>{if(started&&!document.body.classList.contains("showlog"))dot.hidden=false}).observe($("log"),{childList:true});
  document.addEventListener("pointerdown",e=>{if(document.body.classList.contains("showlog")&&!e.target.closest(".logbox")&&!e.target.closest(".overlay"))document.body.classList.remove("showlog")})}
 
-// ---- v2.1 tap the market deck to draw your 2 cards ----
+// ---- v2.2 your 2 cards are drawn automatically at the start of your turn ----
 let DECK_RES=null;
 function tapDeck(id){const d=$("deckPile");return new Promise(res=>{if(!market.length&&!discard.length){res();return}
- DECK_RES=()=>{DECK_RES=null;d.classList.remove("tapme");d.tabIndex=-1;res()};d.classList.add("tapme");d.tabIndex=0;setStatus("Tap the Market Deck to draw 2 cards.");
- const chk=()=>{if(!DECK_RES)return;if(id!==gid||gameOver){DECK_RES();return}setTimeout(chk,300)};chk()})}
-$("deckPile").addEventListener("click",()=>{if(DECK_RES&&!PAUSED){Sfx.play("select");DECK_RES()}});
-$("deckPile").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&DECK_RES){e.preventDefault();DECK_RES()}});
+ /* v2.2: your 2 cards are drawn automatically when your turn starts (waits while the game is paused) */
+ DECK_RES=()=>{DECK_RES=null;res()};
+ const go=()=>{if(!DECK_RES)return;if(id!==gid||gameOver||(!PAUSED&&started)){DECK_RES();return}setTimeout(go,300)};setTimeout(go,450)})}
+
+
 // ---- v2.1 status messages float as a short toast instead of filling the turn box ----
 {const st=document.createElement("div");st.className="stoast";st.setAttribute("aria-live","polite");document.body.appendChild(st);let tm=0;
  const _ss=setStatus;setStatus=function(m){_ss(m);if(!m||!started){st.classList.remove("on");return}st.textContent=m;st.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>st.classList.remove("on"),m.length>60?4200:2800)}}
 // ---- v2.1 turn box line + End Turn pop-out ----
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{
  const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=me&&me.rain?2:3;
- const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Draw 2 cards from the Market Deck":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
+ const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
  if(tt.innerHTML!==txt)tt.innerHTML=txt;$("tsum").hidden=!txt&&$("roundPill").hidden;
  const show=mine&&drawn&&!busy&&actions<=0&&!anyOverlay()&&!DECK_RES;const ep=$("endPop");if(ep.hidden===show)ep.hidden=!show;
  }catch(e){}return out}}
@@ -4396,7 +4406,7 @@ $("pkUse").addEventListener("pointerdown",e=>e.stopPropagation());
 $("pkUse").addEventListener("click",e=>{e.stopPropagation();$("peek").hidden=true;human(playSelected)});
 $("turnPanel").appendChild($("cookPrompt"));
 {const t=TOUR.find(s=>s.sel==="#cookBtn");if(t){const h=t.html;t.sel="#turnPanel";t.html=()=>h().replace("then tap here to cook","then tap the glowing cook strip that appears here")}
- const d=TOUR.find(s=>s.sel==="#turnPanel"&&s!==t);if(d)d.html=()=>"Each turn, tap the glowing Market Deck to draw 2 cards, then take up to <b>3 actions</b>: cook, trade, or tap an action card and choose <b>Use card</b>.";
+ const d=TOUR.find(s=>s.sel==="#turnPanel"&&s!==t);if(d)d.html=()=>"Each turn you draw 2 cards automatically, then take up to <b>3 actions</b>: cook, trade, or tap an action card and choose <b>Use card</b>.";
  const h0=TOUR.find(s=>s.sel==="#hand");if(h0)h0.html=()=>"These are your cards. Tap a card to see what it does. Action cards that <b>glow</b> can be used right now from the card view, or dragged out of your hand."}
 let RAIN_BY=null;
 function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q=>q&&q.rain));let el=$("rainBg");
