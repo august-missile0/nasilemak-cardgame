@@ -2094,6 +2094,33 @@ body.L2.mst #handSec{min-width:0}
 }
 @keyframes evPulse{0%,100%{transform:none}50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){body.L2 .table .evchip{animation:none}}
+
+/* ---- v2.2 round table: rivals sit around the table (left, across, right), you sit at the bottom ---- */
+body.L2.ring .board>.rivals{display:contents!important}
+body.L2.ring .board>.rivals::before{display:none!important}
+body.L2.mst.ring .board{--rs:clamp(96px,27%,300px);grid-template-columns:minmax(0,var(--rs)) minmax(0,var(--mx,0px)) minmax(0,1fr) minmax(0,var(--rs))!important;grid-template-rows:auto auto 1fr auto auto!important;grid-template-areas:"top top top top" "r1 r2 r2 r3" "r1 table table r3" "mine mine hsec hsec" "acts acts acts acts"!important}
+body.L2.mst.ring.ring2 .board{grid-template-areas:"top top top top" "r1 table table r3" "r1 table table r3" "mine mine hsec hsec" "acts acts acts acts"!important}
+body.L2.mst.ring.ring1 .board{grid-template-areas:"top top top top" ". r2 r2 ." "table table table table" "mine mine hsec hsec" "acts acts acts acts"!important}
+body.L2.ring #stall-1{grid-area:r1!important}
+body.L2.ring #stall-2{grid-area:r2!important}
+body.L2.ring #stall-3{grid-area:r3!important}
+body.L2.ring.ring2 #stall-2{grid-area:r3!important}
+body.L2.ring.ring1 #stall-1{grid-area:r2!important}
+body.L2.ring .board>.rivals .stall{margin:0!important;min-width:0}
+/* side seats: tall boxes like your own stall */
+body.L2.ring:not(.ring1) #stall-1,body.L2.ring.ring3 #stall-3,body.L2.ring.ring2 #stall-2{align-self:stretch!important;display:flex!important;flex-direction:column!important}
+body.L2.ring:not(.ring1) #stall-1 .booth,body.L2.ring.ring3 #stall-3 .booth,body.L2.ring.ring2 #stall-2 .booth{flex:1 1 auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+body.L2.ring:not(.ring1) #stall-1 .counter,body.L2.ring.ring3 #stall-3 .counter,body.L2.ring.ring2 #stall-2 .counter{flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important}
+body.L2.ring:not(.ring1) #stall-1 .counter .threat,body.L2.ring.ring3 #stall-3 .counter .threat,body.L2.ring.ring2 #stall-2 .counter .threat{margin:0!important}
+body.L2.ring:not(.ring1) #stall-1 .pbadge,body.L2.ring.ring3 #stall-3 .pbadge,body.L2.ring.ring2 #stall-2 .pbadge{position:static!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the seat across the table stays a wide stall */
+body.L2.ring.ring3 #stall-2,body.L2.ring.ring1 #stall-1{align-self:end!important}
+body.L2.ring .board>.table{min-width:0}
+body.L2.ring .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"deck nasi disc" "turn turn turn"!important;align-content:center!important}
+body.L2.ring .board>.table>*{min-width:0;max-width:100%}
+body.L2.ring:not(.ring1) #stall-1,body.L2.ring.ring3 #stall-3,body.L2.ring.ring2 #stall-2{--av:clamp(40px,min(9vh,13vw),110px)!important}
+@media (min-width:1000px){body.L2.mst.ring .board{--rs:clamp(200px,21%,300px)}}
+@media (max-width:640px){body.L2.mst.ring .board{--rs:25%;--mx:calc(33% - 25% - 8px)}body.L2.ring .table>.turn #turnLabel{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important}body.L2.ring{--sw:34px}body.L2.ring .board>.table{padding:6px 5px!important;gap:6px 4px!important}body.L2.ring .board>.rivals .stall .aw .nm b{font-size:12px}body.L2.ring .board>.rivals .stall .aw .tg{display:none}}
 </style>
 </head>
 <body>
@@ -2356,6 +2383,7 @@ body.L2.mst #handSec{min-width:0}
  <p><b>Winning.</b> The moment a stall reaches the target, it wins. If the Nasi Lemak pile runs out first, the current turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row after the first pack, the night market closes and the highest score wins. Ties are possible.</p>
  <p><b>Difficulty.</b> On <b>Easy</b>, rivals take it slow, rarely attack and accept most trades. On <b>Normal</b>, they play a balanced game and want fair trades. On <b>Hard</b>, they send Flies at the leader, use Supplier and Officer to grab exactly what they need, only accept trades that clearly help them, and stop trading with you once you have 3 points. You can change the difficulty at any time in Settings. A new number of rivals takes effect from your next game.</p>
  <p><b>Personalities.</b> Every rival has a character on top of the difficulty level and often plays its signature move, with a tag over the stall when it does. <b>Mak Cik Pro</b> cooks fast, <b>Pak Cik Strategist</b> holds out for 2- and 3-point recipes, <b>Si Licik</b> steals and attacks, <b>Uncle Lucky</b> is unpredictable and <b>Sambal Queen</b> hunts whoever is leading.</p>
+ <p><b>Round table.</b> Everyone sits around the table and play goes round clockwise. You sit at the bottom, the first rival on your left, the next across the table and the last on your right. With 2 rivals they sit on your left and right, and a single rival sits across from you. The rival whose turn it is glows.</p>
  <p><b>Warning badges.</b> A badge on a rival's stall warns you when they are leading, close to winning or holding a big hand. Tap a stall to see that rival's details.</p>
 
  <h3>Game modes</h3>
@@ -2930,6 +2958,7 @@ function packHTML(x,i,k){const f=fresh&&fresh.p===i&&fresh.k===k,h=hit&&hit.p===
  return `<div class="pack${x.fly?" fly":""}${x.cold?" cold":""}${f?" fresh":""}${h?" hit":""}${rc?" rcp":""}${x.boxed?" boxed":""}${x.review?" rev":""}" data-p="${i}" data-k="${k}" title="${pv(x)}-point pack${rc?" ("+rc.name+")":""}${x.boxed?", sealed for delivery":""}${x.review?", bad review":""}${x.fly?" with a Fly (scores 0)":""}">${BUNGKUS}<b>${pv(x)}</b>${rc?'<i class="rstar">★</i>':""}${x.boxed?'<i class="pbox">📦</i>':""}${x.fly?`<span class="bug">${BUG}</span>`:x.cold?"":hotHTML()}${f?'<i class="steam"></i><i class="steam s2"></i><i class="steam s3"></i>':""}</div>`}
 function render(){
  if(!players.length)return;
+ {const B=document.body,n=players.length-1;if(!B.classList.contains('ring'+n)){B.classList.remove('ring1','ring2','ring3');B.classList.add('ring'+n)}}
  setH($("rivals"),players.slice(1).map((p,j)=>{const i=j+1,on=current===i&&started&&!gameOver,s=score(p);
   return `<article class="stall${on?" active":""}${p.bossDef?" boss":""}" id="stall-${i}" style="--c:${p.c}"><div class="aw"><span class="nm" title="${p.pers?PERS[p.pers].name+": "+PERS[p.pers].blurb:""}"><b>${p.name}</b><span class="tg">${p.tag}</span>${on&&thinking?'<span class="think">Thinking<i>.</i><i>.</i><i>.</i></span>':""}</span></div><div class="booth">${p.pers?`<span class="pbadge" title="${PERS[p.pers].name}: ${PERS[p.pers].blurb}">${PERS[p.pers].icon}<em>${PERS[p.pers].name}</em></span>`:""}<div class="av" id="av-${i}">${avFor(p)}</div><div class="badge"><b>${s}</b><span>Point${s===1?"":"s"}</span></div></div><div class="counter"><div class="st-hand" id="hand-${i}">${Array.from({length:Math.min(p.hand.length,10)},()=>`<span class="mini">${BACK}</span>`).join("")}<em>${p.hand.length} card${p.hand.length===1?"":"s"}</em></div><div class="packs" id="packs-${i}">${p.packs.map((x,k)=>packHTML(x,i,k)).join("")||'<span class="empty">No packs yet</span>'}</div></div></article>`}).join(""));
  const me=players[0],myTurn=current===0&&started&&!gameOver;
@@ -4202,7 +4231,7 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  hb.insertBefore(help,$("settingsBtn"));top.append(brand,ul,hb);board.insertBefore(top,board.querySelector(".rivals"));
  document.querySelector(".board>.rivals").classList.add("l2sec");
  const tbl=document.querySelector(".board>.table");tbl.classList.add("l2sec");tbl.appendChild($("turnPanel"));
- const hs=sec("handSec");const mine=document.querySelector(".board>.mine"),hz=document.querySelector(".board>.handzone");board.insertBefore(hs,hz);const ms=sec("myStall");board.insertBefore(ms,hs);ms.append(mine);hs.append(hz);B.classList.add("mst");
+ const hs=sec("handSec");const mine=document.querySelector(".board>.mine"),hz=document.querySelector(".board>.handzone");board.insertBefore(hs,hz);const ms=sec("myStall");board.insertBefore(ms,hs);ms.append(mine);hs.append(hz);B.classList.add("mst","ring");
  const hh=hz.querySelector(".hz-head");const t=document.createElement("span");t.className="hh-t";t.textContent="YOUR HAND";hh.prepend(t);const c=document.createElement("span");c.id="hhCount";hh.appendChild(c);
  const ab=sec("actBar");ab.append($("cookBtn"),$("tradeBtn"),$("playBtn"),$("endBtn"));board.appendChild(ab);
  const _r=render;render=function(){const out=_r.apply(this,arguments);try{const me=players[0];if(me){const n=me.hand.length,mx=handMax(me),txt=`${n} / ${mx} cards`;if(c.textContent!==txt)c.textContent=txt;c.classList.toggle("over",n>mx)}}catch(e){}return out}}
