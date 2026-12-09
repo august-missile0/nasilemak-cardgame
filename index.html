@@ -261,7 +261,7 @@ body.showlog #log{min-height:0}
 .pk-ml{font-size:12px;color:var(--ck)}
 .pk-ml:empty{display:none}
 .pk-desc{margin:3px 0 0;font-size:13px;line-height:1.3;color:#3d2e1c}
-.pk-tip{margin-top:4px;font-size:12px;font-weight:700;color:#7a5a12}
+.pk-tip:empty{display:none}.pk-tip{margin-top:4px;font-size:12px;font-weight:700;color:#7a5a12}
 .pk-arrow{position:absolute;bottom:-9px;width:16px;height:16px;margin-left:-8px;background:#fff8e6;transform:rotate(45deg);box-shadow:3px 3px 0 0 var(--gold)}
 .peek.below .pk-arrow{bottom:auto;top:-9px;box-shadow:-3px -3px 0 0 var(--gold)}
 .peek.side .pk-arrow{bottom:auto;left:auto!important;right:-9px;margin:-8px 0 0;box-shadow:3px -3px 0 0 var(--gold)}
@@ -1907,7 +1907,7 @@ body.raining .board>.table>*:not(.evchip):not(.train){position:relative;z-index:
 #rotGate .rg-ph::after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#ffe29a}
 #rotGate small{font-weight:600;font-size:14px;opacity:.85;max-width:320px}
 @keyframes rgTurn{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
-@media (orientation:landscape){html.touchdev #rotGate{display:flex}html.touchdev body{overflow:hidden}}
+html.touchdev.rotland #rotGate{display:flex}html.touchdev.rotland body{overflow:hidden}
 
 
 /* v2.1 hide-and-seek: tiny basic ingredients hide behind panels and peek out now and then */
@@ -1968,6 +1968,271 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
 @media (orientation:landscape) and (max-height:820px){body.L2 .table .pile .pl .w br{display:none}body.L2 .table .pile .pl .w::after{content:" "}}
 @media (orientation:portrait) and (max-width:640px){body.L2 #handSec>.mine .mstats{flex-direction:column!important;align-items:flex-start!important;gap:0!important;line-height:1.2!important;font-size:11.5px!important}body.L2 #handSec>.mine .packs{justify-content:flex-end!important}}
 @media (orientation:portrait) and (max-width:640px){body.L2 #handSec>.mine .mstats{font-size:10.5px!important;line-height:1.08!important}body.L2 #handSec>.mine h2{font-size:13px!important;line-height:1!important}body.L2 #handSec>.mine{row-gap:1px!important}}
+/* v2.1 your stall is its own panel between the table and your hand, so its awning, signboard, decoration and counter show */
+body.L2.mst .board{grid-template-areas:"top" "rivals" "table" "mine" "hsec" "acts"!important;grid-template-rows:auto auto minmax(0,1fr) auto auto auto!important}
+@media (orientation:portrait){body.L2.mst .board{grid-template-rows:auto auto 1fr auto auto auto!important}}
+@media (orientation:landscape) and (max-height:520px){body.L2.mst .board{grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}}
+body.L2 #myStall{grid-area:mine;position:relative;z-index:1;padding:0;border-radius:16px;overflow:visible;background:repeating-linear-gradient(0deg,#ffffff07 0 2px,#0000 2px 12px),linear-gradient(#9a6236,#73451f);border:3px solid var(--ol,#2b1a0c);box-shadow:inset 0 0 0 2px #d39a5e,0 6px 14px #0006;--aw1:#2e7d32;--aw2:#fff3d6}
+body.L2.st-awn #myStall{--aw1:var(--awnA);--aw2:var(--awnB)}
+body.L2 #myStall::before{content:"";position:absolute;left:-3px;right:-3px;top:-3px;height:var(--awh,18px);border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,var(--aw1) 0 22px,var(--aw2) 22px 44px);border:3px solid var(--ol,#2b1a0c);border-bottom-width:0;pointer-events:none}
+body.L2 #myStall::after{content:"";position:absolute;left:0;right:0;top:calc(var(--awh,18px) - 3px);height:8px;background:radial-gradient(circle at 11px -2px,var(--aw1) 0 10px,#0000 11px) 0 0/44px 8px repeat-x,radial-gradient(circle at 33px -2px,var(--aw2) 0 10px,#0000 11px) 0 0/44px 8px repeat-x;pointer-events:none;filter:drop-shadow(0 2px 0 #0004)}
+body.L2 #myStall>.mine{position:relative;display:grid!important;grid-template-columns:auto minmax(0,max-content) minmax(0,1fr) auto!important;grid-template-areas:"av title packs pts" "av stats packs pts"!important;align-items:center;column-gap:10px;row-gap:2px;margin:0!important;padding:calc(var(--awh,18px) + 9px) 12px 8px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;height:auto!important;max-height:none!important;color:#fff3d6;--av:46px;width:auto!important;max-width:none!important}
+body.L2 #myStall>.mine::before{display:none!important}
+body.L2 #myStall>.mine .mine-body{display:contents}
+body.L2 #myStall>.mine .av{grid-area:av}
+body.L2 #myStall>.mine .pts{grid-area:pts}
+body.L2 #myStall>.mine h2{grid-area:title;justify-self:start;margin:0!important;padding:2px 10px!important;font:900 15px/1.15 "Trebuchet MS",system-ui,sans-serif!important;color:#4a2a10!important;background:linear-gradient(#ffe7b0,#f2c47a)!important;border:2px solid var(--ol,#2b1a0c)!important;border-radius:8px!important;box-shadow:0 2px 0 #0005!important;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.L2.st-sign #myStall>.mine h2{background:linear-gradient(var(--signA),var(--signB))!important;color:var(--signT)!important}
+body.L2 #myStall>.mine .mstats{grid-area:stats;display:flex!important;flex-direction:row!important;gap:10px;margin:0!important;padding:0!important;background:none!important;color:#fff3d6dd!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap}
+body.L2 #myStall>.mine .mstats b{color:#fff!important}
+body.L2 #myStall>.mine .packs{grid-area:packs;justify-self:stretch;display:flex!important;flex-wrap:nowrap!important;align-items:flex-end;justify-content:center;gap:4px;min-width:0;min-height:40px!important;height:auto!important;padding:4px 8px 3px!important;border-radius:10px;background:#00000030;box-shadow:inset 0 0 0 2px #0003;overflow:clip!important;overflow-clip-margin:8px}
+body.L2.st-tbl #myStall>.mine .packs{background:var(--tbl)!important}
+body.L2 #myStall>.mine .packs>.pack{flex:0 1 34px!important;min-width:12px;width:34px;height:32px}
+body.L2 #myStall>.mine .packs>.pack:last-child{flex-shrink:0!important}
+body.L2 #myStall>.mine .packs>.pack>svg.bk{width:34px!important;height:32px!important;max-width:none!important}
+body.L2 #myStall>.mine .packs>.pack>b{z-index:2}
+body.L2 #myStall>.mine .packs .empty{color:#fff3d6aa;font-size:12px;align-self:center}
+body.L2 #myStall .mdeco{position:absolute!important;right:auto!important;left:calc(var(--av,46px) + 16px);top:2px!important;font-size:22px!important;z-index:3}
+body.L2 #myStall .mdeco{left:auto!important;right:10px!important;top:-6px!important;font-size:26px!important}
+body.L2 #handSec{grid-template-rows:auto minmax(0,1fr)!important}
+body.L2.mst .board>.table{min-height:auto!important}
+body.L2.mst .board{grid-template-rows:auto auto 1fr auto auto auto!important}
+@media (orientation:landscape) and (max-height:520px){body.L2.mst .board{grid-template-rows:auto auto 1fr auto!important}}
+body.L2 #myStall::after{left:3px;right:3px}
+@media (max-width:640px){
+ body.L2 #myStall>.mine{grid-template-columns:auto minmax(0,max-content) minmax(0,1fr) auto!important;column-gap:8px;padding:calc(var(--awh,18px) + 7px) 8px 6px!important;--av:38px}
+ body.L2 #myStall>.mine h2{font-size:13px!important;padding:1px 8px!important}
+ body.L2 #myStall>.mine .mstats{flex-direction:column!important;gap:0!important;font-size:10.5px!important;line-height:1.15!important}
+ body.L2 #myStall>.mine .packs{min-height:36px!important;padding:3px 4px 2px!important}
+ body.L2 #myStall .mdeco{font-size:22px!important;right:6px!important;top:-5px!important}
+}
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 #myStall{--awh:12px}
+ body.L2 #myStall::after{height:5px}
+ body.L2 #myStall>.mine{--av:32px;padding-top:calc(var(--awh) + 5px)!important;padding-bottom:4px!important}
+ body.L2 #myStall>.mine .packs{min-height:32px!important}
+ body.L2 #myStall>.mine .packs>.pack{height:28px}body.L2 #myStall>.mine .packs>.pack>svg.bk{width:30px!important;height:28px!important}
+}
+@media (min-width:600px) and (orientation:portrait){body.L2 #myStall{--awh:22px}body.L2 #myStall>.mine{--av:60px}body.L2 #myStall>.mine h2{font-size:18px!important}body.L2 #myStall>.mine .mstats{font-size:14px!important}body.L2 #myStall .mdeco{font-size:34px!important}}
+/* v2.1 stall split: keep everything fitting */
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 .board{gap:5px!important}
+ body.L2{--sw:38px}
+ body.L2 #myStall{--awh:10px}
+ body.L2 #myStall::after{height:4px}
+ body.L2 #myStall>.mine{grid-template-areas:"av title packs pts" "av stats packs pts"!important;padding:calc(var(--awh) + 4px) 8px 3px!important;row-gap:1px}
+ body.L2 #myStall>.mine .mstats>span:first-child{display:none}
+ body.L2 #myStall>.mine .pts{transform:scale(.9);transform-origin:right center}
+}
+@media (orientation:portrait) and (max-height:640px){body.L2{--sw:34px}}
+@media (orientation:landscape) and (min-width:900px){
+ body.L2 #myStall{--awh:13px}
+ body.L2 #myStall>.mine{--av:40px;padding:calc(var(--awh) + 7px) 12px 6px!important}
+ body.L2 #myStall>.mine .packs{min-height:36px!important;padding-block:2px!important}
+ body.L2 .board>.table{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(300px,1.6fr)!important;grid-template-areas:"deck nasi disc turn"!important;align-items:center!important}
+}
+@media (orientation:portrait) and (max-width:640px){
+ body.L2 #myStall{--awh:10px}
+ body.L2 #myStall::after{height:4px}
+ body.L2 #myStall>.mine{--av:34px;padding:calc(var(--awh) + 4px) 8px 3px!important;row-gap:1px}
+ body.L2 #myStall>.mine .mstats>span:first-child{display:none}
+}
+@media (orientation:portrait) and (max-height:760px){
+ body.L2 .board{gap:4px!important}
+ body.L2 .board>.table{padding:4px 8px!important}
+ body.L2 .table .pile .pl{margin-top:6px!important}
+}
+@media (min-width:600px) and (orientation:portrait){body.L2{--sw:clamp(80px,9vh,124px)}body.L2 #myStall{--awh:16px}body.L2 #myStall>.mine{--av:48px;padding:calc(var(--awh) + 7px) 12px 6px!important}}
+@media (orientation:landscape) and (min-width:900px){
+ body.L2 #myStall{--awh:10px}
+ body.L2 #myStall::after{height:5px}
+ body.L2 #myStall>.mine{grid-template-columns:auto auto auto minmax(0,1fr) auto!important;grid-template-areas:"av title stats packs pts"!important;--av:36px;padding:calc(var(--awh) + 5px) 12px 4px!important}
+ body.L2 #myStall>.mine .mstats{flex-direction:row!important}
+ body.L2 #myStall>.mine .pts{transform:scale(.88);transform-origin:right center}
+ body.L2 #myStall>.mine .packs{min-height:34px!important}
+}
+@media (orientation:landscape) and (min-width:900px){body.L2 #myStall>.mine .pts{font-size:20px!important;line-height:1!important;padding:3px 10px!important;min-width:0!important;transform:none!important}body.L2 #myStall>.mine .pts small{font-size:10px!important}}
+body.L2 #myStall .mdeco{right:calc(var(--av,46px) + 40px)!important;top:-24px!important;font-size:32px!important;z-index:5}
+@media (max-width:640px){body.L2 #myStall .mdeco{right:62px!important;top:-12px!important;font-size:26px!important}}
+/* v2.1 your stall is a box like a rival's stall, on the left of your hand */
+body.L2.mst .board{grid-template-columns:minmax(0,calc((100% - 32px)/3 + 8px)) minmax(0,1fr)!important;grid-template-areas:"top top" "rivals rivals" "table table" "mine hsec" "acts acts"!important;grid-template-rows:auto auto 1fr auto auto!important}
+@media (orientation:landscape){body.L2.mst .board{grid-template-rows:auto auto minmax(0,1fr) auto auto!important}body.L2.mst .board>.table{min-height:auto!important}}
+@media (orientation:landscape) and (max-height:520px){body.L2.mst .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}}
+body.L2 #myStall{align-self:stretch;display:flex;flex-direction:column;min-width:0;--awh:22px!important;border-radius:14px}
+body.L2 #myStall::after{height:7px!important}
+body.L2 #myStall>.mine{flex:1 1 auto;display:grid!important;grid-template-columns:auto auto!important;grid-template-rows:auto 1fr auto auto!important;grid-template-areas:"title title" "av pts" "packs packs" "stats stats"!important;justify-content:center!important;justify-items:center;align-items:center;align-content:space-between;column-gap:8px!important;row-gap:4px!important;padding:calc(var(--awh) - 12px) 6px 6px!important;--av:44px!important}
+body.L2 #myStall>.mine h2{position:relative;z-index:2;justify-self:center!important;max-width:100%;font-size:14px!important;padding:2px 10px!important;text-align:center!important}
+body.L2 #myStall>.mine .av{grid-area:av;justify-self:end}
+body.L2 #myStall>.mine .pts{grid-area:pts;justify-self:start;transform:none!important;font-size:calc(var(--av)*.5)!important;line-height:1!important;padding:3px 8px!important;min-width:0!important}
+body.L2 #myStall>.mine .packs{justify-self:stretch!important;width:100%;box-sizing:border-box;min-height:30px!important;padding:3px 4px 2px!important;border-radius:0 0 8px 8px!important;background:#00000038}
+body.L2 #myStall>.mine .packs>.pack{flex:0 1 26px!important;width:26px;height:25px}
+body.L2 #myStall>.mine .packs>.pack>svg.bk{width:26px!important;height:25px!important}
+body.L2 #myStall>.mine .mstats{grid-area:stats;flex-direction:row!important;justify-content:center;gap:8px!important;font-size:11px!important;text-align:center}
+body.L2 #myStall>.mine .mstats>span:first-child{display:none!important}
+body.L2 #myStall>.mine .mstats .lg{display:none!important}body.L2 #myStall>.mine .mstats .sh{display:inline!important}
+body.L2 #myStall .mdeco{right:6px!important;left:auto!important;top:calc(var(--awh) + 4px)!important;font-size:24px!important}
+body.L2.mst #handSec{min-width:0}
+@media (max-width:640px){
+ body.L2 #myStall{--awh:16px!important}
+ body.L2 #myStall::after{height:5px!important}
+ body.L2 #myStall>.mine{--av:34px!important;padding:calc(var(--awh) - 10px) 4px 4px!important;row-gap:3px!important;column-gap:5px!important}
+ body.L2 #myStall>.mine h2{font-size:11.5px!important;padding:1px 6px!important}
+ body.L2 #myStall>.mine .packs{min-height:26px!important}
+ body.L2 #myStall>.mine .packs>.pack{flex-basis:22px!important;width:22px;height:21px}body.L2 #myStall>.mine .packs>.pack>svg.bk{width:22px!important;height:21px!important}
+ body.L2 #myStall .mdeco{font-size:18px!important;right:3px!important}
+ body.L2 #myStall>.mine .mstats{font-size:10px!important}
+}
+@media (min-width:600px) and (orientation:portrait){body.L2 #myStall>.mine{--av:56px!important}body.L2 #myStall>.mine h2{font-size:16px!important}body.L2 #myStall>.mine .packs>.pack{flex-basis:32px!important;width:32px;height:30px}body.L2 #myStall>.mine .packs>.pack>svg.bk{width:32px!important;height:30px!important}body.L2 #myStall>.mine .mstats{font-size:13px!important}}
+@media (orientation:landscape) and (min-width:900px){body.L2 #myStall>.mine{--av:48px!important}body.L2 #myStall>.mine .mstats{font-size:12px!important}body.L2 #myStall>.mine .pts{font-size:22px!important}}
+/* v2.1 market event indicator: a readable pill on phones too (icon, name and rounds left) */
+@media (max-width:640px){
+ body.L2 .table .evchip{flex-direction:row!important;gap:4px!important;max-width:none!important;right:6px!important;top:5px!important;padding:2px 8px 2px 6px!important;border-radius:999px!important;font-size:11px!important;line-height:1.2;box-shadow:0 2px 0 #0006,0 0 0 2px #fff6 inset;animation:evPulse 2.4s ease-in-out infinite}
+ body.L2 .table .evchip b{display:inline!important;white-space:nowrap}
+ body.L2 .table .evchip i{font-size:13px!important}
+ body.L2 .table .evchip small{display:inline-grid!important;place-items:center;min-width:16px;height:16px;border-radius:999px;background:#0005;font-size:10px!important;opacity:1!important;padding:0 4px}
+ body.L2 .table .evchip small .w{display:none}
+}
+@keyframes evPulse{0%,100%{transform:none}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body.L2 .table .evchip{animation:none}}
+
+/* ---- v2.2 round table: rivals sit around the table (left, across, right), you sit at the bottom ---- */
+body.L2.ring .board>.rivals{display:contents!important}
+body.L2.ring .board>.rivals::before{display:none!important}
+body.L2.mst.ring .board{--rs:clamp(96px,27%,300px);grid-template-columns:minmax(0,var(--rs)) minmax(0,var(--mx,0px)) minmax(0,1fr) minmax(0,var(--rs))!important;grid-template-rows:auto auto 1fr auto auto!important;grid-template-areas:"top top top top" "r1 r2 r2 r3" "r1 table table r3" "mine mine hsec hsec" "acts acts acts acts"!important}
+body.L2.mst.ring.ring2 .board{grid-template-areas:"top top top top" "r1 table table r3" "r1 table table r3" "mine mine hsec hsec" "acts acts acts acts"!important}
+body.L2.mst.ring.ring1 .board{grid-template-areas:"top top top top" ". r2 r2 ." "table table table table" "mine mine hsec hsec" "acts acts acts acts"!important}
+body.L2.ring #stall-1{grid-area:r1!important}
+body.L2.ring #stall-2{grid-area:r2!important}
+body.L2.ring #stall-3{grid-area:r3!important}
+body.L2.ring.ring2 #stall-2{grid-area:r3!important}
+body.L2.ring.ring1 #stall-1{grid-area:r2!important}
+body.L2.ring .board>.rivals .stall{margin:0!important;min-width:0}
+/* side seats: tall boxes like your own stall */
+body.L2.ring:not(.ring1) #stall-1,body.L2.ring.ring3 #stall-3,body.L2.ring.ring2 #stall-2{align-self:stretch!important;display:flex!important;flex-direction:column!important}
+body.L2.ring:not(.ring1) #stall-1 .booth,body.L2.ring.ring3 #stall-3 .booth,body.L2.ring.ring2 #stall-2 .booth{flex:1 1 auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+body.L2.ring:not(.ring1) #stall-1 .counter,body.L2.ring.ring3 #stall-3 .counter,body.L2.ring.ring2 #stall-2 .counter{flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important}
+body.L2.ring:not(.ring1) #stall-1 .counter .threat,body.L2.ring.ring3 #stall-3 .counter .threat,body.L2.ring.ring2 #stall-2 .counter .threat{margin:0!important}
+body.L2.ring:not(.ring1) #stall-1 .pbadge,body.L2.ring.ring3 #stall-3 .pbadge,body.L2.ring.ring2 #stall-2 .pbadge{position:static!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the seat across the table stays a wide stall */
+body.L2.ring.ring3 #stall-2,body.L2.ring.ring1 #stall-1{align-self:end!important}
+body.L2.ring .board>.table{min-width:0}
+body.L2.ring .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"deck nasi disc" "turn turn turn"!important;align-content:center!important}
+body.L2.ring .board>.table>*{min-width:0;max-width:100%}
+body.L2.ring:not(.ring1) #stall-1,body.L2.ring.ring3 #stall-3,body.L2.ring.ring2 #stall-2{--av:clamp(40px,min(9vh,13vw),110px)!important}
+@media (min-width:1000px){body.L2.mst.ring .board{--rs:clamp(200px,21%,300px)}}
+@media (max-width:640px){body.L2.mst.ring .board{--rs:25%;--mx:calc(33% - 25% - 8px)}body.L2.ring .table>.turn #turnLabel{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important}body.L2.ring{--sw:34px}body.L2.ring .board>.table{padding:6px 5px!important;gap:6px 4px!important}body.L2.ring .board>.rivals .stall .aw .nm b{font-size:12px}body.L2.ring .board>.rivals .stall .aw .tg{display:none}}
+
+/* ---- v2.2 mockup board: rivals row, your stall shelf with cooked packs, table, hand, buttons ---- */
+body.L2.mst.mk .board{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto auto!important;grid-template-areas:"top" "rivals" "mine" "table" "hsec" "acts"!important}
+body.L2.mk .board>.rivals{background:none!important;padding:0!important;box-shadow:none!important;border:0!important;gap:8px!important;align-items:stretch!important}
+body.L2.mk .board>.rivals::before{display:none!important}
+body.L2.mk .board>.rivals .stall .aw .nm b{font-size:14px}
+body.L2.mk .board>.rivals .stall .st-hand{justify-content:center}
+body.L2.mk .board>.rivals .stall .packs{justify-content:center}
+/* your stall: awning, signboard and a shelf of cooked packs */
+body.L2.mk #myStall{--awh:30px!important;background:linear-gradient(#6b3d1d,#4a2812)!important;padding-top:0}
+body.L2.mk #myStall>.mine{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;grid-template-areas:"title title title title" "av pts packs packs"!important;justify-content:stretch!important;align-items:center!important;column-gap:8px!important;padding:calc(var(--awh) - 16px) 10px 10px!important;--av:44px!important}
+body.L2.mk #myStall>.mine h2{font-size:17px!important;padding:3px 16px!important}
+body.L2.mk #myStall>.mine .mstats{display:none!important}
+body.L2.mk #myStall>.mine .packs{grid-area:packs;align-self:stretch;min-height:58px!important;border-radius:10px!important;background:linear-gradient(#0000 70%,#0003),linear-gradient(#a8693a,#8a522a)!important;border:2px solid #2b1a0c;box-shadow:inset 0 -6px 0 #6d4122;padding:5px 6px 9px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;flex-wrap:nowrap!important}
+body.L2.mk #myStall>.mine .packs>.pack{flex:none!important;width:42px!important;height:44px!important;border-radius:8px;border:2px solid #2b1a0c;background:#3fa34d;box-shadow:0 2px 0 #0005;display:grid;place-items:center}
+body.L2.mk #myStall>.mine .packs>.pack:nth-child(5n+2){background:#f2c230}body.L2.mk #myStall>.mine .packs>.pack:nth-child(5n+3){background:#8b4fc8}body.L2.mk #myStall>.mine .packs>.pack:nth-child(5n+4){background:#e05a2b}body.L2.mk #myStall>.mine .packs>.pack:nth-child(5n){background:#3a7bd5}
+body.L2.mk #myStall>.mine .packs>.pack>svg.bk{width:32px!important;height:30px!important}
+body.L2.mk #myStall>.mine .packs .empty{font-size:12px;color:#fff3d6;font-weight:700;opacity:.9}
+body.L2.mk #myStall .mdeco{top:calc(var(--awh) - 6px)!important;right:auto!important;left:10px!important}
+#shopBtn{display:none}
+body.L2.mk #shopBtn{grid-area:shop;display:block;align-self:start;margin-top:-4px;padding:4px 8px;border-radius:10px;border:2px solid #2b1a0c;background:#fff6e2;color:#3a2410;font:900 11px/1.15 system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #0005;cursor:pointer;transform:rotate(4deg)}
+/* table: whose turn on top, piles below */
+body.L2.mk .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"turn turn turn" "deck nasi disc"!important;align-content:center!important;border:3px solid #2b1a0c;border-radius:16px!important}
+/* buttons: orange Trade, green End Turn */
+body.L2.mk #actBar #tradeBtn:not(:disabled){background:linear-gradient(#ffb04a,#e9781e)!important;color:#fff!important}
+body.L2.mk #actBar #endBtn:not(:disabled){background:linear-gradient(#6fd36a,#2f9a3a)!important;color:#fff!important}
+@media (max-width:640px){
+ body.L2.mk #myStall{--awh:22px!important}
+ body.L2.mk #myStall>.mine{--av:34px!important;padding:calc(var(--awh) - 12px) 6px 6px!important;column-gap:5px!important}
+ body.L2.mk #myStall>.mine h2{font-size:14px!important}
+ body.L2.mk #myStall>.mine .packs{min-height:46px!important;padding:4px 4px 7px!important;gap:4px!important}
+ body.L2.mk #myStall>.mine .packs>.pack{width:34px!important;height:36px!important}
+ body.L2.mk #myStall>.mine .packs>.pack>svg.bk{width:26px!important;height:24px!important}
+ body.L2.mk #shopBtn{font-size:9.5px;padding:3px 5px;max-width:58px}
+ body.L2.mk .board>.rivals{gap:5px!important}
+ body.L2.mk .board>.rivals .stall .aw .nm b{font-size:12px}
+}
+body.L2.mk .board>.table{row-gap:36px!important}
+@media (min-width:641px){body.L2.mk #myStall>.mine .packs>.pack{width:50px!important;height:52px!important}body.L2.mk #myStall>.mine .packs>.pack>svg.bk{width:38px!important;height:36px!important}body.L2.mk #myStall>.mine .packs{min-height:66px!important}}
+@media (max-width:640px){body.L2.mk .board>.table{row-gap:20px!important}body.L2.mk .board>.rivals .stall .pbadge{transform:scale(.7)}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:980px){body.L2.mk .board>.table{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(280px,1.5fr)!important;grid-template-areas:"deck nasi disc turn"!important;row-gap:8px!important}body.L2.mk #myStall{--awh:22px!important}body.L2.mk #myStall>.mine{padding:calc(var(--awh) - 12px) 8px 6px!important;--av:38px!important}body.L2.mk #myStall>.mine .packs{min-height:52px!important}body.L2.mk #myStall>.mine .packs>.pack{width:40px!important;height:42px!important}body.L2.mk #myStall>.mine .packs>.pack>svg.bk{width:30px!important;height:28px!important}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:800px){body.L2.mk .board>.rivals{--av:32px!important}body.L2.mk .board>.rivals .stall{flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:center}body.L2.mk .board>.rivals .stall .aw{flex:1 1 100%}body.L2.mk .board>.rivals .stall .booth{padding:3px 4px!important}body.L2.mk .board>.rivals .stall .counter{padding:3px 4px!important;flex-direction:row!important;gap:6px}body.L2.mk .board>.rivals .stall .badge b{font-size:16px}}
+body.L2.mk .board>.table:has(>#evChip:not([hidden])){padding-top:34px!important}
+@media (max-width:640px){body.L2.mk .board>.table:has(>#evChip:not([hidden])){padding-top:30px!important}}
+/* mockup board: the event pill sits above the turn banner on every size */
+body.L2.mk .table .evchip{flex-direction:row!important;gap:4px!important;max-width:none!important;right:6px!important;top:5px!important;padding:2px 8px 2px 6px!important;border-radius:999px!important;font-size:12px!important;line-height:1.2;box-shadow:0 2px 0 #0006,0 0 0 2px #fff6 inset;animation:evPulse 2.4s ease-in-out infinite}
+ body.L2.mk .table .evchip b{display:inline!important;white-space:nowrap}
+ body.L2.mk .table .evchip i{font-size:13px!important}
+ body.L2.mk .table .evchip small{display:inline-grid!important;place-items:center;min-width:16px;height:16px;border-radius:999px;background:#0005;font-size:10px!important;opacity:1!important;padding:0 4px}
+ body.L2.mk .table .evchip small .w{display:none}
+body.L2.mk .table .tapdraw{z-index:12!important}
+@media (max-width:640px){body.L2.mk .stack.deck.tapme .tapdraw{bottom:8px!important;font-size:11px!important;padding:2px 7px!important}}
+body.L2.mk .table>.pile:has(#deckPile){position:relative;z-index:13}
+@media (max-width:640px) and (max-height:640px){body.L2.mk .board>.table{row-gap:22px!important}}
+
+/* ---- v2.2 warm wooden stall look: chunky buttons, slanted tray with parchment inlay, paper cards, rounded headers ---- */
+body.L2.mk{--round:"Arial Rounded MT Bold","Varela Round","Nunito","Baloo 2","Trebuchet MS",system-ui,sans-serif}
+/* (1) chunky 3D buttons */
+body.L2.mk #actBar #tradeBtn,body.L2.mk #actBar #endBtn{position:relative;border:3px solid #2b1a0c!important;border-bottom:5px solid #2b1a0c!important;border-radius:16px!important;font-family:var(--round)!important;font-weight:900!important;letter-spacing:.02em;text-shadow:0 2px 0 #0004;transition:transform .08s,box-shadow .08s!important;
+ box-shadow:inset 0 3px 0 #ffffff80,inset 0 -5px 0 #00000026,0 4px 0 #1a0f06,0 9px 14px #0007!important}
+body.L2.mk #actBar #tradeBtn:not(:disabled){background:linear-gradient(#ffc56b,#f08a22 55%,#e0700f)!important;color:#fff!important}
+body.L2.mk #actBar #endBtn:not(:disabled){background:linear-gradient(#8ee57f,#3fb24a 55%,#2a9636)!important;color:#fff!important}
+body.L2.mk #actBar #tradeBtn:disabled,body.L2.mk #actBar #endBtn:disabled{background:linear-gradient(#d9cdb8,#b8a888)!important;color:#6b5a44!important;text-shadow:0 1px 0 #fff6;filter:none!important;opacity:.85!important}
+body.L2.mk #actBar #tradeBtn:not(:disabled):active,body.L2.mk #actBar #endBtn:not(:disabled):active{transform:translateY(4px)!important;box-shadow:inset 0 3px 0 #ffffff60,inset 0 -3px 0 #00000026,0 0 0 #1a0f06,0 3px 6px #0006!important}
+body.L2.mk #actBar #tradeBtn svg,body.L2.mk #actBar #endBtn svg{filter:drop-shadow(0 2px 0 #0004)}
+body.L2.mk #actBar{background:linear-gradient(#7a4a24,#5a3416)!important;border-top:3px solid #a8693a}
+/* (2) slanted wooden display tray with a parchment inlay */
+body.L2.mk .board>.table{background:none!important;border:0!important;box-shadow:none!important;isolation:isolate;overflow:visible}
+body.L2.mk .board>.table::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;pointer-events:none;
+ background:radial-gradient(120% 90% at 50% 40%,#fbefd0 0,#f2dcae 60%,#e3c48a 100%) padding-box,repeating-linear-gradient(90deg,#ffffff12 0 3px,#0000 3px 22px) border-box,linear-gradient(#b0703c,#7a4622) border-box;
+ border:10px solid transparent;box-shadow:inset 0 8px 16px #5a341680,inset 0 -3px 8px #5a341640,inset 0 0 0 2px #8a5a3266,0 0 0 3px #2b1a0c,0 10px 0 #4a2812,0 14px 20px #0007;
+ transform:perspective(900px) rotateX(6deg);transform-origin:50% 100%}
+body.L2.mk .board>.table>.pile{background:#8a5a321f!important;box-shadow:inset 0 2px 6px #5a341640;border:1.5px dashed #a8794a80}
+body.L2.mk .board>.table .pl{color:#5a3416!important;text-shadow:0 1px 0 #fff8!important}
+body.L2.mk .board>.table .pl b,body.L2.mk .board>.table .pl b *{color:#3b2008!important;-webkit-text-stroke:0!important;text-shadow:0 1px 0 #fff8!important}
+/* (3) cream paper cards with crisp inner borders and floating red badges */
+body.L2.mk .card{--face:#fdf3dc;background:radial-gradient(#0000 60%,#c9a46a22),repeating-linear-gradient(0deg,#0000 0 3px,#a0783c08 3px 4px),linear-gradient(#fffaf0,#f7e8c6)!important;border:2px solid #2b1a0c!important;
+ box-shadow:inset 0 0 0 2px #fffdf6,inset 0 0 0 3.5px #c9a46a,0 3px 0 #2b1a0c55,0 8px 12px #0005!important}
+body.L2.mk .card.sel{box-shadow:inset 0 0 0 2px #fffdf6,inset 0 0 0 3.5px #c9a46a,0 0 0 3px #ffd23f,0 8px 14px #0006!important}
+body.L2.mk .card .art{border:2px solid #2b1a0c!important;box-shadow:inset 0 0 0 2px #fff9,inset 0 -6px 10px #0000001a!important}
+body.L2.mk .hand .card .cnt{top:-10px!important;right:-9px!important;background:linear-gradient(#ff6b5e,#d92b20)!important;color:#fff!important;border:2px solid #fff!important;outline:2px solid #2b1a0c;font-family:var(--round)!important;text-shadow:0 1px 0 #0005;box-shadow:0 4px 0 #2b1a0c,0 6px 10px #0006!important;transform:rotate(8deg);animation:cntFloat 2.6s ease-in-out infinite}
+@keyframes cntFloat{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){body.L2.mk .hand .card .cnt{animation:none}}
+/* (4) rounded bold headers with text shadows */
+body.L2.mk #topBar .logo{font-family:var(--round)!important;color:#ffd23f;-webkit-text-stroke:1.5px #5a2a06;paint-order:stroke fill;text-shadow:0 3px 0 #b5520f,0 5px 0 #5a2a06,0 7px 10px #0007!important}
+body.L2.mk #myStall>.mine h2{font-family:var(--round)!important;font-weight:900!important;letter-spacing:.02em;text-shadow:0 2px 0 #0005,0 0 1px #000;border-radius:999px!important;border:2.5px solid #2b1a0c!important;box-shadow:inset 0 2px 0 #ffffff70,0 3px 0 #2b1a0c!important}
+body.L2.mk .board>.rivals .stall .aw .nm b,body.L2.mk .hz-head .hh-t,body.L2.mk .table>.turn #turnLabel{font-family:var(--round)!important;text-shadow:0 2px 0 #0004}
+/* mockup board: piles shrink to fit the table height, so the turn banner and cook strip never spill out */
+body.L2.mk .board>.table{container-type:size;--swb:var(--sw);--fit:190px}
+body.L2.mk .board>.table:has(#cookPrompt:not([hidden])){--fit:225px}
+body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38),var(--swb))}
+@media (max-width:640px){body.L2.mk .board>.table{--fit:96px}body.L2.mk .board>.table:has(#cookPrompt:not([hidden])){--fit:126px}
+ body.L2.mk .table>.turn:has(#cookPrompt:not([hidden])) .tsum{display:none!important}
+ body.L2.mk .board>.table{row-gap:8px!important;align-content:space-evenly!important}body.L2.mk .board>.table>.pile{padding:3px 2px!important;gap:2px!important}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:980px){body.L2.mk .board>.table,body.L2.mk .board>.table:has(#cookPrompt:not([hidden])){--fit:84px}
+ body.L2.mk .table>.turn:has(#cookPrompt:not([hidden])){display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ body.L2.mk .table>.turn #cookPrompt{margin:4px 0 0!important;min-width:0}body.L2.mk .table>.turn #cookPrompt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}body.L2.mk .table>.turn #cookPrompt small{display:none!important}}
+@container (max-height:170px){body.L2.mk .board>.table>.pile .pl{display:none!important}body.L2.mk .board>.table>.pile{padding:2px!important}body.L2.mk .table>.turn{padding-top:3px!important;padding-bottom:3px!important}}
+@media (max-width:640px){body.L2.mk .board>.rivals .stall .counter{flex-wrap:nowrap!important;gap:3px!important;padding:3px 4px!important}body.L2.mk .board>.rivals .stall .counter .st-hand em{font-size:10px}body.L2.mk .board>.rivals .stall .counter .threat{position:absolute!important;top:-8px;right:2px;font-size:9px!important;margin:0!important}body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end;min-width:0}}
+.alb-all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px}.alb-all>span{grid-column:1/-1;font-weight:800;font-size:13px}
+.alb-allb{min-width:0;padding:5px 4px!important;line-height:1.15!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;white-space:nowrap;overflow:hidden;font-size:13px!important;border:2px solid var(--ol,#2b1a0c)!important;border-radius:12px!important;box-shadow:0 3px 0 var(--ol,#2b1a0c)}
+.alb-allb small{display:block!important;position:static!important;opacity:.85;font-size:11px!important;margin:0!important}@media (max-width:420px){.alb-allb{font-size:12px!important}}.alb-allb.on{outline:3px solid #ffd23f}.alb-allb:disabled{opacity:.45}
+.alb-allb.rar-common{background:linear-gradient(#f7efe0,#e2d4b8)!important;color:#3b2415!important}.alb-allb.rar-rare{background:linear-gradient(#7fc4ff,#3b82d6)!important;color:#fff!important}
+.alb-allb.rar-epic{background:linear-gradient(#c792ff,#8b4fc8)!important;color:#fff!important}.alb-allb.rar-legend{background:linear-gradient(#ffe27a,#f0a020)!important;color:#3b2415!important}
+/* v2.2 one symbol and colour per card category on every card */
+.card.ing{--kc:#3fa34d}.card.spc{--kc:#f0a020}.card.act{--kc:#3a7bd5}.card.atk{--kc:#d23a2e}.card.def{--kc:#1f8f8a}
+.card.ing::after{content:"🍃"!important}.card.spc::after{content:"✨"!important}.card.act::after{content:"⭐"!important}.card.atk::after{content:"⚔️"!important}.card.def::after{content:"🛡️"!important}
+.card::after{background:var(--kc,#3fa34d)!important}
+.alb-cat{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font:900 15px/1.2 system-ui,sans-serif;color:#fff3d6}
+.alb-cat i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #2b1a0c;background:var(--kc);font-size:14px}
+.alb-c::after{content:none!important;display:none!important}
+.alb-cat small{font-weight:700;opacity:.75;font-size:12px}
 </style>
 </head>
 <body>
@@ -2158,7 +2423,7 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
   <div class="srow vol"><label class="slab" for="volume">Volume</label><input type="range" id="volume" min="0" max="100" step="5"><button class="btn ghost tsnd" id="testSound">Test</button></div>
  </section>
  </div>
- <div class="mrow sfoot"><button class="btn gold" id="settingsDone">Done</button><button class="btn ghost" id="settingsNew">New game</button><button class="btn ghost" id="settingsRules" hidden>How to play</button></div>
+ <div class="mrow sfoot"><button class="btn gold" id="settingsDone">Done</button><button class="btn ghost" id="settingsRules" hidden>How to play</button></div>
 </div></div>
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
@@ -2172,7 +2437,7 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
  <p>Everyone starts with 5 cards, and you go first. The Nasi Lemak pile holds 15 packs. In Classic mode, 10 packs are worth 1 point and 5 are worth 2, and you only find out a pack's value when you claim it. In 2.0 mode the recipe you cook decides the points, and the pile only limits how many packs can be cooked.</p>
 
  <h3>Your turn</h3>
- <p><b>1. Draw.</b> When your turn starts, the Market Deck glows. Tap it to draw 2 cards.</p>
+ <p><b>1. Draw.</b> When your turn starts, you draw 2 cards from the Market Deck automatically.</p>
  <p><b>2. Take up to 3 actions.</b> The Current Turn banner shows how many actions you have left. Each action below costs 1, and you can mix them in any order:</p>
  <p>&bull; <b>Cook.</b> Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe name and its points. Tap it to cook.<br>&bull; <b>Use an action card.</b> Tap the card to open it, then tap <b>Use card</b>. You can also drag an action card out of your hand. Drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to target.<br>&bull; <b>Trade</b> ingredients with a rival using the Trade button.</p>
  <p><b>3. End your turn.</b> When your actions run out, an End Turn box pops up. You can also tap End Turn early. You may hold up to 10 cards at the end of your turn. If you have more, you choose which ones to discard, and spare duplicates are suggested first.</p>
@@ -2189,6 +2454,7 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
  <p>Choose wisely between cooking a quick 1-point pack now and waiting for rare ingredients and a bigger score.</p>
 
  <h3>Action cards</h3>
+ <p><b>Card symbols.</b> The badge in the corner of every card shows its type: 🍃 green for ingredients, ✨ gold for special ingredients, ⭐ blue for action cards, ⚔️ red for attacks and 🛡️ teal for defence. The card album is sorted the same way.</p>
  <p>These cards are in both modes. Used cards go to the discard pile, and when the Market Deck runs out, the discard pile is shuffled into a new deck.</p>
  <div class="ctable"><table><thead><tr><th>Action card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
  <tr><td>Fly <i>(Lalat)</i></td><td>8</td><td>Lands on a rival's clean pack of your choice. That pack scores 0.</td></tr>
@@ -2230,6 +2496,7 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
  <p><b>Winning.</b> The moment a stall reaches the target, it wins. If the Nasi Lemak pile runs out first, the current turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row after the first pack, the night market closes and the highest score wins. Ties are possible.</p>
  <p><b>Difficulty.</b> On <b>Easy</b>, rivals take it slow, rarely attack and accept most trades. On <b>Normal</b>, they play a balanced game and want fair trades. On <b>Hard</b>, they send Flies at the leader, use Supplier and Officer to grab exactly what they need, only accept trades that clearly help them, and stop trading with you once you have 3 points. You can change the difficulty at any time in Settings. A new number of rivals takes effect from your next game.</p>
  <p><b>Personalities.</b> Every rival has a character on top of the difficulty level and often plays its signature move, with a tag over the stall when it does. <b>Mak Cik Pro</b> cooks fast, <b>Pak Cik Strategist</b> holds out for 2- and 3-point recipes, <b>Si Licik</b> steals and attacks, <b>Uncle Lucky</b> is unpredictable and <b>Sambal Queen</b> hunts whoever is leading.</p>
+ <p><b>The board.</b> From the top: the rival stalls with their points and cards (the rival whose turn it is glows), then your own stall, where every nasi lemak pack you cook goes on the shelf, then the table with whose turn it is, the Market Deck, the Nasi Lemak pile and the discards, then your hand and the Trade and End Turn buttons.</p>
  <p><b>Warning badges.</b> A badge on a rival's stall warns you when they are leading, close to winning or holding a big hand. Tap a stall to see that rival's details.</p>
 
  <h3>Game modes</h3>
@@ -2246,8 +2513,9 @@ body.L2 #handSec>.mine .packs{overflow:clip!important;overflow-clip-margin:8px;p
  <h3>Pause menu and progress</h3>
  <p><b>Pause menu.</b> Tap the gear button to pause the game. From there you can save, view match stats, check the discard pile, start a new game, open the guides (this page, the recipe book, the deck guide and the tutorial), visit your collection and change the settings.</p>
  <p><b>Saving.</b> Your game saves automatically at the start of each of your turns, and you can save at any moment from the pause menu. Continue it from the start screen.</p>
- <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does.</p>
+ <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Tap a design to use it on one card, or use the <b>Common / Rare / Epic / Legendary</b> buttons at the top to put that rarity on every card you own it for at once.</p>
  <p><b>My stall.</b> Spend coins on awnings, signboards, decorations and counters for your own stall.</p>
+ <p><b>Phones and tablets.</b> The game is played upright, in portrait. If you turn your device sideways, a <b>Please turn your device upright</b> message covers the screen and your game pauses. Turn the device back upright and tap Resume to carry on. Opening the keyboard, for example to type your name, doesn't count as turning the device.</p>
  <p><b>Progress.</b> Every game earns XP. Level up to unlock new card backs, collect achievement badges and try the daily challenge.</p>
  <p><b>Tip:</b> save a Fly Swatter for when you're close to winning, because rivals will target the leader.</p>
  <div class="mrow"><button class="btn gold" id="closeRules">Back to the game</button><button class="btn ghost" id="replayTour">Replay tutorial</button></div>
@@ -2803,6 +3071,7 @@ function packHTML(x,i,k){const f=fresh&&fresh.p===i&&fresh.k===k,h=hit&&hit.p===
  return `<div class="pack${x.fly?" fly":""}${x.cold?" cold":""}${f?" fresh":""}${h?" hit":""}${rc?" rcp":""}${x.boxed?" boxed":""}${x.review?" rev":""}" data-p="${i}" data-k="${k}" title="${pv(x)}-point pack${rc?" ("+rc.name+")":""}${x.boxed?", sealed for delivery":""}${x.review?", bad review":""}${x.fly?" with a Fly (scores 0)":""}">${BUNGKUS}<b>${pv(x)}</b>${rc?'<i class="rstar">★</i>':""}${x.boxed?'<i class="pbox">📦</i>':""}${x.fly?`<span class="bug">${BUG}</span>`:x.cold?"":hotHTML()}${f?'<i class="steam"></i><i class="steam s2"></i><i class="steam s3"></i>':""}</div>`}
 function render(){
  if(!players.length)return;
+ {const B=document.body,n=players.length-1;if(!B.classList.contains('ring'+n)){B.classList.remove('ring1','ring2','ring3');B.classList.add('ring'+n)}}
  setH($("rivals"),players.slice(1).map((p,j)=>{const i=j+1,on=current===i&&started&&!gameOver,s=score(p);
   return `<article class="stall${on?" active":""}${p.bossDef?" boss":""}" id="stall-${i}" style="--c:${p.c}"><div class="aw"><span class="nm" title="${p.pers?PERS[p.pers].name+": "+PERS[p.pers].blurb:""}"><b>${p.name}</b><span class="tg">${p.tag}</span>${on&&thinking?'<span class="think">Thinking<i>.</i><i>.</i><i>.</i></span>':""}</span></div><div class="booth">${p.pers?`<span class="pbadge" title="${PERS[p.pers].name}: ${PERS[p.pers].blurb}">${PERS[p.pers].icon}<em>${PERS[p.pers].name}</em></span>`:""}<div class="av" id="av-${i}">${avFor(p)}</div><div class="badge"><b>${s}</b><span>Point${s===1?"":"s"}</span></div></div><div class="counter"><div class="st-hand" id="hand-${i}">${Array.from({length:Math.min(p.hand.length,10)},()=>`<span class="mini">${BACK}</span>`).join("")}<em>${p.hand.length} card${p.hand.length===1?"":"s"}</em></div><div class="packs" id="packs-${i}">${p.packs.map((x,k)=>packHTML(x,i,k)).join("")||'<span class="empty">No packs yet</span>'}</div></div></article>`}).join(""));
  const me=players[0],myTurn=current===0&&started&&!gameOver;
@@ -3128,7 +3397,7 @@ const openSettings=()=>{syncSettingsUI();$("settingsModal").hidden=false};
 $("settingsBtn").onclick=openSettings;$("diffChip").onclick=openSettings;
 $("settingsDone").onclick=()=>$("settingsModal").hidden=true;
 $("settingsRules").onclick=()=>{$("settingsModal").hidden=true;$("rulesModal").hidden=false};
-$("settingsNew").onclick=()=>{$("settingsModal").hidden=true;askNew()};
+
 
 /* ---------- rival shout-outs ---------- */
 const LINES={
@@ -3169,7 +3438,7 @@ function updatePeek(){const pk=$("peek"),me=players[0],c=me&&me.hand.find(x=>x.i
  if(!c||!el||gameOver||!$("chooseModal").hidden){pk.hidden=true;peekId=null;return}
  const k=KIND(c.type),myTurn=current===0&&started&&!gameOver;
  if(peekId!==c.id){pk.className="peek "+k;pk.querySelector(".pk-art").innerHTML=ART[c.type];pk.querySelector(".pk-kind").textContent=KLABEL[k];pk.querySelector(".pk-name").textContent=c.type;pk.querySelector(".pk-ml").textContent=MALAY[c.type]||"";pk.querySelector(".pk-desc").textContent=DESC[c.type]}
- pk.querySelector(".pk-tip").textContent=ING.includes(c.type)?`You hold ${count(me,c.type)}. Cook needs one of each of the 5.`:SPECIAL.includes(c.type)?"Add it when you cook all 5 basics. See the recipe book.":myTurn?(actions>0?(canPlay(me,c.type)?(c.type==="Teh Tarik"?"Free, and gives +1 action. Tap Use card or drag it out of your hand.":TGT[c.type]?"Costs 1 action. Tap Use card, or drag it onto the rival you want.":"Costs 1 action. Tap Use card or drag it out of your hand."):(whyNot[c.type]||"Can't be played right now.")):"No actions left this turn."):"You can play this on your turn.";
+ pk.querySelector(".pk-tip").textContent=ING.includes(c.type)||SPECIAL.includes(c.type)?"":myTurn?(actions>0?(canPlay(me,c.type)?(c.type==="Teh Tarik"?"Free, and gives +1 action. Tap Use card or drag it out of your hand.":TGT[c.type]?"Costs 1 action. Tap Use card, or drag it onto the rival you want.":"Costs 1 action. Tap Use card or drag it out of your hand."):(whyNot[c.type]||"Can't be played right now.")):"No actions left this turn."):"You can play this on your turn.";
  const fresh=pk.hidden||peekId!==c.id;pk.hidden=false;peekId=c.id;placePeek(el);
  if(fresh&&F())anim(pk,[{transform:"translateY(10px) scale(.85)",opacity:0},{transform:"none",opacity:1}],{duration:180,easing:"ease-out"})}
 function placePeek(el){const pk=$("peek"),r=el.getBoundingClientRect(),w=pk.offsetWidth,h=pk.offsetHeight,m=10;
@@ -3473,14 +3742,17 @@ function buyPack(){let legend=false;if(PG.legPacks>0){PG.legPacks--;legend=true}
  const res=openPack(legend);$("albumModal").hidden=true;showPack(res)}
 
 /* ---------- album ---------- */
+const CATS=[["ing","🍃","Ingredients","#3fa34d"],["spc","✨","Special ingredients","#f0a020"],["act","⭐","Action","#3a7bd5"],["atk","⚔️","Attack","#d23a2e"],["def","🛡️","Defence","#1f8f8a"]];
 function renderAlbum(){const total=COLL_TYPES.length*3,can=PG.legPacks||PG.freePacks||PG.coins>=PACK_COST;
  const lbl=PG.legPacks?`Open boss pack (${PG.legPacks})`:PG.freePacks?`Open free pack (${PG.freePacks})`:`Buy a pack · ${COIN} ${PACK_COST}`;
  $("albumBody").innerHTML=`<div class="alb-top"><span class="coins">${COIN} ${PG.coins}</span><span class="alb-n"><b>${collCount()}</b> / ${total} designs</span><button class="btn gold" id="albBuy" ${can?"":"disabled"}>${lbl}</button></div>
  <p class="sub">Each pack holds 3 card designs: Rare, Epic or Legendary. Tap a design you own to use it on that card. Rarity is only a look and never changes what a card does. Duplicates turn into coins.</p>
- <div class="alb">${COLL_TYPES.map(t=>`<div class="alb-row"><b>${t}</b><div class="alb-sl">${RAR.map(r=>{const own=r.id==="common"||(PG.coll[t]||{})[r.id],on=(PG.eq[t]||"common")===r.id;
-  return `<button class="alb-c ${KIND(t)} t-${slug(t)} rar-${r.id}${own?"":" locked"}${on?" on":""}" data-t="${t}" data-r="${r.id}" ${own?"":"disabled"} title="${r.name} ${t}"><span class="oart">${own?ART[t]:""}</span><i class="rfx"></i><small>${own?(on?"✓ ":"")+r.name:"🔒 "+r.name}</small></button>`}).join("")}</div></div>`).join("")}</div>`;
+ <div class="alb-all"><span>Use on all cards:</span>${RAR.map(r=>{const n=r.id==="common"?COLL_TYPES.length:COLL_TYPES.filter(t=>(PG.coll[t]||{})[r.id]).length,all=n&&COLL_TYPES.every(t=>(PG.eq[t]||"common")===r.id||!(r.id==="common"||(PG.coll[t]||{})[r.id]));return `<button class="btn ghost alb-allb rar-${r.id}${all?" on":""}" data-r="${r.id}" ${n?"":"disabled"} title="Use every ${r.name} design you own">${r.name} <small>${n}/${COLL_TYPES.length}</small></button>`}).join("")}</div>
+ <div class="alb">${CATS.map(([k,ic,nm,col])=>{const ts=COLL_TYPES.filter(t=>KIND(t)===k);return ts.length?`<h3 class="alb-cat" style="--kc:${col}"><i>${ic}</i>${nm} <small>${ts.length} cards</small></h3>`+ts.map(t=>`<div class="alb-row"><b>${t}</b><div class="alb-sl">${RAR.map(r=>{const own=r.id==="common"||(PG.coll[t]||{})[r.id],on=(PG.eq[t]||"common")===r.id;
+  return `<button class="alb-c ${KIND(t)} t-${slug(t)} rar-${r.id}${own?"":" locked"}${on?" on":""}" data-t="${t}" data-r="${r.id}" ${own?"":"disabled"} title="${r.name} ${t}"><span class="oart">${own?ART[t]:""}</span><i class="rfx"></i><small>${own?(on?"✓ ":"")+r.name:"🔒 "+r.name}</small></button>`}).join("")}</div></div>`).join(""):""}).join("")}</div>`;
  $("albBuy").onclick=()=>{Sfx.play("select");buyPack()};
- $("albumBody").querySelectorAll(".alb-c:not(.locked)").forEach(b=>b.onclick=()=>{PG.eq[b.dataset.t]=b.dataset.r;savePG();Sfx.play("select");renderAlbum();render()})}
+ $("albumBody").querySelectorAll(".alb-c:not(.locked)").forEach(b=>b.onclick=()=>{PG.eq[b.dataset.t]=b.dataset.r;savePG();Sfx.play("select");renderAlbum();render()});
+ $("albumBody").querySelectorAll(".alb-allb").forEach(b=>b.onclick=()=>{const r=b.dataset.r,nm=RAR.find(x=>x.id===r).name;let n=0;COLL_TYPES.forEach(t=>{if(r==="common"||(PG.coll[t]||{})[r]){PG.eq[t]=r;n++}});savePG();Sfx.play("select");renderAlbum();render();setStatus(n===COLL_TYPES.length?`${nm} designs are on every card.`:`${nm} designs are on ${n} card${n===1?"":"s"}. The others keep their design until you collect them.`)})}
 const openAlbum=()=>{renderAlbum();$("albumModal").hidden=false};
 
 /* ---------- customizable food stall ---------- */
@@ -3725,7 +3997,7 @@ async function eventBanner(e){const d=evDef(e);Sfx.play("sparkle");if(!F())retur
  el.style.setProperty("--ec",d.col);el.innerHTML=`<span class="eb-i">${d.icon}</span><span class="eb-t"><small>Market event</small><b>${d.name}</b><span>${evDesc(e)}</span><em>Lasts ${EV_LEN} rounds</em></span>`;
  el.hidden=false;await anim(el,[{transform:"translate(-50%,-50%) scale(.6)",opacity:0},{transform:"translate(-50%,-50%) scale(1.04)",opacity:1,offset:.12},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.2},{transform:"translate(-50%,-50%) scale(1)",opacity:1,offset:.88},{transform:"translate(-50%,-50%) scale(.9)",opacity:0}],{duration:2600*Math.max(.6,F()),fill:"both"});el.hidden=true}
 function renderEvent(){const c=$("evChip");if(!c)return;const on=started&&!gameOver&&EVT&&eventsOn();c.hidden=!on;if(!on)return;const d=evDef(EVT);
- c.style.setProperty("--ec",d.col);setH(c,`<i>${d.icon}</i><b>${d.name}</b><small>${EVT.left} round${EVT.left===1?"":"s"} left</small>`);c.title=evDesc(EVT)}
+ c.style.setProperty("--ec",d.col);setH(c,`<i>${d.icon}</i><b>${d.name}</b><small>${EVT.left}<span class="w"> round${EVT.left===1?"":"s"} left</span></small>`);c.title=evDesc(EVT)}
 
 /* ---------- 6. rival personalities, made more noticeable ---------- */
 const SIG={makcik:"Cepat-cepat! Cooks fast",strat:"Saving for a special",licik:"Sneaky move!",lucky:"Lucky pick!",queen:"Targets the leader"};
@@ -3921,8 +4193,8 @@ function recipeTracker(me){if(!me)return[];if(GM!=="v2")return[{name:"Nasi Lemak
 function turnSummary(){if(!(current===0&&started&&!gameOver&&drawn&&!busy))return "";const me=players[0];
  let cook;if(GM==="v2"){const os=cookOptions(me);cook=os.length?`Can cook: ${os[0].rec.name} (${os[0].pts} pt${os[0].pts>1?"s":""})${os.length>1?` +${os.length-1} more`:""}`:"No recipe ready yet"}else cook=canCook(me)?"Can cook a Nasi Lemak pack":"Not ready to cook";
  return `${actions} action${actions===1?"":"s"} left · ${cook}`}
-/* 15. "Used in" on ingredient cards */
-{const _up=updatePeek;updatePeek=function(){_up();const pk=$("peek"),me=players[0],c=me&&me.hand.find(x=>x.id===selId);if(!c||pk.hidden||GM!=="v2"||!isIng(c.type))return;
+/* 15. "Used in" on ingredient cards: removed, card details show only the description */
+if(0){const _up=updatePeek;updatePeek=function(){_up();const pk=$("peek"),me=players[0],c=me&&me.hand.find(x=>x.id===selId);if(!c||pk.hidden||GM!=="v2"||!isIng(c.type))return;
  const uses=recipeTracker(me).filter(x=>x.id&&recNeed(RCP[x.id]).includes(c.type)).slice(0,3);if(!uses.length)return;
  const tip=pk.querySelector(".pk-tip"),t=`You hold ${count(me,c.type)}. Used in: `+uses.map(x=>`${x.name} (${x.pts})${x.miss.length?" needs "+x.miss.join(", "):" ✓ ready"}`).join(" · ");if(tip.textContent!==t){tip.textContent=t;placePeek(cardEl(c))}}}
 /* 16. faster trading: opens with the best rival, switch rival inside the trade window */
@@ -3968,7 +4240,7 @@ const canSaveNow=()=>started&&!gameOver&&current===0&&!busy&&drawn&&!thinking&&$
 {const _rg=resumeGame;resumeGame=async function(){const s=savedGame();if(!s||!s.mid)return _rg();
  const realB=beginHumanTurn,id0=gid+1;beginHumanTurn=async function(){beginHumanTurn=realB;if(gid!==id0)return realB();EVT_SKIP=MODE_SKIP=STALE_SKIP=false;actions=s.mid.actions;drawn=true;busy=false;setStatus(`Your turn: ${actions} action${actions===1?"":"s"} left.`);render()};
  return _rg()}}
-$("saveBtn").onclick=()=>{if(canSaveNow()){saveGame(true);$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else $("saveNote").textContent=started&&!gameOver?"You can save during your own turn.":"Start a game first."};
+$("saveBtn").onclick=()=>{if(canSaveNow()){saveGame(true);$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else if(started&&!gameOver&&current===0&&!drawn&&(savedGame.cache=undefined,savedGame())){$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else $("saveNote").textContent=started&&!gameOver?"You can save during your own turn.":"Start a game first."};
 addEventListener("visibilitychange",()=>{if(document.hidden&&canSaveNow())saveGame(true)});addEventListener("pagehide",()=>{if(canSaveNow())saveGame(true)});
 /* 22. leave-run warning */
 const runName=()=>T&&!T.done?"tournament":SV&&SV.alive?"Survival run":CHM&&!gameOver?"Championship":null;
@@ -4008,7 +4280,7 @@ function pzInfo(){const me=players[0],bits=[];if(modeTag())bits.push(modeTag());
  $("pzTour").disabled=!inGame();$("pzDisc").disabled=!started;$("pzStats").disabled=!started}
 function pauseGame(){if(inGame()&&!PAUSED){PAUSED=true;PZ.pause=Date.now();document.body.classList.add("paused")}}
 function resumeGame2(){const was=PAUSED;PAUSED=false;document.body.classList.remove("paused");if(was&&PZ.pause&&t0)t0+=Date.now()-PZ.pause;PZ.pause=0;const q=PZ.splice(0);q.forEach(r=>r());$("pauseModal").hidden=true}
-function openPause(){document.body.classList.remove("showlog");pauseGame();pzInfo();document.querySelectorAll(".overlay").forEach(o=>{if(o.id!=="pauseModal"&&o.id!=="startModal")o.hidden=true});$("pauseModal").hidden=false}
+function openPause(){document.body.classList.remove("showlog");closePeek();pauseGame();pzInfo();document.querySelectorAll(".overlay").forEach(o=>{if(o.id!=="pauseModal"&&o.id!=="startModal")o.hidden=true});$("pauseModal").hidden=false}
 $("settingsBtn").onclick=openPause;
 $("pzResume").onclick=resumeGame2;
 $("pzStats").onclick=()=>{$("pauseModal").hidden=true;openStats()};
@@ -4028,7 +4300,7 @@ $("diffChip").onclick=()=>{pauseGame();openSettings()};
 // new game / leaving the table always unpauses
 {const _i=init;init=function(){if(PAUSED)resumeGame2();return _i.apply(this,arguments)}}
 // Escape opens or closes the pause menu; going to the background pauses
-window.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("pauseModal").hidden){e.stopImmediatePropagation();resumeGame2()}else if(!anyOverlay()&&!document.body.classList.contains("showlog")&&inGame()&&!document.querySelector(".tourtip,.tour-tip")){e.stopImmediatePropagation();openPause()}},true);
+window.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("pauseModal").hidden){e.stopImmediatePropagation();resumeGame2()}else if(!$("peek").hidden&&!anyOverlay()){e.stopImmediatePropagation();closePeek()}else if(!anyOverlay()&&!document.body.classList.contains("showlog")&&inGame()&&!document.querySelector(".tourtip,.tour-tip")){e.stopImmediatePropagation();openPause()}},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&inGame()&&!PAUSED&&!anyOverlay())openPause()});
 
 // ---- v2.1 recent log drawer ----
@@ -4038,20 +4310,21 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&inGame()&&
  new MutationObserver(()=>{if(started&&!document.body.classList.contains("showlog"))dot.hidden=false}).observe($("log"),{childList:true});
  document.addEventListener("pointerdown",e=>{if(document.body.classList.contains("showlog")&&!e.target.closest(".logbox")&&!e.target.closest(".overlay"))document.body.classList.remove("showlog")})}
 
-// ---- v2.1 tap the market deck to draw your 2 cards ----
+// ---- v2.2 your 2 cards are drawn automatically at the start of your turn ----
 let DECK_RES=null;
 function tapDeck(id){const d=$("deckPile");return new Promise(res=>{if(!market.length&&!discard.length){res();return}
- DECK_RES=()=>{DECK_RES=null;d.classList.remove("tapme");d.tabIndex=-1;res()};d.classList.add("tapme");d.tabIndex=0;setStatus("Tap the Market Deck to draw 2 cards.");
- const chk=()=>{if(!DECK_RES)return;if(id!==gid||gameOver){DECK_RES();return}setTimeout(chk,300)};chk()})}
-$("deckPile").addEventListener("click",()=>{if(DECK_RES&&!PAUSED){Sfx.play("select");DECK_RES()}});
-$("deckPile").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&DECK_RES){e.preventDefault();DECK_RES()}});
+ /* v2.2: your 2 cards are drawn automatically when your turn starts (waits while the game is paused) */
+ DECK_RES=()=>{DECK_RES=null;res()};
+ const go=()=>{if(!DECK_RES)return;if(id!==gid||gameOver||(!PAUSED&&started)){DECK_RES();return}setTimeout(go,300)};setTimeout(go,450)})}
+
+
 // ---- v2.1 status messages float as a short toast instead of filling the turn box ----
 {const st=document.createElement("div");st.className="stoast";st.setAttribute("aria-live","polite");document.body.appendChild(st);let tm=0;
  const _ss=setStatus;setStatus=function(m){_ss(m);if(!m||!started){st.classList.remove("on");return}st.textContent=m;st.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>st.classList.remove("on"),m.length>60?4200:2800)}}
 // ---- v2.1 turn box line + End Turn pop-out ----
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{
  const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=me&&me.rain?2:3;
- const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Draw 2 cards from the Market Deck":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
+ const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
  if(tt.innerHTML!==txt)tt.innerHTML=txt;$("tsum").hidden=!txt&&$("roundPill").hidden;
  const show=mine&&drawn&&!busy&&actions<=0&&!anyOverlay()&&!DECK_RES;const ep=$("endPop");if(ep.hidden===show)ep.hidden=!show;
  }catch(e){}return out}}
@@ -4075,7 +4348,7 @@ document.body.appendChild($("endPop"));$("endPopBtn").onclick=()=>{$("endPop").h
  hb.insertBefore(help,$("settingsBtn"));top.append(brand,ul,hb);board.insertBefore(top,board.querySelector(".rivals"));
  document.querySelector(".board>.rivals").classList.add("l2sec");
  const tbl=document.querySelector(".board>.table");tbl.classList.add("l2sec");tbl.appendChild($("turnPanel"));
- const hs=sec("handSec");const mine=document.querySelector(".board>.mine"),hz=document.querySelector(".board>.handzone");board.insertBefore(hs,hz);hs.append(mine,hz);
+ const hs=sec("handSec");const mine=document.querySelector(".board>.mine"),hz=document.querySelector(".board>.handzone");board.insertBefore(hs,hz);const ms=sec("myStall");board.insertBefore(ms,hs);ms.append(mine);hs.append(hz);B.classList.add("mst","mk");
  const hh=hz.querySelector(".hz-head");const t=document.createElement("span");t.className="hh-t";t.textContent="YOUR HAND";hh.prepend(t);const c=document.createElement("span");c.id="hhCount";hh.appendChild(c);
  const ab=sec("actBar");ab.append($("cookBtn"),$("tradeBtn"),$("playBtn"),$("endBtn"));board.appendChild(ab);
  const _r=render;render=function(){const out=_r.apply(this,arguments);try{const me=players[0];if(me){const n=me.hand.length,mx=handMax(me),txt=`${n} / ${mx} cards`;if(c.textContent!==txt)c.textContent=txt;c.classList.toggle("over",n>mx)}}catch(e){}return out}}
@@ -4134,7 +4407,7 @@ $("pkUse").addEventListener("pointerdown",e=>e.stopPropagation());
 $("pkUse").addEventListener("click",e=>{e.stopPropagation();$("peek").hidden=true;human(playSelected)});
 $("turnPanel").appendChild($("cookPrompt"));
 {const t=TOUR.find(s=>s.sel==="#cookBtn");if(t){const h=t.html;t.sel="#turnPanel";t.html=()=>h().replace("then tap here to cook","then tap the glowing cook strip that appears here")}
- const d=TOUR.find(s=>s.sel==="#turnPanel"&&s!==t);if(d)d.html=()=>"Each turn, tap the glowing Market Deck to draw 2 cards, then take up to <b>3 actions</b>: cook, trade, or tap an action card and choose <b>Use card</b>.";
+ const d=TOUR.find(s=>s.sel==="#turnPanel"&&s!==t);if(d)d.html=()=>"Each turn you draw 2 cards automatically, then take up to <b>3 actions</b>: cook, trade, or tap an action card and choose <b>Use card</b>.";
  const h0=TOUR.find(s=>s.sel==="#hand");if(h0)h0.html=()=>"These are your cards. Tap a card to see what it does. Action cards that <b>glow</b> can be used right now from the card view, or dragged out of your hand."}
 let RAIN_BY=null;
 function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q=>q&&q.rain));let el=$("rainBg");
@@ -4161,9 +4434,10 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
 {const touch=matchMedia("(pointer:coarse)").matches&&!matchMedia("(pointer:fine)").matches;
  if(touch){document.documentElement.classList.add("touchdev");
   const g=document.createElement("div");g.id="rotGate";g.setAttribute("role","alertdialog");g.setAttribute("aria-label","Rotate to portrait");g.innerHTML=`<div class="rg-ph"></div><div>Please turn your device upright</div><small>Nasi Lemak is played in portrait mode on phones and tablets. Your game is paused until you rotate back.</small>`;document.body.appendChild(g);
-  const land=()=>matchMedia("(orientation:landscape)").matches;
-  const chk=()=>{if(land()){try{const p=$("pauseModal");if(started&&!gameOver&&p&&p.hidden&&![...document.querySelectorAll(".overlay")].some(o=>!o.hidden))openPause()}catch(e){}}};
-  addEventListener("resize",chk);addEventListener("orientationchange",chk);
+  /* use the device's real orientation, not the viewport: the on-screen keyboard shrinks the viewport and must not count as "sideways" */
+  const land=()=>{try{const t=screen.orientation&&screen.orientation.type;if(t)return t.startsWith("landscape")}catch(e){}if(typeof window.orientation==="number")return Math.abs(window.orientation)===90;return screen.width>screen.height};
+  const chk=()=>{document.documentElement.classList.toggle("rotland",land());if(land()){try{const p=$("pauseModal");if(started&&!gameOver&&p&&p.hidden&&![...document.querySelectorAll(".overlay")].some(o=>!o.hidden))openPause()}catch(e){}}};
+  addEventListener("resize",chk);addEventListener("orientationchange",chk);try{screen.orientation&&screen.orientation.addEventListener("change",chk)}catch(e){}chk();
   const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}};
   addEventListener("pointerdown",lock,{once:true});lock()}}
 {const SP=[
@@ -4190,6 +4464,9 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
  let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;place()})};
  addEventListener("resize",sched);if(window.ResizeObserver){const ro=new ResizeObserver(sched);[".board",".board>.table","#handSec","#turnPanel","#actBar","#topBar"].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e)})}
  {const _r=render;render=function(){const x=_r.apply(this,arguments);sched();return x}}sched()}
+// ---- v2.1 card view closes by tapping anywhere else, by Escape, and whenever a menu opens ----
+function closePeek(){if(!selId&&$("peek").hidden)return;selId=null;$("peek").hidden=true;try{render()}catch(e){}}
+document.addEventListener("click",e=>{if($("peek").hidden)return;if(e.target.closest("#peek,#hand,.hscr"))return;closePeek()});
 applyStall();syncStartPG();
 init();
 }

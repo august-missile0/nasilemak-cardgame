@@ -31,7 +31,7 @@ Opening the link shows a welcome screen with a big **Start Game** button (and **
 
 **On your turn:**
 
-1. **Draw.** The Market Deck glows when your turn starts. Tap it to draw 2 cards.
+1. **Draw.** You draw 2 cards from the Market Deck automatically when your turn starts.
 2. **Take up to 3 actions:**
    - **Cook:** hand in 1 Rice, 1 Egg, 1 Peanuts, 1 Sambal Bilis and 1 Cucumber to claim the top Nasi Lemak pack. In 2.0 mode you pick a recipe from the menu below. Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe and its points. Tap it to cook.
    - **Play an action card:** tap the card and choose **Use card**, or drag it out of your hand.
@@ -95,7 +95,7 @@ A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch eve
 
 The gear button pauses the game (rivals and the clock stop) and opens the pause menu. It groups everything in one place: **Game** (Save game, Match stats, Discard pile, New game), **Guides** (How to play, Recipe book, Deck guide, Replay tutorial), **Collection** (Progress, Card album, My stall) and **Settings** (Game settings, sound, music). Screens you open from it return to it when closed; press Resume to carry on. Escape also opens and closes it, and the game pauses itself when you switch away from the app.
 
-The game screen is stacked in five sections on every device: a **top bar** (round, target, time, sound, help and the pause/settings button), the **rivals** (avatar, name, points and cards for each stall), the **table** (Market Deck, Nasi Lemak pile, discards and a Current Turn banner showing your actions left, plus the cook strip when you can cook), **your hand** (your stall's points and packs, the Cook row and an `N / 10 cards` count) and the **action bar** (Trade and End Turn). Phones and tablets play in portrait only: if the device is turned sideways, a "turn your device upright" screen covers the game and it pauses until you rotate back. The Android app is locked to portrait. Hand cards are kept small; tap a card to see its details. When your hand is wider than the screen, round arrow buttons appear at its edges. Swipe on a phone or tablet, or use the arrows or the mouse wheel on a PC, to scroll it left and right.
+The game screen is stacked from top to bottom on every device: a **top bar** (round, target, time, sound, help and the pause/settings button), a row of **rival stalls** (avatar, name, points and cards for each), **your stall** (awning, signboard and a shelf showing every nasi lemak pack you have cooked, with your avatar and points), the **table** (a Current Turn banner, then the Market Deck, Nasi Lemak pile and discards; the banner shows your actions left, plus the cook strip when you can cook), **your hand** (with the Cook row and an `N / 10 cards` count) and the **action bar** (Trade and End Turn). Phones and tablets play in portrait only: if the device is turned sideways, a "turn your device upright" screen covers the game and it pauses until you rotate back. Opening the on-screen keyboard (for example to type your name) doesn't trigger it. The Android app is locked to portrait. Hand cards are kept small; tap a card to see its details, and tap anywhere else (or press Esc) to close them. When your hand is wider than the screen, round arrow buttons appear at its edges. Swipe on a phone or tablet, or use the arrows or the mouse wheel on a PC, to scroll it left and right.
 
 The recent log is tucked away on the right edge. Tap the small arrow tab to slide it in or out; a red dot on the tab means there are new entries. Short messages appear briefly as a toast near the top of the screen.
 
@@ -109,7 +109,8 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 - **Tournaments.** Play 3 rounds at different markets, scored 5/3/2/1 by finishing place, to become Night Market Champion.
 - **Boss battles.** Take on famous hawkers with special powers, one on one. Beat one to unlock the next.
 - **Progression.** Earn XP to level up and unlock card backs. Collect achievement badges, which pop up the moment you earn them, and take on a daily challenge.
-- **Card album.** Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does.
+- **Card album.** Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Buttons at the top put one rarity on every card you own it for, all at once. The album is sorted by card type.
+- **Card symbols.** Every card has a type badge: 🍃 ingredient, ✨ special ingredient, ⭐ action, ⚔️ attack, 🛡️ defence.
 - **My Stall.** Customise your stall with awnings, signboards, decorations and counters.
 - **Built for touch.** Phones and tablets get a swipeable hand and a layout sized for small screens, and it plays well on a desktop too.
 - **Sound effects, animations and an interactive tutorial**, which you can replay any time from How to play.

@@ -7,8 +7,8 @@ android {
         applicationId "com.nasilemak.game"
         minSdk 21
         targetSdk 34
-        versionCode 26
-        versionName "2.1"
+        versionCode 27
+        versionName "2.2"
     }
     buildTypes {
         release {
