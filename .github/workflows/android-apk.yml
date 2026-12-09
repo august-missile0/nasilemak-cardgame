@@ -26,16 +26,16 @@ jobs:
       - name: Build APK
         run: gradle -p android assembleRelease --no-daemon
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk NasiLemakCardGame-v2.1.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk NasiLemakCardGame-v2.2.apk
       - uses: actions/upload-artifact@v4
         with:
           name: NasiLemak-apk
-          path: NasiLemakCardGame-v2.1.apk
+          path: NasiLemakCardGame-v2.2.apk
           retention-days: 30
       - name: Attach APK and game file to the release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp index.html nasi_lemak_card_game_v2_1.html
-          gh release upload "${{ github.event.release.tag_name }}" NasiLemakCardGame-v2.1.apk nasi_lemak_card_game_v2_1.html --clobber --repo "${{ github.repository }}"
+          cp index.html nasi_lemak_card_game_v2_2.html
+          gh release upload "${{ github.event.release.tag_name }}" NasiLemakCardGame-v2.2.apk nasi_lemak_card_game_v2_2.html --clobber --repo "${{ github.repository }}"
