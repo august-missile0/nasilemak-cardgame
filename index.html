@@ -2233,6 +2233,60 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
 .alb-cat i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid #2b1a0c;background:var(--kc);font-size:14px}
 .alb-c::after{content:none!important;display:none!important}
 .alb-cat small{font-weight:700;opacity:.75;font-size:12px}
+
+/* v2.7 cooked-pack colours on your shelf: green = Classic nasi lemak, yellow = special recipe, gold sparkle = Royale */
+body.L2.mk #myStall>.mine .packs>.pack,body.L2.mk #myStall>.mine .packs>.pack:nth-child(n){background:linear-gradient(#5cc46a,#2f8f3d)}
+body.L2.mk #myStall>.mine .packs>.pack.spc:nth-child(n){background:linear-gradient(#ffeb7a,#f5c518)}
+body.L2.mk #myStall>.mine .packs>.pack.roy:nth-child(n){background:linear-gradient(135deg,#fff6c4 0%,#ffcf33 30%,#c98a00 55%,#ffe27a 75%,#b07800 100%);border-color:#6b4200;animation:royGlow 1.8s ease-in-out infinite}
+body.L2.mk #myStall>.mine .packs{overflow-y:visible!important}
+body.L2.mk #myStall>.mine .packs:has(.roy){padding-top:8px!important}
+@keyframes royGlow{0%,100%{box-shadow:0 2px 0 #0005,0 0 6px 3px #ffd54fcc,0 0 12px 4px #ffb30055}50%{box-shadow:0 2px 0 #0005,0 0 12px 6px #ffe082,0 0 24px 10px #ffb30099}}
+.pack .spk{position:absolute;inset:0;pointer-events:none;z-index:3;font-style:normal;border-radius:inherit;overflow:hidden}
+.pack .spk::before{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,#fff0,#fffbe0d0,#fff0);transform:skewX(-18deg);animation:roySweep 2.4s ease-in-out infinite}
+@keyframes roySweep{0%,35%{left:-60%}75%,100%{left:130%}}
+.pack .spk s{position:absolute;width:12px;height:12px;text-decoration:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:#fff6c2;filter:drop-shadow(0 0 2px #ffb300);animation:spk 1.8s ease-in-out infinite;opacity:0}
+.pack .spk s:nth-child(1){left:2px;top:3px}
+.pack .spk s:nth-child(2){right:3px;top:12px;width:14px;height:14px;animation-delay:.35s}
+.pack .spk s:nth-child(3){right:2px;bottom:4px;width:10px;height:10px;animation-delay:.7s}
+.pack .spk s:nth-child(4){left:3px;bottom:2px;width:13px;height:13px;animation-delay:1.05s}
+.pack .spk s:nth-child(5){left:42%;top:1px;width:10px;height:10px;animation-delay:1.4s}
+@keyframes spk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}40%{opacity:1;transform:scale(1.15) rotate(45deg)}70%{opacity:.8;transform:scale(.8) rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){body.L2.mk #myStall>.mine .packs>.pack.roy:nth-child(n){animation:none;box-shadow:0 2px 0 #0005,0 0 8px 3px #ffd54f}.pack .spk s{animation:none;opacity:1}.pack .spk::before{animation:none;display:none}}
+
+/* v2.7 welcome message: one short card per mode */
+.wiz .w1>p.wintro .wmode{display:block;text-align:left;margin:8px 0 0;padding:7px 10px;border-radius:10px;background:#ffffff14;border:1px solid #ffffff26}
+.wiz .w1>p.wintro .wmode>b:first-child{display:block;color:#ffd54f;font-size:1.05em;margin-bottom:1px}
+.wiz .w1>p.wintro .wfly{display:block;margin-top:8px;font-weight:700;color:#ffe9b0}
+
+/* v2.7 your stall name: white lettering on a green signboard (Classic sign; bought signs keep their own colours) */
+body.L2.mk:not(.st-sign) #myStall>.mine h2{color:#fff!important;background:linear-gradient(#5cc46a,#2e7d32)!important;text-shadow:0 2px 0 #1b4d20,0 0 2px #1b4d20!important}
+
+/* v2.7 cards-in-hand badge on your stall, next to Points */
+.hcards{display:none}
+body.L2.mk #myStall>.mine .hcards{display:block;grid-area:cards;justify-self:start;font-size:calc(var(--av)*.5)!important;line-height:1!important;padding:3px 8px!important;min-width:0!important;transform:none!important;background:linear-gradient(#ffffff30,#0000 50%),linear-gradient(#4f8fe0,#2a5fb0)!important}
+body.L2.mk #myStall>.mine .hcards.over{background:linear-gradient(#ffffff30,#0000 50%),linear-gradient(#ef5350,#b71c1c)!important}
+body.L2.mk #myStall>.mine{grid-template-columns:auto auto auto minmax(0,1fr)!important;grid-template-areas:"title title title title" "av pts cards packs"!important}
+
+/* v2.7 recipe chooser: recipe name on its own line, ingredient pictures wrap underneath so nothing runs off a phone screen */
+.opt:has(.oart){flex-wrap:wrap;align-items:center;row-gap:6px;column-gap:4px;text-align:left}
+.opt:has(.oart)>span:not(.oart){order:-1;flex:1 0 100%;min-width:0;white-space:normal;overflow-wrap:anywhere;font-weight:800;line-height:1.25}
+@media (max-width:640px){.opt:has(.oart) .oart{width:36px;height:28px}}
+
+/* v2.7 a card name that still doesn't fit after shrinking wraps onto 2 lines */
+#hand .card .cn strong.fit2{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:.98!important;overflow:hidden}
+
+/* v2.7 short laptop screens: rival personality tag shows its icon only, so it never covers the rival's points */
+@media (orientation:landscape) and (min-width:900px) and (max-height:980px){body.L2.mk .pbadge em{display:none}body.L2.mk .pbadge{padding:0 2px;font-size:11px;line-height:16px;left:2px;top:2px}}
+/* v2.7 album rarity buttons fit a 360px phone */
+@media (max-width:400px){.alb-all{gap:4px}.alb-allb{font-size:11px!important;padding:5px 2px!important;letter-spacing:-.02em}}
+/* v2.7 cook tip under Your Hand may use 2 lines instead of being cut off */
+#hint.hint{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
+
+/* v2.7 tablets: the round / target / time chips drop their words (like phones) instead of squashing them into the numbers */
+@media (max-width:819px){body.L2 #topBar li .w{display:none!important}}
+
+/* v2.7 the floating xN badge sits higher, so it no longer covers the card's name */
+body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 </style>
 </head>
 <body>
@@ -2278,7 +2332,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
 
  <section class="mine panel" aria-label="Your stall">
   <h2 id="mineTitle">Your Stall</h2>
-  <div class="mine-body"><div class="av" id="av-0"></div><div class="pts" id="myScore">0<small>Points</small></div></div>
+  <div class="mine-body"><div class="av" id="av-0"></div><div class="pts" id="myScore">0<small>Points</small></div><div class="pts hcards" id="myCards" title="Cards in your hand">0<small>Cards</small></div></div>
   <div class="mstats"><span><i class="lg">Completed packs</i><i class="sh">Packs</i>: <b id="myPacksN">0</b></span><span><i class="lg">Cards in hand</i><i class="sh">Hand</i>: <b id="handCount">0</b></span></div>
   <div class="packs big" id="packs-0"></div>
   <span class="mdeco" id="mineDeco" aria-hidden="true"></span>
@@ -2340,7 +2394,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
  </div>
  <div class="startpg" id="startPG"></div>
  <div class="resume" id="resumeBox" hidden></div>
- <p>The night market is buzzing and hungry customers are lining up! Fire up your stall, cook the tastiest nasi lemak in town and outsmart your rival hawkers. Reach <b><span class="tgtN">6</span> valid points</b> first to become the star of the pasar malam. Ready to open your stall?</p>
+ <p class="wintro">The night market is open and hungry customers are lining up! Collect ingredients, cook nasi lemak and outsmart your rival hawkers. Pick your rules:<span class="wmode"><b>🍛 Classic</b> The original game. Cook all 5 basics, or any 3 with the Mak Cik card, to claim a pack worth 1 or 2 points. First to <b>5 points</b> wins.</span><span class="wmode"><b>⭐ 2.0</b> Special ingredients, new action cards and market events. Every recipe scores fixed points: Classic 1, Ayam, Rendang or Sambal Special 2, and Royale 3. First to <b>6 points</b> wins.</span><span class="wfly">Watch out for Flies: a pack with a Fly scores 0!</span></p>
  <h3>Play</h3>
  <div class="seg" data-seg="play"></div>
  <h3>Game mode</h3>
@@ -2429,7 +2483,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
  <h2>How to play</h2>
  <h3>The goal</h3>
- <p>You run a nasi lemak stall at the night market, competing against 1 to 3 rival hawkers. Collect ingredients, cook packs of Nasi Lemak and be the first stall to reach <b><span class="tgtN">5</span> valid points</b>: 6 points in 2.0 mode and 5 points in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
+ <p>You run a nasi lemak stall at the night market, competing against 1 to 3 rival hawkers. Collect ingredients, cook packs of Nasi Lemak and be the first stall to reach the target: <b>6 valid points</b> in 2.0 mode or <b>5 valid points</b> in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
  <p><b>Two rule sets.</b> <b>Classic</b> is the original game with 77 cards. <b>2.0</b> keeps everything from Classic and adds special ingredients, new action cards, a recipe menu with fixed points and market events. You choose the mode when you open your stall.</p>
  <h4>The game screen</h4>
  <p>From top to bottom: the <b>top bar</b> shows the round, the target, the time and the sound, help and pause buttons. Below it are your <b>rivals</b>, with their points, cards and cooked packs. The <b>table</b> holds the Market Deck, the Nasi Lemak pile, the discard pile and the Current Turn banner. Then comes <b>your stall</b>, with your points and your hand, and at the bottom the <b>action bar</b> with Trade and End Turn. The recent log slides in from the arrow tab on the right edge. On phones and tablets the game is played in portrait; turning the device sideways pauses it until you rotate back.</p>
@@ -3068,7 +3122,7 @@ function init(){
 const hotHTML=()=>{const t=Date.now()/1000;return `<span class="hot">${[0,.8,1.6].map(o=>`<i style="animation-delay:-${((t+o)%2.4).toFixed(2)}s"></i>`).join("")}</span>`};
 function packHTML(x,i,k){const f=fresh&&fresh.p===i&&fresh.k===k,h=hit&&hit.p===i&&hit.k===k;
  const rc=x.recipe&&RECIPES.find(q=>q.id===x.recipe);
- return `<div class="pack${x.fly?" fly":""}${x.cold?" cold":""}${f?" fresh":""}${h?" hit":""}${rc?" rcp":""}${x.boxed?" boxed":""}${x.review?" rev":""}" data-p="${i}" data-k="${k}" title="${pv(x)}-point pack${rc?" ("+rc.name+")":""}${x.boxed?", sealed for delivery":""}${x.review?", bad review":""}${x.fly?" with a Fly (scores 0)":""}">${BUNGKUS}<b>${pv(x)}</b>${rc?'<i class="rstar">★</i>':""}${x.boxed?'<i class="pbox">📦</i>':""}${x.fly?`<span class="bug">${BUG}</span>`:x.cold?"":hotHTML()}${f?'<i class="steam"></i><i class="steam s2"></i><i class="steam s3"></i>':""}</div>`}
+ return `<div class="pack${x.fly?" fly":""}${x.cold?" cold":""}${f?" fresh":""}${h?" hit":""}${rc?" rcp"+(rc.id==="royale"?" roy":" spc"):""}${x.boxed?" boxed":""}${x.review?" rev":""}" data-p="${i}" data-k="${k}" title="${pv(x)}-point pack${rc?" ("+rc.name+")":""}${x.boxed?", sealed for delivery":""}${x.review?", bad review":""}${x.fly?" with a Fly (scores 0)":""}">${BUNGKUS}<b>${pv(x)}</b>${rc?'<i class="rstar">★</i>':""}${rc&&rc.id==="royale"?'<i class="spk"><s></s><s></s><s></s><s></s><s></s></i>':""}${x.boxed?'<i class="pbox">📦</i>':""}${x.fly?`<span class="bug">${BUG}</span>`:x.cold?"":hotHTML()}${f?'<i class="steam"></i><i class="steam s2"></i><i class="steam s3"></i>':""}</div>`}
 function render(){
  if(!players.length)return;
  {const B=document.body,n=players.length-1;if(!B.classList.contains('ring'+n)){B.classList.remove('ring1','ring2','ring3');B.classList.add('ring'+n)}}
@@ -3080,7 +3134,7 @@ function render(){
  $("infoPlayers").textContent=players.length;
  players.forEach((p,i)=>{const s=score(p);if(p._ls!==undefined&&s!==p._ls&&started){const el=i?document.querySelector("#stall-"+i+" .badge"):$("myScore");if(el)anim(el,[{transform:"scale(1)"},{transform:"scale(1.4)",filter:"brightness(1.35)"},{transform:"scale(1)"}],{duration:520,easing:"cubic-bezier(.3,1.6,.5,1)"})}p._ls=s});
  setH($("packs-0"),me.packs.map((x,k)=>packHTML(x,0,k)).join("")||'<span class="empty">Your first pack is waiting to be cooked.</span>');
- {const hn=me.hand.length,hc=$("handCount");hc.textContent=innerWidth<1000&&innerHeight>=innerWidth?`${hn}/10`:`${hn} of 10`+(hn>10?" (over!)":"");hc.classList.toggle("over",hn>10)}
+ {const hn=me.hand.length,hc=$("handCount");hc.textContent=innerWidth<1000&&innerHeight>=innerWidth?`${hn}/10`:`${hn} of 10`+(hn>10?" (over!)":"");hc.classList.toggle("over",hn>10);{const mc=$("myCards");if(mc){let mx=10;try{mx=handMax(me)}catch(e){}setH(mc,`${hn}<small>Card${hn===1?"":"s"}</small>`);mc.classList.toggle("over",hn>mx);mc.title=`${hn} card${hn===1?"":"s"} in your hand (you may keep ${mx} at the end of your turn)`}}}
  const lock=!myTurn||busy;
  const PLAY=myTurn&&!busy&&actions>0&&drawn,useCls=t=>!PLAY||isIng(t)?"":canPlay(me,t)?" usable":" nouse";
  $("hand").classList.toggle("locked",!myTurn);
@@ -3303,12 +3357,12 @@ function choose(title,text,opts,o={}){$("chooseCancel").hidden=!!o.noCancel;retu
  const wrap=document.createElement("div");wrap.className="opts";opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.innerHTML=o.html||"";const s=document.createElement("span");s.textContent=o.label;b.appendChild(s);b.onclick=()=>{done(o.value)};wrap.appendChild(b)});body.appendChild(wrap);
  const extra=$("chooseActions").querySelectorAll(".extra");extra.forEach(e=>e.remove());
  $("chooseCancel").onclick=()=>done(null);$("chooseModal").hidden=false;function done(v){$("chooseModal").hidden=true;res(v)}})}
-function chooseMany(title,text,items,max,exact,pre=[],verb="Take"){/* items: [{html,value}] */return new Promise(res=>{$("chooseTitle").textContent=title;const body=$("chooseBody");body.innerHTML="";const p=document.createElement("p");p.textContent=text;body.appendChild(p);
+function chooseMany(title,text,items,max,exact,pre=[],verb="Take",noCancel=false){/* items: [{html,value}] */return new Promise(res=>{$("chooseCancel").hidden=!!noCancel;$("chooseTitle").textContent=title;const body=$("chooseBody");body.innerHTML="";const p=document.createElement("p");p.textContent=text;body.appendChild(p);
  const wrap=document.createElement("div");wrap.className=items[0]&&items[0].card?"ccards":"opts";let picked=new Set(pre);const ok=document.createElement("button");ok.className="btn gold extra";
  const upd=()=>{wrap.querySelectorAll("[data-v]").forEach(b=>{const on=picked.has(b.dataset.v);b.setAttribute("aria-pressed",on);b.classList.toggle("sel",on)});ok.disabled=exact?picked.size!==max:!picked.size;ok.textContent=exact&&verb!=="Take"?`${verb} ${max} card${max===1?"":"s"}`:exact?(items[0]&&items[0].card?`Take these ${max}`:`Cook with these ${max}`):`${verb} ${picked.size} card${picked.size===1?"":"s"}`};
  items.forEach(it=>{const t=document.createElement("template");t.innerHTML=it.html.trim();const b=t.content.firstChild;b.dataset.v=it.value;b.onclick=()=>{if(picked.has(it.value))picked.delete(it.value);else if(picked.size<max)picked.add(it.value);else if(max===1){picked=new Set([it.value])}Sfx.play("select");upd()};wrap.appendChild(b)});
  body.appendChild(wrap);const acts=$("chooseActions");acts.querySelectorAll(".extra").forEach(e=>e.remove());acts.prepend(ok);upd();
- ok.onclick=()=>done([...picked]);$("chooseCancel").onclick=()=>done(null);$("chooseModal").hidden=false;function done(v){$("chooseModal").hidden=true;ok.remove();res(v)}})}
+ ok.onclick=()=>done([...picked]);$("chooseCancel").onclick=()=>{if(!noCancel)done(null)};$("chooseModal").hidden=false;function done(v){$("chooseModal").hidden=true;$("chooseCancel").hidden=false;ok.remove();res(v)}})}
 const stallOpt=(p,extra)=>({label:`${p.name} · ${score(p)} pts${extra?" · "+extra:""}`,value:pi(p),html:`<span class="oav">${AVATARS[p.av]}</span>`});
 const ingOpt=t=>({label:t,value:t,html:`<span class="oart ing">${ART[t]}</span>`});
 async function humanCook(){const me=players[0],types=typesIn(me),mak=find(me,"Mak Cik Nasi Lemak");
@@ -3342,7 +3396,7 @@ async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId
   const res=await chooseMany("Mamak Uncle","Pick up to 2 cards to swap for new ones from the deck.",pool.map(x=>({card:true,html:cardHTML(x),value:x.id})),2,false,[],"Swap");if(!res||!res.length)return false;await execMamak(me,c,pool.filter(x=>res.includes(x.id)));return true}
  if(c.type==="Officer"){const ts=others.filter(p=>p.hand.length);if(!ts.length){setStatus("No rival has cards in hand.");Sfx.play("error");return false}
   const v=await choose("Send the Officer","Inspect a rival's hand and take 2 cards.",ts.map(p=>stallOpt(p,p.hand.length+" cards")));if(v===null)return false;const t=players[v];
-  const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,t.hand.length)===1?"the card":"2 cards"} to confiscate.`,t.hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,t.hand.length),true);if(res===null)return false;
+  const res=await chooseMany(`Inspecting ${t.name}`,`The Officer is at ${t.name}'s stall. Choose ${Math.min(2,t.hand.length)===1?"the card":"2 cards"} to confiscate. You can't back out now.`,t.hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,t.hand.length),true,[],"Take",true);if(res===null)return false;
   await execOfficer(me,c,t,t.hand.filter(x=>res.includes(x.id)));return true}
  return false}
 function cardValue(r,t,delta){/* how much one more (+1) or one fewer (-1) card of type t matters to r */
@@ -4468,8 +4522,17 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
 function closePeek(){if(!selId&&$("peek").hidden)return;selId=null;$("peek").hidden=true;try{render()}catch(e){}}
 document.addEventListener("click",e=>{if($("peek").hidden)return;if(e.target.closest("#peek,#hand,.hscr"))return;closePeek()});
 applyStall();syncStartPG();
+// ---- v2.7 hand card names: shrink a long name until it fits on the card instead of cutting it off with "..." ----
+{const over=el=>{if(el.scrollWidth>el.clientWidth)return true;const cs=getComputedStyle(el),box=el.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-parseFloat(cs.borderLeftWidth)-parseFloat(cs.borderRightWidth);const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width>box-1.5};
+ const fitNames=()=>{document.querySelectorAll("#hand .card .cn strong").forEach(el=>{el.style.fontSize="";el.classList.remove("fit2");
+  if(over(el)){let f=parseFloat(getComputedStyle(el).fontSize);const min=Math.max(8,f*.72);while(over(el)&&f>min){f-=.5;el.style.fontSize=f+"px"}if(over(el))el.classList.add("fit2")}})};
+ let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitNames()})};
+ new MutationObserver(sched).observe($("hand"),{childList:true,subtree:true,characterData:true});
+ const _r=render;render=function(){const out=_r.apply(this,arguments);sched();return out};addEventListener("resize",sched);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched)}
 init();
 }
+
 </script>
 </body>
 </html>
