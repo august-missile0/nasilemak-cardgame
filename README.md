@@ -2,7 +2,7 @@
 
 > The night market is buzzing and hungry customers are lining up! Fire up your stall, cook the tastiest nasi lemak in town and outsmart your rival hawkers. Reach 6 valid points first to become the star of the pasar malam.
 
-A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 3 AI rivals. Its gameplay follows **Nasi Lemak Rivals**, the PS Vita edition of the same game. Collect ingredients, cook packs of nasi lemak, trade with rival stalls, and send a Fly over to spoil their food. Everything comes in one HTML file. It works offline in any modern browser, on a phone, tablet or desktop.
+A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 3 AI rivals, or for up to 4 friends on their own phones with **Play with friends** (new in v2.3). Its gameplay follows **Nasi Lemak Rivals**, the PS Vita edition of the same game. Collect ingredients, cook packs of nasi lemak, trade with rival stalls, and send a Fly over to spoil their food. Everything comes in one HTML file. It works offline in any modern browser, on a phone, tablet or desktop.
 
 **▶ [Play it now](https://august-missile0.github.io/nasilemak-cardgame/)**
 
@@ -17,13 +17,30 @@ A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 
 There's nothing to install or build.
 
 - **Online:** open the [GitHub Pages link](https://august-missile0.github.io/nasilemak-cardgame/).
-- **Offline:** download `index.html` and open it in Chrome, Safari, Edge or Firefox. It needs no internet connection.
+- **Offline:** download `index.html` and open it in Chrome, Safari, Edge or Firefox. Single player needs no internet connection. Play with friends needs internet on every phone.
 
 Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on. A match in progress is saved too: at the start of each of your turns, from **Pause menu › Save game**, and when you switch away from the app. Pick **Continue saved game** on the start screen to carry on.
 
 ## Starting a game
 
-Opening the link shows a welcome screen with a big **Start Game** button (and **Continue saved game** if you have one). Next you type your name and pick a character, then you choose the game: play type (Quick, Tournament, Boss, Survival, Championship, Challenge), 2.0 or Classic rules, rival difficulty and the number of rivals. After a match, Play again and New game go straight to the game choice.
+Opening the link shows a welcome screen with a big **Start Game** button (and **Continue saved game** if you have one). Next you type your name and pick a character, then you choose the game: play type (Quick, Tournament, Boss, Survival, Championship, Challenge), 2.0 or Classic rules, rival difficulty and the number of rivals. After a match, Play again and New game go straight to the game choice. The game choice screen also has a **👥 Play with friends** button (see below).
+
+## Play with friends (v2.3)
+
+Play one game on 2 to 4 phones, each player on their own phone.
+
+1. **Host:** tap **Play with friends › Host a room**. Choose how many stalls are at the table (2 to 4), how many seats are for real players (up to 3 friends), the rules (2.0 or Classic) and the AI difficulty, then tap **Create room**. You get a 4-letter room code, a QR code and a **Share link** button.
+2. **Friends:** open the game, tap **Play with friends › Join a room** and type the code, or scan the QR code or open the shared link. The room screen shows who has joined.
+3. The host taps **Start game**. Seats that no friend took are played by AI rivals. The host can start before every seat is filled, and the empty seats go to AI too.
+
+The host's phone runs the game and acts as referee. Each friend plays their turns on their own phone: cooking (with the recipe choice), action cards and trades. Everyone sees the same table, the cut-ins and the log.
+
+- **If a friend drops out** (for example the phone locks or loses signal), the game pauses on every phone with a 30-second countdown. If they come back in time, play carries on. If not, an AI rival takes over their stall, keeping their cards and points, and they can't rejoin that game.
+- **If the host drops out** for more than 30 seconds, the game ends for everyone.
+- After a match the host can go **Back to the room** and start another game with the same friends.
+- Coins, XP and achievements from an online match are saved on each player's own phone. Tournaments, boss battles and the other modes stay single player.
+
+Phones are connected through the free public [PeerJS](https://peerjs.com/) service. It only introduces the phones, and after that the game data goes directly from phone to phone, so no account or server is needed. Every phone needs internet. If the PeerJS service is down, you can't create a room, but single player still works. Some strict networks (such as office Wi-Fi) can block the phone-to-phone link.
 
 ## How to play
 
