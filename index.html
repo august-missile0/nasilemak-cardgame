@@ -2469,7 +2469,7 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
   <button class="btn ghost" id="pzStats">📊 Match stats</button>
   <button class="btn ghost" id="pzDisc">🗑️ Discard pile</button>
   <button class="btn red" id="pzNew">🔄 New game</button>
- </div><p class="sub" id="saveNote">Your game is also saved at the start of each of your turns.</p></div>
+ </div><p class="sub" id="saveNote">Your game also saves itself after each of your moves and at the end of every turn.</p></div>
  <div class="pzsec"><h3>Guides</h3><div class="pgrid">
   <button class="btn ghost" id="pzRules">📖 How to play</button>
   <button class="btn ghost" data-open="recipes">🍛 Recipe book</button>
@@ -4344,12 +4344,25 @@ function matchSummaryHTML(){const s=mst(players[0]);return `<div class="xpbox my
  document.querySelectorAll("#recipeBody .rb").forEach((el,k)=>{const r=RECIPES[k];if(r&&G.recipeIds.has(r.id)&&!el.classList.contains("ready")){const sm=el.querySelector("small");if(sm)sm.insertAdjacentHTML("beforeend",' <em class="done">Already cooked this game.</em>')}})}}
 /* 21. save at any moment of your turn (Settings › Save game, and when the app is hidden) */
 const canSaveNow=()=>started&&!gameOver&&current===0&&!busy&&drawn&&!thinking&&$("chooseModal").hidden;
-{const _sg=saveGame;saveGame=function(mid){_sg();if(!mid)return;try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!s)return;s.mid={actions};s.summary+=` · mid-turn, ${actions} action${actions===1?"":"s"} left`;localStorage.setItem(SAVE_KEY,JSON.stringify(s));savedGame.cache=undefined}catch(e){}}}
+{const _sg=saveGame;saveGame=function(mid){_sg();if(!mid)return;try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!s)return;
+ if(mid===true){s.mid={actions};s.summary+=` · mid-turn, ${actions} action${actions===1?"":"s"} left`}
+ else if(mid.after!=null){s.after=mid.after;s.rainBy=RAIN_BY;const nx=players[(mid.after+1)%players.length];s.summary+=nx&&!nx.human?` · ${nx.name}'s turn next`:" · your turn next"}
+ localStorage.setItem(SAVE_KEY,JSON.stringify(s));savedGame.cache=undefined}catch(e){}}}
 {const _rg=resumeGame;resumeGame=async function(){const s=savedGame();if(!s||!s.mid)return _rg();
  const realB=beginHumanTurn,id0=gid+1;beginHumanTurn=async function(){beginHumanTurn=realB;if(gid!==id0)return realB();EVT_SKIP=MODE_SKIP=STALE_SKIP=false;actions=s.mid.actions;drawn=true;busy=false;setStatus(`Your turn: ${actions} action${actions===1?"":"s"} left.`);render()};
  return _rg()}}
 $("saveBtn").onclick=()=>{if(canSaveNow()){saveGame(true);$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else if(started&&!gameOver&&current===0&&!drawn&&(savedGame.cache=undefined,savedGame())){$("saveNote").textContent="Saved! Continue it from the start screen any time.";Sfx.play("trade")}else $("saveNote").textContent=started&&!gameOver?"You can save during your own turn.":"Start a game first."};
 addEventListener("visibilitychange",()=>{if(document.hidden&&canSaveNow())saveGame(true)});addEventListener("pagehide",()=>{if(canSaveNow())saveGame(true)});
+/* 21b. autosave after every finished step: once your cards are drawn, after each of your actions, and when any stall ends its turn.
+   Never mid-action: human() only returns once the action and its animations are done, and canSaveNow() refuses while busy or a chooser is open. */
+{const _h=human;human=async function(fn){const id=gid;await _h(fn);if(id===gid&&canSaveNow())saveGame(true)}}
+{const _b=beginHumanTurn;beginHumanTurn=async function(){const id=gid;await _b();if(id===gid&&canSaveNow())saveGame(true)}}
+{const _e=endOfTurn;endOfTurn=async function(p){const id=gid,ok=await _e(p);if(ok&&id===gid&&started&&!gameOver){const i=players.indexOf(p);if(i>=0)saveGame({after:i})}return ok}}
+{const _rg=resumeGame;resumeGame=async function(){const s=savedGame();if(!s||s.mid||s.after==null||s.after<0||s.after>=s.players.length)return _rg();
+ const realB=beginHumanTurn,id0=gid+1;beginHumanTurn=async function(){beginHumanTurn=realB;if(gid!==id0)return realB();
+  /* the next round's events, round count and quiet-market count have not run yet, so let them run */
+  EVT_SKIP=MODE_SKIP=STALE_SKIP=false;RAIN_BY=s.rainBy==null?null:s.rainBy;syncRain();current=s.after;busy=true;drawn=false;render();return nextTurns()};
+ return _rg()}}
 /* 22. leave-run warning */
 const runName=()=>T&&!T.done?"tournament":SV&&SV.alive?"Survival run":CHM&&!gameOver?"Championship":null;
 {const _an=askNew;askNew=async function(){const run=runName();if(run&&(gameOver||started)){const v=await choose(`Leave this ${run}?`,`Your ${run} ends if you start a new game now.${gameOver?` Press "${againLabel()}" to carry on instead.`:""}`,[{label:`Yes, leave the ${run}`,value:1},{label:"Keep playing",value:0}]);if(v){T=null;SV=null;CHM=null;init()}return}return _an()}}
