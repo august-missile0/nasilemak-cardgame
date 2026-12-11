@@ -4669,7 +4669,7 @@ function mpLobbyPush(){if(!mpHost_()||NET.inGame)return;NET.guests.forEach(g=>mp
 function mpHostConn(c){c.on("data",d=>mpHostMsg(c,d));c.on("close",()=>mpLost(c));c.on("error",()=>mpLost(c))}
 function mpHostMsg(c,d){if(!d||typeof d!=="object")return;const g=NET.guests.find(x=>x.conn===c);if(g)g.last=Date.now();
  if(d.t==="hello")return mpHello(c,d);if(!g)return;
- if(d.t==="rpc"||d.t==="trade"||d.t==="end"){NET.q=NET.q.then(()=>mpHostAct(g,d)).catch(e=>console.error(e));return}
+ if(d.t==="rpc"||d.t==="trade"||d.t==="end"){NET.q=NET.q.then(()=>mpHostAct(g,d)).catch(e=>{console.error(e);if(d.t!=="end")mpSendTo(g.conn,{t:"done",id:d.id,ok:false,why:"That move didn't go through. Your action wasn't used."})});return}
  if(d.t==="answer"){const r=NET.pend[d.id];if(r){delete NET.pend[d.id];r(d.v)}return}
  if(d.t==="leave"){if(!NET.inGame){NET.guests=NET.guests.filter(x=>x!==g);mpUI();mpLobbyPush()}else mpDrop(g,true)}}
 function mpHello(c,d){const tok=String(d.tok||""),name=String(d.name||"Friend").replace(/[<>&"'`\\]/g,"").trim().slice(0,14)||"Friend";
@@ -4776,8 +4776,8 @@ function mpCheck(p,fn,a,co){if(!Object.prototype.hasOwnProperty.call(MP_ARGS,fn)
  return null}
 async function mpHostAct(g,d){const p=players[g.seat],reply=(ok,why,res)=>{mpPush(true);mpSendTo(g.conn,{t:"done",id:d.id,ok:!!ok,why,res})};
  if(!NET.inGame||gameOver||g.gone||current!==g.seat||!p||!p.remote||!p._turnRes){if(d.t!=="end")reply(false,"It's not your turn right now.");return}
- if(d.t==="end"){const ids=Array.isArray(d.discards)?d.discards:[];let n=0;ids.forEach(id=>{const c=typeof id==="string"&&p.hand.find(x=>x.id===id);if(c){removeCard(p,c);discard.push(c);n++}});
-  if(n)log(`${p.name} discards ${n} card${n>1?"s":""} to keep to the hand limit.`);const r=p._turnRes;p._turnRes=null;r();return}
+ if(d.t==="end"){try{const ids=Array.isArray(d.discards)?d.discards:[];let n=0;ids.forEach(id=>{const c=typeof id==="string"&&p.hand.find(x=>x.id===id);if(c){removeCard(p,c);discard.push(c);n++}});
+  if(n)log(`${p.name} discards ${n} card${n>1?"s":""} to keep to the hand limit.`)}catch(e){console.error(e)}finally{const r=p._turnRes;p._turnRes=null;if(r)r()}return}
  if(p._acts<=0)return reply(false,"No actions left. End your turn.");
  if(d.t==="trade"){const t=Number.isInteger(d.to)&&d.to>=0&&d.to<players.length?players[d.to]:null;
   const okList=(x,max)=>Array.isArray(x)&&x.length>0&&x.length<=max&&x.every(y=>typeof y==="string"&&ING.includes(y));
@@ -4789,10 +4789,11 @@ async function mpHostAct(g,d){const p=players[g.seat],reply=(ok,why,res)=>{mpPus
  if(d.t!=="rpc")return;
  const fn=typeof d.fn==="string"?d.fn:"",args=mpDe(Array.isArray(d.args)?d.args:[]),why=mpCheck(p,fn,args,d.co);
  if(why){p._cookOpt=null;return reply(false,why)}
- const f=MP_FN[fn];p._acts--;if(fn==="execTeh")p._acts+=2;thinking=false;render();
+ /* validated: now run it, and only charge the action once it has worked */
+ const f=MP_FN[fn];thinking=false;render();
  let ok=true;try{const r=await f(p,...args);if(r===false)ok=false}catch(e){console.error(e);ok=false}
- if(!ok&&!gameOver){p._acts++;if(fn==="execTeh")p._acts-=2}
- if(!gameOver){thinking=true;render()}reply(ok,ok?null:"That move didn't go through.")}
+ if(ok){p._acts--;if(fn==="execTeh")p._acts+=2}else p._cookOpt=null;
+ if(!gameOver){thinking=true;render()}reply(ok,ok?null:"That move didn't go through. Your action wasn't used.")}
 function mpAsk(q,b,ms=25000){const g=NET.guests.find(x=>x.seat===pi(q)&&!x.gone);if(!g||!g.conn||g.offline)return Promise.resolve(false);const id=++NET.rid;
  return new Promise(res=>{NET.pend[id]=v=>res(!!v);mpSendTo(g.conn,Object.assign({t:"ask",id},b));setTimeout(()=>{if(NET.pend[id]){delete NET.pend[id];mpSendTo(g.conn,{t:"askx",id});res(false)}},ms)})}
 async function mpDoTrade(a,b,ac,bc,ok){if(ok){await transfer([...ac.map(c=>({from:a,to:b,card:c,show:true})),...bc.map(c=>({from:b,to:a,card:c,show:true}))]);Sfx.play("trade");log(`${nm(b)} ${V(b,"accept")} the trade: ${mpFmt(ac.map(c=>c.type))} for ${mpFmt(bc.map(c=>c.type))}.`);shout(b,"yes",200)}
