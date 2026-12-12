@@ -2205,7 +2205,8 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 #mpWait .mpw:before{content:"📶";display:block;font-size:34px;margin-bottom:6px;animation:mpPulse 1.2s ease-in-out infinite}
 @keyframes mpPulse{50%{transform:scale(1.15);opacity:.6}}
 @media (max-width:420px){.mpcode{flex-direction:column;text-align:center}.mpcode>div>b{font-size:40px}.mpbig .btn{min-height:84px;font-size:15px}}
-
+/* phone sideways / short landscape window: the one-column stack above is taller than the screen and squeezes the table to nothing, so use two columns (rivals + table on the left, your stall + hand + buttons on the right) */
+@media (orientation:landscape) and (max-height:520px){body.L2.mst.mk .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important}body.L2.mk .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"turn turn turn" "deck nasi disc"!important}}
 </style>
 </head>
 <body>
