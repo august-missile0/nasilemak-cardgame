@@ -79,6 +79,10 @@ The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out f
 | *2.0:* Food Critic (Pengkritik) | A rival's best open pack worth 2+ loses 1 point for good. |
 | *2.0:* Food Delivery (Penghantaran) | Seals a clean pack so Flies, Fans, Critics and Customers can't touch it. |
 | *2.0:* Rainy Day (Hari Hujan) | Every rival has 1 fewer action on their next turn. Rain falls behind the board until play comes back round to whoever played it. |
+| *2.0:* Banana Leaf Cover (Daun Pisang) | Covers one of your open packs. The next Fly that lands on it, from a Fly or a Fan, is blocked and the leaf is used up. |
+| *2.0:* Fresh Coconut Water (Air Kelapa) | Removes the Fly and the bad review from one of your packs. |
+| *2.0:* Kitchen Shield (Perisai Dapur) | Until your next turn starts, rivals can't target your stall with a Fly, Fan, Hungry Customer, Food Critic or Officer, and Thief, Supplier and Rainy Day skip you. |
+| *2.0:* Premium Packaging (Bungkus Premium) | Pay 1 ingredient card to seal one of your open packs like Food Delivery. Doesn't use an action. |
 
 The in-game **Deck guide** lists every card and how many are in the deck.
 
@@ -93,6 +97,8 @@ In 2.0 mode the recipe you cook sets the pack's points. The Nasi Lemak pile only
 | Rendang Special | 5 basics + Rendang (rare) | 2 |
 | Sambal Special | 5 basics + Special Sambal | 2 |
 | Nasi Lemak Royale | Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal | 3 |
+
+**Hot streak (2.0 mode).** Cook a Classic Nasi Lemak from all 5 basics on two of your turns in a row and the second one scores +1 (2 points). Each further turn in a row with a Classic scores +1 again, once per turn. A turn without a full Classic ends the streak, and Mak Cik's shortcut doesn't count. A 🔥 badge shows a live streak.
 
 In Classic mode a pack is worth 1 or 2 points, which you find out when you claim it.
 
