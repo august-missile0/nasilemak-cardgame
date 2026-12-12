@@ -2473,8 +2473,8 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 
  <h3>Winning and rivals</h3>
  <p><b>Winning.</b> The moment a stall reaches the target, it wins. If the Nasi Lemak pile runs out first, the current turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row after the first pack, the night market closes and the highest score wins. Ties are possible.</p>
- <p><b>Difficulty.</b> On <b>Easy</b>, rivals take it slow, rarely attack and accept most trades. On <b>Normal</b>, they play a balanced game and want fair trades. On <b>Hard</b>, they send Flies at the leader, use Supplier and Officer to grab exactly what they need, only accept trades that clearly help them, and stop trading with you once you have 3 points. You can change the difficulty at any time in Settings. A new number of rivals takes effect from your next game.</p>
- <p><b>Personalities.</b> Every rival has a character on top of the difficulty level and often plays its signature move, with a tag over the stall when it does. <b>Mak Cik Pro</b> cooks fast, <b>Pak Cik Strategist</b> holds out for 2- and 3-point recipes, <b>Si Licik</b> steals and attacks, <b>Uncle Lucky</b> is unpredictable and <b>Sambal Queen</b> hunts whoever is leading.</p>
+ <p><b>Difficulty.</b> Difficulty mainly changes how well rivals think. On <b>Easy</b>, rivals make plenty of mistakes: they misjudge which card to play, overlook good moves, aim at random stalls and sometimes take a teh tarik break. On <b>Normal</b>, they play sensibly but still slip up now and then. On <b>Hard</b>, they weigh every move: they watch who is close to winning, play cards in a smart order (draw or grab a special first, then cook the bigger recipe), save attacks for the moment they hurt most and only accept trades that help them. You can change the difficulty at any time in Settings. A new number of rivals takes effect from your next game.</p>
+ <p><b>Personalities.</b> Every rival has a character on top of the difficulty level, with a tag over the stall when it plays its signature move. <b>Mak Cik Pro</b> cooks the moment she can, uses Mak Cik's shortcut and trades for what she's missing. <b>Pak Cik Strategist</b> collects special ingredients, waits for 2- and 3-point recipes and seals his big packs. <b>Si Licik</b> steals before anything else and takes the cards you need most. <b>Uncle Lucky</b> often plays a random (but legal) move. <b>Sambal Queen</b> aims every attack at whoever is closest to winning, and defends when she leads.</p>
  <p><b>The board.</b> From the top: the rival stalls with their points and cards (the rival whose turn it is glows), then your own stall, where every nasi lemak pack you cook goes on the shelf, then the table with whose turn it is, the Market Deck, the Nasi Lemak pile and the discards, then your hand and the Trade and End Turn buttons.</p>
  <p><b>Warning badges.</b> A badge on a rival's stall warns you when they are leading, close to winning or holding a big hand. Tap a stall to see that rival's details.</p>
 
@@ -2599,11 +2599,11 @@ const RECIPES=[
  {id:"sambal",name:"Sambal Extra",need:["Special Sambal"],bonus:1,word:"SAMBAL EXTRA!",col:"#c62828",desc:"5 basics + Special Sambal."},
  {id:"royale",name:"Nasi Lemak Royale",need:["Ayam Goreng","Rendang"],bonus:2,word:"ROYALE!",col:"#6a1b9a",desc:"5 basics + Ayam Goreng + Rendang. The ultimate pack."}];
 const PERS={
- makcik:{name:"Mak Cik Pro",icon:"🍳",g:"f",blurb:"Cooks as fast as she can.",lines:{turn:["Cepat, cepat! Customers waiting!","No time to waste lah!"],cook:["Siap! Next order!","Thirty years I cook this, you know!"],win:["Mak Cik never lose lah!"]}},
+ makcik:{name:"Mak Cik Pro",icon:"🍳",g:"f",blurb:"Cooks the moment she can.",lines:{turn:["Cepat, cepat! Customers waiting!","No time to waste lah!"],cook:["Siap! Next order!","Thirty years I cook this, you know!"],win:["Mak Cik never lose lah!"]}},
  strat:{name:"Pak Cik Strategist",icon:"🧠",g:"m",blurb:"Collects rare ingredients for big recipes.",lines:{turn:["Hmm… let me plan this properly.","Patience, patience…"],recipe:["Exactly as planned.","See? Worth the wait!"],win:["All according to plan."]}},
- licik:{name:"Si Licik",icon:"🦹",g:"x",blurb:"Steals and attacks every chance.",lines:{turn:["Hehe… who's not looking?","Something shiny over there…"],thief:["Mine now, hehe!","Finders keepers!"],win:["Licik wins again, hehe!"]}},
- lucky:{name:"Uncle Lucky",icon:"🎲",g:"m",blurb:"Totally unpredictable.",lines:{turn:["Eeny, meeny, miny… this one!","Today my lucky day!","Close eyes and play!"],win:["Lucky lah, what to do!"]}},
- queen:{name:"Sambal Queen",icon:"🌶️",g:"f",blurb:"Always hunts the leader.",lines:{turn:["Who's leading? Hmm…","The top stall will feel the heat!"],fly:["Too hot at the top, darling!","Leaders get lalat first!"],win:["Bow to the Sambal Queen!"]}}};
+ licik:{name:"Si Licik",icon:"🦹",g:"x",blurb:"Steals first and takes what you need.",lines:{turn:["Hehe… who's not looking?","Something shiny over there…"],thief:["Mine now, hehe!","Finders keepers!"],win:["Licik wins again, hehe!"]}},
+ lucky:{name:"Uncle Lucky",icon:"🎲",g:"m",blurb:"Plays random (but legal) moves.",lines:{turn:["Eeny, meeny, miny… this one!","Today my lucky day!","Close eyes and play!"],win:["Lucky lah, what to do!"]}},
+ queen:{name:"Sambal Queen",icon:"🌶️",g:"f",blurb:"Aims every attack at the leader.",lines:{turn:["Who's leading? Hmm…","The top stall will feel the heat!"],fly:["Too hot at the top, darling!","Leaders get lalat first!"],win:["Bow to the Sambal Queen!"]}}};
 const isIng=t=>ING.includes(t)||SPECIAL.includes(t);
 const isAct=t=>!isIng(t);
 const SHORT={"Mak Cik Nasi Lemak":"Mak Cik","Last-Minute Order":"Order","Hungry Customer":"Customer","Food Delivery":"Delivery","Food Critic":"Critic","Mamak Uncle":"Mamak"};
@@ -4039,6 +4039,128 @@ function sigPop(p,x){const P=PERS[p.pers];if(!P||!SIG[p.pers])return;let label=S
  const st=$("stall-"+pi(p));if(!st||!F())return;const r=st.getBoundingClientRect(),el=document.createElement("div");el.className="sigpop";el.style.setProperty("--c",p.c);
  el.innerHTML=`<i>${P.icon}</i><span></span>`;el.lastChild.textContent=label;el.style.left=(r.left+r.width/2)+"px";el.style.top=(r.top+Math.min(r.height*.55,90))+"px";document.body.appendChild(el);
  anim(el,[{transform:"translate(-50%,0) scale(.6)",opacity:0},{transform:"translate(-50%,-8px) scale(1)",opacity:1,offset:.15},{transform:"translate(-50%,-14px) scale(1)",opacity:1,offset:.85},{transform:"translate(-50%,-22px) scale(.95)",opacity:0}],{duration:1900*Math.max(.6,F()),fill:"both"}).then(()=>el.remove())}
+
+/* ---------- 9. smarter rivals: personality strategies, and difficulty = quality of decisions ----------
+   Each action, a rival scores every legal move and plays the best one.
+   Personality changes what a rival values. Difficulty changes how well it judges:
+   Easy misjudges values, overlooks some moves and treats every stall the same;
+   Hard judges accurately, reads the table (who is close to winning, who holds what),
+   plays its moves in a smart order and saves attack cards for the right moment.
+   Every difficulty gets the same 3 actions a turn. Win rates are checked with tools/ai-sim. */
+const AIQ={
+ easy:  {skill:.3, noise:6,  miss:.4, read:0, hold:0,  plan:0,  deny:0},
+ normal:{skill:.65,noise:3,  miss:.2, read:.6,hold:.25,plan:.5, deny:.2},
+ hard:  {skill:1,  noise:.1, miss:0,  read:1, hold:.6, plan:1,  deny:.5}};
+const aiD=p=>p.bossDef?"hard":(p.diff&&AIQ[p.diff])?p.diff:AIQ[S.difficulty]?S.difficulty:"normal";
+/* personality weights: cook, draw (Wholesaler/Last-Minute/Mamak), steal, atk (attacks), def (defence), trade, spc (special ingredients), lead (focus on the leader) */
+const PW={
+ none:  {cook:1,  draw:1,  steal:1,  atk:1,  def:1,  trade:1,  spc:1,  lead:1},
+ makcik:{cook:1.6,draw:1.5,steal:.7, atk:.5, def:.9, trade:1.8,spc:.5, lead:1,  fast:1},
+ strat: {cook:1,  draw:1.1,steal:1,  atk:.7, def:1.7,trade:.8, spc:2.2,lead:1,  plan:1},
+ licik: {cook:.9, draw:.7, steal:2.2,atk:1.5,def:.7, trade:.3, spc:1,  lead:1,  deny:1},
+ lucky: {cook:1,  draw:1.4,steal:1,  atk:1,  def:.9, trade:1,  spc:1,  lead:1,  rand:.45},
+ queen: {cook:1,  draw:.9, steal:.9, atk:1.4,def:1.3,trade:.7, spc:1,  lead:2.6,hunt:1},
+ boss:  {cook:1.2,draw:1,  steal:1,  atk:1.2,def:1.2,trade:.7, spc:1.2,lead:2,  hunt:1}};
+const aiW=p=>PW[p.pers]||PW.none;
+const aiStyle=(P,a)=>a==="cook"?P.cook*1.3:["thief","off","supp","hungry"].includes(a)?P.steal:["fly","fan","critic","rain"].includes(a)?P.atk:["swat","deliv"].includes(a)?P.def:["whole","last","mamak"].includes(a)?P.draw:a==="trade"?P.trade*.6:1;
+const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;
+const CARD_V={"Teh Tarik":1,"Fly Swatter":.6,"Fly":.6,"Fan":.5,"Mak Cik Nasi Lemak":.9,"Hungry Customer":1,"Officer":.8,"Thief":.7,"Supplier":.7,"Wholesaler":.6,"Food Delivery":.6,"Food Critic":.5,"Rainy Day":.4,"Last-Minute Order":.6,"Mamak Uncle":.3};
+/* the recipe a stall is closest to, weighing points against missing cards (Pak Cik plans further ahead) */
+function aiGoal(p){if(GM!=="v2")return{need:ING.filter(t=>!count(p,t)),pts:1};const P=aiW(p);let best=null;
+ for(const r of RECIPES){if(CHL&&CHL.fine&&r.pts<2)continue;const need=recNeed(r).filter(t=>!count(p,t)),v=r.pts*(P.plan?1:.6)-need.length*(r.id==="royale"?.9:.8);if(!best||v>best.v)best={r,need,v,pts:r.pts}}return best}
+/* how much stall p wants one more card of type t */
+function aiWant(p,t,goal){const P=aiW(p);goal=goal||aiGoal(p);const k=count(p,t),inGoal=goal.need.includes(t);
+ if(ING.includes(t)){if(!k)return 1+(inGoal?.3:0)+(goal.need.length<=2?.4:0);return k===1?.25:.08}
+ if(SPECIAL.includes(t)){if(GM!=="v2")return .1;return((k?.25:.8)+(inGoal?.5:0))*P.spc}
+ const v=CARD_V[t]||.4;return P.deny&&["Thief","Officer","Hungry Customer","Fly","Food Critic","Supplier"].includes(t)?v*2:v}
+/* how dangerous rival q looks to p. Easy sees every stall the same; Hard reads scores, hands and the stalemate clock */
+function aiThreat(p,q,Q){const T=TARGET(),s=score(q),P=aiW(p);
+ let w=1+.3*s/T+Q.read*((s>=T-2?1.2:0)+(s>=T-1?1.8:0)+(STALE!==null&&STALE>=3&&s>=Math.max(...players.map(score))?1.2:0));
+ if(P.hunt){const L=aiLeader(p,Q);w*=q===L?P.lead:.3}return w}
+/* the leader as p sees it: Easy goes by points alone, Hard also counts how close each stall is to its next cook */
+function aiLeader(p,Q){const est=q=>score(q)+(Q.read?Q.read*(Math.min(q.hand.length,10)/10+clean(q).length*.1):0);return others(p).sort((a,b)=>est(b)-est(a))[0]}
+/* every legal move with its value to p */
+function aiMoves(p,Q){const P=aiW(p),T=TARGET(),me=score(p),goal=aiGoal(p),o=others(p),out=[],add=(m,u)=>{if(m)out.push({m,u})},f=t=>find(p,t),tw=q=>aiThreat(p,q,Q);
+ const handFull=p.hand.length>=9,more=market.length+discard.length>0;
+ // cooking
+ if(GM==="v2"){for(const x of cookOptions(p)){let u=x.pts*1.6*P.cook+1;if(me+x.pts>=T)u+=50;if(nasi.length<=2)u+=2;
+   if(evActive("rush")&&!EVT.claimed&&!x.shortcut)u+=1.5;if(evActive("fest")&&x.rec.bonus)u+=1.2;
+   const used=x.cards.concat(x.wild?[x.wild]:[]);let cost=0;used.forEach(c=>{cost+=CARD_V[c.type]?CARD_V[c.type]:SPECIAL.includes(c.type)?.4:.15});u-=cost*(P.fast?.35:.12*(Q.plan));
+   add({a:"cook",types:x.uses,mak:null,_o:x},u)}}
+ else{const c=mv.cook(p)||mv.mak(p);if(c)add(c,1.5*1.6*P.cook+1+(me+1>=T?50:0)-(c.mak&&!P.fast?.3:0))}
+ // defence
+ const fk=bestFly(p);
+ if(fk>=0&&f("Fly Swatter"))add({a:"swat",c:f("Fly Swatter"),k:fk},pv(p.packs[fk])*1.5*P.def+.3+(me+pv(p.packs[fk])>=T?50:0));
+ if(fk>=0&&f("Fan"))for(const t of o){if(!clean(t).length)continue;const k2=bestClean(t);add({a:"fan",c:f("Fan"),k:fk,t,k2},pv(p.packs[fk])*1.5*P.def+pv(t.packs[k2])*tw(t)*.8*P.atk)}
+ if(f("Food Delivery")){const k=bestClean(p);if(k>=0){const v=pv(p.packs[k]),lead=me>=Math.max(...o.map(score));add({a:"deliv",c:f("Food Delivery"),k},v*(.25+.12*o.length)*(1+Q.read*(lead?.6:0))*P.def*(v>=2?1.4:.6)-(Q.hold*(v<2?.3:0)))}}
+ // attacks
+ for(const t of o){const cl=clean(t).length;if(!cl)continue;const w=tw(t),k=bestClean(t),v=pv(t.packs[k]);
+  if(f("Fly")&&v>0)add({a:"fly",c:f("Fly"),t,k},v*w*.85*P.atk+.2-Q.hold*(v<2&&score(t)<T-2?.7:0));
+  if(f("Hungry Customer")){const kc=cheapK(t),vc=pv(t.packs[kc]);add({a:"hungry",c:f("Hungry Customer"),t,k:kc},vc*1.6*P.cook+vc*w*.6*P.atk+(me+vc>=T?50:0))}
+  if(f("Food Critic")&&criticK(t)>=0)add({a:"critic",c:f("Food Critic"),t,k:criticK(t)},w*.8*P.atk-Q.hold*(score(t)<T-3?.3:0))}
+ if(f("Rainy Day")){const s=o.reduce((n,q)=>n+tw(q),0);add({a:"rain",c:f("Rainy Day")},s*.3*P.atk-Q.hold*(o.some(q=>score(q)>=T-2)?0:.4))}
+ // card advantage
+ if(f("Teh Tarik"))add({a:"teh",c:f("Teh Tarik")},3);
+ if(f("Last-Minute Order")&&more&&p.hand.length<=8)add({a:"last",c:f("Last-Minute Order")},1.3*P.draw);
+ if(f("Wholesaler")&&more)add({a:"whole",c:f("Wholesaler")},1.5*P.draw-(handFull?.6:0));
+ if(f("Mamak Uncle")&&more){const cards=junk(p,f("Mamak Uncle"),2);if(cards.length)add({a:"mamak",c:f("Mamak Uncle"),cards},.35*cards.length*P.draw)}
+ // stealing
+ const deny=Q.deny+(P.deny?1:0);
+ if(f("Thief")){const vs=o.filter(q=>q.hand.length);if(vs.length)add({a:"thief",c:f("Thief")},vs.reduce((n,q)=>n+.55+deny*.25*tw(q),0)*P.steal)}
+ if(f("Supplier")){for(const t of ING){const n=o.reduce((s,q)=>s+count(q,t),0);if(!n)continue;
+   const d=o.reduce((s,q)=>s+(count(q,t)===1?aiWant(q,t)*tw(q):0),0);add({a:"supp",c:f("Supplier"),type:t},(aiWant(p,t,goal)*Math.min(n,2)*.8+Math.max(0,n-2)*.1+deny*d*.3)*P.steal)}}
+ if(f("Officer"))for(const t of o){if(!t.hand.length)continue;
+  let cards;if(!Q.read&&!P.deny)cards=shuffle(t.hand.slice()).slice(0,2);
+  else{const tg=aiGoal(t);cards=t.hand.map(c=>({c,v:aiWant(p,c.type,goal)+deny*aiWant(t,c.type,tg)*.5*tw(t)})).sort((a,b)=>b.v-a.v).slice(0,2).map(x=>x.c)}
+  const v=cards.reduce((n,c)=>n+aiWant(p,c.type,goal)+deny*.3*tw(t),0);add({a:"off",c:f("Officer"),t,cards},(v*.95+.2)*P.steal)}
+ // trading (once a turn)
+ if(!p.traded){const lack=ING.filter(t=>!count(p,t)),spare=ING.filter(t=>count(p,t)>=2);
+  for(const w of lack)for(const q of o){if(!count(q,w))continue;for(const g of spare){
+   const acc=Q.read?(!count(q,g)?.8:.35)*(count(q,w)>=2?1:.6):.55,help=Q.read*(count(q,g)?0:.35*tw(q));
+   add({a:"trade",t:q,give:g,want:w},((aiWant(p,w,goal)-aiWant(p,g,goal))*acc*1.1-help)*P.trade)}}}
+ return out}
+/* how a rival picks its move. Returns null to end the turn. */
+const STEALS=["thief","off","supp","hungry"];
+function aiPlan(p){const d=aiD(p),Q=AIQ[d],P=aiW(p);let ms=aiMoves(p,Q);if(!ms.length)return null;
+ const win=ms.find(x=>x.u>=40);if(win)return aiFinal(p,win.m);
+ const top=(f,noisy)=>{const c=ms.filter(f);if(!c.length)return null;c.forEach(x=>x.s=x.u+gauss()*(noisy?Q.noise:0));return c.sort((a,b)=>b.s-a.s)[0]};
+ // signature habits, kept on every difficulty (difficulty decides how well they are carried out)
+ if(P.fast){const c=top(x=>x.m.a==="cook");if(c&&Math.random()<.95)return aiFinal(p,c.m)}                         // Mak Cik: cooks the moment she can
+ if(P.deny&&Math.random()<.8){const c=top(x=>STEALS.includes(x.m.a)&&x.u>.3,true);if(c)return aiFinal(p,c.m)}      // Si Licik: steals before anything else
+ if(P.plan){const c=top(x=>x.m.a==="cook");if(c&&aiHold(p,c.m._o,Q,P))return aiHoldMove(p,ms,Q)}                   // Pak Cik: waits for the bigger recipe
+ // Uncle Lucky: often any sensible legal move, picked at random
+ if(P.rand&&Math.random()<P.rand){const ok=ms.filter(x=>x.u>.25&&x.m.a!=="trade");if(ok.length){const m=pick(ok).m;m._sig="lucky";return aiFinal(p,m)}}
+ // judging: Easy overlooks moves, and with probability 1-skill plays a move in its own style without thinking it through
+ ms=ms.filter(x=>Math.random()>=(x.m.a==="cook"?Q.miss/2:Q.miss));if(!ms.length)return null;
+ if(Math.random()>Q.skill){let ok=ms.filter(x=>x.u>-.3);if(P.hunt){const L=aiLeader(p,Q);ok=ok.filter(x=>!x.m.t||x.m.t===L)}
+  if(ok.length&&Math.random()<.85){let tot=0;const ws=ok.map(x=>{const w=Math.pow(aiStyle(P,x.m.a),2);tot+=w;return w});let r=Math.random()*tot;for(let i=0;i<ok.length;i++){r-=ws[i];if(r<=0)return aiFinal(p,ok[i].m)}}else if(Math.random()<.5)return null}
+ ms.forEach(x=>x.s=x.u+gauss()*Q.noise*(1+Math.abs(x.u)*.25));ms.sort((a,b)=>b.s-a.s);
+ let best=ms[0];const floor=p.hand.length>=9?-.5:Q.hold*.35;if(best.s<floor)return null;
+ if(best.m.a==="cook"){
+  // Hard rivals also wait a turn for a Royale when it is safe to
+  if(aiHold(p,best.m._o,Q,P))return aiHoldMove(p,ms,Q);
+  // smart order: draw or fetch first, then cook the better recipe with the actions left
+  if(actions>=2&&!P.fast&&Math.random()<Q.plan){const pre=ms.find(x=>["teh","whole","last"].includes(x.m.a)||(x.m.a==="off"&&x.m.cards.some(c=>SPECIAL.includes(c.type)&&!count(p,c.type))));if(pre&&pre.u>.5)best=pre}}
+ return aiFinal(p,best.m)}
+function aiHoldMove(p,ms,Q){p._hold=true;if(!p._sigShown&&p.pers==="strat"){p._sigShown=true;sigPop(p,{})}const floor=Q.hold*.35;const alt=ms.filter(x=>x.m.a!=="cook"&&x.u>floor).sort((a,b)=>b.u-a.u)[0];return alt?aiFinal(p,alt.m):null}
+function aiHold(p,o,Q,P){if(!o||GM!=="v2"||nasi.length<=4||score(p)+o.pts>=TARGET()-1||(p.held||0)>=(P.plan?2:1)||p.hand.length>9)return false;
+ if(STALE!==null&&STALE>=3)return false;const sp=SPECIAL.filter(t=>count(p,t)).length;
+ const royaleSoon=o.pts===2&&sp===2&&ROYALE_BASE.every(t=>count(p,t));            // 2 specials in hand: one more makes a 3-point Royale
+ const left=SPECIAL.reduce((n,t)=>n+SPC_N[t],0)-players.reduce((n,q)=>n+q.packs.reduce((m,x)=>m+(x.recipe==="royale"?3:x.recipe?1:0),0),0)-discard.filter(c=>SPECIAL.includes(c.type)).length;
+ const specialSoon=o.pts===1&&sp===0&&P.plan&&left>=4;                                // Pak Cik only: a Classic can wait for a special while plenty are still out there
+ if(!royaleSoon&&!specialSoon)return false;return Math.random()<(P.plan?.85:Q.plan*.5)}
+function aiFinal(p,m){if(m.a==="cook"&&m._o){p._cookOpt=m._o}return m}
+botPlan=function(p){return aiPlan(p)};
+/* trades: rivals weigh what they get against what they give, and Hard rivals won't feed a stall that is about to win */
+acceptTrade=function(r,gets,gives,from){const Q=AIQ[aiD(r)],P=aiW(r),T=TARGET();
+ let v=aiWant(r,gets)-aiWant(r,gives)*(count(r,gives)>=2?1:1.2)+gauss()*Q.noise*.8+(Q.read?0:.25);
+ if(Q.read){const fs=score(from);v-=Q.read*((fs>=T-2?.9:0)+(fs>=T-1?1.5:0))+Q.read*.2*aiWant(from,gives)*(P.lead!==1&&from===aiLeader(r,Q)?2:1)}
+ return v>.05};
+/* end of turn: keep the cards worth most (Easy keeps a fairly random hand) */
+{const _th=trimHand;trimHand=function(p){if(p.human)return _th(p);const Q=AIQ[aiD(p)];let n=0;
+ while(p.hand.length>10){const g=aiGoal(p),v=p.hand.map(c=>aiWant(p,c.type,g)+gauss()*Q.noise*.6);const i=v.indexOf(Math.min(...v));discard.push(p.hand.splice(i,1)[0]);n++}
+ if(n)log(`${nm(p)} ${V(p,"discard")} ${n} card${n>1?"s":""} to keep to the 10-card hand limit.`)}}
+AI.easy.max=3;AI.easy.idle=.22;
 
 /* ---------- 7. new game modes ---------- */
 Object.assign(PLAY_TXT,{survival:["Survival","Endless nights"],champ:["Championship","8 rounds"],challenge:["Challenge","Special rules"]});
