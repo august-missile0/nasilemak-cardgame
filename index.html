@@ -2649,15 +2649,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>
 {
 /* ---------- app version: the ONE place the version lives. Bump APP_VERSION and add a CHANGELOG entry for every release
-   (also update CHANGELOG.md and android/app/build.gradle versionName/versionCode). Section tags like "v2.1 …" in the
-   comments below name the release that added that block. ---------- */
+   (also update CHANGELOG.md and android/app/build.gradle versionName/versionCode). Older section tags in the comments
+   below (v2.1, v2.2) are development build labels and don't always match the public release numbers; tag new blocks with
+   the release number. ---------- */
 const APP_VERSION="2.4";
 const CHANGELOG=[
  ["2.4","12 Dec 2026",["Hot streak: cook a full Classic on turns in a row for +1 point.","Defence cards: Banana Leaf Cover, Fresh Coconut Water, Kitchen Shield and Premium Packaging.","Smarter rivals: each personality plays its own way, and difficulty changes how well they think.","Officer: once you see a rival's hand you must take the cards. Cancel uses up the Officer.","Your game saves itself after every move and at the end of every turn.","Online: the host checks every move, reconnect wait is 20 seconds, online games are never saved, and 10 online-only badges.","New How to play guide, and layout fixes for phones, tablets and laptops."]],
  ["2.3","10 Dec 2026",["Play with friends: one game on 2 to 4 phones with a room code."]],
- ["2.2","2 Dec 2026",["Phone and tablet layout: swipeable hand, bigger stalls and piles."]],
- ["2.1","2 Dec 2026",["Card album with rarity, tournaments, boss battles and your own stall."]],
- ["2.0","2 Dec 2026",["2.0 mode: special ingredients, recipes, new action cards, rival personalities and achievements."]]];
+ ["2.2","9 Dec 2026",["New board: your own stall with a shelf of cooked packs, rival stalls with awnings, and a warm wooden table.","Every card shows a category badge, and your 2 cards are drawn automatically each turn."]],
+ ["2.1","7 Dec 2026",["First public release: 2.0 mode with special ingredients, fixed-point recipes, new action cards, market events and rival personalities.","Card album with rarity, tournaments, boss battles, your own stall, a pause menu, and the Android app."]]];
 /* ---------- data (rules unchanged from the original game) ---------- */
 const ING=["Rice","Egg","Peanuts","Sambal Bilis","Cucumber"];
 const DESC={"Rice":"Fragrant coconut rice, the heart of every pack.","Egg":"Hard-boiled telur, sliced in half.","Peanuts":"Crunchy fried kacang.","Sambal Bilis":"Spicy sambal with crispy anchovies.","Cucumber":"Cool timun slices to tame the heat.","Fly":"Invalidates an opponent's Nasi Lemak card.","Fly Swatter":"Removes a Fly from your Nasi Lemak.","Fan":"Moves a Fly from your Nasi Lemak to another player.","Mak Cik Nasi Lemak":"Craft using only 3 ingredients (3 different types).","Supplier":"Name an ingredient; opponents must give you theirs.","Wholesaler":"Reveal 3 draw cards and keep all ingredients.","Thief":"Steal 1 random card from every opponent.","Officer":"Inspect one player's hand and take 2 cards."};
