@@ -35,9 +35,10 @@ Play one game on 2 to 4 phones, each player on their own phone.
 
 The host's phone runs the game and acts as referee. Each friend plays their turns on their own phone: cooking (with the recipe choice), action cards and trades. Everyone sees the same table, the cut-ins and the log.
 
-- **If a friend drops out** (for example the phone locks or loses signal), the game pauses on every phone with a 30-second countdown. If they come back in time, play carries on. If not, an AI rival takes over their stall, keeping their cards and points, and they can't rejoin that game.
-- **If the host drops out** for more than 30 seconds, the game ends for everyone.
+- **If a friend drops out** (for example the phone locks or loses signal), the game pauses on every phone with a 20-second countdown. If they come back in time, play carries on. If not, an AI rival takes over their stall, keeping their cards and points, and they can't rejoin that game.
+- **If the host drops out** for more than 20 seconds, the game ends for everyone.
 - After a match the host can go **Back to the room** and start another game with the same friends.
+- Online matches are never saved: there's no autosave or Save game button, and a single-player game you saved on that phone stays untouched.
 - Coins, XP and achievements from an online match are saved on each player's own phone. Tournaments, boss battles and the other modes stay single player.
 
 Phones are connected through the free public [PeerJS](https://peerjs.com/) service. It only introduces the phones, and after that the game data goes directly from phone to phone, so no account or server is needed. Every phone needs internet. If the PeerJS service is down, you can't create a room, but single player still works. Some strict networks (such as office Wi-Fi) can block the phone-to-phone link.
@@ -71,7 +72,7 @@ The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out f
 | Hungry Customer (Pelanggan Lapar) | Takes a rival's cheapest open pack to your stall. |
 | Mak Cik Nasi Lemak | Cook with only 3 different ingredients instead of all 5. |
 | Supplier (Pembekal) | Name a basic ingredient. Every rival hands over all of theirs. |
-| Officer (Pegawai) | Look at one rival's hand and take 2 cards of your choice. |
+| Officer (Pegawai) | Look at one rival's hand and take 2 cards of your choice. Once their hand is shown you must take the cards: cancelling uses up the Officer. |
 | Wholesaler (Pemborong) | Reveal 3 cards from the deck and keep every ingredient. |
 | Last-Minute Order (Pesanan Akhir) | Draw 2 cards. |
 | Mamak Uncle | Swap up to 2 of your cards for new ones. |
