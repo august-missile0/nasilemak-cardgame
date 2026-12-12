@@ -12,6 +12,8 @@ A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 
   <img src="docs/screenshots/tablet.png" alt="Nasi Lemak Card Game on a tablet" height="480">
 </p>
 
+**Version 2.4.** See [CHANGELOG.md](CHANGELOG.md) for what changed in each release, or tap the version chip in the game for **What's new**.
+
 ## Running the game
 
 There's nothing to install or build.
