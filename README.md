@@ -35,9 +35,10 @@ Play one game on 2 to 4 phones, each player on their own phone.
 
 The host's phone runs the game and acts as referee. Each friend plays their turns on their own phone: cooking (with the recipe choice), action cards and trades. Everyone sees the same table, the cut-ins and the log.
 
-- **If a friend drops out** (for example the phone locks or loses signal), the game pauses on every phone with a 30-second countdown. If they come back in time, play carries on. If not, an AI rival takes over their stall, keeping their cards and points, and they can't rejoin that game.
-- **If the host drops out** for more than 30 seconds, the game ends for everyone.
+- **If a friend drops out** (for example the phone locks or loses signal), the game pauses on every phone with a 20-second countdown. If they come back in time, play carries on. If not, an AI rival takes over their stall, keeping their cards and points, and they can't rejoin that game.
+- **If the host drops out** for more than 20 seconds, the game ends for everyone.
 - After a match the host can go **Back to the room** and start another game with the same friends.
+- Online matches are never saved: there's no autosave or Save game button, and a single-player game you saved on that phone stays untouched.
 - Coins, XP and achievements from an online match are saved on each player's own phone. Tournaments, boss battles and the other modes stay single player.
 
 Phones are connected through the free public [PeerJS](https://peerjs.com/) service. It only introduces the phones, and after that the game data goes directly from phone to phone, so no account or server is needed. Every phone needs internet. If the PeerJS service is down, you can't create a room, but single player still works. Some strict networks (such as office Wi-Fi) can block the phone-to-phone link.

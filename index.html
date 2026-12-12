@@ -2459,7 +2459,7 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
  </tbody></table></div>
 
  <h3>2.0 cards</h3>
- <p>2.0 mode adds 35 cards: 3 special ingredients, 7 new action cards and 4 defence cards (next page).</p>
+ <p>2.0 mode adds 35 cards: 3 special ingredients, 6 new action cards and 5 defence cards (next page).</p>
  <div class="ctable"><table><thead><tr><th>Card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
  <tr><td>✨ Ayam Goreng</td><td>5</td><td>Special ingredient for Ayam Special and Royale.</td></tr>
  <tr><td>✨ Rendang</td><td>3</td><td>Rare special ingredient for Rendang Special and Royale.</td></tr>
@@ -2469,13 +2469,13 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
  <tr><td>Mamak Uncle</td><td>2</td><td>Swap up to 2 of your cards for new ones.</td></tr>
  <tr><td>⚔️ Hungry Customer <i>(Pelanggan Lapar)</i></td><td>2</td><td>Takes a rival's cheapest open pack to your stall.</td></tr>
  <tr><td>⚔️ Food Critic <i>(Pengkritik)</i></td><td>2</td><td>A rival's best open pack worth 2 or more loses 1 point for good.</td></tr>
- <tr><td>Rainy Day <i>(Hari Hujan)</i></td><td>2</td><td>Every rival has 1 fewer action on their next turn.</td></tr>
- <tr><td>🛡️ Food Delivery <i>(Penghantaran)</i></td><td>2</td><td>Seals one of your clean packs. Flies, Fans, Critics and Hungry Customers can't touch it.</td></tr>
+ <tr><td>⚔️ Rainy Day <i>(Hari Hujan)</i></td><td>2</td><td>Every rival has 1 fewer action on their next turn.</td></tr>
  </tbody></table></div>
 
  <h3>Defence cards</h3>
- <p>Four 🛡️ cards in 2.0 mode protect your packs and your stall. Rivals play them too.</p>
+ <p>Five 🛡️ cards in 2.0 mode protect your packs and your stall. Rivals play them too. (Fly Swatter and Fan from the Action cards page are defence cards too.)</p>
  <div class="ctable"><table><thead><tr><th>Card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
+<tr><td>🛡️ Food Delivery <i>(Penghantaran)</i></td><td>2</td><td>Seals one of your clean packs. Flies, Fans, Food Critics and Hungry Customers can't touch it.</td></tr>
  <tr><td>🛡️ Banana Leaf Cover <i>(Daun Pisang)</i></td><td>2</td><td>Cover one of your open packs. The next Fly that lands on it, from a Fly or a Fan, is blocked and the leaf is used up. A 🍃 marks a covered pack.</td></tr>
  <tr><td>🛡️ Fresh Coconut Water <i>(Air Kelapa)</i></td><td>2</td><td>Washes the Fly and the bad review off one of your packs, so it scores its full points again.</td></tr>
  <tr><td>🛡️ Kitchen Shield <i>(Perisai Dapur)</i></td><td>2</td><td>Until your next turn, rivals can't target your stall with a Fly, Fan, Hungry Customer, Food Critic or Officer, and Thief, Supplier and Rainy Day skip you. A 🛡️ badge shows on a shielded stall.</td></tr>
@@ -2533,7 +2533,7 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
  <li><b>Friends:</b> tap <b>Play with friends › Join a room</b> and type the code, or scan the QR code or open the link.</li>
  <li>The host taps <b>Start game</b>. Empty seats are played by AI rivals.</li>
  </ul>
- <p>The host's phone is the referee and checks every move. If a friend drops out, everyone waits up to 30 seconds. After that an AI takes over their stall for the rest of the game. If the host drops out for more than 30 seconds, the game ends. Coins, XP and achievements save on each player's own phone.</p>
+ <p>The host's phone is the referee and checks every move. If a friend drops out, everyone waits up to 20 seconds. After that an AI takes over their stall for the rest of the game. If the host drops out for more than 20 seconds, the game ends. Online games aren't saved, but coins, XP and achievements save on each player's own phone.</p>
 
  <h3>Saving and progress</h3>
  <p><b>Saving.</b> Your game saves itself after every move and at the end of every turn. You can also save from the pause menu. Tap <b>Continue saved game</b> on the start screen to carry on.</p>
@@ -4868,7 +4868,7 @@ function stallFx(){players.forEach((p,i)=>{const host=i?document.querySelector("
  n.textContent="🔥 Hot streak: cook a Classic Nasi Lemak from all 5 basics on two of your turns in a row, and the second one scores +1. Keep cooking a Classic every turn to keep the streak going (+1 once per turn). Mak Cik's shortcut doesn't count.";b.appendChild(n)}}
 
 // ---- v2.7 MP trial: room-code multiplayer for phones (PeerJS, host phone is the referee) ----
-const MP_PREFIX="nasilemak-cg-",MP_ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789",MP_WAIT=30,MP_HB=3000,MP_DEAD=10000;
+const MP_PREFIX="nasilemak-cg-",MP_ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789",MP_WAIT=20,MP_HB=3000,MP_DEAD=10000;
 const NET={role:null,inGame:false,peer:null,code:null,stalls:3,friends:1,guests:[],conn:null,myName:"",mySeat:0,hostName:"",tok:null,rid:0,pend:{},q:Promise.resolve(),fxq:Promise.resolve(),banned:new Set(),last:0,hb:null,holds:{},lostAt:0,ended:false,view:"menu",msg:"",win:null,refund:false,logOk:false,n:0,connAt:0,askId:0};
 const mpEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mpHost_=()=>NET.role==="host",mpGuest_=()=>NET.role==="guest";
@@ -5200,6 +5200,14 @@ async function mpCall(fn,a){const me=players[0],m={t:"rpc",id:++NET.rid,fn,args:
  if(mpHost_()&&NET.inGame&&!was&&gameOver){NET.win=w?pi(w):null;NET.guests.forEach(g=>clearTimeout(g.timer));players.forEach(p=>{if(p._turnRes){const f=p._turnRes;p._turnRes=null;f()}});mpPush(true);NET.inGame=false;NET.guests=NET.guests.filter(g=>!g.gone&&!g.offline);mpHoldUI()}
  if(NET.role&&gameOver){const t=mpHost_()?"Back to the room":"Wait for next game",f=()=>{if(NET.role)$("againBtn").textContent=t};f();setTimeout(f,50);setTimeout(f,1500)}return r}}
 {const _sg=saveGame;saveGame=function(){if(NET.role)return;return _sg.apply(this,arguments)}}
+/* online games are never saved: no autosave, no Save game button, no save when the app is hidden, and an online game must not
+   clear or offer the single-player game saved on this phone */
+{const _cs=clearSave;clearSave=function(){if(NET.role)return;return _cs.apply(this,arguments)}}
+{const _sr=syncResume;syncResume=function(){const r=_sr.apply(this,arguments);if(NET.role){const b=$("resumeBox");if(b)b.hidden=true}return r}}
+const MP_NOSAVE="Online games aren't saved. If your connection drops, you have "+MP_WAIT+" seconds to reconnect.";
+{const sb=$("saveBtn"),_o=sb.onclick;sb.onclick=function(){if(NET.role){$("saveNote").textContent=MP_NOSAVE;Sfx.play("error");return}return _o.apply(this,arguments)}}
+{const _pi=pzInfo;pzInfo=function(){const r=_pi.apply(this,arguments);const on=!!NET.role,sb=$("saveBtn"),n=$("saveNote");sb.disabled=on;sb.title=on?MP_NOSAVE:"";
+ if(on)n.textContent=MP_NOSAVE;else if(n.textContent===MP_NOSAVE)n.textContent="Your game also saves itself after each of your moves and at the end of every turn.";return r}}
 {const ab=$("againBtn"),_o=ab.onclick;ab.onclick=()=>{if(mpHost_()){$("endModal").hidden=true;init();NET.view="host";$("mpModal").hidden=false;mpUI();mpLobbyPush();return}
  if(mpGuest_()){$("endModal").hidden=true;setStatus(`Waiting for ${NET.hostName} to start another game…`);if(NET.lobby){NET.view="joined";$("mpModal").hidden=false;mpUI()}return}return _o()}}
 {const _an=askNew;askNew=async function(){if(!NET.role)return _an();
