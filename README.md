@@ -71,7 +71,7 @@ The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out f
 | Hungry Customer (Pelanggan Lapar) | Takes a rival's cheapest open pack to your stall. |
 | Mak Cik Nasi Lemak | Cook with only 3 different ingredients instead of all 5. |
 | Supplier (Pembekal) | Name a basic ingredient. Every rival hands over all of theirs. |
-| Officer (Pegawai) | Look at one rival's hand and take 2 cards of your choice. |
+| Officer (Pegawai) | Look at one rival's hand and take 2 cards of your choice. Once their hand is shown you must take the cards: cancelling uses up the Officer. |
 | Wholesaler (Pemborong) | Reveal 3 cards from the deck and keep every ingredient. |
 | Last-Minute Order (Pesanan Akhir) | Draw 2 cards. |
 | Mamak Uncle | Swap up to 2 of your cards for new ones. |

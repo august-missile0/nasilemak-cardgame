@@ -2439,7 +2439,7 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
  <tr><td>Supplier <i>(Pembekal)</i></td><td>2</td><td>Name an ingredient. Every rival hands over all of theirs.</td></tr>
  <tr><td>Wholesaler <i>(Pemborong)</i></td><td>2</td><td>Reveal 3 cards from the deck and keep every ingredient.</td></tr>
  <tr><td>Thief <i>(Pencuri)</i></td><td>2</td><td>Steal 1 random card from every rival.</td></tr>
- <tr><td>Officer <i>(Pegawai)</i></td><td>2</td><td>Look at one rival's hand and take 2 cards of your choice.</td></tr>
+ <tr><td>Officer <i>(Pegawai)</i></td><td>2</td><td>Look at one rival's hand and take 2 cards of your choice. Once their hand is shown you must take the cards: cancelling uses up the Officer.</td></tr>
  </tbody></table></div>
 
  <h3>New cards in 2.0</h3>
@@ -3196,7 +3196,7 @@ async function execWholesaler(p,c){await playCard(p,c);shout(p,"wholesaler");con
   if(keep){await flyTo(face(x.type),R($("deckPile")),handR(p),{w:58,h:82,dur:520,end:.8});p.hand.push(x);got.push(x.type);if(p.human)glow=new Set([x.id])}else{await flyTo(face(x.type),R($("deckPile")),R($("discardPile")),{w:58,h:82,dur:420});discard.push(x)}render()}
  log(`${nm(p)} ${V(p,"visit")} the wholesaler`+(got.length?`: ${got.join(", ")}.`:" but find no ingredients."));if(p.human)setStatus(`The Wholesaler revealed 3 cards; you kept ${got.length} ingredient${got.length===1?"":"s"}.`)}
 async function execThief(p,c){await playCard(p,c);shout(p,"thief");const moves=players.filter(q=>q!==p&&!q.shield&&q.hand.length).map(q=>({from:q,to:p,card:q.hand[Math.floor(Math.random()*q.hand.length)],show:p.human||q.human}));await transfer(moves);robbed(moves);if(p.human&&G)G.steals+=moves.length;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Thief steals a card from ${moves.length} stall${moves.length===1?"":"s"}.`)}
-async function execOfficer(p,c,t,cards){await playCard(p,c);shout(p,"officer");await transfer(cards.map(x=>({from:t,to:p,card:x,show:p.human||t.human})));shout(t,"robbed",300);if(p.human&&G)G.steals+=cards.length;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Officer inspects ${pos(t)} hand and confiscates ${cards.length} card${cards.length===1?"":"s"}.`)}
+async function execOfficer(p,c,t,cards){if(!cards.length){await playCard(p,c);log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Officer inspects ${pos(t)} hand but takes nothing. The Officer card is used up.`);return}await playCard(p,c);shout(p,"officer");await transfer(cards.map(x=>({from:t,to:p,card:x,show:p.human||t.human})));shout(t,"robbed",300);if(p.human&&G)G.steals+=cards.length;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Officer inspects ${pos(t)} hand and confiscates ${cards.length} card${cards.length===1?"":"s"}.`)}
 function checkWin(p){if(!gameOver&&score(p)>=TARGET())finishGame(p)}
 function trimHand(p){let n=0;while(p.hand.length>10){let i=p.hand.length-1;if(p.human||S.difficulty==="hard"){let best=-1,bc=1;ING.forEach(t=>{const k=count(p,t);if(k>bc){bc=k;best=t}});if(best!==-1)i=p.hand.findIndex(c=>c.type===best)}discard.push(p.hand.splice(i,1)[0]);n++}
  if(n)log(`${nm(p)} ${V(p,"discard")} ${n} card${n>1?"s":""} to keep to the 10-card hand limit.`)}
@@ -3354,8 +3354,9 @@ async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId
   const res=await chooseMany("Mamak Uncle","Pick up to 2 cards to swap for new ones from the deck.",pool.map(x=>({card:true,html:cardHTML(x),value:x.id})),2,false,[],"Swap");if(!res||!res.length)return false;await execMamak(me,c,pool.filter(x=>res.includes(x.id)));return true}
  if(c.type==="Officer"){const ts=others.filter(p=>p.hand.length);if(!ts.length){setStatus("No rival has cards in hand.");Sfx.play("error");return false}
   const v=await choose("Send the Officer","Inspect a rival's hand and take 2 cards.",ts.map(p=>stallOpt(p,p.hand.length+" cards")));if(v===null)return false;const t=players[v];
-  const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,t.hand.length)===1?"the card":"2 cards"} to confiscate.`,t.hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,t.hand.length),true);if(res===null)return false;
-  await execOfficer(me,c,t,t.hand.filter(x=>res.includes(x.id)));return true}
+  const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,t.hand.length)===1?"the card":"2 cards"} to confiscate. If you cancel now, the Officer card and the action are used up and you take nothing.`,t.hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,t.hand.length),true);
+  /* rule: once a rival's hand has been shown, cancelling forfeits the card, so nobody can peek and then pick another rival */
+  await execOfficer(me,c,t,res===null?[]:t.hand.filter(x=>res.includes(x.id)));return true}
  return false}
 function cardValue(r,t,delta){/* how much one more (+1) or one fewer (-1) card of type t matters to r */
  const n=count(r,t);if(delta>0)return n===0?3:n===1?1:.3;return n<=1?3:n===2?.8:.3}
@@ -4990,7 +4991,7 @@ function mpCheck(p,fn,a,co){if(!Object.prototype.hasOwnProperty.call(MP_ARGS,fn)
   case"execSupplier":{if(typeof a[1]!=="string"||!ING.includes(a[1]))return "Pick a basic ingredient.";break}
   case"execThief":{if(!o.some(q=>q.hand.length))return "No rival has cards to steal.";break}
   case"execOfficer":{const t1=a[1],cs=a[2];if(!mpRival(p,t1)||!t1.hand.length)return "Pick a rival with cards in hand.";const n=Math.min(2,t1.hand.length);
-   if(!mpPicks(t1,cs,n,n))return `Pick ${n===1?"the card":"2 cards"} from ${t1.name}'s hand.`;break}
+   if(!(Array.isArray(cs)&&!cs.length)&&!mpPicks(t1,cs,n,n))return `Pick ${n===1?"the card":"2 cards"} from ${t1.name}'s hand.`;break}
   case"execLast":{if(!market.length&&!discard.length)return "The deck is empty.";break}
   case"execDeliv":{if(!mpOpenPack(p,a[1]))return "You need a clean pack to seal.";break}
   case"execHungry":{const t1=a[1],k=a[2];if(!mpRival(p,t1)||!mpOpenPack(t1,k))return "That pack can't be taken.";if(pv(t1.packs[k])!==pv(t1.packs[cheapK(t1)]))return "The Hungry Customer only takes the cheapest open pack.";break}
