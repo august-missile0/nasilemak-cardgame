@@ -39,7 +39,8 @@ The host's phone runs the game and acts as referee. Each friend plays their turn
 - **If the host drops out** for more than 20 seconds, the game ends for everyone.
 - After a match the host can go **Back to the room** and start another game with the same friends.
 - Online matches are never saved: there's no autosave or Save game button, and a single-player game you saved on that phone stays untouched.
-- Coins, XP and achievements from an online match are saved on each player's own phone. Tournaments, boss battles and the other modes stay single player.
+- Coins, XP and achievements from an online match are saved on each player's own phone.
+- **Online-only badges (10):** Kawan Baik (finish an online game), Tuan Rumah (host a game that ends with 2+ friends at the table), Pasar Champion (beat at least 1 real friend), Raja Pasar Malam (win with 3 real friends), Kopi Session (3 games in a row in one room), Deal or No Deal (trade with a real friend), Kacau Kawan (Fly a real friend's pack), Tak Boleh Sentuh (block a friend's Fly with a Banana Leaf or their attack with a Kitchen Shield), Comeback King (reconnect in time, then win) and Full House (finish a game with 4 real players). Only moves between real players count, and the host's phone is the referee. Tournaments, boss battles and the other modes stay single player.
 
 Phones are connected through the free public [PeerJS](https://peerjs.com/) service. It only introduces the phones, and after that the game data goes directly from phone to phone, so no account or server is needed. Every phone needs internet. If the PeerJS service is down, you can't create a room, but single player still works. Some strict networks (such as office Wi-Fi) can block the phone-to-phone link.
 
