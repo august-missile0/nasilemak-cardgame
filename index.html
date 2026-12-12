@@ -38,7 +38,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;height:100%}
+html{-webkit-text-size-adjust:100%;height:100%;overflow-x:hidden;overflow-x:clip}/* the peeking hide-and-seek ingredients slide past the screen edge; never let the page pan sideways */
 body{margin:0;height:100%;height:100vh;height:100dvh;overflow:hidden;color:var(--cream);font:15px/1.35 "Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -624,6 +624,15 @@ button.hs:not(:disabled):hover{background:#ffffff14}
 .rpager .dots{display:flex;gap:6px}
 .rpager .dots i{width:10px;height:10px;border-radius:50%;background:#ffffff33;border:2px solid var(--ol)}
 .rpager .dots i.on{background:var(--gold)}
+.rpager .rmid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;flex:1}
+.rpager .rname{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rpager .dots{flex-wrap:wrap;justify-content:center}.rpager .dots i{cursor:pointer}
+.rules .rquick{background:#ffffff14;border:2px solid var(--ol);border-radius:12px;padding:8px 12px;margin:10px 0}
+.rules .rquick ol{margin:6px 0 0;padding-left:20px}.rules .rquick li{margin:2px 0}
+.rules ul{margin:6px 0;padding-left:20px}.rules ul li{margin:4px 0;font-size:14px}
+.rules .rtoc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.rules .rchip{font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:2px solid var(--ol);background:#ffffff1a;color:inherit;cursor:pointer}
+.rules .rchip:hover{background:#ffffff33}
 .rules .rpage[hidden]{display:none!important}
 @media (max-height:860px),(max-width:480px){ .modal{padding:16px 16px 14px;border-radius:16px}
  .modal h2{font-size:21px;margin-bottom:6px}
@@ -940,6 +949,7 @@ body.bmicro .acts .btn{min-height:32px}
 .gbtn .gav{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;border:2.5px solid var(--ol,#2b1a0c);background:#fff}
 .gbtn .gav svg{width:100%;height:100%;display:block}
 .gbtn[aria-pressed="true"]{border-color:#ffd54f;background:#ffd54f2e;box-shadow:0 0 0 3px #ffd54f55;transform:translateY(-1px)}
+@media (max-width:380px){.gbtn{gap:6px;padding:6px 8px;font-size:14px;min-width:0}.gbtn .gav{width:40px;height:40px}}
 .perr{margin:8px 0 0;color:#ffab91;font-weight:700;font-size:13px}
 
 /* ================= v2.0 additions ================= */
@@ -2166,6 +2176,7 @@ body.L2.mk .pbadge em{display:none}body.L2.mk .pbadge{padding:0 2px;font-size:11
 @media (max-width:400px){.alb-all{gap:4px}.alb-allb{font-size:11px!important;padding:5px 2px!important;letter-spacing:-.02em}}
 /* v2.7 cook tip under Your Hand may use 2 lines instead of being cut off */
 #hint.hint{white-space:normal!important;text-overflow:clip!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
+body.L2 #handSec .hz-head #hint.hint{padding:0 2px 1px 3px!important;margin-left:-3px}/* room for the first letter and its shadow, so the clip doesn't trim it */
 
 /* v2.7 tablets: the round / target / time chips drop their words (like phones) instead of squashing them into the numbers */
 @media (max-width:819px){body.L2 #topBar li .w{display:none!important}}
@@ -2402,101 +2413,145 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
  <h2>How to play</h2>
- <h3>The goal</h3>
- <p>You run a nasi lemak stall at the night market, competing against 1 to 3 rival hawkers. Collect ingredients, cook packs of Nasi Lemak and be the first stall to reach the target: <b>6 valid points</b> in 2.0 mode or <b>5 valid points</b> in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
- <p><b>Two rule sets.</b> <b>Classic</b> is the original game with 77 cards. <b>2.0</b> keeps everything from Classic and adds special ingredients, new action cards, a recipe menu with fixed points and market events. You choose the mode when you open your stall.</p>
- <h4>The game screen</h4>
- <p>From top to bottom: the <b>top bar</b> shows the round, the target, the time and the sound, help and pause buttons. Below it are your <b>rivals</b>, with their points, cards and cooked packs. The <b>table</b> holds the Market Deck, the Nasi Lemak pile, the discard pile and the Current Turn banner. Then comes <b>your stall</b>, with your points and your hand, and at the bottom the <b>action bar</b> with Trade and End Turn. The recent log slides in from the arrow tab on the right edge. On phones and tablets the game is played in portrait; turning the device sideways pauses it until you rotate back.</p>
- <h4>Setting up</h4>
- <p>Everyone starts with 5 cards, and you go first. The Nasi Lemak pile holds 15 packs. In Classic mode, 10 packs are worth 1 point and 5 are worth 2, and you only find out a pack's value when you claim it. In 2.0 mode the recipe you cook decides the points, and the pile only limits how many packs can be cooked.</p>
+ <h3>Welcome</h3>
+ <p>You run a nasi lemak stall at the night market against 1 to 3 rival hawkers. Collect ingredients, cook packs of nasi lemak, and be the first stall to reach the target: <b>6 points</b> in 2.0 mode or <b>5 points</b> in Classic mode. Only clean packs count. A pack with a Fly on it scores 0 until the Fly is gone.</p>
+ <div class="rquick"><b>The game in 4 steps</b>
+ <ol><li>Your turn starts and you draw 2 cards.</li><li>Take up to 3 actions: cook, use an action card or trade.</li><li>Tap End Turn, and keep no more than 10 cards.</li><li>First stall to the target wins.</li></ol></div>
+ <p><b>Two rule sets.</b> <b>Classic</b> is the original 77-card game. <b>2.0</b> adds special ingredients, a recipe menu with fixed points, new action and defence cards, the hot streak and market events. You choose the rules when you open your stall.</p>
+ <h4>In this guide</h4>
+ <div class="rtoc"></div>
 
  <h3>Your turn</h3>
- <p><b>1. Draw.</b> When your turn starts, you draw 2 cards from the Market Deck automatically.</p>
- <p><b>2. Take up to 3 actions.</b> The Current Turn banner shows how many actions you have left. Each action below costs 1, and you can mix them in any order:</p>
- <p>&bull; <b>Cook.</b> Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe name and its points. Tap it to cook.<br>&bull; <b>Use an action card.</b> Tap the card to open it, then tap <b>Use card</b>. You can also drag an action card out of your hand. Drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to target.<br>&bull; <b>Trade</b> ingredients with a rival using the Trade button.</p>
- <p><b>3. End your turn.</b> When your actions run out, an End Turn box pops up. You can also tap End Turn early. You may hold up to 10 cards at the end of your turn. If you have more, you choose which ones to discard, and spare duplicates are suggested first.</p>
- <h4>Your hand</h4>
- <p>Your hand is sorted by type: the 5 basic ingredients, then special ingredients, attack, defence and other action cards. Duplicates stack with a ×N badge. The Cook row above your hand lights up each basic ingredient you hold, and the tip beside it shows what your closest recipe still needs. When your hand is wider than the screen, swipe it, use the round arrow buttons at its edges, or scroll with the mouse wheel. Tap any card to see what it does.</p>
+ <p><b>1. Draw.</b> You draw 2 cards from the Market Deck when your turn starts.</p>
+ <p><b>2. Take up to 3 actions.</b> The Current Turn banner counts them down. Each of these costs 1 action, in any order:</p>
+ <ul>
+ <li><b>Cook.</b> When you can cook, a glowing cook strip appears in the Current Turn banner with the recipe and its points. Tap it.</li>
+ <li><b>Use an action card.</b> Tap the card, then <b>Use card</b>. Or drag it out of your hand, and drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to hit.</li>
+ <li><b>Trade</b> ingredients with a rival using the Trade button.</li>
+ </ul>
+ <p><b>3. End your turn.</b> When your actions run out, an End Turn box pops up. You can also end early. If you hold more than 10 cards, you pick which to throw away, and spare duplicates are suggested first.</p>
+ <h4>Your hand and the screen</h4>
+ <p>From the top: the <b>top bar</b> (round, target, time, sound, help and pause), the <b>rival stalls</b> (the one whose turn it is glows), <b>your stall</b> with the packs you've cooked, the <b>table</b> (Market Deck, Nasi Lemak pile, discards and the Current Turn banner), <b>your hand</b>, and the <b>Trade</b> and <b>End Turn</b> buttons. The recent log slides out from the arrow tab on the right edge.</p>
+ <p>Your hand is sorted by type: basic ingredients, special ingredients, attack, defence, then other action cards. Duplicates stack with a ×N badge. The <b>Cook</b> row above your hand lights up the basics you hold, and the tip beside it says what your closest recipe still needs. Swipe the hand, or use its arrow buttons, when it's wider than the screen. Tap any card to see what it does.</p>
 
  <h3>Cooking</h3>
- <p>A basic Nasi Lemak needs one of each basic ingredient: Rice, Egg, Peanuts, Sambal Bilis and Cucumber. With the <b>Mak Cik Nasi Lemak</b> card you can cook with just 3 different basic ingredients instead. This is Mak Cik's shortcut, and it always makes a 1-point Classic Nasi Lemak.</p>
- <p><b>Classic mode.</b> Cooking claims the top pack of the Nasi Lemak pile, worth 1 or 2 points.</p>
- <p><b>2.0 mode.</b> Every recipe scores a fixed number of points. If you can cook more than one, you choose from the menu. A Fly still makes the whole pack score 0. The recipe book in the pause menu shows what you have and what you're missing.</p>
+ <p>A Nasi Lemak needs one of each <b>basic ingredient</b>: Rice, Egg, Peanuts, Sambal Bilis and Cucumber.</p>
+ <p><b>Mak Cik's shortcut.</b> With the Mak Cik Nasi Lemak card, any 3 different basics are enough. A shortcut pack is always a 1-point Classic, and it never gets a streak or event bonus.</p>
+ <p><b>Classic mode.</b> Cooking claims the top pack of the Nasi Lemak pile. It's worth 1 or 2 points, and you find out which when you claim it.</p>
+ <p><b>2.0 mode.</b> The recipe decides the points. If you can cook more than one, you pick from the menu. The pile of 15 packs only limits how many can be cooked in total.</p>
  <div class="ctable"><table><thead><tr><th>Recipe (2.0)</th><th>Ingredients</th><th>Points</th></tr></thead><tbody>
- <tr><td>Classic Nasi Lemak</td><td>All 5 basics, or any 3 different basics + the Mak Cik card</td><td>1</td></tr><tr><td>Ayam Special</td><td>5 basics + Ayam Goreng</td><td>2</td></tr><tr><td>Rendang Special</td><td>5 basics + Rendang (rare)</td><td>2</td></tr><tr><td>Sambal Special</td><td>5 basics + Special Sambal</td><td>2</td></tr><tr><td>Nasi Lemak Royale</td><td>Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal</td><td>3</td></tr>
+ <tr><td>Classic Nasi Lemak</td><td>All 5 basics, or 3 different basics + Mak Cik</td><td>1</td></tr><tr><td>Ayam Special</td><td>5 basics + Ayam Goreng</td><td>2</td></tr><tr><td>Rendang Special</td><td>5 basics + Rendang (rare)</td><td>2</td></tr><tr><td>Sambal Special</td><td>5 basics + Special Sambal</td><td>2</td></tr><tr><td>Nasi Lemak Royale</td><td>Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal</td><td>3</td></tr>
  </tbody></table></div>
- <p>Choose wisely between cooking a quick 1-point pack now and waiting for rare ingredients and a bigger score.</p>
- <p><b>🔥 Hot streak (2.0 mode).</b> Cook a Classic Nasi Lemak from all 5 basics on two of your turns in a row, and the second one scores <b>+1</b> (2 points). Keep cooking a Classic on every turn and each one scores +1, once per turn. A turn without a full Classic ends the streak, and Mak Cik's shortcut doesn't count. A 🔥 badge on a stall shows a streak is live, so holding a second set of basics for next turn can pay off. Rivals have streaks too.</p>
+ <p><b>🔥 Hot streak (2.0).</b> Cook a full 5-basic Classic on two of your turns in a row, and the second one scores <b>+1</b>. Keep it going and every Classic scores +1, once per turn. A turn without a full Classic ends the streak. A 🔥 badge shows a live streak, on your stall and on rivals' stalls.</p>
+ <p>The big choice: cook a quick 1-point pack now, or hold on for a special ingredient and a bigger recipe. The Recipe book in the pause menu shows what you have and what's missing.</p>
 
  <h3>Action cards</h3>
- <p><b>Card symbols.</b> The badge in the corner of every card shows its type: 🍃 green for ingredients, ✨ gold for special ingredients, ⭐ blue for action cards, ⚔️ red for attacks and 🛡️ teal for defence. The card album is sorted the same way.</p>
- <p>These cards are in both modes. Used cards go to the discard pile, and when the Market Deck runs out, the discard pile is shuffled into a new deck.</p>
- <div class="ctable"><table><thead><tr><th>Action card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
- <tr><td>Fly <i>(Lalat)</i></td><td>8</td><td>Lands on a rival's clean pack of your choice. That pack scores 0.</td></tr>
- <tr><td>Fly Swatter <i>(Pemukul Lalat)</i></td><td>5</td><td>Removes a Fly from one of your packs.</td></tr>
- <tr><td>Fan <i>(Kipas)</i></td><td>3</td><td>Blows a Fly off your pack onto a rival's pack.</td></tr>
- <tr><td>Mak Cik Nasi Lemak</td><td>3</td><td>Cook with only 3 different basic ingredients.</td></tr>
+ <p>These are in both modes. The corner badge shows a card's type: 🍃 ingredient, ✨ special ingredient, ⭐ action, ⚔️ attack, 🛡️ defence. Used cards go to the discard pile, which is shuffled into a new deck when the Market Deck runs out.</p>
+ <div class="ctable"><table><thead><tr><th>Card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
+ <tr><td>⚔️ Fly <i>(Lalat)</i></td><td>8</td><td>Lands on a rival's clean pack of your choice. That pack scores 0.</td></tr>
+ <tr><td>🛡️ Fly Swatter <i>(Pemukul Lalat)</i></td><td>5</td><td>Removes a Fly from one of your packs.</td></tr>
+ <tr><td>🛡️ Fan <i>(Kipas)</i></td><td>3</td><td>Blows a Fly off your pack onto a rival's clean pack.</td></tr>
+ <tr><td>Mak Cik Nasi Lemak</td><td>3</td><td>Cook with any 3 different basic ingredients.</td></tr>
  <tr><td>Supplier <i>(Pembekal)</i></td><td>2</td><td>Name an ingredient. Every rival hands over all of theirs.</td></tr>
  <tr><td>Wholesaler <i>(Pemborong)</i></td><td>2</td><td>Reveal 3 cards from the deck and keep every ingredient.</td></tr>
  <tr><td>Thief <i>(Pencuri)</i></td><td>2</td><td>Steal 1 random card from every rival.</td></tr>
- <tr><td>Officer <i>(Pegawai)</i></td><td>2</td><td>Look at one rival's hand and take 2 cards of your choice. Once their hand is shown you must take the cards: cancelling uses up the Officer.</td></tr>
+ <tr><td>Officer <i>(Pegawai)</i></td><td>2</td><td>Pick a rival, look at their hand and take 2 cards (or their last card). Once you've seen the hand you must take them: Cancel uses up the Officer and the action, and you take nothing.</td></tr>
  </tbody></table></div>
 
- <h3>New cards in 2.0</h3>
- <p>2.0 mode adds 35 cards to the Market Deck: three special ingredients for the recipes, and eleven new action cards. Four of them, marked 🛡️, are defence cards that protect your packs and your stall.</p>
- <div class="ctable"><table><thead><tr><th>New card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
- <tr><td>Ayam Goreng</td><td>5</td><td>Special ingredient for Ayam Special and Royale.</td></tr>
- <tr><td>Rendang</td><td>3</td><td>Rare special ingredient for Rendang Special and Royale.</td></tr>
- <tr><td>Special Sambal <i>(Sambal Istimewa)</i></td><td>4</td><td>Special ingredient for Sambal Special and Royale.</td></tr>
+ <h3>2.0 cards</h3>
+ <p>2.0 mode adds 35 cards: 3 special ingredients, 7 new action cards and 4 defence cards (next page).</p>
+ <div class="ctable"><table><thead><tr><th>Card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
+ <tr><td>✨ Ayam Goreng</td><td>5</td><td>Special ingredient for Ayam Special and Royale.</td></tr>
+ <tr><td>✨ Rendang</td><td>3</td><td>Rare special ingredient for Rendang Special and Royale.</td></tr>
+ <tr><td>✨ Special Sambal <i>(Sambal Istimewa)</i></td><td>4</td><td>Special ingredient for Sambal Special and Royale.</td></tr>
  <tr><td>Teh Tarik</td><td>3</td><td>Free to use, and gives you 1 extra action this turn.</td></tr>
- <tr><td>Food Delivery <i>(Penghantaran)</i></td><td>2</td><td>Seals one of your clean packs. Flies, Fans, Critics and Customers can't target it.</td></tr>
- <tr><td>Hungry Customer <i>(Pelanggan Lapar)</i></td><td>2</td><td>Takes a rival's cheapest open pack to your stall.</td></tr>
- <tr><td>Food Critic <i>(Pengkritik)</i></td><td>2</td><td>A rival's best open pack worth 2 or more loses 1 point for good.</td></tr>
- <tr><td>Rainy Day <i>(Hari Hujan)</i></td><td>2</td><td>Every rival has 1 fewer action on their next turn. Rain falls over the market until play comes back round to you.</td></tr>
- <tr><td>Mamak Uncle</td><td>2</td><td>Swap up to 2 of your cards for new ones.</td></tr>
  <tr><td>Last-Minute Order <i>(Pesanan Akhir)</i></td><td>2</td><td>Draw 2 cards.</td></tr>
- <tr><td>🛡️ Banana Leaf Cover <i>(Daun Pisang)</i></td><td>2</td><td>Cover one of your open packs. The next Fly that lands on it, from a Fly or a Fan, is blocked and the leaf is used up. A 🍃 marks a covered pack.</td></tr>
- <tr><td>🛡️ Fresh Coconut Water <i>(Air Kelapa)</i></td><td>2</td><td>Removes the Fly and the bad review from one of your packs, so it scores its full points again.</td></tr>
- <tr><td>🛡️ Kitchen Shield <i>(Perisai Dapur)</i></td><td>2</td><td>Until your next turn starts, rivals can't target your stall with a Fly, Fan, Hungry Customer, Food Critic or Officer, and Thief, Supplier and Rainy Day skip you. A 🛡️ badge shows on a shielded stall.</td></tr>
- <tr><td>🛡️ Premium Packaging <i>(Bungkus Premium)</i></td><td>2</td><td>Give up 1 ingredient card to seal one of your open packs, like Food Delivery. It doesn't use up an action.</td></tr>
+ <tr><td>Mamak Uncle</td><td>2</td><td>Swap up to 2 of your cards for new ones.</td></tr>
+ <tr><td>⚔️ Hungry Customer <i>(Pelanggan Lapar)</i></td><td>2</td><td>Takes a rival's cheapest open pack to your stall.</td></tr>
+ <tr><td>⚔️ Food Critic <i>(Pengkritik)</i></td><td>2</td><td>A rival's best open pack worth 2 or more loses 1 point for good.</td></tr>
+ <tr><td>Rainy Day <i>(Hari Hujan)</i></td><td>2</td><td>Every rival has 1 fewer action on their next turn.</td></tr>
+ <tr><td>🛡️ Food Delivery <i>(Penghantaran)</i></td><td>2</td><td>Seals one of your clean packs. Flies, Fans, Critics and Hungry Customers can't touch it.</td></tr>
  </tbody></table></div>
+
+ <h3>Defence cards</h3>
+ <p>Four 🛡️ cards in 2.0 mode protect your packs and your stall. Rivals play them too.</p>
+ <div class="ctable"><table><thead><tr><th>Card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
+ <tr><td>🛡️ Banana Leaf Cover <i>(Daun Pisang)</i></td><td>2</td><td>Cover one of your open packs. The next Fly that lands on it, from a Fly or a Fan, is blocked and the leaf is used up. A 🍃 marks a covered pack.</td></tr>
+ <tr><td>🛡️ Fresh Coconut Water <i>(Air Kelapa)</i></td><td>2</td><td>Washes the Fly and the bad review off one of your packs, so it scores its full points again.</td></tr>
+ <tr><td>🛡️ Kitchen Shield <i>(Perisai Dapur)</i></td><td>2</td><td>Until your next turn, rivals can't target your stall with a Fly, Fan, Hungry Customer, Food Critic or Officer, and Thief, Supplier and Rainy Day skip you. A 🛡️ badge shows on a shielded stall.</td></tr>
+ <tr><td>🛡️ Premium Packaging <i>(Bungkus Premium)</i></td><td>2</td><td>Seal one of your open packs, like Food Delivery, by giving up 1 ingredient card. It doesn't use an action.</td></tr>
+ </tbody></table></div>
+ <p><b>Which one when?</b> Seal your best pack with Food Delivery or Premium Packaging. Cover it with a Banana Leaf if you expect one Fly. Use Coconut Water to rescue a pack that's already hit. Raise a Kitchen Shield when you're close to winning and everyone is coming for you.</p>
 
  <h3>Trading</h3>
- <p>Tap <b>Trade</b> to open the trade window. It starts with the rival most likely to have what you need, and you can switch rivals at the top. Tap the ingredients you'll give, then pick up to 2 you want back. The rival accepts or refuses depending on how much the deal helps them, so offering more, or giving them something they're missing, makes a yes more likely. You can't see their hand, so if they don't have what you asked for, they'll tell you. A trade uses 1 action whether or not it goes through.</p>
- <p>Rivals also offer trades to you and to each other. When one makes you an offer, the card you'd give and the card you'd get are highlighted among your ingredients, and you choose Accept or Decline.</p>
+ <p>Tap <b>Trade</b>. The window opens on the rival most likely to have what you need, and you can switch rivals at the top. Tap what you'll give, then pick up to 2 cards you want back. The rival says yes or no depending on how much the deal helps them, so offering more, or something they're missing, helps. You can't see their hand, so they'll tell you if they don't have it. A trade costs 1 action whether or not it goes through.</p>
+ <p>Rivals offer trades too. The cards you'd give and get are highlighted in your hand, and you choose Accept or Decline.</p>
 
  <h3>Market events</h3>
- <p>In 2.0 mode a random event starts every 3 to 4 rounds and lasts 2 rounds. The event card on the table shows what's on. You can switch events off in Settings. Mak Cik's shortcut never gets an event bonus.</p>
+ <p>In 2.0 mode, a random event starts every 3 to 4 rounds and lasts 2 rounds. The event card on the table shows what's on. You can switch events off in Settings.</p>
  <div class="ctable"><table><thead><tr><th>Event</th><th>Effect</th></tr></thead><tbody>
  <tr><td>⏰ Lunch Rush</td><td>The first stall to cook gets +1 point.</td></tr><tr><td>📦 Ingredient Shortage</td><td>One basic ingredient is sold out: drawn copies go back under the deck. Trade or steal it instead.</td></tr><tr><td>🏮 Night Market Festival</td><td>Special recipes (Ayam, Rendang, Sambal Special and Royale) score +1.</td></tr><tr><td>🎁 Supplier Promotion</td><td>The Supplier card names two ingredients, and every rival hands over all of both.</td></tr><tr><td>⭐ Recipe of the Day</td><td>One featured special recipe scores +1 for every stall.</td></tr>
  </tbody></table></div>
 
- <h3>Winning and rivals</h3>
- <p><b>Winning.</b> The moment a stall reaches the target, it wins. If the Nasi Lemak pile runs out first, the current turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row after the first pack, the night market closes and the highest score wins. Ties are possible.</p>
- <p><b>Difficulty.</b> Difficulty mainly changes how well rivals think. On <b>Easy</b>, rivals make plenty of mistakes: they misjudge which card to play, overlook good moves, aim at random stalls and sometimes take a teh tarik break. On <b>Normal</b>, they play sensibly but still slip up now and then. On <b>Hard</b>, they weigh every move: they watch who is close to winning, play cards in a smart order (draw or grab a special first, then cook the bigger recipe), save attacks for the moment they hurt most and only accept trades that help them. You can change the difficulty at any time in Settings. A new number of rivals takes effect from your next game.</p>
- <p><b>Personalities.</b> Every rival has a character on top of the difficulty level, with a tag over the stall when it plays its signature move. <b>Mak Cik Pro</b> cooks the moment she can, uses Mak Cik's shortcut and trades for what she's missing. <b>Pak Cik Strategist</b> collects special ingredients, waits for 2- and 3-point recipes and seals his big packs. <b>Si Licik</b> steals before anything else and takes the cards you need most. <b>Uncle Lucky</b> often plays a random (but legal) move. <b>Sambal Queen</b> aims every attack at whoever is closest to winning, and defends when she leads.</p>
- <p><b>The board.</b> From the top: the rival stalls with their points and cards (the rival whose turn it is glows), then your own stall, where every nasi lemak pack you cook goes on the shelf, then the table with whose turn it is, the Market Deck, the Nasi Lemak pile and the discards, then your hand and the Trade and End Turn buttons.</p>
- <p><b>Warning badges.</b> A badge on a rival's stall warns you when they are leading, close to winning or holding a big hand. Tap a stall to see that rival's details.</p>
+ <h3>Winning</h3>
+ <p>The moment a stall reaches the target, it wins.</p>
+ <p>The game can also end early. If the Nasi Lemak pile runs out, the current turn finishes and the highest score wins. If nobody cooks for 5 rounds in a row after the first pack, the night market closes and the highest score wins. Ties are possible.</p>
+
+ <h3>Your rivals</h3>
+ <p><b>Difficulty</b> changes how well rivals think:</p>
+ <ul>
+ <li><b>Easy:</b> they misjudge moves, miss chances, aim at random and sometimes take a teh tarik break.</li>
+ <li><b>Normal:</b> they play sensibly but still slip up now and then.</li>
+ <li><b>Hard:</b> they weigh every move. They watch who is about to win, play cards in a smart order (draw or grab a special first, then cook the bigger recipe), save attacks and defence cards for the right moment, and only accept trades that help them.</li>
+ </ul>
+ <p>You can change the difficulty any time in Settings. A new number of rivals starts from your next game.</p>
+ <p><b>Personalities.</b> Every rival also has a character, and a tag pops up over their stall when they play their signature move:</p>
+ <ul>
+ <li><b>Mak Cik Pro</b> cooks the moment she can, uses Mak Cik's shortcut and trades for what she's missing.</li>
+ <li><b>Pak Cik Strategist</b> collects specials, waits for 2- and 3-point recipes and protects his big packs.</li>
+ <li><b>Si Licik</b> steals first and takes the cards you need most.</li>
+ <li><b>Uncle Lucky</b> often plays a random (but legal) move.</li>
+ <li><b>Sambal Queen</b> aims every attack at whoever is closest to winning, and defends when she leads.</li>
+ </ul>
+ <p><b>Warning badges</b> on a rival's stall show when they're leading, close to winning or holding a big hand. Tap a stall for that rival's details.</p>
 
  <h3>Game modes</h3>
- <p><b>Quick Game:</b> one match, first to the target wins. New players also get an <b>Easy first match</b>, with 1 rival on Easy and no market events.</p>
- <p><b>Tournament:</b> 3 rounds against the same rivals at different markets. Each round awards points by finishing place (1st 5, 2nd 3, 3rd 2, 4th 1), and the most points after round 3 makes you Night Market Champion.</p>
- <p><b>Boss Battle:</b> a one-on-one match against a famous hawker with special powers. Bosses always play on Hard. Beat one to unlock the next, and win a card pack with a guaranteed Legendary design.</p>
- <p><b>Night Market Survival:</b> win night after night. Each night brings more and tougher rivals, and market events come faster. One loss ends the run.</p>
- <p><b>Cooking Championship:</b> exactly 8 rounds with no target. The most points wins, and a tie goes to the stall that cooked the most points.</p>
+ <p><b>Quick Game:</b> one match, first to the target wins. New players also get an <b>Easy first match</b>: 1 rival on Easy and no market events.</p>
+ <p><b>Tournament:</b> 3 rounds against the same rivals. Each round gives points by place (1st 5, 2nd 3, 3rd 2, 4th 1), and the most points after round 3 wins.</p>
+ <p><b>Boss Battle:</b> one-on-one against a famous hawker with special powers, always on Hard. Beat one to unlock the next and win a card pack with a guaranteed Legendary design.</p>
+ <p><b>Night Market Survival:</b> win night after night against more and tougher rivals. One loss ends the run.</p>
+ <p><b>Cooking Championship:</b> exactly 8 rounds with no target. Most points wins.</p>
  <p><b>Challenge Mode:</b> one match with a special rule. Win it for bonus coins the first time.</p>
  <div class="ctable"><table><thead><tr><th>Challenge</th><th>Rules</th></tr></thead><tbody>
  <tr><td>🌧️ Rainy Season</td><td>You get 2 actions per turn. 3 Normal rivals.</td></tr><tr><td>🧺 Lean Kitchen</td><td>Your hand limit is 6 cards. 3 Normal rivals.</td></tr><tr><td>🍽️ Fine Dining</td><td>Only special recipes (2+ points) can be cooked, by anyone. 2 Normal rivals.</td></tr><tr><td>💪 Tough Crowd</td><td>3 Hard rivals and a target of 7 points.</td></tr><tr><td>⏱️ Against the Clock</td><td>Reach 6 points or lead after round 8. 3 Normal rivals.</td></tr><tr><td>👑 Ultimate Hawker</td><td>2 actions, a 6-card hand and 3 Hard rivals.</td></tr>
  </tbody></table></div>
 
- <h3>Pause menu and progress</h3>
- <p><b>Pause menu.</b> Tap the gear button to pause the game. From there you can save, view match stats, check the discard pile, start a new game, open the guides (this page, the recipe book, the deck guide and the tutorial), visit your collection and change the settings.</p>
- <p><b>Saving.</b> Your game saves automatically at the start of each of your turns, and you can save at any moment from the pause menu. Continue it from the start screen.</p>
- <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Tap a design to use it on one card, or use the <b>Common / Rare / Epic / Legendary</b> buttons at the top to put that rarity on every card you own it for at once.</p>
- <p><b>My stall.</b> Spend coins on awnings, signboards, decorations and counters for your own stall.</p>
- <p><b>Phones and tablets.</b> The game is played upright, in portrait. If you turn your device sideways, a <b>Please turn your device upright</b> message covers the screen and your game pauses. Turn the device back upright and tap Resume to carry on. Opening the keyboard, for example to type your name, doesn't count as turning the device.</p>
- <p><b>Progress.</b> Every game earns XP. Level up to unlock new card backs, collect achievement badges and try the daily challenge.</p>
- <p><b>Tip:</b> save a Fly Swatter, a Banana Leaf or a Kitchen Shield for when you're close to winning, because rivals will target the leader.</p>
+ <h3>Play with friends</h3>
+ <p>Play one game on 2 to 4 phones, each player on their own phone. Every phone needs internet.</p>
+ <ul>
+ <li><b>Host:</b> tap <b>👥 Play with friends › Host a room</b>, choose the number of stalls, seats for friends, rules and AI difficulty, then <b>Create room</b>. Share the 4-letter code, the QR code or the link.</li>
+ <li><b>Friends:</b> tap <b>Play with friends › Join a room</b> and type the code, or scan the QR code or open the link.</li>
+ <li>The host taps <b>Start game</b>. Empty seats are played by AI rivals.</li>
+ </ul>
+ <p>The host's phone is the referee and checks every move. If a friend drops out, everyone waits up to 30 seconds. After that an AI takes over their stall for the rest of the game. If the host drops out for more than 30 seconds, the game ends. Coins, XP and achievements save on each player's own phone.</p>
+
+ <h3>Saving and progress</h3>
+ <p><b>Saving.</b> Your game saves itself after every move and at the end of every turn. You can also save from the pause menu. Tap <b>Continue saved game</b> on the start screen to carry on.</p>
+ <p><b>Pause menu.</b> The gear button pauses the game. From there you can save, see match stats, check the discard pile, start a new game, open the guides (this page, the Recipe book, the Deck guide and the tutorial), visit your collection and change settings.</p>
+ <p><b>Progress.</b> Every game earns XP and coins. Level up to unlock card backs, collect achievement badges and try the daily challenge.</p>
+ <p><b>Card album.</b> Spend coins on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Tap a design to use it on one card, or use the <b>Common / Rare / Epic / Legendary</b> buttons to switch every card you own it for.</p>
+ <p><b>My stall.</b> Spend coins on awnings, signboards, decorations and counters.</p>
+ <p><b>Phones and tablets.</b> Play upright, in portrait. Turning the device sideways pauses the game until you turn it back and tap Resume. Opening the keyboard doesn't count.</p>
+
+ <h3>Tips</h3>
+ <ul>
+ <li>Keep a Fly Swatter, Banana Leaf or Kitchen Shield for when you're close to winning. Rivals go after the leader.</li>
+ <li>Seal your 2- and 3-point packs. A Fly on a Royale costs you 3 points.</li>
+ <li>A 1-point Classic every turn adds up fast with the hot streak.</li>
+ <li>Watch the Cook tip above your hand. It tells you exactly what to trade or steal for.</li>
+ <li>Use the Officer on the rival with the biggest hand, and be ready to take what you see.</li>
+ <li>Play Teh Tarik first. The extra action is wasted if you've already used your three.</li>
+ </ul>
  <div class="mrow"><button class="btn gold" id="closeRules">Back to the game</button><button class="btn ghost" id="replayTour">Replay tutorial</button></div>
 </div></div>
 
@@ -3488,11 +3543,14 @@ $("logBtn").onclick=()=>document.body.classList.toggle("showlog");$("logClose").
 $("rulesBtn").onclick=()=>$("rulesModal").hidden=false;$("startRules").onclick=()=>$("rulesModal").hidden=false;$("closeRules").onclick=()=>$("rulesModal").hidden=true;
 $("againBtn").onclick=()=>{if(T&&!T.done){T.round++;T.next=true;keepT=true;init();$("startBtn").click()}else if(SV&&SV.alive){SV.next=true;init();$("startBtn").click()}else init()};$("endClose").onclick=()=>$("endModal").hidden=true;$("endSettings").onclick=()=>{$("endModal").hidden=true;init();openSettings()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("chooseModal").hidden&&!$("chooseCancel").hidden){$("chooseCancel").click();return}if(!$("rulesModal").hidden)$("rulesModal").hidden=true;else if(!$("settingsModal").hidden)$("settingsModal").hidden=true}});
-{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","Cooking","Action cards","New cards in 2.0","Trading","Market events","Winning and rivals","Game modes","Pause menu and progress"],pages=[[]];
+{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","Cooking","Action cards","2.0 cards","Defence cards","Trading","Market events","Winning","Your rivals","Game modes","Play with friends","Saving and progress","Tips"],pages=[[]];
 [...R.children].filter(e=>e.tagName!=="H2"&&e!==mrow).forEach(e=>{if(e.tagName==="H3"&&starts.includes(e.textContent))pages.push([]);pages[pages.length-1].push(e)});
 const divs=pages.map(g=>{const d=document.createElement("div");d.className="rpage";g.forEach(e=>d.appendChild(e));R.insertBefore(d,mrow);return d});
-const pg=document.createElement("div");pg.className="rpager";pg.innerHTML=`<button class="btn" id="rPrev">&lsaquo; Back</button><span class="dots">${divs.map(()=>"<i></i>").join("")}</span><button class="btn" id="rNext">Next &rsaquo;</button>`;R.insertBefore(pg,mrow);
-let cur=0;const show=i=>{cur=Math.max(0,Math.min(divs.length-1,i));divs.forEach((d,j)=>d.hidden=j!==cur);pg.querySelectorAll(".dots i").forEach((d,j)=>d.classList.toggle("on",j===cur));$("rPrev").disabled=cur===0;$("rNext").disabled=cur===divs.length-1;R.scrollTop=0};show(0);
+const names=divs.map(d=>{const h=d.querySelector("h3");return h?h.textContent:""});
+const pg=document.createElement("div");pg.className="rpager";pg.innerHTML=`<button class="btn" id="rPrev">&lsaquo; Back</button><span class="rmid"><span class="dots">${divs.map((d,j)=>`<i role="button" tabindex="0" data-rpage="${j}" aria-label="${names[j]}" title="${names[j]}"></i>`).join("")}</span><small class="rname"></small></span><button class="btn" id="rNext">Next &rsaquo;</button>`;R.insertBefore(pg,mrow);
+const toc=R.querySelector(".rtoc");if(toc)toc.innerHTML=names.slice(1).map((n,j)=>`<button class="rchip" data-rpage="${j+1}">${n}</button>`).join("");
+R.addEventListener("click",e=>{const b=e.target.closest("[data-rpage]");if(b)show(+b.dataset.rpage)});
+let cur=0;const show=i=>{cur=Math.max(0,Math.min(divs.length-1,i));divs.forEach((d,j)=>d.hidden=j!==cur);pg.querySelectorAll(".dots i").forEach((d,j)=>d.classList.toggle("on",j===cur));$("rPrev").disabled=cur===0;$("rNext").disabled=cur===divs.length-1;pg.querySelector(".rname").textContent=`${cur+1} / ${divs.length} · ${names[cur]}`;R.scrollTop=0;divs[cur].scrollTop=0};show(0);
 $("rPrev").onclick=()=>show(cur-1);$("rNext").onclick=()=>show(cur+1);
 new MutationObserver(()=>{if(!$("rulesModal").hidden)show(0)}).observe($("rulesModal"),{attributes:true,attributeFilter:["hidden"]})}
 function carEdge(){const H=$("hand");if(!H)return;const on=H.classList.contains("car"),m=H.scrollWidth-H.clientWidth;H.classList.toggle("fl",on&&H.scrollLeft>4);H.classList.toggle("fr",on&&H.scrollLeft<m-4);H.parentNode.classList.toggle("canswipe",on&&m>4)}

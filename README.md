@@ -44,6 +44,8 @@ Phones are connected through the free public [PeerJS](https://peerjs.com/) servi
 
 ## How to play
 
+The in-game **How to play** guide (the **?** button) covers the same rules in short pages: Your turn, Cooking, Action cards, 2.0 cards, Defence cards, Trading, Market events, Winning, Your rivals, Game modes, Play with friends, Saving and progress, and Tips. Its first page has a quick 4-step summary and a contents list that jumps straight to any topic.
+
 **Goal:** be the first stall to reach the target score in valid points: **6 in 2.0 mode**, 5 in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.
 
 **On your turn:**
@@ -65,7 +67,7 @@ The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out f
 
 | Card | What it does |
 | --- | --- |
-| Fly (Lalat) | Lands on a rival's best clean pack. That pack scores 0. |
+| Fly (Lalat) | Lands on a rival's clean pack of your choice. That pack scores 0. |
 | Fly Swatter (Pemukul Lalat) | Removes a Fly from one of your packs. |
 | Fan (Kipas) | Blows a Fly off your pack onto a rival's pack. |
 | Hungry Customer (Pelanggan Lapar) | Takes a rival's cheapest open pack to your stall. |
