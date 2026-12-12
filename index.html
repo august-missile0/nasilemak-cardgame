@@ -4586,7 +4586,7 @@ applyStall();syncStartPG();
  const _r=render;render=function(){const out=_r.apply(this,arguments);sched();return out};addEventListener("resize",sched);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched)}
 // ---- v2.7 MP trial: room-code multiplayer for phones (PeerJS, host phone is the referee) ----
-const MP_PREFIX="nasilemak-cg-",MP_ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789",MP_WAIT=30,MP_HB=3000,MP_DEAD=10000;
+const MP_PREFIX="nasilemak-cg-",MP_ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789",MP_WAIT=20,MP_HB=3000,MP_DEAD=10000;
 const NET={role:null,inGame:false,peer:null,code:null,stalls:3,friends:1,guests:[],conn:null,myName:"",mySeat:0,hostName:"",tok:null,rid:0,pend:{},q:Promise.resolve(),fxq:Promise.resolve(),banned:new Set(),last:0,hb:null,holds:{},lostAt:0,ended:false,view:"menu",msg:"",win:null,refund:false,logOk:false,n:0,connAt:0,askId:0};
 const mpEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mpHost_=()=>NET.role==="host",mpGuest_=()=>NET.role==="guest";
@@ -4918,6 +4918,14 @@ async function mpCall(fn,a){const me=players[0],m={t:"rpc",id:++NET.rid,fn,args:
  if(mpHost_()&&NET.inGame&&!was&&gameOver){NET.win=w?pi(w):null;NET.guests.forEach(g=>clearTimeout(g.timer));players.forEach(p=>{if(p._turnRes){const f=p._turnRes;p._turnRes=null;f()}});mpPush(true);NET.inGame=false;NET.guests=NET.guests.filter(g=>!g.gone&&!g.offline);mpHoldUI()}
  if(NET.role&&gameOver){const t=mpHost_()?"Back to the room":"Wait for next game",f=()=>{if(NET.role)$("againBtn").textContent=t};f();setTimeout(f,50);setTimeout(f,1500)}return r}}
 {const _sg=saveGame;saveGame=function(){if(NET.role)return;return _sg.apply(this,arguments)}}
+/* online games are never saved: no autosave, no Save game button, no save when the app is hidden, and an online game must not
+   clear or offer the single-player game saved on this phone */
+{const _cs=clearSave;clearSave=function(){if(NET.role)return;return _cs.apply(this,arguments)}}
+{const _sr=syncResume;syncResume=function(){const r=_sr.apply(this,arguments);if(NET.role){const b=$("resumeBox");if(b)b.hidden=true}return r}}
+const MP_NOSAVE="Online games aren't saved. If your connection drops, you have "+MP_WAIT+" seconds to reconnect.";
+{const sb=$("saveBtn"),_o=sb.onclick;sb.onclick=function(){if(NET.role){$("saveNote").textContent=MP_NOSAVE;Sfx.play("error");return}return _o.apply(this,arguments)}}
+{const _pi=pzInfo;pzInfo=function(){const r=_pi.apply(this,arguments);const on=!!NET.role,sb=$("saveBtn"),n=$("saveNote");sb.disabled=on;sb.title=on?MP_NOSAVE:"";
+ if(on)n.textContent=MP_NOSAVE;else if(n.textContent===MP_NOSAVE)n.textContent="Your game also saves itself after each of your moves and at the end of every turn.";return r}}
 {const ab=$("againBtn"),_o=ab.onclick;ab.onclick=()=>{if(mpHost_()){$("endModal").hidden=true;init();NET.view="host";$("mpModal").hidden=false;mpUI();mpLobbyPush();return}
  if(mpGuest_()){$("endModal").hidden=true;setStatus(`Waiting for ${NET.hostName} to start another game…`);if(NET.lobby){NET.view="joined";$("mpModal").hidden=false;mpUI()}return}return _o()}}
 {const _an=askNew;askNew=async function(){if(!NET.role)return _an();
