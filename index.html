@@ -1102,7 +1102,8 @@ svg.coin{width:1.25em;height:1.25em;flex:none;vertical-align:-.28em;filter:drop-
 .alb-c.on{outline:3px solid #7fe08a;outline-offset:2px}
 /* pack opening */
 .pk3{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-.pkc{display:grid;justify-items:center;gap:6px;animation:pkflip .8s cubic-bezier(.3,1.4,.5,1) both}
+.pkc{display:grid;justify-items:center;gap:6px;animation:pkflip .8s cubic-bezier(.3,1.4,.5,1) backwards}
+/* backwards, not both: holding the end transform kept each card on its own GPU layer, drawn at the small start size and stretched up, so pack cards looked blurry */
 .pkc .card{--ch:170px;pointer-events:none}
 .pkl{padding:2px 10px;border-radius:99px;font-size:13px;color:#fff}.pkl.rare{background:#0288d1}.pkl.epic{background:#8e24aa}.pkl.legend{background:linear-gradient(#ffca28,#f57f17);color:#3a2604}
 .pkc small{font-size:12px;color:var(--muted)}
