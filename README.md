@@ -2,9 +2,9 @@
 
 > The night market is buzzing and hungry customers are lining up! Fire up your stall, cook the tastiest nasi lemak in town and outsmart your rival hawkers. Reach 6 valid points first to become the star of the pasar malam.
 
-A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 3 AI rivals, or for up to 4 friends on their own phones with **Play with friends** (new in v2.3). Its gameplay follows **Nasi Lemak Rivals**, the PS Vita edition of the same game. Collect ingredients, cook packs of nasi lemak, trade with rival stalls, and send a Fly over to spoil their food. Everything comes in one HTML file. It works offline in any modern browser, on a phone, tablet or desktop.
+A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 3 AI rivals, or for up to 4 friends on their own phones with **Play with friends**. Its gameplay follows **Nasi Lemak Rivals**, the PS Vita edition of the same game. Collect ingredients, cook packs of nasi lemak, trade with rival stalls, and send a Fly over to spoil their food. Everything comes in one HTML file. It works offline in any modern browser, on a phone, tablet or desktop.
 
-**▶ [Play it now](https://august-missile0.github.io/nasilemak-cardgame/)**
+**▶ [Play it now](https://august-missile0.github.io/nasilemak-cardgame/)** · [What's new in v2.4](release-notes-v2.4.md)
 
 <p align="center">
   <img src="docs/screenshots/phone.png" alt="Nasi Lemak Card Game on a phone" height="480">
@@ -25,7 +25,7 @@ Your progress (XP, coins, achievements, card album and stall items) is saved in 
 
 Opening the link shows a welcome screen with a big **Start Game** button (and **Continue saved game** if you have one). Next you type your name and pick a character, then you choose the game: play type (Quick, Tournament, Boss, Survival, Championship, Challenge), 2.0 or Classic rules, rival difficulty and the number of rivals. After a match, Play again and New game go straight to the game choice. The game choice screen also has a **👥 Play with friends** button (see below).
 
-## Play with friends (v2.3)
+## Play with friends
 
 Play one game on 2 to 4 phones, each player on their own phone.
 
@@ -33,7 +33,7 @@ Play one game on 2 to 4 phones, each player on their own phone.
 2. **Friends:** open the game, tap **Play with friends › Join a room** and type the code, or scan the QR code or open the shared link. The room screen shows who has joined.
 3. The host taps **Start game**. Seats that no friend took are played by AI rivals. The host can start before every seat is filled, and the empty seats go to AI too.
 
-The host's phone runs the game and acts as referee. Each friend plays their turns on their own phone: cooking (with the recipe choice), action cards and trades. Everyone sees the same table, the cut-ins and the log.
+The host's phone runs the game and acts as referee: it checks every move a friend's phone sends, and a move that isn't allowed changes nothing and costs no action. Each friend plays their turns on their own phone: cooking (with the recipe choice), action cards and trades. Everyone sees the same table, the cut-ins and the log.
 
 - **If a friend drops out** (for example the phone locks or loses signal), the game pauses on every phone with a 20-second countdown. If they come back in time, play carries on. If not, an AI rival takes over their stall, keeping their cards and points, and they can't rejoin that game.
 - **If the host drops out** for more than 20 seconds, the game ends for everyone.
@@ -125,7 +125,7 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 
 ## Features
 
-- **Two rule sets.** Classic keeps the original rules exactly (target 5). 2.0 adds new action cards, special ingredients, a 1-to-3-point recipe menu and market events (target 6).
+- **Two rule sets.** Classic keeps the original rules exactly (target 5). 2.0 adds new action cards, four defensive cards, special ingredients, a 1-to-3-point recipe menu, a hot streak bonus and market events (target 6).
 - **Six ways to play.** Quick game, Tournament, Boss battle, Night Market Survival (endless nights, one loss ends the run), Cooking Championship (8 rounds, most points wins) and Challenge Mode (6 challenges such as Rainy Season and Fine Dining). New players get an Easy first match.
 - **Three difficulty levels.** Difficulty mainly changes how well rivals think. Easy rivals misjudge moves, aim at random and sometimes take a break. Normal rivals play sensibly with the odd slip. Hard rivals watch who is about to win, play their cards in a smart order, save attacks for the right moment and only take deals that help them. Win rates are checked with a simulator (see `tools/ai-sim`).
 - **Rival personalities** on top of difficulty, each with its own strategy and a pop-up tag for its signature move: Mak Cik Pro cooks the moment she can, Pak Cik Strategist collects specials and waits for 2- and 3-point recipes, Si Licik steals first and takes the cards you need, Uncle Lucky plays random legal moves, and Sambal Queen aims every attack at whoever is closest to winning.
@@ -143,7 +143,9 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 
 ```
 index.html            The whole game: HTML, CSS, JavaScript and SVG art in one file
+release-notes-v2.4.md What changed in v2.4
 docs/screenshots/     Images used in this README
+tools/ai-sim/         Headless simulator that checks rival win rates
 ```
 
 The game has no dependencies, frameworks or build step. To change it, edit `index.html` and reload the page.
