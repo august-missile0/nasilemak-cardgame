@@ -19,7 +19,7 @@ There's nothing to install or build.
 - **Online:** open the [GitHub Pages link](https://august-missile0.github.io/nasilemak-cardgame/).
 - **Offline:** download `index.html` and open it in Chrome, Safari, Edge or Firefox. Single player needs no internet connection. Play with friends needs internet on every phone.
 
-Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on. A match in progress is saved too: at the start of each of your turns, from **Pause menu › Save game**, and when you switch away from the app. Pick **Continue saved game** on the start screen to carry on.
+Your progress (XP, coins, achievements, card album and stall items) is saved in your browser's local storage, so it stays on the device and browser you play on. A match in progress is saved too, automatically after every finished step: when your cards are drawn, after each of your actions, and whenever any stall ends its turn. It is never saved halfway through an action or animation. You can also save from **Pause menu › Save game**, and the game saves when you switch away from the app. Pick **Continue saved game** on the start screen to carry on.
 
 ## Starting a game
 
