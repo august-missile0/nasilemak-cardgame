@@ -3297,13 +3297,22 @@ async function execBotTrade(p,q,give,want){p.traded=true;if(q.human&&!$("chooseM
  else{Sfx.play("error");floatText(q.human?handR(q):avR(q),"No deal","#ffb0a5");log(`${q.human?"You decline":q.name+" declines"} the trade.`);shout(q,"no",200);if(q.human)shout(p,"sulk",400);if(q.human)setStatus(`You kept your ${want}.`)}
  await wait(300)}
 async function runPlan(p,x){if(x.a==="trade")return execBotTrade(p,x.t,x.give,x.want);switch(x.a){case"swat":return execSwat(p,x.c,x.k);case"fan":return execFan(p,x.c,x.k,x.t,x.k2);case"fly":return execFly(p,x.c,x.t,x.k);case"cook":return execCook(p,x.types,x.mak,x.mak?null:bestRecipe(p));case"whole":return execWholesaler(p,x.c);case"thief":return execThief(p,x.c);case"supp":return execSupplier(p,x.c,x.type);case"off":return execOfficer(p,x.c,x.t,x.cards);case"teh":return execTeh(p,x.c);case"last":return execLast(p,x.c);case"deliv":return execDeliv(p,x.c,x.k);case"hungry":return execHungry(p,x.c,x.t,x.k);case"critic":return execCritic(p,x.c,x.t,x.k);case"rain":return execRain(p,x.c);case"mamak":return execMamak(p,x.c,x.cards)}}
-async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty];actions=3;thinking=false;render();Sfx.play("turn");setStatus(`${p.name} is at the stall. Watch the table.`);await banner(p.name+"'s turn",p.c);if(id!==gid)return;await botWait(350);if(id!==gid)return;
+async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty],R=BOT_RES&&BOT_RES.i===players.indexOf(p)?BOT_RES:null;BOT_RES=null;
+ let used=0,guard=0,rain=0,pending=null;const pmax=p.bossDef&&p.bossDef.acts||prof.max;
+ if(R){/* resuming a saved game part-way through this rival's turn: its cards are drawn and its next move may already be chosen */
+  used=R.used||0;rain=R.rain?1:0;p._hold=!!R.hold;p._sigShown=!!R.sig;p._cookOpt=R.cookOpt?unpackPlan(R.cookOpt):null;pending=R.plan?unpackPlan(R.plan):null;
+  actions=Math.max(0,pmax-rain+(p.extra||0)-used);thinking=true;render()}
+ else{actions=3;thinking=false;render();Sfx.play("turn");setStatus(`${p.name} is at the stall. Watch the table.`);await banner(p.name+"'s turn",p.c);if(id!==gid)return;await botWait(350);if(id!==gid)return;
  {const dn=p.bossDef&&p.bossDef.draw||2;await drawCards(p,dn);log(`${p.name} draws ${dn} cards.`)}if(Math.random()<.3)shout(p,"turn");thinking=true;render();
- p.traded=false;let used=0,guard=0;const pmax=p.bossDef&&p.bossDef.acts||prof.max,rain=p.rain?1:0;p.rain=0;p.extra=0;p._hold=false;if(rain){log(`The rain slows ${p.name} down: 1 fewer action this turn.`);shout(p,"wet")}
- while(used<pmax-rain+p.extra&&guard++<16&&!gameOver&&id===gid){setStatus(`${p.name} is thinking…`);await botWait(prof.think);if(id!==gid||gameOver)return;
-  if(prof.idle&&Math.random()<prof.idle){log(`${p.name} takes a teh tarik break.`);shout(p,"tea");break}
-  const plan=botPlan(p);if(!plan)break;
-  thinking=false;render();await runPlan(p,plan);used++;await botWait(550);if(id!==gid||gameOver)return;actions=Math.max(0,pmax-rain+p.extra-used);if(!gameOver){thinking=true;render()}}
+ p.traded=false;rain=p.rain?1:0;p.rain=0;p.extra=0;p._hold=false;if(rain){log(`The rain slows ${p.name} down: 1 fewer action this turn.`);shout(p,"wet")}
+ botSave(p,{used,rain})}
+ while(used<pmax-rain+p.extra&&guard++<16&&!gameOver&&id===gid){let plan=pending;pending=null;
+  if(!plan){setStatus(`${p.name} is thinking…`);await botWait(prof.think);if(id!==gid||gameOver)return;
+   /* the move is chosen and saved before it is played, so closing the app part-way through can't change it */
+   plan=prof.idle&&Math.random()<prof.idle?{a:"tea"}:botPlan(p)||{a:"stop"};botSave(p,{used,rain,plan})}
+  if(plan.a==="tea"){log(`${p.name} takes a teh tarik break.`);shout(p,"tea");break}
+  if(plan.a==="stop")break;
+  thinking=false;render();await runPlan(p,plan);used++;if(id!==gid)return;botSave(p,{used,rain});await botWait(550);if(id!==gid||gameOver)return;actions=Math.max(0,pmax-rain+p.extra-used);if(!gameOver){thinking=true;render()}}
  if(p._hold)p.held=(p.held||0)+1;thinking=false;render()}
 
 /* ---------- turn flow ---------- */
@@ -3982,6 +3991,7 @@ function saveUsable(s){const arr=Array.isArray,cards=a=>arr(a)&&a.every(c=>c&&c.
  if(!s.players.every(p=>p&&typeof p.name==="string"&&cards(p.hand)&&arr(p.packs)&&p.packs.every(x=>x&&typeof x==="object")))return false;
  if(s.T&&!(arr(s.T.locs)&&LOCS[s.T.locs[s.T.round-1]]))return false;
  if(s.mid&&!(s.mid.actions>=0&&s.mid.actions<=9))return false;
+ if(s.bot&&!(s.bot.i>=1&&s.bot.i<s.players.length&&s.bot.used>=0&&s.bot.used<=9))return false;
  if(s.ev&&s.ev.EVT&&!EVENTS.some(e=>e.id===s.ev.EVT.id))return false;
  return true}
 function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}savedGame.cache=null;syncResume()}
@@ -4004,6 +4014,24 @@ async function resumeGame(){const s=savedGame();if(!s)return;
  await banner("Welcome back!","#2f6fd6");if(id!==gid)return;await beginHumanTurn()}
 {const _bht=beginHumanTurn;beginHumanTurn=async function(){saveGame();return _bht()}}
 function syncResume(){const box=$("resumeBox");if(!box)return;const s=savedGame();box.hidden=!s;if(s)box.innerHTML=`<button class="btn gold" id="resumeBtn">▶ Continue saved game</button><small>${s.summary.replace(/[<>&]/g,"")} · saved ${new Date(s.saved).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})}</small>`;const b=$("resumeBtn");if(b)b.onclick=()=>resumeGame()}
+
+/* a rival's turn is saved after its draw, when it picks each move (before playing it), and after each move */
+let BOT_RES=null;
+function packPlan(x,d=0){if(x==null||typeof x!=="object"||d>6)return x;if(Array.isArray(x))return x.map(v=>packPlan(v,d+1));
+ if(players.includes(x))return{$p:players.indexOf(x)};if(RECIPES.includes(x))return{$r:x.id};
+ if(typeof x.id==="string"&&typeof x.type==="string")return{$c:x.id};const o={};for(const k in x)o[k]=packPlan(x[k],d+1);return o}
+function unpackPlan(x){let ok=true;const all=[...players.flatMap(q=>q.hand),...market,...discard];
+ const un=v=>{if(v==null||typeof v!=="object")return v;if(Array.isArray(v))return v.map(un);
+  if("$p" in v){const q=players[v.$p];if(!q)ok=false;return q}if("$r" in v){const r=RCP[v.$r];if(!r)ok=false;return r}
+  if("$c" in v){const c=all.find(c=>c.id===v.$c);if(!c)ok=false;return c}const o={};for(const k in v)o[k]=un(v[k]);return o};
+ const r=un(x);return ok?r:null}
+function botSave(p,o){const i=players.indexOf(p);if(i<1)return;saveGame({bot:{i,used:o.used,rain:o.rain,plan:o.plan?packPlan(o.plan):null,hold:!!p._hold,sig:!!p._sigShown,cookOpt:o.plan&&p._cookOpt?packPlan(p._cookOpt):null}})}
+{const _rg=resumeGame;resumeGame=async function(){const s=savedGame();if(!s||!s.bot||s.mid||s.after!=null||s.between)return _rg();
+ const realB=beginHumanTurn,id0=gid+1;beginHumanTurn=async function(){beginHumanTurn=realB;if(gid!==id0)return realB();
+  /* like an end-of-turn save: the next round's events and counters have not run yet */
+  EVT_SKIP=MODE_SKIP=STALE_SKIP=false;RAIN_BY=s.rainBy==null?null:s.rainBy;syncRain();const p=players[s.bot.i],id=gid;current=s.bot.i;busy=true;drawn=false;BOT_RES=s.bot;render();
+  await botTurn(p);if(id!==gid||gameOver)return;if(!(await endOfTurn(p)))return;await botWait(500);if(id!==gid)return;return nextTurns()};
+ return _rg()}}
 
 /* ---------- 3. market events (2.0 mode, can be switched off in Settings) ---------- */
 const EVENTS=[
@@ -4419,6 +4447,7 @@ function matchSummaryHTML(){const s=mst(players[0]);return `<div class="xpbox my
 const canSaveNow=()=>started&&!gameOver&&current===0&&!busy&&drawn&&!thinking&&$("chooseModal").hidden;
 {const _sg=saveGame;saveGame=function(mid){_sg();if(!mid)return;try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!s)return;
  if(mid===true){s.mid={actions};s.summary+=` · mid-turn, ${actions} action${actions===1?"":"s"} left`}
+ else if(mid.bot){s.bot=mid.bot;s.rainBy=RAIN_BY;const bp=players[mid.bot.i];s.summary+=bp?` · ${bp.name}'s turn`:""}
  else if(mid.after!=null){s.after=mid.after;s.rainBy=RAIN_BY;const nx=players[(mid.after+1)%players.length];s.summary+=nx&&!nx.human?` · ${nx.name}'s turn next`:" · your turn next"}
  localStorage.setItem(SAVE_KEY,JSON.stringify(s));savedGame.cache=undefined}catch(e){}}}
 {const _rg=resumeGame;resumeGame=async function(){const s=savedGame();if(!s||!s.mid)return _rg();

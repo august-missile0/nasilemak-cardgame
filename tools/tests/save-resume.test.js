@@ -5,6 +5,7 @@
    - a damaged or unknown save is removed instead of offering a Continue button that can't work
    - closing the app while a market event is announced brings back the same event
    - a mid-turn save comes back exactly as it was
+   - closing the app part-way through a rival's move: Continue plays the same move, without drawing again
    Usage: node tools/tests/save-resume.test.js [path/to/index.html]
    Exits 0 when every check passes, 1 otherwise. Needs Playwright (npm i playwright). */
 const path = require("path"), fs = require("fs"), os = require("os"), http = require("http");
@@ -54,6 +55,10 @@ const SNAP = `JSON.stringify({GM,current,actions,RND,ROUND,EVT,STALE,T,SV,market
   const idle = page => page.waitForFunction(() => window.__ev("started&&!gameOver&&current===0&&!busy&&drawn&&!thinking&&$('chooseModal').hidden"), null, { timeout: 60000, polling: 50 });
   const start = async page => { await ev(page, `(()=>{const w=$("wizStart");if(w)w.click();$("startBtn").click()})()`); await idle(page) };
   const save = page => ev(page, `localStorage.getItem("nlSave")`).then(s => s && JSON.parse(s));
+  // answers a rival's trade offer, the hand-limit discard or any other pop-up with its first choice(s)
+  const autoAnswer = page => ev(page, `(()=>{if(window.__auto)return;window.__auto=setInterval(()=>{const m=$("chooseModal");if(m.hidden)return;
+    const ok=m.querySelector("#chooseActions .extra");if(ok){for(const b of m.querySelectorAll("[data-v]")){if(!ok.disabled)break;if(b.getAttribute("aria-pressed")!=="true")b.click()}if(!ok.disabled)ok.click();return}
+    const o=m.querySelector(".opt");if(o)o.click();else $("chooseCancel").click()},150)})()`);
   const continueShown = page => ev(page, `!!$("resumeBtn")&&!$("resumeBox").hidden`);
 
   // ---- 1 and 2: Tournament / Survival, close the app on the results screen, open it again ----
@@ -175,6 +180,39 @@ const SNAP = `JSON.stringify({GM,current,actions,RND,ROUND,EVT,STALE,T,SV,market
     await ev(page, `$("resumeBtn").click()`); await idle(page);
     check("mid-turn: table, hands, shield, streak and banana leaf come back exactly", A === await ev(page, SNAP));
     check("events and mid-turn: no page errors", page.errs.length === 0, page.errs);
+    await ctx.close();
+  }
+
+  // ---- 8: closing the app part-way through a rival's move: the same move is played after Continue ----
+  {
+    const { ctx, page } = await fresh({ bots: "2", difficulty: "normal" });
+    await start(page);
+    let tried = 0, done = 0;
+    while (done < 3 && tried < 12) {
+      tried++;
+      await autoAnswer(page);
+      await idle(page);
+      // hold the first real rival move mid-way, as if the app were closed during its animation
+      await ev(page, `(()=>{window.__held=null;const _r=runPlan;runPlan=function(p,x){if(!p.human&&!window.__held){window.__held={i:players.indexOf(p),a:x.a,c:x.c&&x.c.id,t:x.t?players.indexOf(x.t):null,hand:p.hand.length};return new Promise(()=>{})}return _r.apply(this,arguments)};endArm=true;$("endBtn").click()})()`);
+      // a round where no rival makes a move just comes back to you
+      const held = await page.waitForFunction(() => window.__held || window.__ev("gameOver||(current===0&&drawn&&!busy)"), null, { timeout: 30000 }).then(() => page.evaluate(() => window.__held))
+        .catch(async e => { throw new Error("rival turn did not come round: " + await ev(page, `JSON.stringify({current,busy,drawn,thinking,actions,dialog:$("chooseModal").hidden?null:$("chooseTitle").textContent,status:$("status").textContent,hand:players[0].hand.length})`)) });
+      if (!held) { if (await ev(page, "gameOver")) break; continue }
+      const sv = await save(page);
+      await page.reload(); await page.waitForFunction(() => typeof window.__ev === "function");
+      await page.evaluate(v => localStorage.setItem("nlSave", v), JSON.stringify(sv));
+      await ev(page, `(()=>{window.__first=null;window.__draws=0;const _d=drawCards;drawCards=function(p,n){if(!p.human&&!window.__first)window.__draws++;return _d.apply(this,arguments)};
+        const _r=runPlan;runPlan=function(p,x){if(!window.__first)window.__first={i:players.indexOf(p),a:x.a,c:x.c&&x.c.id,t:x.t?players.indexOf(x.t):null,hand:p.hand.length};return _r.apply(this,arguments)};
+        savedGame.cache=undefined;syncResume();$("resumeBtn").click()})()`);
+      await autoAnswer(page);
+      await page.waitForFunction(() => window.__first || window.__ev("gameOver||(current===0&&drawn)"), null, { timeout: 30000 });
+      const first = await page.evaluate(() => window.__first), draws = await page.evaluate(() => window.__draws);
+      check(`rival move ${++done}: saved before it plays and replayed unchanged (${held.a})`, sv.bot && sv.bot.plan && JSON.stringify(first) === JSON.stringify(held), { held, first, saved: sv.bot });
+      check(`rival move ${done}: the rival doesn't draw again`, draws === 0, draws);
+      if (await ev(page, "gameOver")) break;
+    }
+    check("rival moves: at least one checked", done > 0, tried);
+    check("rival moves: no page errors", page.errs.length === 0, page.errs);
     await ctx.close();
   }
 
