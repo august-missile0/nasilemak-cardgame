@@ -99,7 +99,7 @@ In 2.0 mode the recipe you cook sets the pack's points. The Nasi Lemak pile only
 | Sambal Special | 5 basics + Special Sambal | 2 |
 | Nasi Lemak Royale | Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal | 3 |
 
-**Hot streak (2.0 mode).** Cook a Classic Nasi Lemak from all 5 basics on two of your turns in a row and the second one scores +1 (2 points). Each further turn in a row with a Classic scores +1 again, once per turn. A turn without a full Classic ends the streak, and Mak Cik's shortcut doesn't count. A 🔥 badge shows a live streak.
+**Hot streak (2.0 mode).** Cook a Classic Nasi Lemak from all 5 basics, and if the next dish you cook is also a full Classic it scores +1 (2 points), however many turns later. Every Classic after that scores +1 too, until you cook any other dish or use Mak Cik's shortcut, which ends the streak. A 🔥 badge shows a live streak.
 
 In Classic mode a pack is worth 1 or 2 points, which you find out when you claim it.
 
