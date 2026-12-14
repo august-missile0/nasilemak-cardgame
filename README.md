@@ -144,11 +144,15 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 ```
 index.html            The whole game: HTML, CSS, JavaScript and SVG art in one file
 release-notes-v2.4.md What changed in v2.4
+docs/DEVELOPER.md     Developer guide: code layout, wrapper traps, new card checklist
+docs/wrapper-map.md   Every wrapped function and the order its layers run in
 docs/screenshots/     Images used in this README
 tools/ai-sim/         Headless simulator that checks rival win rates
+tools/tests/          Automated tests (whole games in every mode, Kitchen Shield)
+tools/wrapper-map.js  Regenerates docs/wrapper-map.md
 ```
 
-The game has no dependencies, frameworks or build step. To change it, edit `index.html` and reload the page.
+The game has no dependencies, frameworks or build step. To change it, edit `index.html` and reload the page. Read [docs/DEVELOPER.md](docs/DEVELOPER.md) first, and run `node tools/tests/smoke.test.js` before you commit; GitHub also runs the tests on every push.
 
 ## Android APK
 

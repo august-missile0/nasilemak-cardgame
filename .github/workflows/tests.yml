@@ -1,0 +1,32 @@
+name: Game tests
+
+# Plays real games of index.html in headless Chromium on every change, so a fix in one
+# mode can't quietly break another. See tools/tests/README.md.
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["index.html", "tools/**", ".github/workflows/tests.yml"]
+  pull_request:
+    paths: ["index.html", "tools/**", ".github/workflows/tests.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Smoke test (whole games in every mode)
+        run: node tools/tests/smoke.test.js
+      - name: Kitchen Shield turn-start test
+        run: node tools/tests/shield-turn-start.test.js
