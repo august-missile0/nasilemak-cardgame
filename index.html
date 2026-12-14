@@ -3308,7 +3308,9 @@ async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty];ac
 
 /* ---------- turn flow ---------- */
 async function endOfTurn(p){trimHand(p);noProgress=false;log(`${nm(p)} ${p.human?"end":"ends"} the turn.`);render();if(nasi.length===0){finishGame();return false}return true}
-async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(RAIN_BY===current){RAIN_BY=null;syncRain()}if(current===0){await beginHumanTurn();return}
+/* runs at the start of every seat's turn, whoever plays it: you, a local AI, or an online guest (the host's nextTurns loop calls it before handing over the turn) */
+function turnStart(p){if(!p)return;if(p.shield){p.shield=false;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Kitchen Shield comes down.`);render()}}
+async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(RAIN_BY===current){RAIN_BY=null;syncRain()}turnStart(players[current]);if(current===0){await beginHumanTurn();return}
   await botTurn(players[current]);if(id!==gid||gameOver)return;if(!(await endOfTurn(players[current])))return;await botWait(500)}}
 async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await tapDeck(id);if(id!==gid||gameOver)return;await drawCards(me,2);if(id!==gid||gameOver)return;
  if(!tourShown&&!tourDone()){tourShown=true;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render();await tour();if(id!==gid||gameOver)return}
@@ -4721,8 +4723,7 @@ const stkSort=(a,b)=>b.pts-a.pts||(a.shortcut?1:0)-(b.shortcut?1:0)||a.cards.len
 {const _e=endOfTurn;endOfTurn=async function(p){if(p&&GM==="v2"){p.cstreak=p.ckThis?(p.cstreak||0)+1:0;p.ckThis=false;p.stkUsed=false}return _e(p)}}
 
 /* ---------- Kitchen Shield comes down when its owner's next turn starts ---------- */
-{const _bt=botTurn;botTurn=async function(p){if(p&&p.shield){p.shield=false;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Kitchen Shield comes down.`);render()}return _bt(p)}}
-{const _b=beginHumanTurn;beginHumanTurn=async function(){const me=players[0];if(me&&me.shield){me.shield=false;log("Your Kitchen Shield comes down.")}return _b()}}
+/* Kitchen Shield comes down in turnStart(), next to nextTurns, so it expires for online guests too */
 
 /* ---------- new card executors (shared by you, the rivals and online players) ---------- */
 async function execLeaf(p,c,k){await playCard(p,c);const x=p.packs[k];if(!x)return;x.leaf=true;hit={p:pi(p),k};render();Sfx.play("thud");const r=packR(p,k);if(r){sparks(r,6,["#a5d6a7","#fff","#66bb6a"]);floatText(r,"🍃 Covered","#c5e1a5")}
