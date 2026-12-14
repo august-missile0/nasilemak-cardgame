@@ -6,7 +6,7 @@
 
    Usage: node tools/tests/smoke.test.js [path/to/index.html] [--only name,name] [--headed]
    Exits 0 when every scenario passes, 1 otherwise. Needs Playwright (npm i playwright). */
-const path = require("path"), fs = require("fs"), os = require("os");
+const path = require("path"), fs = require("fs"), http = require("http");
 const { chromium } = require("playwright");
 const args = process.argv.slice(2);
 const html = path.resolve(args.find(a => a.endsWith(".html")) || path.join(__dirname, "../../index.html"));
@@ -15,8 +15,11 @@ const ONLY = (() => { const i = args.indexOf("--only"); return i >= 0 ? args[i +
 // the game's script is one big block, so the test hook has to sit inside it to reach the game's functions
 const src = fs.readFileSync(html, "utf8"), cut = src.lastIndexOf("\n}\n");
 if (cut < 0 || src.indexOf("</script>", cut) < 0) throw new Error("could not find the end of the game script");
-const file = path.join(os.tmpdir(), "nl-smoke-" + process.pid + ".html");
-fs.writeFileSync(file, src.slice(0, cut) + "\n;window.__ev=s=>eval(s);" + src.slice(cut));
+const page0 = src.slice(0, cut) + "\n;window.__ev=s=>eval(s);" + src.slice(cut);
+/* served from a local http server, not file://: in headless Chromium, localStorage on file:// sometimes
+   comes back empty after a reload, which made the save-and-resume scenario fail about 1 run in 3 */
+const server = http.createServer((q, r) => { r.writeHead(200, { "content-type": "text/html; charset=utf-8" }); r.end(page0) });
+let URL = "";
 
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const LAPTOP = { viewport: { width: 1366, height: 768 } };
@@ -35,7 +38,7 @@ const STALL_MS = 30000;     // no change in the game for this long = stuck
 
 async function run(sc, browser) {
   const ctx = await browser.newContext(sc.dev);
-  await ctx.route(/^https?:/, r => r.abort()); // the game must work offline
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1[:/])/, r => r.abort()); // the game must work offline
   await ctx.addInitScript(set => {
     if (sessionStorage.getItem("smokeInit")) return; // keep the save across the reload in the resume scenario
     sessionStorage.setItem("smokeInit", "1");
@@ -52,7 +55,7 @@ async function run(sc, browser) {
     choose:!$("chooseModal").hidden,end:!$("endModal").hidden,start:!$("startModal").hidden,round:typeof RND!=="undefined"?RND:0,log:$("log").children.length})`);
 
   async function openStall() {
-    await pg.goto("file://" + file);
+    await pg.goto(URL);
     await pg.waitForFunction(() => window.__ev);
     await click("#wizStart");
     await pg.fill("#pName", "Tester");
@@ -128,6 +131,8 @@ async function run(sc, browser) {
 }
 
 (async () => {
+  await new Promise(r => server.listen(0, "127.0.0.1", r));
+  URL = `http://127.0.0.1:${server.address().port}/`;
   const browser = await chromium.launch({ headless: !args.includes("--headed") });
   let fails = 0;
   for (const sc of SCENARIOS) {
@@ -138,7 +143,7 @@ async function run(sc, browser) {
     notes.forEach(n => console.log("     " + n));
   }
   await browser.close();
-  fs.unlinkSync(file);
+  server.close();
   console.log(fails ? `${fails} scenario(s) failed` : "All smoke scenarios passed");
   process.exit(fails ? 1 : 0);
 })();
