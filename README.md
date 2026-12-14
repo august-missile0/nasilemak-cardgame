@@ -77,7 +77,7 @@ The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out f
 | Last-Minute Order (Pesanan Akhir) | Draw 2 cards. |
 | Mamak Uncle | Swap up to 2 of your cards for new ones. |
 | *2.0:* Teh Tarik | Free to play, and gives you 1 extra action. |
-| *2.0:* Food Critic (Pengkritik) | A rival's best open pack worth 2+ loses 1 point for good. |
+| *2.0:* Food Critic (Pengkritik) | A rival's best open pack worth 2+ loses 1 point, until Fresh Coconut Water washes the review off. |
 | *2.0:* Food Delivery (Penghantaran) | Seals a clean pack so Flies, Fans, Critics and Customers can't touch it. |
 | *2.0:* Rainy Day (Hari Hujan) | Every rival has 1 fewer action on their next turn. Rain falls behind the board until play comes back round to whoever played it. |
 | *2.0:* Banana Leaf Cover (Daun Pisang) | Covers one of your open packs. The next Fly that lands on it, from a Fly or a Fan, is blocked and the leaf is used up. |

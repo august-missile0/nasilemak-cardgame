@@ -1797,6 +1797,22 @@ body.L2 #actBar{padding:5px 10px!important}body.L2 #actBar .btn{min-height:40px!
 .modal.rules h4{margin:12px 0 4px;font-size:15px}
 .modal.rules .ctable td{text-align:left}
 .rpager .btn{white-space:nowrap;min-width:0;padding-left:14px;padding-right:14px}
+/* How to play (Dec 2026 rewrite): short lists, key-rule callouts, expandable details */
+.modal.rules .rlist{margin:6px 0 8px;padding-left:20px;font-size:14px;line-height:1.4}
+.modal.rules .rlist li{margin:3px 0}
+.modal.rules .rlist ul{margin:3px 0;padding-left:18px}
+.modal.rules .rkey{background:#f5b82e22;border-left:4px solid var(--gold);border-radius:6px;padding:6px 10px;font-weight:700}
+.modal.rules li.rkey{list-style:none;margin-left:-20px}
+.modal.rules .rnote{font-size:13px;opacity:.9}
+.modal.rules p.rkey,.modal.rules p.rnote{text-align:left}
+.modal.rules .ctable tr.rgrp th{padding-top:9px;font-size:13px}
+.modal.rules .ctable td:first-child{font-weight:700;white-space:normal}
+.modal.rules .ctable td:nth-child(2){font-weight:500}
+.modal.rules .ctable td:first-child{width:38%}
+.modal.rules details.rmore{margin:10px 0 4px;border:1px solid #ffffff2e;border-radius:10px;padding:2px 10px;background:#0000001a}
+.modal.rules details.rmore>summary{cursor:pointer;font-weight:800;color:var(--gold);padding:7px 0;font-size:14px}
+.modal.rules details.rmore[open]>summary{border-bottom:1px solid #ffffff1f;margin-bottom:4px}
+@media (max-width:420px){.modal.rules .rlist{font-size:13px}}
 
 /* v2.1 portrait phones: the table keeps its natural height (never squeezed under the hand); the stall, rivals and action bar get compact on short screens */
 @media (orientation:portrait) and (max-height:700px){body.L2 .table>.turn:has(#cookPrompt:not([hidden])) .tsum{display:none!important}}
@@ -2403,101 +2419,142 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
  <h2>How to play</h2>
- <h3>The goal</h3>
- <p>You run a nasi lemak stall at the night market, competing against 1 to 3 rival hawkers. Collect ingredients, cook packs of Nasi Lemak and be the first stall to reach the target: <b>6 valid points</b> in 2.0 mode or <b>5 valid points</b> in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
- <p><b>Two rule sets.</b> <b>Classic</b> is the original game with 77 cards. <b>2.0</b> keeps everything from Classic and adds special ingredients, new action cards, a recipe menu with fixed points and market events. You choose the mode when you open your stall.</p>
- <h4>The game screen</h4>
- <p>From top to bottom: the <b>top bar</b> shows the round, the target, the time and the sound, help and pause buttons. Below it are your <b>rivals</b>, with their points, cards and cooked packs. The <b>table</b> holds the Market Deck, the Nasi Lemak pile, the discard pile and the Current Turn banner. Then comes <b>your stall</b>, with your points and your hand, and at the bottom the <b>action bar</b> with Trade and End Turn. The recent log slides in from the arrow tab on the right edge. On phones and tablets the game is played in portrait; turning the device sideways pauses it until you rotate back.</p>
- <h4>Setting up</h4>
- <p>Everyone starts with 5 cards, and you go first. The Nasi Lemak pile holds 15 packs. In Classic mode, 10 packs are worth 1 point and 5 are worth 2, and you only find out a pack's value when you claim it. In 2.0 mode the recipe you cook decides the points, and the pile only limits how many packs can be cooked.</p>
+ <h3>Getting started</h3>
+ <p class="rkey">Cook packs of Nasi Lemak and be the first stall to reach <b class="tgtN">6</b> points.</p>
+ <ul class="rlist">
+  <li>You run a stall at the night market against 1 to 3 rivals. You go first, and everyone starts with 5 cards.</li>
+  <li><b>2.0 rules</b>: target 6. Recipes, special ingredients, defence cards and market events.</li>
+  <li><b>Classic rules</b>: target 5. The original 77-card game.</li>
+  <li>To start, tap <b>Start Game</b>, enter your name, choose how to play, the rules, the rivals' difficulty and how many rivals, then tap <b>Open my stall</b>.</li>
+ </ul>
+ <p class="rnote">A pack with a <b>Fly</b> on it scores 0 until you get rid of the Fly.</p>
 
  <h3>Your turn</h3>
- <p><b>1. Draw.</b> When your turn starts, you draw 2 cards from the Market Deck automatically.</p>
- <p><b>2. Take up to 3 actions.</b> The Current Turn banner shows how many actions you have left. Each action below costs 1, and you can mix them in any order:</p>
- <p>&bull; <b>Cook.</b> Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe name and its points. Tap it to cook.<br>&bull; <b>Use an action card.</b> Tap the card to open it, then tap <b>Use card</b>. You can also drag an action card out of your hand. Drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to target.<br>&bull; <b>Trade</b> ingredients with a rival using the Trade button.</p>
- <p><b>3. End your turn.</b> When your actions run out, an End Turn box pops up. You can also tap End Turn early. You may hold up to 10 cards at the end of your turn. If you have more, you choose which ones to discard, and spare duplicates are suggested first.</p>
- <h4>Your hand</h4>
- <p>Your hand is sorted by type: the 5 basic ingredients, then special ingredients, attack, defence and other action cards. Duplicates stack with a ×N badge. The Cook row above your hand lights up each basic ingredient you hold, and the tip beside it shows what your closest recipe still needs. When your hand is wider than the screen, swipe it, use the round arrow buttons at its edges, or scroll with the mouse wheel. Tap any card to see what it does.</p>
+ <ol class="rlist">
+  <li><b>Draw.</b> You get 2 cards from the Market Deck automatically.</li>
+  <li><b>Take up to 3 actions</b>, in any order. Each costs 1 action:
+   <ul><li><b>Cook</b>: tap the glowing cook strip.</li><li><b>Use an action card</b>: tap it, then <b>Use card</b>. Or drag it onto a rival.</li><li><b>Trade</b> ingredients with a rival.</li></ul></li>
+  <li><b>End Turn.</b> You can end early. At the end of your turn you may keep <b>10 cards</b>; if you have more, you pick which to discard.</li>
+ </ol>
+ <p class="rnote">Teh Tarik and Premium Packaging don't use up an action. A Rainy Day leaves you only 2 actions next turn.</p>
 
- <h3>Cooking</h3>
- <p>A basic Nasi Lemak needs one of each basic ingredient: Rice, Egg, Peanuts, Sambal Bilis and Cucumber. With the <b>Mak Cik Nasi Lemak</b> card you can cook with just 3 different basic ingredients instead. This is Mak Cik's shortcut, and it always makes a 1-point Classic Nasi Lemak.</p>
- <p><b>Classic mode.</b> Cooking claims the top pack of the Nasi Lemak pile, worth 1 or 2 points.</p>
- <p><b>2.0 mode.</b> Every recipe scores a fixed number of points. If you can cook more than one, you choose from the menu. A Fly still makes the whole pack score 0. The recipe book in the pause menu shows what you have and what you're missing.</p>
- <div class="ctable"><table><thead><tr><th>Recipe (2.0)</th><th>Ingredients</th><th>Points</th></tr></thead><tbody>
- <tr><td>Classic Nasi Lemak</td><td>All 5 basics, or any 3 different basics + the Mak Cik card</td><td>1</td></tr><tr><td>Ayam Special</td><td>5 basics + Ayam Goreng</td><td>2</td></tr><tr><td>Rendang Special</td><td>5 basics + Rendang (rare)</td><td>2</td></tr><tr><td>Sambal Special</td><td>5 basics + Special Sambal</td><td>2</td></tr><tr><td>Nasi Lemak Royale</td><td>Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal</td><td>3</td></tr>
+ <h3>How to cook</h3>
+ <p>Every recipe needs the 5 basics: <b>Rice, Egg, Peanuts, Sambal Bilis and Cucumber</b> (Royale is the exception below). The cards you cook with are used up.</p>
+ <p><b>Mak Cik's shortcut:</b> the Mak Cik Nasi Lemak card cooks a Classic pack from any <b>3 different basics</b>.</p>
+ <div class="ctable"><table><thead><tr><th>2.0 recipe</th><th>Ingredients</th><th>Pts</th></tr></thead><tbody>
+  <tr><td>Classic Nasi Lemak</td><td>5 basics, or Mak Cik + 3 basics</td><td>1</td></tr>
+  <tr><td>Ayam Special</td><td>5 basics + Ayam Goreng</td><td>2</td></tr>
+  <tr><td>Rendang Special</td><td>5 basics + Rendang</td><td>2</td></tr>
+  <tr><td>Sambal Special</td><td>5 basics + Special Sambal</td><td>2</td></tr>
+  <tr><td>Nasi Lemak Royale</td><td>Rice, Egg, Peanuts + all 3 specials</td><td>3</td></tr>
  </tbody></table></div>
- <p>Choose wisely between cooking a quick 1-point pack now and waiting for rare ingredients and a bigger score.</p>
- <p><b>🔥 Hot streak (2.0 mode).</b> Cook a Classic Nasi Lemak from all 5 basics, and if the next dish you cook is also a full Classic it scores <b>+1</b> (2 points). It doesn't matter how many turns pass in between. Every Classic after that scores +1 too, until you cook any other dish or use Mak Cik's shortcut, which ends the streak. A 🔥 badge on a stall shows a streak is live, so collecting the 5 basics again can pay off. Rivals have streaks too.</p>
+ <p>When more than one recipe is ready, you choose. The recipe book in the menu shows what you're missing.</p>
+ <details class="rmore"><summary>Advanced rules: hot streak and Classic packs</summary>
+  <p><b>🔥 Hot streak (2.0).</b> After a full Classic Nasi Lemak (all 5 basics), your next full Classic scores <b>+1</b>, however many turns later. The streak goes on until you cook another dish or use Mak Cik's shortcut. A 🔥 on a stall shows a live streak.</p>
+  <p><b>Classic rules.</b> There are no recipes. Cooking (with 5 basics or Mak Cik's shortcut) takes the top pack of the Nasi Lemak pile, worth 1 or 2 points.</p>
+  <p><b>Bonuses.</b> Market events can add +1 to a pack, but a Mak Cik shortcut pack never gets a bonus.</p>
+ </details>
 
- <h3>Action cards</h3>
- <p><b>Card symbols.</b> The badge in the corner of every card shows its type: 🍃 green for ingredients, ✨ gold for special ingredients, ⭐ blue for action cards, ⚔️ red for attacks and 🛡️ teal for defence. The card album is sorted the same way.</p>
- <p>These cards are in both modes. Used cards go to the discard pile, and when the Market Deck runs out, the discard pile is shuffled into a new deck.</p>
- <div class="ctable"><table><thead><tr><th>Action card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
- <tr><td>Fly <i>(Lalat)</i></td><td>8</td><td>Lands on a rival's clean pack of your choice. That pack scores 0.</td></tr>
- <tr><td>Fly Swatter <i>(Pemukul Lalat)</i></td><td>5</td><td>Removes a Fly from one of your packs.</td></tr>
- <tr><td>Fan <i>(Kipas)</i></td><td>3</td><td>Blows a Fly off your pack onto a rival's pack.</td></tr>
- <tr><td>Mak Cik Nasi Lemak</td><td>3</td><td>Cook with only 3 different basic ingredients.</td></tr>
- <tr><td>Supplier <i>(Pembekal)</i></td><td>2</td><td>Name an ingredient. Every rival hands over all of theirs.</td></tr>
- <tr><td>Wholesaler <i>(Pemborong)</i></td><td>2</td><td>Reveal 3 cards from the deck and keep every ingredient.</td></tr>
- <tr><td>Thief <i>(Pencuri)</i></td><td>2</td><td>Steal 1 random card from every rival.</td></tr>
- <tr><td>Officer <i>(Pegawai)</i></td><td>2</td><td>Look at one rival's hand and take 2 cards of your choice. Once their hand is shown you must take the cards: cancelling uses up the Officer.</td></tr>
- </tbody></table></div>
-
- <h3>New cards in 2.0</h3>
- <p>2.0 mode adds 35 cards to the Market Deck: three special ingredients for the recipes, and eleven new action cards. Four of them, marked 🛡️, are defence cards that protect your packs and your stall.</p>
- <div class="ctable"><table><thead><tr><th>New card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
- <tr><td>Ayam Goreng</td><td>5</td><td>Special ingredient for Ayam Special and Royale.</td></tr>
- <tr><td>Rendang</td><td>3</td><td>Rare special ingredient for Rendang Special and Royale.</td></tr>
- <tr><td>Special Sambal <i>(Sambal Istimewa)</i></td><td>4</td><td>Special ingredient for Sambal Special and Royale.</td></tr>
- <tr><td>Teh Tarik</td><td>3</td><td>Free to use, and gives you 1 extra action this turn.</td></tr>
- <tr><td>Food Delivery <i>(Penghantaran)</i></td><td>2</td><td>Seals one of your clean packs. Flies, Fans, Critics and Customers can't target it.</td></tr>
- <tr><td>Hungry Customer <i>(Pelanggan Lapar)</i></td><td>2</td><td>Takes a rival's cheapest open pack to your stall.</td></tr>
- <tr><td>Food Critic <i>(Pengkritik)</i></td><td>2</td><td>A rival's best open pack worth 2 or more loses 1 point for good.</td></tr>
- <tr><td>Rainy Day <i>(Hari Hujan)</i></td><td>2</td><td>Every rival has 1 fewer action on their next turn. Rain falls over the market until play comes back round to you.</td></tr>
- <tr><td>Mamak Uncle</td><td>2</td><td>Swap up to 2 of your cards for new ones.</td></tr>
- <tr><td>Last-Minute Order <i>(Pesanan Akhir)</i></td><td>2</td><td>Draw 2 cards.</td></tr>
- <tr><td>🛡️ Banana Leaf Cover <i>(Daun Pisang)</i></td><td>2</td><td>Cover one of your open packs. The next Fly that lands on it, from a Fly or a Fan, is blocked and the leaf is used up. A 🍃 marks a covered pack.</td></tr>
- <tr><td>🛡️ Fresh Coconut Water <i>(Air Kelapa)</i></td><td>2</td><td>Removes the Fly and the bad review from one of your packs, so it scores its full points again.</td></tr>
- <tr><td>🛡️ Kitchen Shield <i>(Perisai Dapur)</i></td><td>2</td><td>Until your next turn starts, rivals can't target your stall with a Fly, Fan, Hungry Customer, Food Critic or Officer, and Thief, Supplier and Rainy Day skip you. A 🛡️ badge shows on a shielded stall.</td></tr>
- <tr><td>🛡️ Premium Packaging <i>(Bungkus Premium)</i></td><td>2</td><td>Give up 1 ingredient card to seal one of your open packs, like Food Delivery. It doesn't use up an action.</td></tr>
+ <h3>Attack and defence cards</h3>
+ <p>Tap any card in your hand to read it. Used cards go to the discard pile, which is shuffled into a new deck when the Market Deck runs out.</p>
+ <div class="ctable"><table><tbody>
+  <tr class="rgrp"><th colspan="2">⚔️ Attacks</th></tr>
+  <tr><td>Fly</td><td>Lands on a rival's best open pack. It scores 0.</td></tr>
+  <tr><td>Hungry Customer</td><td>Takes a rival's cheapest open pack to your stall.</td></tr>
+  <tr><td>Food Critic</td><td>A rival's best open pack worth 2+ loses 1 point.</td></tr>
+  <tr><td>Rainy Day</td><td>Every rival gets 1 fewer action next turn.</td></tr>
+  <tr class="rgrp"><th colspan="2">🛡️ Defence</th></tr>
+  <tr><td>Fly Swatter</td><td>Removes a Fly from your pack.</td></tr>
+  <tr><td>Fan</td><td>Blows the Fly off your pack onto a rival's best open pack.</td></tr>
+  <tr><td>Food Delivery</td><td>Seals one of your packs for the rest of the game.</td></tr>
+  <tr><td>Banana Leaf Cover</td><td>Covers a pack. The next Fly that lands on it is blocked.</td></tr>
+  <tr><td>Fresh Coconut Water</td><td>Removes a Fly and a bad review from one of your packs.</td></tr>
+  <tr><td>Kitchen Shield</td><td>Rivals can't touch your stall until your next turn.</td></tr>
+  <tr><td>Premium Packaging</td><td>Pay 1 ingredient to seal a pack. Free action.</td></tr>
  </tbody></table></div>
 
- <h3>Trading</h3>
- <p>Tap <b>Trade</b> to open the trade window. It starts with the rival most likely to have what you need, and you can switch rivals at the top. Tap the ingredients you'll give, then pick up to 2 you want back. The rival accepts or refuses depending on how much the deal helps them, so offering more, or giving them something they're missing, makes a yes more likely. You can't see their hand, so if they don't have what you asked for, they'll tell you. A trade uses 1 action whether or not it goes through.</p>
- <p>Rivals also offer trades to you and to each other. When one makes you an offer, the card you'd give and the card you'd get are highlighted among your ingredients, and you choose Accept or Decline.</p>
+ <h3>Ingredients and other cards</h3>
+ <div class="ctable"><table><tbody>
+  <tr class="rgrp"><th colspan="2">🍃 Ingredients</th></tr>
+  <tr><td>Rice, Egg, Peanuts, Sambal Bilis, Cucumber</td><td>The 5 basics for every recipe.</td></tr>
+  <tr class="rgrp"><th colspan="2">✨ Special ingredients (2.0)</th></tr>
+  <tr><td>Ayam Goreng, Rendang, Special Sambal</td><td>Add one for a 2-point special, or all three for Royale.</td></tr>
+  <tr class="rgrp"><th colspan="2">⭐ Other actions</th></tr>
+  <tr><td>Mak Cik Nasi Lemak</td><td>Cook from 3 different basics.</td></tr>
+  <tr><td>Supplier</td><td>Name a basic. Every rival gives you all of theirs.</td></tr>
+  <tr><td>Wholesaler</td><td>Reveal 3 cards and keep the ingredients.</td></tr>
+  <tr><td>Thief</td><td>Steal 1 random card from every rival.</td></tr>
+  <tr><td>Officer</td><td>See a rival's hand and take 2 cards.</td></tr>
+  <tr><td>Teh Tarik</td><td>Free, and gives you 1 extra action.</td></tr>
+  <tr><td>Mamak Uncle</td><td>Swap up to 2 cards for new ones.</td></tr>
+  <tr><td>Last-Minute Order</td><td>Draw 2 cards.</td></tr>
+ </tbody></table></div>
+ <details class="rmore"><summary>Card details</summary>
+  <p><b>Open pack</b> means a pack with no Fly that isn't sealed. Sealed packs (Food Delivery, Premium Packaging) can't be hit by a Fly, Fan, Food Critic or Hungry Customer.</p>
+  <p><b>Fly and Fan</b>: you pick the rival; the Fly lands on that stall's best open pack. Fly Swatter cleans your best pack that has a Fly.</p>
+  <p><b>Banana Leaf</b> stops one Fly (from a Fly or a Fan). It doesn't stop a Food Critic or Hungry Customer.</p>
+  <p><b>Food Critic</b>'s bad review stays until Fresh Coconut Water washes it off.</p>
+  <p><b>Kitchen Shield</b>: rivals can't aim a Fly, Fan, Hungry Customer, Food Critic or Officer at you, and Thief, Supplier and Rainy Day skip you.</p>
+  <p><b>Officer</b>: once you've seen the hand, cancelling still uses up the card and the action.</p>
+  <p>Classic rules use only the basics, Fly, Fly Swatter, Fan, Mak Cik, Supplier, Wholesaler, Thief and Officer. The Deck guide in the menu lists how many of each card are in the deck.</p>
+ </details>
 
- <h3>Market events</h3>
- <p>In 2.0 mode a random event starts every 3 to 4 rounds and lasts 2 rounds. The event card on the table shows what's on. You can switch events off in Settings. Mak Cik's shortcut never gets an event bonus.</p>
- <div class="ctable"><table><thead><tr><th>Event</th><th>Effect</th></tr></thead><tbody>
- <tr><td>⏰ Lunch Rush</td><td>The first stall to cook gets +1 point.</td></tr><tr><td>📦 Ingredient Shortage</td><td>One basic ingredient is sold out: drawn copies go back under the deck. Trade or steal it instead.</td></tr><tr><td>🏮 Night Market Festival</td><td>Special recipes (Ayam, Rendang, Sambal Special and Royale) score +1.</td></tr><tr><td>🎁 Supplier Promotion</td><td>The Supplier card names two ingredients, and every rival hands over all of both.</td></tr><tr><td>⭐ Recipe of the Day</td><td>One featured special recipe scores +1 for every stall.</td></tr>
+ <h3>Trading and market events</h3>
+ <p><b>Trading.</b> Tap <b>Trade</b>, pick the ingredients you give and up to 2 you want. The rival decides; offering more, or something they're missing, helps. A trade costs 1 action even if they say no or don't have the card. Rivals offer you trades too.</p>
+ <p><b>Market events (2.0).</b> Every 3 to 4 rounds an event runs for 2 rounds. Switch them off in Settings.</p>
+ <div class="ctable"><table><tbody>
+  <tr><td>⏰ Lunch Rush</td><td>The first stall to cook gets +1.</td></tr>
+  <tr><td>📦 Ingredient Shortage</td><td>One basic can't be drawn. Trade or steal for it.</td></tr>
+  <tr><td>🏮 Festival</td><td>Special recipes and Royale score +1.</td></tr>
+  <tr><td>🎁 Supplier Promotion</td><td>The Supplier names two basics.</td></tr>
+  <tr><td>⭐ Recipe of the Day</td><td>One special recipe scores +1.</td></tr>
  </tbody></table></div>
 
- <h3>Winning and rivals</h3>
- <p><b>Winning.</b> The moment a stall reaches the target, it wins. If the Nasi Lemak pile runs out first, the current turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row after the first pack, the night market closes and the highest score wins. Ties are possible.</p>
- <p><b>Difficulty.</b> Difficulty mainly changes how well rivals think. On <b>Easy</b>, rivals make plenty of mistakes: they misjudge which card to play, overlook good moves, aim at random stalls and sometimes take a teh tarik break. On <b>Normal</b>, they play sensibly but still slip up now and then. On <b>Hard</b>, they weigh every move: they watch who is close to winning, play cards in a smart order (draw or grab a special first, then cook the bigger recipe), save attacks for the moment they hurt most and only accept trades that help them. You can change the difficulty at any time in Settings. A new number of rivals takes effect from your next game.</p>
- <p><b>Personalities.</b> Every rival has a character on top of the difficulty level, with a tag over the stall when it plays its signature move. <b>Mak Cik Pro</b> cooks the moment she can, uses Mak Cik's shortcut and trades for what she's missing. <b>Pak Cik Strategist</b> collects special ingredients, waits for 2- and 3-point recipes and seals his big packs. <b>Si Licik</b> steals before anything else and takes the cards you need most. <b>Uncle Lucky</b> often plays a random (but legal) move. <b>Sambal Queen</b> aims every attack at whoever is closest to winning, and defends when she leads.</p>
- <p><b>The board.</b> From the top: the rival stalls with their points and cards (the rival whose turn it is glows), then your own stall, where every nasi lemak pack you cook goes on the shelf, then the table with whose turn it is, the Market Deck, the Nasi Lemak pile and the discards, then your hand and the Trade and End Turn buttons.</p>
- <p><b>Warning badges.</b> A badge on a rival's stall warns you when they are leading, close to winning or holding a big hand. Tap a stall to see that rival's details.</p>
+ <h3>Winning the game</h3>
+ <ul class="rlist">
+  <li class="rkey">The moment a stall reaches the target (<b class="tgtN">6</b> points), it wins.</li>
+  <li>If the Nasi Lemak pile (15 packs) runs out, the game ends after that turn and the highest score wins.</li>
+  <li>Once someone has cooked, if nobody cooks for <b>5 rounds</b> in a row the market closes and the highest score wins.</li>
+  <li>Equal top scores share the win. Only packs without a Fly count.</li>
+ </ul>
+ <p><b>Rivals.</b> Easy rivals make mistakes, Normal rivals play sensibly, Hard rivals weigh every move and go after the leader. Each rival also has a personality, shown on its stall. Tap a rival's stall for its details.</p>
 
  <h3>Game modes</h3>
- <p><b>Quick Game:</b> one match, first to the target wins. New players also get an <b>Easy first match</b>, with 1 rival on Easy and no market events.</p>
- <p><b>Tournament:</b> 3 rounds against the same rivals at different markets. Each round awards points by finishing place (1st 5, 2nd 3, 3rd 2, 4th 1), and the most points after round 3 makes you Night Market Champion.</p>
- <p><b>Boss Battle:</b> a one-on-one match against a famous hawker with special powers. Bosses always play on Hard. Beat one to unlock the next, and win a card pack with a guaranteed Legendary design.</p>
- <p><b>Night Market Survival:</b> win night after night. Each night brings more and tougher rivals, and market events come faster. One loss ends the run.</p>
- <p><b>Cooking Championship:</b> exactly 8 rounds with no target. The most points wins, and a tie goes to the stall that cooked the most points.</p>
- <p><b>Challenge Mode:</b> one match with a special rule. Win it for bonus coins the first time.</p>
- <div class="ctable"><table><thead><tr><th>Challenge</th><th>Rules</th></tr></thead><tbody>
- <tr><td>🌧️ Rainy Season</td><td>You get 2 actions per turn. 3 Normal rivals.</td></tr><tr><td>🧺 Lean Kitchen</td><td>Your hand limit is 6 cards. 3 Normal rivals.</td></tr><tr><td>🍽️ Fine Dining</td><td>Only special recipes (2+ points) can be cooked, by anyone. 2 Normal rivals.</td></tr><tr><td>💪 Tough Crowd</td><td>3 Hard rivals and a target of 7 points.</td></tr><tr><td>⏱️ Against the Clock</td><td>Reach 6 points or lead after round 8. 3 Normal rivals.</td></tr><tr><td>👑 Ultimate Hawker</td><td>2 actions, a 6-card hand and 3 Hard rivals.</td></tr>
+ <div class="ctable"><table><tbody>
+  <tr><td>🍛 Quick Game</td><td>One match. New players get an easy first match.</td></tr>
+  <tr><td>🏆 Tournament</td><td>3 rounds against the same rivals.</td></tr>
+  <tr><td>👑 Boss Battle</td><td>1 on 1 against a hawker with a special power.</td></tr>
+  <tr><td>🌙 Survival</td><td>Win night after night against tougher rivals. One loss ends the run.</td></tr>
+  <tr><td>🥇 Championship</td><td>8 rounds, no target. Most points wins.</td></tr>
+  <tr><td>🎯 Challenge</td><td>One match with a special rule.</td></tr>
+  <tr><td>📱 Play with friends</td><td>2 to 4 phones in one game with a room code.</td></tr>
  </tbody></table></div>
+ <details class="rmore"><summary>Mode details</summary>
+  <p><b>Tournament</b> places score 5, 3, 2 and 1 each round; the most after round 3 is champion (game points break a tie).</p>
+  <p><b>Boss Battle</b>: bosses play on Hard. Beat one to unlock the next, and win a pack with a Legendary design.</p>
+  <p><b>Championship</b>: a tie goes to the stall that cooked the most points.</p>
+  <p><b>Play with friends</b>: one phone hosts and shares the code. Empty seats are AI rivals. If a friend drops out for 20 seconds, an AI takes over their stall. Online games aren't saved.</p>
+  <div class="ctable"><table><thead><tr><th>Challenge</th><th>Rule</th></tr></thead><tbody>
+   <tr><td>🌧️ Rainy Season</td><td>You get 2 actions a turn. 3 Normal rivals.</td></tr>
+   <tr><td>🧺 Lean Kitchen</td><td>Hand limit of 6 cards. 3 Normal rivals.</td></tr>
+   <tr><td>🍽️ Fine Dining</td><td>Only 2+ point recipes can be cooked. 2 Normal rivals.</td></tr>
+   <tr><td>💪 Tough Crowd</td><td>Target 7. 3 Hard rivals.</td></tr>
+   <tr><td>⏱️ Against the Clock</td><td>Reach 6 or lead after round 8. 3 Normal rivals.</td></tr>
+   <tr><td>👑 Ultimate Hawker</td><td>2 actions, 6-card hand, 3 Hard rivals.</td></tr>
+  </tbody></table></div>
+ </details>
+ <p><b>Saving.</b> Single-player games save themselves after every move. Continue from the start screen.</p>
 
- <h3>Pause menu and progress</h3>
- <p><b>Pause menu.</b> Tap the gear button to pause the game. From there you can save, view match stats, check the discard pile, start a new game, open the guides (this page, the recipe book, the deck guide and the tutorial), visit your collection and change the settings.</p>
- <p><b>Saving.</b> Your game saves automatically at the start of each of your turns, and you can save at any moment from the pause menu. Continue it from the start screen.</p>
- <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Tap a design to use it on one card, or use the <b>Common / Rare / Epic / Legendary</b> buttons at the top to put that rarity on every card you own it for at once.</p>
- <p><b>My stall.</b> Spend coins on awnings, signboards, decorations and counters for your own stall.</p>
- <p><b>Phones and tablets.</b> The game is played upright, in portrait. If you turn your device sideways, a <b>Please turn your device upright</b> message covers the screen and your game pauses. Turn the device back upright and tap Resume to carry on. Opening the keyboard, for example to type your name, doesn't count as turning the device.</p>
- <p><b>Progress.</b> Every game earns XP. Level up to unlock new card backs, collect achievement badges and try the daily challenge.</p>
- <p><b>Tip:</b> save a Fly Swatter, a Banana Leaf or a Kitchen Shield for when you're close to winning, because rivals will target the leader.</p>
+ <h3>Helpful tips</h3>
+ <ul class="rlist">
+  <li>The tip above your hand shows what your closest recipe still needs.</li>
+  <li>A quick 1-point Classic now often beats waiting for a special that may not come.</li>
+  <li>Keep a Fly Swatter, Banana Leaf or Kitchen Shield for when you're close to winning: rivals aim at the leader.</li>
+  <li>Seal your best pack with Food Delivery or Premium Packaging.</li>
+  <li>Trade away spare duplicates for the basic you're missing.</li>
+  <li>Watch the badges on rival stalls: 🔥 means they're close to winning.</li>
+ </ul>
+ <p>The pause menu (⚙️) has the recipe book, deck guide, match stats, your collection and Settings.</p>
  <div class="mrow"><button class="btn gold" id="closeRules">Back to the game</button><button class="btn ghost" id="replayTour">Replay tutorial</button></div>
 </div></div>
 
@@ -2614,7 +2671,7 @@ const HELP={"Rice":"Basic ingredient. You need one of each of the 5 basics to co
  "Fly":"Lands on a rival's best open pack. That pack scores 0 until the Fly is swatted or fanned away. Can't land on a sealed delivery pack.","Fly Swatter":"Removes a Fly from your best fly-covered pack, so it scores again.","Fan":"Blows the Fly off your pack and onto a rival's open pack.",
  "Mak Cik Nasi Lemak":"Cook with only 3 different basic ingredients instead of all 5. A Mak Cik pack never earns a recipe bonus.","Supplier":"Name a basic ingredient. Every rival hands over all of theirs.","Wholesaler":"Reveal 3 cards from the deck and keep every ingredient among them.","Thief":"Steal 1 random card from every rival.","Officer":"Look at one rival's hand and take 2 cards of your choice.",
  "Ayam Goreng":"Special ingredient. Cook the 5 basics plus Ayam Goreng for Ayam Special (+1 bonus point). With Rendang too, it makes Nasi Lemak Royale.","Rendang":"Rare special ingredient (only 3 in the deck). Cook the 5 basics plus Rendang for Rendang Special (+1). With Ayam Goreng too, it makes Nasi Lemak Royale.","Special Sambal":"Special ingredient. Cook the 5 basics plus Special Sambal for Sambal Extra (+1 bonus point).",
- "Teh Tarik":"Doesn't use up an action, and gives you 1 extra action this turn.","Food Delivery":"Seal one of your clean packs in a delivery box. Flies, Fans, Food Critics and Hungry Customers can't target it for the rest of the game.","Hungry Customer":"A hungry customer takes a rival's cheapest open pack and brings it to your stall, points and all.","Food Critic":"Gives a bad review to a rival's best open pack worth 2 or more points. That pack is worth 1 point less for the rest of the game.","Rainy Day":"Rain slows the market. Every rival has 1 fewer action on their next turn.","Mamak Uncle":"Discard up to 2 cards from your hand and draw the same number from the deck.","Last-Minute Order":"Draw 2 cards from the deck."};
+ "Teh Tarik":"Doesn't use up an action, and gives you 1 extra action this turn.","Food Delivery":"Seal one of your clean packs in a delivery box. Flies, Fans, Food Critics and Hungry Customers can't target it for the rest of the game.","Hungry Customer":"A hungry customer takes a rival's cheapest open pack and brings it to your stall, points and all.","Food Critic":"Gives a bad review to a rival's best open pack worth 2 or more points. That pack is worth 1 point less until Fresh Coconut Water washes the review off.","Rainy Day":"Rain slows the market. Every rival has 1 fewer action on their next turn.","Mamak Uncle":"Discard up to 2 cards from your hand and draw the same number from the deck.","Last-Minute Order":"Draw 2 cards from the deck."};
 const RECIPES=[
  {id:"classic",name:"Classic Nasi Lemak",need:[],bonus:0,desc:"The original. Worth the pack's 1 or 2 points."},
  {id:"ayam",name:"Ayam Special",need:["Ayam Goreng"],bonus:1,word:"AYAM SPECIAL!",col:"#e65100",desc:"5 basics + Ayam Goreng."},
@@ -3079,7 +3136,7 @@ async function banner(text,color){if(!F())return;const b=$("banner");b.textConte
 function confetti(){if(!F())return;const cols=["#f5b82e","#d23a2e","#4caf3f","#fff5dc","#2f80c9","#d9467a"];for(let i=0;i<90;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.setProperty("--r",(Math.random()*900-450)+"deg");c.style.animationDuration=(2+Math.random()*2.2)+"s";c.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
 
 /* ---------- state ---------- */
-let G=null,tourShown=false,drawn=false,t0=0,players=[],market=[],discard=[],nasi=[],current=0,actions=0,gameOver=false,busy=false,started=false,thinking=false,selId=null,gid=0,fresh=null,hit=null,glow=new Set(),noProgress=true;
+let TURN_ACTS=3,G=null,tourShown=false,drawn=false,t0=0,players=[],market=[],discard=[],nasi=[],current=0,actions=0,gameOver=false,busy=false,started=false,thinking=false,selId=null,gid=0,fresh=null,hit=null,glow=new Set(),noProgress=true;
 const cardEl=c=>c&&(document.querySelector(`#hand [data-id="${c.id}"]`)||document.querySelector(`#hand [data-ids~="${c.id}"]`));
 const handR=p=>p.human?R($("hand")):R($("hand-"+pi(p)));
 const avR=p=>p.human?R($("av-0")):R($("av-"+pi(p)));
@@ -3321,7 +3378,7 @@ async function endOfTurn(p){trimHand(p);noProgress=false;log(`${nm(p)} ${p.human
 function turnStart(p){if(!p)return;if(p.shield){p.shield=false;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Kitchen Shield comes down.`);render()}}
 async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(RAIN_BY===current){RAIN_BY=null;syncRain()}turnStart(players[current]);if(current===0){await beginHumanTurn();return}
   await botTurn(players[current]);if(id!==gid||gameOver)return;if(!(await endOfTurn(players[current])))return;await botWait(500)}}
-async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await tapDeck(id);if(id!==gid||gameOver)return;await drawCards(me,2);if(id!==gid||gameOver)return;
+async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;TURN_ACTS=actions;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await tapDeck(id);if(id!==gid||gameOver)return;await drawCards(me,2);if(id!==gid||gameOver)return;
  if(!tourShown&&!tourDone()){tourShown=true;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render();await tour();if(id!==gid||gameOver)return}
  busy=false;drawn=true;setStatus(wet?"Rainy Day! You have only 2 actions this turn.":"Your turn: take up to 3 actions, then end your turn.");render()}
 async function dealOpening(){const id=gid;busy=true;render();for(let r=0;r<5;r++){for(const p of players){refill();const c=market.pop();if(!c)continue;
@@ -3329,7 +3386,7 @@ async function dealOpening(){const id=gid;busy=true;render();for(let r=0;r<5;r++
   Sfx.play("draw");await wait(95);if(id!==gid)return}}
  await wait(400);render()}
 function finishGame(w=null){if(gameOver)return;hurry=false;gameOver=true;busy=false;thinking=false;const best=Math.max(...players.map(score));const ws=w?[w]:players.filter(p=>score(p)===best);
- const msg=ws.length===1?`${ws[0].human?"You win":ws[0].name+" wins"} with ${score(ws[0])} points!`:`It's a tie at ${best} points!`;setStatus(msg);log("Game over. "+msg);render();
+ const ptsW=n=>`${n} point${n===1?"":"s"}`,msg=ws.length===1?`${ws[0].human?"You win":ws[0].name+" wins"} with ${ptsW(score(ws[0]))}!`:`It's a tie at ${ptsW(best)}!`;setStatus(msg);log("Game over. "+msg);render();
  const youWon=ws.includes(players[0]);const ex=started?extraRewards(ws):null;const prog=started?recordGame(ws):null;if(prog&&prog.levelUp){PG.freePacks++;savePG();ex.lines.push(["Level-up gift","🎁 free card pack"])}ws.forEach(p=>shout(p,"win",300));if(youWon)players.slice(1).forEach((p,i)=>shout(p,"lose",600+i*250));
  setTimeout(()=>{Sfx.play(youWon?"win":"lose");if(youWon)confetti();
   $("endTitle").textContent=ws.length>1?"It's a tie!":youWon?"Your stall wins!":ws[0].name+" wins!";
@@ -3372,6 +3429,7 @@ async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId
  if(c.type==="Fan"){const k=bestFly(me),ts=others.filter(p=>clean(p).length);if(k<0||!ts.length){setStatus("You need a Fly on your pack and a rival with a clean pack.");Sfx.play("error");return false}
   const v=await choose("Fan the Fly away","Blow the Fly from your pack onto a rival's pack.",ts.map(p=>stallOpt(p,leafNote(p))));if(v===null)return false;const t=players[v];await execFan(me,c,k,t,bestClean(t));return true}
  if(c.type==="Mak Cik Nasi Lemak"){if(!nasi.length){setStatus("The Nasi Lemak pile is empty.");return false}return humanMak(c)}
+ if((c.type==="Supplier"||c.type==="Rainy Day")&&!canPlay(me,c.type)){setStatus(whyNot[c.type]||"Can't be used right now.");Sfx.play("error");return false}
  if(c.type==="Supplier"){const v=await choose("Call the Supplier","Every rival must give you all of theirs.",ING.map(ingOpt));if(v===null)return false;await execSupplier(me,c,v);return true}
  if(c.type==="Wholesaler"){await execWholesaler(me,c);return true}
  if(c.type==="Thief"){if(!others.some(p=>p.hand.length)){setStatus("No rival has cards to steal.");return false}await execThief(me,c);return true}
@@ -3522,7 +3580,7 @@ $("logBtn").onclick=()=>document.body.classList.toggle("showlog");$("logClose").
 $("rulesBtn").onclick=()=>$("rulesModal").hidden=false;$("startRules").onclick=()=>$("rulesModal").hidden=false;$("closeRules").onclick=()=>$("rulesModal").hidden=true;
 $("againBtn").onclick=()=>{if(T&&!T.done){T.round++;T.next=true;keepT=true;init();$("startBtn").click()}else if(SV&&SV.alive){SV.next=true;init();$("startBtn").click()}else init()};$("endClose").onclick=()=>$("endModal").hidden=true;$("endSettings").onclick=()=>{$("endModal").hidden=true;init();openSettings()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("chooseModal").hidden&&!$("chooseCancel").hidden){$("chooseCancel").click();return}if(!$("rulesModal").hidden)$("rulesModal").hidden=true;else if(!$("settingsModal").hidden)$("settingsModal").hidden=true}});
-{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","Cooking","Action cards","New cards in 2.0","Trading","Market events","Winning and rivals","Game modes","Pause menu and progress"],pages=[[]];
+{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","How to cook","Attack and defence cards","Ingredients and other cards","Trading and market events","Winning the game","Game modes","Helpful tips"],pages=[[]];
 [...R.children].filter(e=>e.tagName!=="H2"&&e!==mrow).forEach(e=>{if(e.tagName==="H3"&&starts.includes(e.textContent))pages.push([]);pages[pages.length-1].push(e)});
 const divs=pages.map(g=>{const d=document.createElement("div");d.className="rpage";g.forEach(e=>d.appendChild(e));R.insertBefore(d,mrow);return d});
 const pg=document.createElement("div");pg.className="rpager";pg.innerHTML=`<button class="btn" id="rPrev">&lsaquo; Back</button><span class="dots">${divs.map(()=>"<i></i>").join("")}</span><button class="btn" id="rNext">Next &rsaquo;</button>`;R.insertBefore(pg,mrow);
@@ -4270,12 +4328,13 @@ const freshTable=msg=>{T=null;BOSSG=null;delete PERS.boss;setupTable();$("log").
 function endByRounds(){const best=Math.max(...players.map(score)),top=players.filter(p=>score(p)===best);
  let ws=top;if(top.length>1&&CHM){const bc=Math.max(...top.map(p=>p.cooked||0));ws=top.filter(p=>(p.cooked||0)===bc)}
  log(`Time's up after ${CHM?CHM.max:CHL.rounds} rounds!`);finishGame(ws.length===1?ws[0]:null)}
-{const _b=beginHumanTurn;beginHumanTurn=async function(){const id=gid;
+{const _b=beginHumanTurn;beginHumanTurn=async function(){const id=gid,wet=!!(players[0]&&players[0].rain);
  if(MODE_SKIP){MODE_SKIP=false}else if(!gameOver){RND++;
   if(CHM){CHM.round++;if(CHM.round>CHM.max){endByRounds();return}if(CHM.round===CHM.max){await banner("Final round!","#00695c");if(id!==gid)return}}
   if(CHL&&CHL.rounds){CHL.round=(CHL.round||0)+1;if(CHL.round>CHL.rounds){endByRounds();return}if(CHL.round===CHL.rounds){await banner("Last round!","#c62828");if(id!==gid)return}}}
  await _b();if(id!==gid||gameOver)return;
- if(CHL&&CHL.acts&&actions>CHL.acts){actions=CHL.acts;setStatus(`${CHL.name}: you have ${actions} action${actions>1?"s":""} this turn.`);render()}}}
+ /* a Rainy Day still takes 1 action away in the 2-action challenges */
+ if(CHL&&CHL.acts){const lim=Math.max(1,CHL.acts-(wet?1:0));if(actions>lim){actions=lim;TURN_ACTS=lim;setStatus(`${CHL.name}${wet?" and a Rainy Day":""}: you have ${actions} action${actions>1?"s":""} this turn.`);render()}}}}
 {const _th=trimHand;trimHand=function(p){const lim=handMax(p);if(lim>=10)return _th(p);let n=0;while(p.hand.length>lim){let i=p.hand.length-1,best=-1,bc=1;ING.forEach(t=>{const k=count(p,t);if(k>bc){bc=k;best=t}});if(best!==-1)i=p.hand.findIndex(c=>c.type===best);discard.push(p.hand.splice(i,1)[0]);n++}
  if(n)log(`${nm(p)} ${V(p,"discard")} ${n} card${n>1?"s":""} (hand limit ${lim}).`);return n}}
 {const _er=extraRewards;extraRewards=function(ws){const ex=_er(ws),me=players[0],won=ws.length===1&&ws[0]===me;let add=0;
@@ -4552,8 +4611,8 @@ function tapDeck(id){const d=$("deckPile");return new Promise(res=>{if(!market.l
  const _ss=setStatus;setStatus=function(m){_ss(m);if(!m||!started){st.classList.remove("on");return}st.textContent=m;st.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>st.classList.remove("on"),m.length>60?4200:2800)}}
 // ---- v2.1 turn box line + End Turn pop-out ----
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{
- const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=me&&me.rain?2:3;
- const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
+ const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=TURN_ACTS;
+ const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${Math.max(actions,max)} action${Math.max(actions,max)===1?"":"s"} left`):`${players[current]?players[current].name:"Rival"} is playing`;
  if(tt.innerHTML!==txt)tt.innerHTML=txt;$("tsum").hidden=!txt&&$("roundPill").hidden;
  const show=mine&&drawn&&!busy&&actions<=0&&!anyOverlay()&&!DECK_RES;const ep=$("endPop");if(ep.hidden===show)ep.hidden=!show;
  }catch(e){}return out}}
@@ -4724,7 +4783,7 @@ Object.assign(HELP,{"Banana Leaf Cover":"Wrap one of your open packs in a banana
 Object.assign(SHORT,{"Banana Leaf Cover":"Banana Leaf","Fresh Coconut Water":"Coconut","Kitchen Shield":"Shield","Premium Packaging":"Premium"});
 Object.assign(TAG,{"Banana Leaf Cover":"Protect","Fresh Coconut Water":"Defend","Kitchen Shield":"Protect","Premium Packaging":"Protect"});
 Object.assign(whyNot,{"Banana Leaf Cover":"You need an open pack without a leaf to cover.","Fresh Coconut Water":"None of your packs has a Fly or a bad review.","Kitchen Shield":"Your stall is already shielded until your next turn.","Premium Packaging":"You need an open pack to seal and an ingredient to pay with.",
- "Fly":"No unshielded rival has an open pack to land on.","Fan":"You need a Fly on your pack and an unshielded rival with an open pack.","Hungry Customer":"No unshielded rival has an open pack to take."});
+ "Fly":"No unshielded rival has an open pack to land on.","Supplier":"Every rival is behind a Kitchen Shield.","Rainy Day":"Every rival is behind a Kitchen Shield.","Fan":"You need a Fly on your pack and an unshielded rival with an open pack.","Hungry Customer":"No unshielded rival has an open pack to take."});
 /* artwork, in the same kawaii style as the other cards */
 {const svg=r=>`<svg viewBox="0 0 100 76" aria-hidden="true">${r}</svg>`;
  ART["Banana Leaf Cover"]=svg(shd(50,72,40)+`<path d="M28 68 L50 40 L72 68Z" fill="#efdcae" ${INK}/><path d="M50 40 L72 68 L62 68Z" fill="#d9c08a"/>
@@ -4815,6 +4874,7 @@ async function shieldBlock(p,c,t){await playCard(p,c);Sfx.play("thud");const r=a
  case"Fly":case"Hungry Customer":return o.some(q=>clean(q).length>0);
  case"Fan":return bestFly(p)>=0&&o.some(q=>clean(q).length>0);
  case"Thief":case"Officer":return o.some(q=>q.hand.length>0);
+ case"Supplier":case"Rainy Day":return o.length>0;
  case"Food Critic":return o.some(q=>criticK(q)>=0);
  case"Banana Leaf Cover":return leafKs(p).length>0;
  case"Fresh Coconut Water":return cocoKs(p).length>0;
@@ -5148,7 +5208,7 @@ function mpGuestMsg(d){if(!d||typeof d!=="object")return;
    mpLog(`You joined ${d.host}'s online game. Have fun!`);Sfx.unlock();Music.sync()}
   mpHoldUI();return}
  case"state":return mpApply(d.s);
- case"turn":{if(d.seat!==NET.mySeat)return;current=0;actions=d.actions;drawn=true;busy=false;selId=null;endArm=false;hurry=false;render();
+ case"turn":{if(d.seat!==NET.mySeat)return;current=0;actions=d.actions;TURN_ACTS=d.actions;drawn=true;busy=false;selId=null;endArm=false;hurry=false;render();
   setStatus(d.rain?`Rainy Day! You have only ${d.actions} actions this turn.`:`Your turn: take up to ${d.actions} actions, then end your turn.`);Sfx.play("yours");mpFx(()=>banner(d.rain?"Rainy turn!":"Your turn",d.rain?"#0277bd":"#3f9b3a"));return}
  case"done":{const r=NET.pend[d.id];if(r){delete NET.pend[d.id];r(d)}return}
  case"log":return mpLog(persp(d.s));
@@ -5255,6 +5315,7 @@ execLeaf=mpWrap("execLeaf",execLeaf);execCoco=mpWrap("execCoco",execCoco);execSh
   case"execFly":case"execHungry":case"execCritic":case"execOfficer":if(sh(a[1]))return msg(a[1]);break;
   case"execFan":if(sh(a[2]))return msg(a[2]);break;
   case"execThief":if(!openFoes(p).some(q=>q.hand.length))return "Every rival with cards is behind a Kitchen Shield.";break;
+  case"execSupplier":case"execRain":if(!openFoes(p).length)return "Every rival is behind a Kitchen Shield.";break;
   case"execLeaf":if(!mpIdx(p.packs,a[1])||!leafOk(p.packs[a[1]]))return "You need an open pack without a leaf to cover.";break;
   case"execCoco":if(!mpIdx(p.packs,a[1])||!(p.packs[a[1]].fly||p.packs[a[1]].review))return "That pack has no Fly or bad review.";break;
   case"execShield":if(p.shield)return "Your stall is already shielded.";break;

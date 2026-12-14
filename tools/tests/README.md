@@ -10,6 +10,8 @@ node tools/tests/smoke.test.js --only boss-battle,save-and-resume
 node tools/tests/smoke.test.js some-build.html
 node tools/tests/shield-turn-start.test.js
 node tools/tests/save-resume.test.js       # about 1 minute
+node tools/tests/hot-streak.test.js
+node tools/tests/audit-fixes.test.js
 ```
 
 ## smoke.test.js
@@ -23,6 +25,9 @@ Goes through the real screens (welcome, name, Open my stall) and plays whole gam
 | quick-classic-2-rivals | Classic rules |
 | tournament-3-rounds | all 3 rounds, the Next round button and the champion screen |
 | boss-battle | a boss match on a phone screen |
+| survival-nights | Survival on a phone: plays nights until the run ends (up to 3), pressing Next night |
+| championship-8-rounds | Championship: exactly 8 rounds, then the end screen |
+| challenge-rainy-season | Challenge mode (Rainy Season, 2 actions a turn) on a phone |
 | save-and-resume | plays 3 turns, reloads the page, presses Continue saved game, checks scores, packs and round match, then finishes the game |
 
 A scenario fails on any page error or `console.error`, a game that stops changing for 30 seconds, or one that never ends. Online play is not covered here (it needs two phones and a network); `shield-turn-start.test.js` covers its turn hand-over.
@@ -38,3 +43,7 @@ Save and resume edge cases: a Tournament or Survival run survives closing the ap
 ## How the tests reach the game
 
 The game script is one block `{ ... }`, so its functions are not on `window`. Each test makes a copy of `index.html` with `window.__ev=s=>eval(s)` added at the end of that block, and calls game functions through it. The real `index.html` is never changed. The smoke and save tests serve that copy from a local http server rather than file://, because headless Chromium sometimes loses localStorage on file:// across a reload; every other host is blocked, so the game still has to work offline.
+
+## audit-fixes.test.js
+
+Bugs found in the full game audit (Dec 2026): the game-over line says "1 point", not "1 points"; the turn line counts the actions you really have ("2 of 2" on a rainy turn); a Rainy Day still takes an action away in the 2-action challenges; Supplier and Rainy Day can't be wasted when every rival is behind a Kitchen Shield (and the host refuses them from an online friend); How to play has its 9 short pages and the corrected rules.
