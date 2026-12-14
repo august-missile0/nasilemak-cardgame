@@ -2427,7 +2427,7 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
  <tr><td>Classic Nasi Lemak</td><td>All 5 basics, or any 3 different basics + the Mak Cik card</td><td>1</td></tr><tr><td>Ayam Special</td><td>5 basics + Ayam Goreng</td><td>2</td></tr><tr><td>Rendang Special</td><td>5 basics + Rendang (rare)</td><td>2</td></tr><tr><td>Sambal Special</td><td>5 basics + Special Sambal</td><td>2</td></tr><tr><td>Nasi Lemak Royale</td><td>Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal</td><td>3</td></tr>
  </tbody></table></div>
  <p>Choose wisely between cooking a quick 1-point pack now and waiting for rare ingredients and a bigger score.</p>
- <p><b>🔥 Hot streak (2.0 mode).</b> Cook a Classic Nasi Lemak from all 5 basics on two of your turns in a row, and the second one scores <b>+1</b> (2 points). Keep cooking a Classic on every turn and each one scores +1, once per turn. A turn without a full Classic ends the streak, and Mak Cik's shortcut doesn't count. A 🔥 badge on a stall shows a streak is live, so holding a second set of basics for next turn can pay off. Rivals have streaks too.</p>
+ <p><b>🔥 Hot streak (2.0 mode).</b> Cook a Classic Nasi Lemak from all 5 basics, and if the next dish you cook is also a full Classic it scores <b>+1</b> (2 points). It doesn't matter how many turns pass in between. Every Classic after that scores +1 too, until you cook any other dish or use Mak Cik's shortcut, which ends the streak. A 🔥 badge on a stall shows a streak is live, so collecting the 5 basics again can pay off. Rivals have streaks too.</p>
 
  <h3>Action cards</h3>
  <p><b>Card symbols.</b> The badge in the corner of every card shows its type: 🍃 green for ingredients, ✨ gold for special ingredients, ⭐ blue for action cards, ⚔️ red for attacks and 🛡️ teal for defence. The card album is sorted the same way.</p>
@@ -4650,9 +4650,9 @@ applyStall();syncStartPG();
  const _r=render;render=function(){const out=_r.apply(this,arguments);sched();return out};addEventListener("resize",sched);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched)}
 /* ================= v2.4: Classic Nasi Lemak hot streak and four defensive cards (2.0 mode only) =================
-   Hot streak: cook a Classic Nasi Lemak from all 5 basics on two of your turns in a row and the second one scores +1.
-     Every further turn in a row with a Classic keeps the streak and scores +1 again (once per turn).
-     A turn without a full Classic ends the streak. Mak Cik's shortcut neither earns nor keeps a streak.
+   Hot streak: cook a full Classic Nasi Lemak (all 5 basics), and every full Classic cooked straight after it scores +1.
+     Turns without a cook don't matter (changed 14 Dec 2026: it used to need consecutive turns and almost never fired).
+     Cooking any other dish, or a Classic with Mak Cik's shortcut, ends the streak.
    Banana Leaf Cover   (2) cover one of your open packs. The next Fly that lands on it (Fly or Fan) is blocked and the leaf is used up.
    Fresh Coconut Water (2) clean one of your packs: removes its Fly and its bad review.
    Kitchen Shield      (2) until your next turn starts, rivals can't target your stall with Fly, Fan, Hungry Customer,
@@ -4711,16 +4711,15 @@ function freeAct(p){if(p.human)actions++;else if(p.remote&&!p.aiNow&&mpHost_()&&
 const premPay=(p,c)=>junk(p,c,1)[0]||null;
 
 /* ---------- hot streak ---------- */
-const stkOn=p=>GM==="v2"&&!!p&&(p.cstreak||0)>=1&&!p.stkUsed;
+const stkOn=p=>GM==="v2"&&!!p&&(p.cstreak||0)>=1;
 const stkSort=(a,b)=>b.pts-a.pts||(a.shortcut?1:0)-(b.shortcut?1:0)||a.cards.length-b.cards.length;
 {const _co=cookOptions;cookOptions=function(p){const os=_co(p);if(!stkOn(p))return os;os.forEach(o=>{if(o.rec.id==="classic"&&!o.shortcut){o.pts+=1;o.streak=true}});return os.sort(stkSort)}}
 {const _eb=eventBonus;eventBonus=function(p,o){const r=_eb(p,o);if(p&&p._stkNow){r.b++;r.why.push("🔥 Hot streak +1")}return r}}
 {const _c2=claimPack2;claimPack2=async function(p,o){const cl=GM==="v2"&&!!o&&!!o.rec&&o.rec.id==="classic"&&!o.shortcut,n0=p.packs.length;
- p._stkNow=cl&&stkOn(p);if(p._stkNow)p.stkUsed=true;const st=p._stkNow;
+ p._stkNow=cl&&stkOn(p);const st=p._stkNow;
  try{await _c2(p,o)}finally{p._stkNow=false}
- if(cl&&p.packs.length>n0){p.ckThis=true;if(st){Sfx.play("sparkle");floatText(avR(p),"🔥 Hot streak +1","#ffcc80");shout(p,"streak",500)}}}}
-/* a stall's streak is settled when its turn ends; the save that follows sees the new count */
-{const _e=endOfTurn;endOfTurn=async function(p){if(p&&GM==="v2"){p.cstreak=p.ckThis?(p.cstreak||0)+1:0;p.ckThis=false;p.stkUsed=false}return _e(p)}}
+ if(GM==="v2"&&p.packs.length>n0)p.cstreak=cl?(p.cstreak||0)+1:0;
+ if(cl&&p.packs.length>n0){if(st){Sfx.play("sparkle");floatText(avR(p),"🔥 Hot streak +1","#ffcc80");shout(p,"streak",500)}}}}
 
 /* ---------- Kitchen Shield comes down when its owner's next turn starts ---------- */
 /* Kitchen Shield comes down in turnStart(), next to nextTurns, so it expires for online guests too */
@@ -4826,12 +4825,12 @@ function stallFx(){players.forEach((p,i)=>{const host=i?document.querySelector("
  const on=started&&!gameOver&&GM==="v2",sh=on&&!!p.shield,st=on&&(p.cstreak||0)>=1;if(box)box.classList.toggle("shielded",sh);
  if(!sh&&!st){if(el)el.remove();return}
  if(!el){el=document.createElement("span");el.className="stfx";host.appendChild(el)}
- const who=p.human?"Your":p.name+"'s",h=(sh?`<b class="fx-sh" title="Kitchen Shield: rivals can't target ${p.human?"your":"this"} stall until ${p.human?"your":"its"} next turn">🛡️</b>`:"")+(st?`<b class="fx-st" title="${who} hot streak: ${p.cstreak} turn${p.cstreak>1?"s":""} in a row with a Classic Nasi Lemak. ${p.stkUsed?"Bonus used this turn.":"The next Classic this turn scores +1."}">🔥${p.cstreak>1?p.cstreak:""}</b>`:"");
+ const who=p.human?"Your":p.name+"'s",h=(sh?`<b class="fx-sh" title="Kitchen Shield: rivals can't target ${p.human?"your":"this"} stall until ${p.human?"your":"its"} next turn">🛡️</b>`:"")+(st?`<b class="fx-st" title="${who} hot streak: ${p.cstreak} full Classic Nasi Lemak${p.cstreak>1?"s":""} in a row. The next full Classic scores +1.">🔥${p.cstreak>1?p.cstreak:""}</b>`:"");
  if(el._h!==h){el.innerHTML=h;el._h=h}})}
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{if(players.length)stallFx()}catch(e){}return out}}
 {const _rt=renderTable2;renderTable2=function(){_rt();const cp=$("cookPrompt");if(!cp||cp.hidden||GM!=="v2")return;const o=cookOptions(players[0])[0];const sm=cp.querySelector("small");if(o&&o.streak&&sm&&!/streak/.test(sm.textContent))sm.textContent+=" · 🔥 +1"}}
 {const _rr=renderRecipes;renderRecipes=function(){_rr();if((started?GM:S.mode)!=="v2")return;const b=$("recipeBody");if(!b||b.querySelector(".stk-note"))return;const n=document.createElement("p");n.className="sub stk-note";
- n.textContent="🔥 Hot streak: cook a Classic Nasi Lemak from all 5 basics on two of your turns in a row, and the second one scores +1. Keep cooking a Classic every turn to keep the streak going (+1 once per turn). Mak Cik's shortcut doesn't count.";b.appendChild(n)}}
+ n.textContent="🔥 Hot streak: cook a Classic Nasi Lemak from all 5 basics, and if your next dish is also a full Classic it scores +1, however many turns later. Every Classic after that scores +1 too, until you cook another dish. Mak Cik's shortcut ends the streak.";b.appendChild(n)}}
 
 // ---- v2.7 MP trial: room-code multiplayer for phones (PeerJS, host phone is the referee) ----
 const MP_PREFIX="nasilemak-cg-",MP_ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789",MP_WAIT=20,MP_HB=3000,MP_DEAD=10000;
