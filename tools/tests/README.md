@@ -1,6 +1,6 @@
 # Game tests
 
-Both tests load `index.html` in headless Chromium with the network blocked (the game must work offline).
+The tests load `index.html` in headless Chromium with the network blocked (the game must work offline).
 GitHub runs them on every push and pull request that changes `index.html` or `tools/` (workflow "Game tests").
 
 ```
@@ -9,6 +9,7 @@ node tools/tests/smoke.test.js              # about 2 minutes
 node tools/tests/smoke.test.js --only boss-battle,save-and-resume
 node tools/tests/smoke.test.js some-build.html
 node tools/tests/shield-turn-start.test.js
+node tools/tests/save-resume.test.js       # about 1 minute
 ```
 
 ## smoke.test.js
@@ -29,6 +30,10 @@ A scenario fails on any page error or `console.error`, a game that stops changin
 ## shield-turn-start.test.js
 
 Kitchen Shield must come down when its owner's next turn starts, for you, a local rival and an online friend (PR 22).
+
+## save-resume.test.js
+
+Save and resume edge cases: a Tournament or Survival run survives closing the app on the results screen between rounds; starting a new game asks before it deletes a saved game; damaged or unknown saves are removed instead of offering a Continue button that can't work; closing the app while a market event is announced brings back the same event; a mid-turn save (with a shield, streak and banana leaf) comes back exactly. It serves the page over a local http server because localStorage on file:// is unreliable across reloads in headless Chromium.
 
 ## How the tests reach the game
 

@@ -3507,7 +3507,7 @@ function syncProfBox(){const b=$("profBox");if(!b)return;b.hidden=!!PROF;$("prof
 document.querySelectorAll(".gbtn").forEach(x=>x.onclick=()=>{gPick=x.dataset.g;Sfx.play&&Sfx.play("tap");syncProfBox()});
 $("pName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("pName").blur();if(gPick)$("startBtn").click()}});
 $("startBtn").onclick=async()=>{if(!PROF){const n=$("pName").value.replace(/[<>&"'`\\]/g,"").trim().replace(/\s+/g," ").slice(0,14);if(!n||!gPick){$("profErr").hidden=false;(!n?$("pName"):document.querySelector(".gbtn")).focus();return}PROF={name:n,g:gPick};try{sessionStorage.setItem("nlProfile",JSON.stringify(PROF))}catch(e){}applyProf();render()}if(!(await prePlay()))return;Sfx.unlock();$("startModal").hidden=true;t0=Date.now();if(players.length!==1+nBots()){setupTable();$("log").innerHTML="";log(`${players.length} stalls are setting up for the night. Good luck!`)}started=true;log("Tonight's rivals: "+players.slice(1).map(p=>`${p.name} the ${PERS[p.pers].name}`).join(", ")+".");Music.sync();const id=gid;syncSettingsUI();await introFx();if(id!==gid)return;await dealOpening();if(id!==gid)return;current=0;await beginHumanTurn()};
-async function askNew(){if(noProgress||gameOver||!started){init();return}const v=await choose("Start a new game?","Your current game will be lost.",[{label:"Yes, new game",value:1},{label:"Keep playing",value:0}]);if(v)init()}
+async function askNew(){if(noProgress||gameOver||!started){if(started&&!gameOver)clearSave();init();return}const v=await choose("Start a new game?","Your current game will be lost.",[{label:"Yes, new game",value:1},{label:"Keep playing",value:0}]);if(v){clearSave();init()}}
 $("newBtn").onclick=askNew;
 $("logBtn").onclick=()=>document.body.classList.toggle("showlog");$("logClose").onclick=()=>document.body.classList.remove("showlog");
 $("rulesBtn").onclick=()=>$("rulesModal").hidden=false;$("startRules").onclick=()=>$("rulesModal").hidden=false;$("closeRules").onclick=()=>$("rulesModal").hidden=true;
@@ -3971,9 +3971,19 @@ function saveGame(){if(!started||gameOver||!players.length)return;try{
  const ps=players.map(p=>{const o={};for(const k in p){if(k[0]==="_"||TRANSIENT.has(k))continue;o[k]=p[k]}if(p.bossDef){o.bossId=p.bossDef.id;if(p.bossDef.id==="night")o.bossObj=p.bossDef}return o});
  const summary=`${T?`Tournament round ${T.round}/${T.max}`:BOSSG?`Boss: ${BOSSG.name}`:SV?`Survival night ${SV.night}`:CHM?`Championship round ${Math.max(1,CHM.round)}/${CHM.max}`:CHL?`Challenge: ${CHL.name}`:"Quick game"} · ${MODE_TXT[GM][0]} rules · you ${score(players[0])} pt${score(players[0])===1?"":"s"}`;
  const logs=[...$("log").children].slice(0,25).map(d=>d.lastChild&&d.lastChild.textContent||"");
- const sv={v:1,saved:Date.now(),summary,GM,T,boss:BOSSG?BOSSG.id:null,players:ps,market,discard,nasi,G:G?Object.assign({},G,{recipeIds:[...(G.recipeIds||[])]}):null,rnd:RND,elapsed:t0?Date.now()-t0:0,log:logs,ev:{EVT,ROUND,nextEvt,lastEvt},modes:{SV,CHM,CHL,S_BAK,tmp:S_BAK?Object.fromEntries(Object.keys(S_BAK).map(k=>[k,S[k]])):null},stale:STALE};
+ const sv={v:1,saved:Date.now(),summary,GM,T,boss:BOSSG?BOSSG.id:null,players:ps,market,discard,nasi,G:G?Object.assign({},G,{recipeIds:[...(G.recipeIds||[])]}):null,rnd:RND,elapsed:t0?Date.now()-t0:0,log:logs,ev:{EVT,ROUND,nextEvt,lastEvt,next:EVT_NEXT},modes:{SV,CHM,CHL,S_BAK,tmp:S_BAK?Object.fromEntries(Object.keys(S_BAK).map(k=>[k,S[k]])):null},stale:STALE};
  localStorage.setItem(SAVE_KEY,JSON.stringify(sv))}catch(e){}savedGame.cache=undefined}
-function savedGame(){if(savedGame.cache!==undefined)return savedGame.cache;let s=null;try{s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!s||s.v!==1||!s.players)s=null}catch(e){s=null}savedGame.cache=s;return s}
+function savedGame(){if(savedGame.cache!==undefined)return savedGame.cache;let s=null;try{s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(!s||s.v!==1||!saveUsable(s)){if(s&&s.v===1)localStorage.removeItem(SAVE_KEY);s=null}}catch(e){s=null;try{localStorage.removeItem(SAVE_KEY)}catch(e2){}}savedGame.cache=s;return s}
+/* a save written by another build, or damaged, is removed instead of offering a Continue button that can't work */
+function saveUsable(s){const arr=Array.isArray,cards=a=>arr(a)&&a.every(c=>c&&c.id!=null&&typeof c.type==="string");
+ if(typeof s.summary!=="string"||typeof s.saved!=="number")return false;
+ if(s.between)return !!((s.T&&arr(s.T.locs)&&LOCS[s.T.locs[s.T.round]]&&!s.T.done)||(!s.T&&s.modes&&s.modes.SV&&s.modes.SV.alive&&s.modes.SV.night>=1));
+ if(!MODE_TXT[s.GM]||!arr(s.players)||s.players.length<2||!cards(s.market)||!cards(s.discard)||!arr(s.nasi))return false;
+ if(!s.players.every(p=>p&&typeof p.name==="string"&&cards(p.hand)&&arr(p.packs)&&p.packs.every(x=>x&&typeof x==="object")))return false;
+ if(s.T&&!(arr(s.T.locs)&&LOCS[s.T.locs[s.T.round-1]]))return false;
+ if(s.mid&&!(s.mid.actions>=0&&s.mid.actions<=9))return false;
+ if(s.ev&&s.ev.EVT&&!EVENTS.some(e=>e.id===s.ev.EVT.id))return false;
+ return true}
 function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}savedGame.cache=null;syncResume()}
 async function resumeGame(){const s=savedGame();if(!s)return;
  gid++;const id=gid;T=s.T;BOSSG=s.boss?BOSSES.find(b=>b.id===s.boss)||null:null;
@@ -3985,7 +3995,7 @@ async function resumeGame(){const s=savedGame();if(!s)return;
  G=s.G?Object.assign({},s.G,{recipeIds:new Set(s.G.recipeIds||[])}):{cooks:0,recipes:0,recipeIds:new Set(),swats:0,flies:0,steals:0};
  current=0;actions=0;selId=null;started=true;gameOver=false;busy=false;thinking=false;noProgress=false;tourShown=true;hurry=false;endArm=false;fresh=hit=null;drawn=false;
  t0=Date.now()-(s.elapsed||0);
- if(s.ev){EVT=s.ev.EVT;ROUND=s.ev.ROUND||0;nextEvt=s.ev.nextEvt||3;lastEvt=s.ev.lastEvt||null}else resetEvents();RND=s.rnd||0;EVT_SKIP=true;MODE_SKIP=true;STALE_SKIP=true;STALE=s.stale===undefined?null:s.stale;
+ if(s.ev){EVT=s.ev.EVT;ROUND=s.ev.ROUND||0;nextEvt=s.ev.nextEvt||3;lastEvt=s.ev.lastEvt||null;EVT_NEXT=s.ev.next&&EVENTS.some(e=>e.id===s.ev.next.id)?s.ev.next:rollEvt()}else resetEvents();RND=s.rnd||0;EVT_SKIP=true;MODE_SKIP=true;STALE_SKIP=true;STALE=s.stale===undefined?null:s.stale;
  const loc=T?LOCS[T.locs[T.round-1]]:null;document.body.dataset.loc=loc?loc.id:"";
  $("rivals").style.gridTemplateColumns=`repeat(${players.length-1},minmax(0,1fr))`;
  document.querySelectorAll(".overlay").forEach(o=>o.hidden=true);
@@ -4008,13 +4018,16 @@ const eventsOn=()=>GM==="v2"&&(S.events!==false||!!SV);
 const evActive=id=>!!(EVT&&EVT.id===id&&eventsOn());
 const evDef=e=>EVENTS.find(x=>x.id===e.id);
 const evDesc=e=>evDef(e).desc.replace("ING",e.ing||"An ingredient").replace("REC",e.rec&&RCP[e.rec]?RCP[e.rec].name:"a recipe");
-function resetEvents(){RND=0;EVT=null;ROUND=0;nextEvt=3+Math.floor(Math.random()*2);lastEvt=null}
+function resetEvents(){RND=0;EVT=null;ROUND=0;nextEvt=3+Math.floor(Math.random()*2);lastEvt=null;EVT_NEXT=rollEvt()}
+/* the next event is picked in advance and saved, so closing the app while its banner shows brings back the same event */
+let EVT_NEXT=null;
+function rollEvt(){const pool=EVENTS.filter(e=>e.id!==lastEvt),d=pool[Math.floor(Math.random()*pool.length)],e={id:d.id,left:EV_LEN,claimed:null};
+ if(d.id==="short")e.ing=ING[Math.floor(Math.random()*ING.length)];if(d.id==="recday")e.rec=DAILY_MENU[Math.floor(Math.random()*DAILY_MENU.length)];return e}
 {const _st=setupTable;setupTable=function(){resetEvents();return _st.apply(this,arguments)}}
 async function eventTick(){if(EVT_SKIP){EVT_SKIP=false;return}if(!eventsOn()||gameOver)return;ROUND++;
  if(EVT){EVT.left--;if(EVT.left<=0){const d=evDef(EVT);log(`${d.icon} ${d.name} is over.`);EVT=null;render();await banner("Event over: "+d.name,"#5d4037")}}
- if(!EVT&&ROUND>=nextEvt){const pool=EVENTS.filter(e=>e.id!==lastEvt),d=pool[Math.floor(Math.random()*pool.length)];
-  EVT={id:d.id,left:EV_LEN,claimed:null};if(d.id==="short")EVT.ing=ING[Math.floor(Math.random()*ING.length)];if(d.id==="recday")EVT.rec=DAILY_MENU[Math.floor(Math.random()*DAILY_MENU.length)];
-  lastEvt=d.id;nextEvt=ROUND+(SV&&SV.night>=3?2:3)+Math.floor(Math.random()*2);log(`${d.icon} Market event: ${d.name}! ${evDesc(EVT)}`);render();await eventBanner(EVT);{const rv=players.filter(q=>!q.human);if(rv.length)shout(rv[Math.floor(Math.random()*rv.length)],"ev_"+d.id,200)}}}
+ if(!EVT&&ROUND>=nextEvt){EVT=EVT_NEXT&&EVT_NEXT.id!==lastEvt&&evDef(EVT_NEXT)?EVT_NEXT:rollEvt();const d=evDef(EVT);
+  lastEvt=d.id;EVT_NEXT=rollEvt();nextEvt=ROUND+(SV&&SV.night>=3?2:3)+Math.floor(Math.random()*2);log(`${d.icon} Market event: ${d.name}! ${evDesc(EVT)}`);render();await eventBanner(EVT);{const rv=players.filter(q=>!q.human);if(rv.length)shout(rv[Math.floor(Math.random()*rv.length)],"ev_"+d.id,200)}}}
 {const _b=beginHumanTurn;beginHumanTurn=async function(){const id=gid;await eventTick();if(id!==gid||gameOver)return;return _b()}}
 {const _d=drawCards;drawCards=async function(p,n){if(evActive("short")){const t=EVT.ing;let guard=0;
   const realPop=market.pop.bind(market),mk=market;mk.pop=function(){let c=realPop();while(c&&c.type===t&&guard<40&&mk.length){guard++;mk.unshift(c);c=realPop()}return c};
@@ -4297,7 +4310,11 @@ function renderThreats(){players.slice(1).forEach((p,j)=>{const aw=document.quer
 
 /* ---------- 9. gentle first match ---------- */
 var FIRST_MATCH=false;
-{const _pp=prePlay;prePlay=async function(){if(!(T&&T.next)&&!(SV&&SV.next))clearSave();
+{const _pp=prePlay;prePlay=async function(){if(!(T&&T.next)&&!(SV&&SV.next)){
+  const old=!NET.role&&(savedGame.cache=undefined,savedGame());
+  if(old){const v=await choose("Replace your saved game?",`You have a saved game: ${old.summary}. Starting a new game deletes it.`,[{label:"▶ Continue saved game",value:"go"},{label:"Start a new game",value:"new"}]);
+   if(v!=="new"){if(v==="go")setTimeout(()=>resumeGame(),0);FIRST_MATCH=false;return false}}
+  clearSave()}
  if(FIRST_MATCH){FIRST_MATCH=false;restoreS();SV=CHM=CHL=null;tempS({difficulty:"easy",bots:"1",events:false,mode:"v2"});return freshTable("First match: 1 rival on Easy, no market events. Have fun!")}return _pp()}}
 function syncFirst(){const b=$("firstBtn");if(b)b.hidden=(PG.games||0)>0}
 
@@ -4330,7 +4347,11 @@ function achLiveCheck(){if(!started||gameOver||!G||!players.length)return;const 
 
 /* ---------- render hooks, finish hooks and wiring ---------- */
 {const _r=render;render=function(){_r();if(!players.length)return;renderEvent();renderThreats();if(started&&!gameOver)setTimeout(achLiveCheck,0)}}
-{const _fg=finishGame;finishGame=function(w){const r=_fg(w);if(gameOver)clearSave();return r}}
+{const _fg=finishGame;finishGame=function(w){const was=started,r=_fg(w);if(gameOver){if(was&&((T&&!T.done)||(SV&&SV.alive)))saveBetween();else clearSave()}return r}}
+/* between Tournament rounds or Survival nights the run is kept, so closing the app on the results screen doesn't lose it */
+function saveBetween(){if(typeof NET!=="undefined"&&NET.role)return;try{
+ const summary=T?`Tournament: round ${T.round+1} of ${T.max} is next`:`Night Market Survival: night ${SV.night} is next`;
+ localStorage.setItem(SAVE_KEY,JSON.stringify({v:1,between:true,saved:Date.now(),summary,T,modes:{SV},prof:PROF}))}catch(e){}savedGame.cache=undefined;syncResume()}
 $("statsBtn").onclick=openStats;$("discardPile").onclick=openDiscards;$("discardPile").style.cursor="pointer";$("discardPile").title="Discards: tap to see every card in the pile";
 $("firstBtn").onclick=()=>{FIRST_MATCH=true;$("startBtn").click()};
 document.querySelectorAll('[data-switch="events"]').forEach(b=>b.onclick=()=>{S.events=S.events===false;saveSettings();syncEvSwitch();Sfx.play("select");render()});
@@ -4415,10 +4436,16 @@ addEventListener("visibilitychange",()=>{if(document.hidden&&canSaveNow())saveGa
   /* the next round's events, round count and quiet-market count have not run yet, so let them run */
   EVT_SKIP=MODE_SKIP=STALE_SKIP=false;RAIN_BY=s.rainBy==null?null:s.rainBy;syncRain();current=s.after;busy=true;drawn=false;render();return nextTurns()};
  return _rg()}}
+{const _rg=resumeGame;resumeGame=async function(){const s=savedGame();if(!s)return;
+ if(s.between){if(!PROF&&s.prof&&s.prof.name){PROF=s.prof;try{sessionStorage.setItem("nlProfile",JSON.stringify(PROF))}catch(e){}applyProf()}
+  T=s.T||null;SV=T?null:(s.modes&&s.modes.SV)||null;CHM=CHL=null;BOSSG=null;delete PERS.boss;document.querySelectorAll(".overlay").forEach(o=>o.hidden=true);$("startModal").hidden=false;
+  if(T){T.round++;T.next=true;keepT=true}else SV.next=true;init();$("startBtn").click();return}
+ try{return await _rg()}catch(e){console.warn("Saved game could not be loaded",e);clearSave();T=SV=CHM=CHL=null;gameOver=false;started=false;init();$("startModal").hidden=false;
+  await choose("Saved game couldn't be opened","It may come from an older version of the game, so it has been removed. Please start a new game.",[{label:"OK",value:1}],{noCancel:true})}}}
 /* 22. leave-run warning */
 const runName=()=>T&&!T.done?"tournament":SV&&SV.alive?"Survival run":CHM&&!gameOver?"Championship":null;
-{const _an=askNew;askNew=async function(){const run=runName();if(run&&(gameOver||started)){const v=await choose(`Leave this ${run}?`,`Your ${run} ends if you start a new game now.${gameOver?` Press "${againLabel()}" to carry on instead.`:""}`,[{label:`Yes, leave the ${run}`,value:1},{label:"Keep playing",value:0}]);if(v){T=null;SV=null;CHM=null;init()}return}return _an()}}
-{const es=$("endSettings"),_o=es.onclick;es.onclick=async()=>{const run=runName();if(run&&gameOver){$("endModal").hidden=true;const v=await choose(`Leave this ${run}?`,`Opening Settings starts a new game, so your ${run} ends. Press "${againLabel()}" to carry on instead.`,[{label:`Yes, leave the ${run}`,value:1},{label:"Back",value:0}]);if(!v){$("endModal").hidden=false;return}T=null;SV=null}_o()}}
+{const _an=askNew;askNew=async function(){const run=runName();if(run&&(gameOver||started)){const v=await choose(`Leave this ${run}?`,`Your ${run} ends if you start a new game now.${gameOver?` Press "${againLabel()}" to carry on instead.`:""}`,[{label:`Yes, leave the ${run}`,value:1},{label:"Keep playing",value:0}]);if(v){T=null;SV=null;CHM=null;clearSave();init()}return}return _an()}}
+{const es=$("endSettings"),_o=es.onclick;es.onclick=async()=>{const run=runName();if(run&&gameOver){$("endModal").hidden=true;const v=await choose(`Leave this ${run}?`,`Opening Settings starts a new game, so your ${run} ends. Press "${againLabel()}" to carry on instead.`,[{label:`Yes, leave the ${run}`,value:1},{label:"Back",value:0}]);if(!v){$("endModal").hidden=false;return}T=null;SV=null;clearSave()}_o()}}
 /* 23. rival portraits match their personality */
 const PERS_STYLE={makcik:"trad",strat:"trad",queen:"mod",lucky:"mod"};
 const PERS_OLD={makcik:1,strat:1};
