@@ -104,6 +104,7 @@
         current = i; const p = players[i];
         if (RAIN_BY === i) RAIN_BY = null;
         setD(p);
+        turnStart(p); // same turn-start step as the real game loop (Kitchen Shield comes down)
         if (p.ref) await refTurn(p); else await botTurn(p);
         if (id !== gid || gameOver) break outer;
         setD(p);
