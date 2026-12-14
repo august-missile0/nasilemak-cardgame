@@ -30,3 +30,5 @@ jobs:
         run: node tools/tests/smoke.test.js
       - name: Kitchen Shield turn-start test
         run: node tools/tests/shield-turn-start.test.js
+      - name: Save and resume test
+        run: node tools/tests/save-resume.test.js
