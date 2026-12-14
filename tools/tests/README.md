@@ -33,8 +33,8 @@ Kitchen Shield must come down when its owner's next turn starts, for you, a loca
 
 ## save-resume.test.js
 
-Save and resume edge cases: a Tournament or Survival run survives closing the app on the results screen between rounds; starting a new game asks before it deletes a saved game; damaged or unknown saves are removed instead of offering a Continue button that can't work; closing the app while a market event is announced brings back the same event; a mid-turn save (with a shield, streak and banana leaf) comes back exactly. It serves the page over a local http server because localStorage on file:// is unreliable across reloads in headless Chromium.
+Save and resume edge cases: a Tournament or Survival run survives closing the app on the results screen between rounds; starting a new game asks before it deletes a saved game; damaged or unknown saves are removed instead of offering a Continue button that can't work; closing the app while a market event is announced brings back the same event; a mid-turn save (with a shield, streak and banana leaf) comes back exactly. Closing the app part-way through a rival's move: Continue plays that same move, and the rival doesn't draw again. It serves the page over a local http server because localStorage on file:// is unreliable across reloads in headless Chromium.
 
 ## How the tests reach the game
 
-The game script is one block `{ ... }`, so its functions are not on `window`. Each test copies `index.html` to a temp file with `window.__ev=s=>eval(s)` added at the end of that block, and calls game functions through it. The real `index.html` is never changed.
+The game script is one block `{ ... }`, so its functions are not on `window`. Each test makes a copy of `index.html` with `window.__ev=s=>eval(s)` added at the end of that block, and calls game functions through it. The real `index.html` is never changed. The smoke and save tests serve that copy from a local http server rather than file://, because headless Chromium sometimes loses localStorage on file:// across a reload; every other host is blocked, so the game still has to work offline.
