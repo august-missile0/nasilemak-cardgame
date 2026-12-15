@@ -2201,6 +2201,8 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 @media (max-width:420px){.mpcode{flex-direction:column;text-align:center}.mpcode>div>b{font-size:40px}.mpbig .btn{min-height:84px;font-size:15px}}
 /* phone sideways / short landscape window: the one-column stack above is taller than the screen and squeezes the table to nothing, so use two columns (rivals + table on the left, your stall + hand + buttons on the right); rival stalls stretch to the same height as your stall */
 @media (orientation:landscape) and (max-height:520px){body.L2.mst.mk .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important}body.L2.mk .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"turn turn turn" "deck nasi disc"!important}body.L2.mst.mk .board>.rivals .stall{align-self:stretch!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}body.L2.mst.mk .board>.rivals .stall .booth{flex:1 1 auto!important}}
+/* v2.5 online turn clock */
+.mpclk{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#0000001f;font-variant-numeric:tabular-nums;white-space:nowrap}.mpclk.low{background:#c62828;color:#fff}
 </style>
 </head>
 <body>
@@ -2491,7 +2493,7 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
  <ul class="rlist">
   <li class="rkey">The moment a stall reaches the target (<b class="tgtN">6</b> points), it wins.</li>
   <li>If the Nasi Lemak pile (15 packs) runs out, the game ends after that turn and the highest score wins.</li>
-  <li>Once someone has cooked, if nobody cooks for <b>5 rounds</b> in a row the market closes and the highest score wins.</li>
+  <li>Once someone has cooked, if nobody cooks for <b><span class="staleN">8</span> rounds</b> in a row the market closes and the highest score wins.</li>
   <li>Equal top scores share the win. Only packs without a Fly count.</li>
  </ul>
  <p><b>Rivals.</b> Easy rivals make mistakes, Normal rivals play sensibly, Hard rivals weigh every move and go after the leader. Each rival also has a personality, shown on its stall. Tap a rival's stall for its details.</p>
@@ -2510,7 +2512,7 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
   <p><b>Tournament</b> places score 5, 3, 2 and 1 each round; the most after round 3 is champion (game points break a tie).</p>
   <p><b>Boss Battle</b>: bosses play on Hard. Beat one to unlock the next, and win a pack with a Legendary design.</p>
   <p><b>Championship</b>: a tie goes to the stall that cooked the most points.</p>
-  <p><b>Play with friends</b>: one phone hosts and shares the code. Empty seats are AI rivals. If a friend drops out for 20 seconds, an AI takes over their stall. Online games aren't saved.</p>
+  <p><b>Play with friends</b>: one phone hosts and shares the code. Empty seats are AI rivals. Each player only sees their own hand. Each friend has <b>90 seconds</b> per turn (the clock shows in the turn line and stops while the host is busy or someone reconnects); when it runs out, the turn ends. If a friend drops out for 20 seconds, an AI takes over their stall. Online games aren't saved.</p>
   <div class="ctable"><table><thead><tr><th>Challenge</th><th>Rule</th></tr></thead><tbody>
    <tr><td>🌧️ Rainy Season</td><td>You get 2 actions a turn. 3 Normal rivals.</td></tr>
    <tr><td>🧺 Lean Kitchen</td><td>Hand limit of 6 cards. 3 Normal rivals.</td></tr>
@@ -3192,7 +3194,7 @@ function render(){
  {const eb=$("endBtn"),rv=started&&!gameOver&&current!==0&&SPEED[S.speed]>0;eb.disabled=rv?hurry:(!myTurn||busy);eb.classList.toggle("ff",rv);eb.classList.toggle("arm",!rv&&endArm&&myTurn);const t=rv?(hurry?"Speeding up":"Faster ⏩"):endArm&&myTurn?"Tap again":"End Turn";if($("endLbl").textContent!==t)$("endLbl").textContent=t;eb.setAttribute("aria-label",rv?"Speed up the rival turns":t)}
  $("hint").textContent=sel?"Tap the card again to put it back":myTurn&&drawn&&!busy?cookHint(me):started&&!gameOver?"Tap a card to see what it does":"";
  $("cookBtn").title=started&&!gameOver?cookHint(me):"";
- $("infoTarget").textContent=TARGET();document.querySelectorAll(".tgtN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?6:5);$("infoMode").textContent=MODE_TXT[GM][0]+(T?` · Round ${T.round}/${T.max}`:BOSSG?" · Boss":modeTag()?" · "+modeTag():"");$("recipeBtn").classList.toggle("ready",myTurn&&drawn&&!busy&&recipeReady(me));
+ $("infoTarget").textContent=TARGET();document.querySelectorAll(".tgtN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?6:5);document.querySelectorAll(".staleN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?8:5);$("infoMode").textContent=MODE_TXT[GM][0]+(T?` · Round ${T.round}/${T.max}`:BOSSG?" · Boss":modeTag()?" · "+modeTag():"");$("recipeBtn").classList.toggle("ready",myTurn&&drawn&&!busy&&recipeReady(me));
  const dc=$("diffChip");dc.className="chip "+S.difficulty;dc.textContent=DIFF_TXT[S.difficulty][0];
  $("soundBtn").innerHTML=S.sound?SND_ON:SND_OFF;$("soundBtn").setAttribute("aria-pressed",S.sound);$("musicBtn").innerHTML=S.music?MUS_ON:MUS_OFF;$("musicBtn").setAttribute("aria-pressed",S.music);
  fresh=hit=null;
@@ -3396,9 +3398,11 @@ async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId
   const res=await chooseMany("Mamak Uncle","Pick up to 2 cards to swap for new ones from the deck.",pool.map(x=>({card:true,html:cardHTML(x),value:x.id})),2,false,[],"Swap");if(!res||!res.length)return false;await execMamak(me,c,pool.filter(x=>res.includes(x.id)));return true}
  if(c.type==="Officer"){const ts=others.filter(p=>p.hand.length);if(!ts.length){setStatus("No rival has cards in hand.");Sfx.play("error");return false}
   const v=await chooseFoe("Send the Officer","Inspect a rival's hand and take 2 cards.",ts.map(p=>stallOpt(p,p.hand.length+" cards")));if(v===null)return false;const t=players[v];
-  const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,t.hand.length)===1?"the card":"2 cards"} to confiscate. If you cancel now, the Officer card and the action are used up and you take nothing.`,t.hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,t.hand.length),true);
+  /* online friends don't receive other hands, so the host sends this one hand now; from here on, cancelling forfeits the Officer */
+  let hand=t.hand;if(mpGuest_()&&NET.inGame){const pk=await mpReq({t:"peek",id:++NET.rid,seat:t.seat},15000);if(!pk||!pk.ok||!Array.isArray(pk.hand)){setStatus(pk&&pk.why||"Couldn't inspect that hand. Try again.");Sfx.play("error");return false}hand=pk.hand}
+  const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,hand.length)===1?"the card":"2 cards"} to confiscate. If you cancel now, the Officer card and the action are used up and you take nothing.`,hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,hand.length),true);
   /* rule: once a rival's hand has been shown, cancelling forfeits the card, so nobody can peek and then pick another rival */
-  await execOfficer(me,c,t,res===null?[]:t.hand.filter(x=>res.includes(x.id)));return true}
+  await execOfficer(me,c,t,res===null?[]:hand.filter(x=>res.includes(x.id)));return true}
  return false}
 function cardValue(r,t,delta){/* how much one more (+1) or one fewer (-1) card of type t matters to r */
  const n=count(r,t);if(delta>0)return n===0?3:n===1?1:.3;return n<=1?3:n===2?.8:.3}
@@ -4259,14 +4263,14 @@ function endByRounds(){const best=Math.max(...players.map(score)),top=players.fi
  if(CHL&&won){const first=!PG.chal[CHL.id];PG.chal[CHL.id]=(PG.chal[CHL.id]||0)+1;const c=first?CHL.coins:20;add+=c;ex.lines.push([first?`First clear: ${CHL.name}`:`Cleared again: ${CHL.name}`,c])}
  if(add){PG.coins+=add;ex.coins+=add;savePG()}return ex}}
 
-/* ---------- 4. stalemate: nobody cooks for 5 rounds → the market closes ---------- */
-const STALE_LIMIT=5;var STALE=null,STALE_SKIP=false;
+/* ---------- 4. stalemate: nobody cooks for 8 rounds (2.0) or 5 rounds (Classic) → the market closes ---------- */
+const STALE_LIMIT=5,STALE_V2=8,staleLim=()=>GM==="v2"?STALE_V2:STALE_LIMIT;var STALE=null,STALE_SKIP=false;
 {const _st=setupTable;setupTable=function(){STALE=null;return _st.apply(this,arguments)}}
 async function staleTick(){const id=gid;
  if(STALE_SKIP){STALE_SKIP=false;return false}if(gameOver||CHM||STALE===null)return false;STALE++;
- if(STALE>=STALE_LIMIT){log(`No stall has cooked for ${STALE_LIMIT} rounds. The night market closes and the best stall wins!`);await banner("The market closes!","#5d4037");if(id!==gid)return true;
+ if(STALE>=staleLim()){log(`No stall has cooked for ${staleLim()} rounds. The night market closes and the best stall wins!`);await banner("The market closes!","#5d4037");if(id!==gid)return true;
   const best=Math.max(...players.map(score)),top=players.filter(p=>score(p)===best);finishGame(top.length===1?top[0]:null);return true}
- if(STALE===STALE_LIMIT-1){log("Quiet market: if nobody cooks this round, the night market closes and the best stall wins.");await banner("Last orders! Cook this round","#e65100")}
+ if(STALE===staleLim()-1){log("Quiet market: if nobody cooks this round, the night market closes and the best stall wins.");await banner("Last orders! Cook this round","#e65100")}
  return id!==gid}
 {const _b=beginHumanTurn;beginHumanTurn=async function(){if(await staleTick())return;return _b()}}
 
@@ -4529,7 +4533,7 @@ function tapDeck(id){const d=$("deckPile");return new Promise(res=>{if(!market.l
 // ---- v2.1 turn box line + End Turn pop-out ----
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{
  const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=TURN_ACTS;
- const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${Math.max(actions,max)} action${Math.max(actions,max)===1?"":"s"} left`):`${players[current]?players[current].name:"Rival"} is playing`;
+ const txt=(!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${Math.max(actions,max)} action${Math.max(actions,max)===1?"":"s"} left`):`${players[current]?players[current].name:"Rival"} is playing`)+mpClockTxt();
  if(tt.innerHTML!==txt)tt.innerHTML=txt;$("tsum").hidden=!txt&&$("roundPill").hidden;
  const show=mine&&drawn&&!busy&&actions<=0&&!anyOverlay()&&!DECK_RES;const ep=$("endPop");if(ep.hidden===show)ep.hidden=!show;
  }catch(e){}return out}}
@@ -4952,7 +4956,7 @@ function mpLobbyPush(){if(!mpHost_()||NET.inGame)return;NET.guests.forEach(g=>mp
 function mpHostConn(c){c.on("data",d=>mpHostMsg(c,d));c.on("close",()=>mpLost(c));c.on("error",()=>mpLost(c))}
 function mpHostMsg(c,d){if(!d||typeof d!=="object")return;const g=NET.guests.find(x=>x.conn===c);if(g)g.last=Date.now();
  if(d.t==="hello")return mpHello(c,d);if(!g)return;
- if(d.t==="rpc"||d.t==="trade"||d.t==="end"){NET.q=NET.q.then(()=>mpHostAct(g,d)).catch(e=>{console.error(e);if(d.t!=="end")mpSendTo(g.conn,{t:"done",id:d.id,ok:false,why:"That move didn't go through. Your action wasn't used."})});return}
+ if(d.t==="rpc"||d.t==="trade"||d.t==="end"||d.t==="peek"){NET.q=NET.q.then(()=>mpHostAct(g,d)).catch(e=>{console.error(e);if(d.t!=="end")mpSendTo(g.conn,{t:"done",id:d.id,ok:false,why:"That move didn't go through. Your action wasn't used."})});return}
  if(d.t==="answer"){const r=NET.pend[d.id];if(r){delete NET.pend[d.id];r(d.v)}return}
  if(d.t==="leave"){if(!NET.inGame){NET.guests=NET.guests.filter(x=>x!==g);mpUI();mpLobbyPush()}else mpDrop(g,true)}}
 function mpHello(c,d){const tok=String(d.tok||""),name=String(d.name||"Friend").replace(/[<>&"'`\\]/g,"").trim().slice(0,14)||"Friend";
@@ -4965,7 +4969,7 @@ function mpHello(c,d){const tok=String(d.tok||""),name=String(d.name||"Friend").
  if(NET.inGame)return no("started");if(NET.guests.length>=NET.friends)return no("full");
  g={tok,name,g:d.g==="f"?"f":"m",conn:c,last:Date.now(),seat:null};NET.guests.push(g);Sfx.play("trade");mpUI();mpLobbyPush()}
 function mpWelcome(g){if(!NET.inGame)return mpSendTo(g.conn,mpLobbyMsg(g));
- mpSendTo(g.conn,{t:"start",seat:g.seat,n:players.length,host:NET.hostName});mpSendTo(g.conn,{t:"state",s:mpSnap()});
+ mpSendTo(g.conn,{t:"start",seat:g.seat,n:players.length,host:NET.hostName});mpSendTo(g.conn,{t:"state",s:mpSnap(g.seat)});
  Object.entries(NET.guests.filter(x=>x.offline&&!x.gone).reduce((o,x)=>(o[x.seat]=x.until,o),{})).forEach(([s,u])=>mpSendTo(g.conn,{t:"wait",seat:+s,left:Math.max(0,Math.round((u-Date.now())/1000))}));
  const p=players[g.seat];if(p&&p._turnRes&&current===g.seat)mpSendTo(g.conn,{t:"turn",seat:g.seat,actions:p._acts})}
 function mpLost(c){const g=NET.guests.find(x=>x.conn===c);if(!g)return;g.conn=null;
@@ -4999,23 +5003,43 @@ async function mpStart(){if(!mpHost_()||!NET.guests.length)return;
  syncSettingsUI();Music.sync();render();const id=gid;await dealOpening();if(id!==gid)return;current=0;await beginHumanTurn()}
 
 /* ---------- host: state for the guests ---------- */
-function mpSnap(){return{players:players.map((p,i)=>{const o={};for(const k in p){if(k[0]==="_"||TRANSIENT.has(k))continue;o[k]=p[k]}o.human=false;if(i===0){o.tag="🏠 Host";o.stallTag="🏠 Host"}
+/* v2.5: seat given = that friend's copy: other stalls' hands and the deck order are replaced by blank cards of the same count */
+function mpSnap(seat){const s=mpSnap0();if(seat==null||s.over)return s;const blank=(a,k)=>a.map((c,i)=>({id:k+i,type:"?"}));
+ s.players=s.players.map((o,i)=>i===seat?o:Object.assign({},o,{hand:blank(o.hand||[],"h"+i+"_")}));s.market=blank(s.market,"m");return s}
+function mpSnap0(){return{players:players.map((p,i)=>{const o={};for(const k in p){if(k[0]==="_"||TRANSIENT.has(k))continue;o[k]=p[k]}o.human=false;if(i===0){o.tag="🏠 Host";o.stallTag="🏠 Host"}
   const g=NET.guests.find(x=>x.seat===i&&!x.gone);o.offline=!!(g&&g.offline);return o}),market,discard,nasi,current,GM,EVT,ROUND,RND,STALE,RAIN_BY,thinking,over:gameOver,win:NET.win}}
-let mpT=0;function mpPush(now){if(!mpHost_()||!NET.inGame&&!now)return;if(now){clearTimeout(mpT);mpT=0;mpBroadcast({t:"state",s:mpSnap()});return}if(!mpT)mpT=setTimeout(()=>{mpT=0;if(NET.inGame||gameOver)mpBroadcast({t:"state",s:mpSnap()})},140)}
+const mpState=()=>NET.guests.forEach(g=>{if(g.conn&&!g.gone&&g.seat!=null)mpSendTo(g.conn,{t:"state",s:mpSnap(g.seat)})});
+let mpT=0;function mpPush(now){if(!mpHost_()||!NET.inGame&&!now)return;if(now){clearTimeout(mpT);mpT=0;mpState();return}if(!mpT)mpT=setTimeout(()=>{mpT=0;if(NET.inGame||gameOver)mpState()},140)}
 function mpCard(id){for(const p of players){const c=p.hand.find(x=>x.id===id);if(c)return c}return null}
 const mpAbs=p=>mpGuest_()?p.seat:pi(p);
 const mpLocal=a=>mpGuest_()?players.find(q=>q.seat===a):players[a];
-const mpSer=v=>v==null?v:Array.isArray(v)?v.map(mpSer):typeof v==="object"?(players.includes(v)?{P:mpAbs(v)}:v.id&&v.type?{C:v.id}:v.id&&v.need?{R:v.id}:v):v;
+/* a guest's player objects are replaced by every state update, so a move started before one still names the right seat */
+const mpIsP=v=>players.includes(v)||mpGuest_()&&Array.isArray(v.hand)&&Array.isArray(v.packs)&&Number.isInteger(v.seat);
+const mpSer=v=>v==null?v:Array.isArray(v)?v.map(mpSer):typeof v==="object"?(mpIsP(v)?{P:mpAbs(v)}:v.id&&v.type?{C:v.id}:v.id&&v.need?{R:v.id}:v):v;
 function mpDe(v){if(v==null)return v;if(Array.isArray(v))return v.map(mpDe);if(typeof v==="object"){if("P" in v)return Number.isInteger(v.P)&&v.P>=0&&v.P<players.length?players[v.P]:null;if("C" in v)return typeof v.C==="string"?mpCard(v.C):null;if("R" in v)return typeof v.R==="string"&&Object.prototype.hasOwnProperty.call(RCP,v.R)?RCP[v.R]:null}return v}
 
 /* ---------- host: a friend's turn ---------- */
-async function mpRemoteTurn(p){const id=gid,g=NET.guests.find(x=>x.seat===pi(p)&&!x.gone);actions=3;thinking=false;render();Sfx.play("turn");
+async function mpRemoteTurn(p){const id=gid,g=NET.guests.find(x=>x.seat===pi(p)&&!x.gone);if(g)g.peek=null;actions=3;thinking=false;render();Sfx.play("turn");
  setStatus(`${p.name} is playing on their phone…`);await banner(p.name+"'s turn",p.c,500);if(id!==gid)return;
  await drawCards(p,2);log(`${p.name} draws 2 cards.`);if(id!==gid||gameOver||!p.remote)return;
  const rain=p.rain?1:0;p.rain=0;p.extra=0;if(rain)log(`The rain slows ${p.name} down: 1 fewer action this turn.`);
  p._acts=3-rain;actions=p._acts;const done=new Promise(r=>p._turnRes=r);thinking=true;render();mpPush(true);
  if(g&&g.conn&&!g.offline)mpSendTo(g.conn,{t:"turn",seat:pi(p),actions:p._acts,rain});
- await done;p._turnRes=null;thinking=false;render()}
+ const stop=mpClock(p);await done;stop();p._turnRes=null;thinking=false;render()}
+/* ---------- v2.5 online turn timer: a friend has MP_TURN seconds for their turn. The clock stops while the host
+   is busy with their move (a trade question, animations), while anyone is disconnected, and while the host is paused. ---------- */
+const MP_TURN=90;let MPCLK=null;
+function mpClock(p){const id=gid,seat=pi(p);let left=MP_TURN*1000,last=Date.now(),sent=0,fired=false,iv=0;
+ const stop=()=>{clearInterval(iv);if(MPCLK&&MPCLK.seat===seat){MPCLK=null;mpBroadcast({t:"clock",seat,left:-1})}};
+ const tick=()=>{if(id!==gid||gameOver||!p._turnRes||!p.remote||!NET.inGame){stop();return}
+  const now=Date.now(),g=NET.guests.find(x=>x.seat===seat&&!x.gone),hold=!!(PAUSED||!g||g.offline||g.acting||mpHolding());
+  if(!hold)left-=now-last;last=now;MPCLK={seat,end:now+left,hold,left:left/1000};
+  if(now-sent>=2000||left<=0){sent=now;mpBroadcast({t:"clock",seat,left:Math.max(0,Math.ceil(left/1000)),hold})}
+  if(left<=0&&!fired){fired=true;stop();NET.q=NET.q.then(()=>mpTimeUp(p,id)).catch(e=>console.error(e))}};
+ iv=setInterval(tick,250);tick();return stop}
+async function mpTimeUp(p,id){if(id!==gid||gameOver||!p._turnRes)return;const g=NET.guests.find(x=>x.seat===pi(p)&&!x.gone);
+ if(g&&g.peek)await mpPeekForfeit(g);if(gameOver||!p._turnRes)return;log(`${p.name} ran out of time, so the turn ends.`);
+ if(g&&g.conn)mpSendTo(g.conn,{t:"timeup"});const r=p._turnRes;p._turnRes=null;if(r)r()}
 /* ---------- host: check a friend's move before anything changes ----------
    Every card must be in the right hand, every seat and pack must exist, and the move
    must be legal right now. A rejected move changes nothing and costs no action. */
@@ -5129,6 +5153,10 @@ function mpGuestMsg(d){if(!d||typeof d!=="object")return;
  case"state":return mpApply(d.s);
  case"turn":{if(d.seat!==NET.mySeat)return;current=0;actions=d.actions;TURN_ACTS=d.actions;drawn=true;busy=false;selId=null;endArm=false;hurry=false;render();
   setStatus(d.rain?`Rainy Day! You have only ${d.actions} action${d.actions===1?"":"s"} this turn.`:"");Sfx.play("yours");mpFx(()=>banner(d.rain?"Rainy turn!":"Your turn",d.rain?"#0277bd":"#3f9b3a"));return}
+ case"clock":{if(!Number.isInteger(d.seat))return;if(!(d.left>=0)){if(MPCLK&&MPCLK.seat===d.seat)MPCLK=null;render();return}MPCLK={seat:d.seat,end:Date.now()+d.left*1000,hold:!!d.hold,at:Date.now(),left:d.left};return}
+ case"timeup":{MPCLK=null;actions=0;busy=true;drawn=true;selId=null;$("peek").hidden=true;
+  if(!$("chooseModal").hidden){const b=$("chooseCancel");if(b.onclick)b.onclick()}
+  render();Sfx.play("error");setTimeout(()=>setStatus("Time's up! Your turn has ended."),500);return}
  case"done":{const r=NET.pend[d.id];if(r){delete NET.pend[d.id];r(d)}return}
  case"log":return mpLog(persp(d.s));
  case"fx":return mpFxMsg(d);
@@ -5159,7 +5187,7 @@ function mpApply(s){const n=s.players.length,off=NET.mySeat,L=a=>(a-off+n)%n,A=l
 
 /* ---------- guest: send moves to the host instead of playing them here ---------- */
 const MP_FN={};
-const mpWrap=(name,f)=>{const w=async function(p,...a){if(mpGuest_()&&NET.inGame&&p===players[0])return mpCall(name,a);return f(p,...a)};MP_FN[name]=w;return w};
+const mpWrap=(name,f)=>{const w=async function(p,...a){if(mpGuest_()&&NET.inGame&&(p===players[0]||p&&p.human&&p.seat===NET.mySeat))return mpCall(name,a);return f(p,...a)};MP_FN[name]=w;return w};
 execCook=mpWrap("execCook",execCook);execFly=mpWrap("execFly",execFly);execSwat=mpWrap("execSwat",execSwat);execFan=mpWrap("execFan",execFan);
 execSupplier=mpWrap("execSupplier",execSupplier);execWholesaler=mpWrap("execWholesaler",execWholesaler);execThief=mpWrap("execThief",execThief);execOfficer=mpWrap("execOfficer",execOfficer);
 execTeh=mpWrap("execTeh",execTeh);execLast=mpWrap("execLast",execLast);execDeliv=mpWrap("execDeliv",execDeliv);execHungry=mpWrap("execHungry",execHungry);
@@ -5227,7 +5255,7 @@ Object.assign(MP_ARGS,{execLeaf:2,execCoco:2,execShield:1,execPrem:3});
 Object.assign(MP_CARD,{execLeaf:"Banana Leaf Cover",execCoco:"Fresh Coconut Water",execShield:"Kitchen Shield",execPrem:"Premium Packaging"});
 execLeaf=mpWrap("execLeaf",execLeaf);execCoco=mpWrap("execCoco",execCoco);execShield=mpWrap("execShield",execShield);execPrem=mpWrap("execPrem",execPrem);
 /* Premium Packaging is a free action: give the action back on the guest's phone once the host has done it */
-{const _e=execPrem;execPrem=async function(p,...a){const r=await _e(p,...a);if(mpGuest_()&&NET.inGame&&p===players[0]&&r&&r.ok)actions++;return r}}
+{const _e=execPrem;execPrem=async function(p,...a){const r=await _e(p,...a);if(mpGuest_()&&NET.inGame&&p&&p.human&&r&&r.ok)actions++;return r}}
 {const _c=mpCheck;mpCheck=function(p,fn,a,co){const why=_c(p,fn,a,co);if(why)return why;
  const sh=t=>!!t&&t!==p&&!!t.shield,msg=t=>`${t.name}'s stall is behind a Kitchen Shield until their next turn.`;
  switch(fn){
@@ -5241,6 +5269,34 @@ execLeaf=mpWrap("execLeaf",execLeaf);execCoco=mpWrap("execCoco",execCoco);execSh
   case"execPrem":if(!mpOpenPack(p,a[1]))return "You need an open pack to seal.";if(!mpOwn(p,a[2])||a[2]===a[0]||!isIng(a[2].type))return "Pay with an ingredient card from your hand.";break}
  return null}}
 
+/* ---------- v2.5 online: hands stay hidden. A friend's Officer asks the host to show one rival's hand;
+   once looked at, the Officer is spent on that rival (taking nothing if the friend backs out) ---------- */
+async function mpPeekForfeit(g){const pk=g.peek;g.peek=null;const p=players[g.seat],c=p&&p.hand.find(x=>x.type==="Officer"),t=pk&&players[pk.t];
+ if(!p||!c||!t||gameOver)return;try{await execOfficer(p,c,t,[]);p._acts=Math.max(0,p._acts-1)}catch(e){console.error(e)}mpPush(true)}
+{const _h=mpHostAct;mpHostAct=async function(g,d){const p=players[g.seat];
+ if(d.t==="peek"){const no=why=>mpSendTo(g.conn,{t:"done",id:d.id,ok:false,why});
+  if(!NET.inGame||gameOver||g.gone||current!==g.seat||!p||!p.remote||!p._turnRes)return no("It's not your turn right now.");
+  if(p._acts<=0)return no("No actions left. End your turn.");
+  const c=p.hand.find(x=>x.type==="Officer"),t=Number.isInteger(d.seat)&&d.seat>=0&&d.seat<players.length?players[d.seat]:null;
+  if(!c)return no("You don't have an Officer card.");
+  const why=mpCheck(p,"execOfficer",[c,t,[]]);if(why)return no(why);
+  if(g.peek&&g.peek.t!==d.seat)await mpPeekForfeit(g);
+  g.peek={t:d.seat};return mpSendTo(g.conn,{t:"done",id:d.id,ok:true,hand:t.hand.map(x=>({id:x.id,type:x.type}))})}
+ g.acting=true;try{if(g.peek){const a=Array.isArray(d.args)?d.args:[],same=d.t==="rpc"&&d.fn==="execOfficer"&&a[1]&&a[1].P===g.peek.t;
+  if(same)g.peek=null;else await mpPeekForfeit(g)}
+ return await _h(g,d)}finally{g.acting=false}}}
+
+function mpClockSecs(){const c=MPCLK,now=Date.now();if(!c||!NET.inGame||gameOver||!players[current])return null;if(mpAbs(players[current])!==c.seat)return null;
+ if(c.at&&now-c.at>6000)return null;return Math.max(0,Math.ceil(c.hold?c.left:(c.end-now)/1000))}
+function mpClockTxt(){const n=mpClockSecs();if(n==null)return "";const t=n>=60?`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`:n+"s";
+ return ` <span class="mpclk${n<=15?" low":""}" title="Time left for this turn">⏱ ${t}</span>`}
+{let shown=null,warn=0;setInterval(()=>{if(!NET.inGame){shown=null;return}const n=mpClockSecs();
+ if(n!==shown){shown=n;const el=document.querySelector("#tsumT .mpclk");
+  /* update just the clock: a full render on the host would also send the whole table to every phone each second */
+  if(el&&n!=null){const t=n>=60?`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`:n+"s";el.textContent="⏱ "+t;el.classList.toggle("low",n<=15)}else try{render()}catch(e){}}
+ const mine=current===0&&mpGuest_();if(!mine||n==null){warn=0;return}
+ if(n<=30&&n>15&&warn<1){warn=1;setStatus("30 seconds left in your turn.");Sfx.play("turn")}
+ else if(n<=10&&warn<2){warn=2;setStatus("10 seconds left! Finish your move or tap End Turn.");Sfx.play("turn")}},500)}
 /* ---------- entry points ---------- */
 {const b=$("wizNext2");if(b){const _o=b.onclick;b.onclick=e=>{_o(e);if(PROF&&NET.prefill&&!NET.role&&$("mpModal").hidden)mpOpen("join")}}}
 $("mpBtn").onclick=()=>{if(mpProf())mpOpen()};

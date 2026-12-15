@@ -33,7 +33,9 @@ Play one game on 2 to 4 phones, each player on their own phone.
 2. **Friends:** open the game, tap **Play with friends › Join a room** and type the code, or scan the QR code or open the shared link. The room screen shows who has joined.
 3. The host taps **Start game**. Seats that no friend took are played by AI rivals. The host can start before every seat is filled, and the empty seats go to AI too.
 
-The host's phone runs the game and acts as referee: it checks every move a friend's phone sends, and a move that isn't allowed changes nothing and costs no action. Each friend plays their turns on their own phone: cooking (with the recipe choice), action cards and trades. Everyone sees the same table, the cut-ins and the log.
+The host's phone runs the game and acts as referee: it checks every move a friend's phone sends, and a move that isn't allowed changes nothing and costs no action. Each friend plays their turns on their own phone: cooking (with the recipe choice), action cards and trades. Everyone sees the same table, the cut-ins and the log, but each phone only receives its own hand: the other hands (and the deck order) stay with the host. An Officer asks the host to show the one hand it inspects.
+
+- **Turn timer:** each friend has 90 seconds per turn. The clock shows in the turn line on every phone and turns red in the last 15 seconds. It stops while the host's phone is busy with that friend's move (for example waiting for a trade answer), while anyone is reconnecting, and while the host has paused. When it runs out, the turn ends as if End Turn was tapped (an Officer that already looked at a hand is used up).
 
 - **If a friend drops out** (for example the phone locks or loses signal), the game pauses on every phone with a 20-second countdown. If they come back in time, play carries on. If not, an AI rival takes over their stall, keeping their cards and points, and they can't rejoin that game.
 - **If the host drops out** for more than 20 seconds, the game ends for everyone.
@@ -60,7 +62,7 @@ Phones are connected through the free public [PeerJS](https://peerjs.com/) servi
 
 Your hand is always sorted (basics, specials, attack, defence, action) with duplicates stacked and a ×N badge on the card's top-right corner. The Cook row above it shows which basics you hold, and the tip shows what your closest recipes still need.
 
-The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out first, the turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row, the market closes and the highest score wins. Ties are possible.
+The moment a stall reaches the target it wins. If the Nasi Lemak pile runs out first, the turn finishes and the highest valid score wins. If nobody cooks for 8 rounds in a row (5 in Classic), the market closes and the highest score wins. Ties are possible.
 
 ### Action cards
 

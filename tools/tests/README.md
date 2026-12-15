@@ -13,6 +13,7 @@ node tools/tests/save-resume.test.js       # about 1 minute
 node tools/tests/hot-streak.test.js
 node tools/tests/audit-fixes.test.js
 node tools/tests/streamline.test.js
+node tools/tests/quiet-market-online.test.js
 ```
 
 ## smoke.test.js
@@ -52,3 +53,11 @@ Bugs found in the full game audit (Dec 2026): the game-over line says "1 point",
 ## streamline.test.js
 
 The v2.5 speed and screen changes: a Fly goes straight to the only rival that can be targeted (and still asks when there are two); Faster stays on for later rival turns but not your own, and resets for a new game; a card animation is shorter the second time and a tap skips it; no "Your turn" pop-up on normal turns, a Rainy Day message still shows, and pop-ups sit above your hand; the E key ends the turn; the turn-upright screen shows on a sideways phone but not on a tablet either way; a 360 px phone start screen doesn't scroll sideways.
+
+## quiet-market-online.test.js
+
+The three fixes that needed a decision: in 2.0 the market closes after 8 quiet rounds (with a last-orders warning at 7), Classic still closes after 5, and How to Play shows the right number; an online friend's table update carries only their own hand, other hands and the deck as hidden cards of the right count, and every hand once the game is over; the turn clock text (minutes and seconds, red in the last 15 seconds, only for the player on turn, still while held, gone outside online games).
+
+## online/two-browsers.test.js (run by hand)
+
+A host and a friend in two real browsers on a local PeerJS server: hidden hands, the Officer asking the host for one hand, cancelling after a look uses the Officer, a look followed by a different move forfeits it, Officer confiscating 2 cards, the turn clock on both phones, the clock stopping while the host is paused, and a friend's turn ending when time runs out. It needs a local PeerJS server, so GitHub doesn't run it; the steps are at the top of the file.

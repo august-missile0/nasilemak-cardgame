@@ -38,3 +38,5 @@ jobs:
         run: node tools/tests/audit-fixes.test.js
       - name: Streamline test (v2.5 quicker turns, keyboard, turn-upright screen)
         run: node tools/tests/streamline.test.js
+      - name: Quiet market and online checks
+        run: node tools/tests/quiet-market-online.test.js
