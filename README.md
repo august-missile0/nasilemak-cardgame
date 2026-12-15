@@ -4,7 +4,7 @@
 
 A cute, kawaii-style Malaysian hawker-stall card game for 1 player against 1 to 3 AI rivals, or for up to 4 friends on their own phones with **Play with friends**. Its gameplay follows **Nasi Lemak Rivals**, the PS Vita edition of the same game. Collect ingredients, cook packs of nasi lemak, trade with rival stalls, and send a Fly over to spoil their food. Everything comes in one HTML file. It works offline in any modern browser, on a phone, tablet or desktop.
 
-**▶ [Play it now](https://august-missile0.github.io/nasilemak-cardgame/)** · [What's new in v2.4](release-notes-v2.4.md)
+**▶ [Play it now](https://august-missile0.github.io/nasilemak-cardgame/)** · [What's new in v2.5](release-notes-v2.5.md)
 
 <p align="center">
   <img src="docs/screenshots/phone.png" alt="Nasi Lemak Card Game on a phone" height="480">
@@ -119,7 +119,7 @@ A random event starts every 3 to 4 rounds and lasts 2 rounds. You can switch eve
 
 The gear button pauses the game (rivals and the clock stop) and opens the pause menu. It groups everything in one place: **Game** (Save game, Match stats, Discard pile, New game), **Guides** (How to play, Recipe book, Deck guide, Replay tutorial), **Collection** (Progress, Card album, My stall) and **Settings** (Game settings, sound, music). Screens you open from it return to it when closed; press Resume to carry on. Escape also opens and closes it, and the game pauses itself when you switch away from the app.
 
-The game screen is stacked from top to bottom on every device: a **top bar** (round, target, time, sound, help and the pause/settings button), a row of **rival stalls** (avatar, name, points and cards for each), **your stall** (awning, signboard and a shelf showing every nasi lemak pack you have cooked, with your avatar and points), the **table** (a Current Turn banner, then the Market Deck, Nasi Lemak pile and discards; the banner shows your actions left, plus the cook strip when you can cook), **your hand** (with the Cook row and an `N / 10 cards` count) and the **action bar** (Trade and End Turn). Phones and tablets play in portrait only: if the device is turned sideways, a "turn your device upright" screen covers the game and it pauses until you rotate back. Opening the on-screen keyboard (for example to type your name) doesn't trigger it. The Android app is locked to portrait. Hand cards are kept small; tap a card to see its details, and tap anywhere else (or press Esc) to close them. When your hand is wider than the screen, round arrow buttons appear at its edges. Swipe on a phone or tablet, or use the arrows or the mouse wheel on a PC, to scroll it left and right.
+The game screen is stacked from top to bottom on every device: a **top bar** (round, target, time, sound, help and the pause/settings button), a row of **rival stalls** (avatar, name, points and cards for each), **your stall** (awning, signboard and a shelf showing every nasi lemak pack you have cooked, with your avatar and points), the **table** (a Current Turn banner, then the Market Deck, Nasi Lemak pile and discards; the banner shows your actions left, plus the cook strip when you can cook), **your hand** (with the Cook row and an `N / 10 cards` count) and the **action bar** (Trade and End Turn). Phones play in portrait only: if a phone is turned sideways, a "turn your phone upright" screen covers the game and it pauses until you rotate back. Opening the on-screen keyboard (for example to type your name) doesn't trigger it. Tablets (screens at least 600 px on their shorter side) can be held either way. The Android app follows the same rule: portrait on phones, both ways on tablets. Hand cards are kept small; tap a card to see its details, and tap anywhere else (or press Esc) to close them. When your hand is wider than the screen, round arrow buttons appear at its edges. Swipe on a phone or tablet, or use the arrows or the mouse wheel on a PC, to scroll it left and right. On a keyboard, **C** cooks, **T** trades, **E** ends your turn and **Esc** closes menus. Tap a card animation or a market event banner to skip it; during rival turns End Turn becomes **Faster**, and once pressed the rivals stay fast for the rest of the game.
 
 The recent log is tucked away on the right edge. Tap the small arrow tab to slide it in or out; a red dot on the tab means there are new entries. Short messages appear briefly as a toast near the top of the screen.
 
@@ -143,6 +143,7 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 
 ```
 index.html            The whole game: HTML, CSS, JavaScript and SVG art in one file
+release-notes-v2.5.md What changed in v2.5
 release-notes-v2.4.md What changed in v2.4
 docs/DEVELOPER.md     Developer guide: code layout, wrapper traps, new card checklist
 docs/wrapper-map.md   Every wrapped function and the order its layers run in
@@ -156,4 +157,4 @@ The game has no dependencies, frameworks or build step. To change it, edit `inde
 
 ## Android APK
 
-The `android/` folder wraps the game in a full-screen, portrait-only Android app (Android 5.0 or newer, phones and tablets). Download the latest APK from the [Releases](https://github.com/august-missile0/nasilemak-cardgame/releases) page. GitHub also builds a test APK whenever `index.html` or the app changes: open the **Actions** tab, choose the latest **Android APK** run and download **NasiLemak-apk**. The app keeps your progress and saved games, pauses the match when you leave it, and uses the back button to close menus (press it twice to exit). Test builds are signed with a temporary key, so uninstall the old version before installing a new one.
+The `android/` folder wraps the game in a full-screen Android app (portrait on phones, either way on tablets) (Android 5.0 or newer, phones and tablets). Download the latest APK from the [Releases](https://github.com/august-missile0/nasilemak-cardgame/releases) page. GitHub also builds a test APK whenever `index.html` or the app changes: open the **Actions** tab, choose the latest **Android APK** run and download **NasiLemak-apk**. The app keeps your progress and saved games, pauses the match when you leave it, and uses the back button to close menus (press it twice to exit). Test builds are signed with a temporary key, so uninstall the old version before installing a new one.

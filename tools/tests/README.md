@@ -12,6 +12,7 @@ node tools/tests/shield-turn-start.test.js
 node tools/tests/save-resume.test.js       # about 1 minute
 node tools/tests/hot-streak.test.js
 node tools/tests/audit-fixes.test.js
+node tools/tests/streamline.test.js
 ```
 
 ## smoke.test.js
@@ -47,3 +48,7 @@ The game script is one block `{ ... }`, so its functions are not on `window`. Ea
 ## audit-fixes.test.js
 
 Bugs found in the full game audit (Dec 2026): the game-over line says "1 point", not "1 points"; the turn line counts the actions you really have ("2 of 2" on a rainy turn); a Rainy Day still takes an action away in the 2-action challenges; Supplier and Rainy Day can't be wasted when every rival is behind a Kitchen Shield (and the host refuses them from an online friend); How to play has its 9 short pages and the corrected rules.
+
+## streamline.test.js
+
+The v2.5 speed and screen changes: a Fly goes straight to the only rival that can be targeted (and still asks when there are two); Faster stays on for later rival turns but not your own, and resets for a new game; a card animation is shorter the second time and a tap skips it; no "Your turn" pop-up on normal turns, a Rainy Day message still shows, and pop-ups sit above your hand; the E key ends the turn; the turn-upright screen shows on a sideways phone but not on a tablet either way; a 360 px phone start screen doesn't scroll sideways.

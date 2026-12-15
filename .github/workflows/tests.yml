@@ -36,3 +36,5 @@ jobs:
         run: node tools/tests/hot-streak.test.js
       - name: Audit fixes test (game-over text, action count, shielded rivals, How to play)
         run: node tools/tests/audit-fixes.test.js
+      - name: Streamline test (v2.5 quicker turns, keyboard, turn-upright screen)
+        run: node tools/tests/streamline.test.js
