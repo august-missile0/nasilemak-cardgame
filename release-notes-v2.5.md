@@ -46,6 +46,7 @@ Version 2.5 is a polish release. It fixes the bugs found in a full game audit, r
 - Long card names wrap onto two readable lines instead of shrinking to tiny text.
 - Your empty stall shelf now says "Your first pack is waiting to be cooked" on phones and tablets instead of showing a blank box.
 - Rival stalls no longer show their personality twice.
+- On laptops and sideways tablets up to 800 px tall (for example 1366×768), each rival stall now always has two rows: name, face and points on top, cards and packs below. Before, a stall jumped from one row to two when it cooked its first pack, so the three stalls ended up different shapes.
 - On phones, a rival stall with 3 or more packs no longer cuts off its card count, and its "1 pack to win" badge (was "1 pack from winning") fits and no longer covers the pack numbers.
 - Fixed a small sideways scroll on the start screen of narrow phones.
 

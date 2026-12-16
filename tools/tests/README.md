@@ -52,7 +52,7 @@ Bugs found in the full game audit (Dec 2026): the game-over line says "1 point",
 
 ## streamline.test.js
 
-The v2.5 speed and screen changes: a Fly goes straight to the only rival that can be targeted (and still asks when there are two); Faster stays on for later rival turns but not your own, and resets for a new game; a card animation is shorter the second time and a tap skips it; no "Your turn" pop-up on normal turns, a Rainy Day message still shows, and pop-ups sit above your hand; the E key ends the turn; the turn-upright screen shows on a sideways phone but not on a tablet either way; a 360 px phone start screen doesn't scroll sideways.
+The v2.5 speed and screen changes: a Fly goes straight to the only rival that can be targeted (and still asks when there are two); Faster stays on for later rival turns but not your own, and resets for a new game; a card animation is shorter the second time and a tap skips it; no "Your turn" pop-up on normal turns, a Rainy Day message still shows, and pop-ups sit above your hand; the E key ends the turn; on a 1366×768 laptop the rival stalls keep the same two-row shape when packs arrive; the turn-upright screen shows on a sideways phone but not on a tablet either way; a 360 px phone start screen doesn't scroll sideways.
 
 ## quiet-market-online.test.js
 

@@ -87,6 +87,19 @@ const ROT = async (browser, w, h) => {
   check("tablet in landscape plays normally", !tl.gate, tl);
   check("tablet upright plays normally", !tp.gate, tp);
   check("360 px phone start screen has no sideways scroll", !np.gate && np.docW === 360 && np.vw === 360, np);
+  /* laptop 1366x768: rival stalls keep the same two-row shape when they get packs */
+  {
+    const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+    await page.goto("file://" + file); await page.waitForFunction(() => typeof window.__ev === "function");
+    const r = await page.evaluate(code => window.__ev(code), `(async()=>{${PRE}S.speed="off";table({bots:3,hands:[[],[],[],[]]});
+      const h=()=>[...document.querySelectorAll(".rivals .stall")].map(s=>Math.round(s.getBoundingClientRect().height));const before=h();
+      players[2].packs=[1,2,3].map(()=>({points:2,bonus:0,fly:false}));players[1].packs=[{points:1,bonus:0,fly:false}];render();await new Promise(r=>setTimeout(r,200));
+      const after=h();return {before,after,top:document.documentElement.scrollHeight}})()`);
+    const all = [...r.before, ...r.after];
+    check("laptop: rival stalls keep one shape when packs arrive", Math.max(...all) - Math.min(...all) <= 2 && r.before[0] > 60, r);
+    check("laptop: board still fits the screen", r.top === 768, r);
+    await page.close();
+  }
   await browser.close(); fs.unlinkSync(file);
   console.log(fails ? `${fails} check(s) failed` : "All streamline checks passed");
   process.exit(fails ? 1 : 0);

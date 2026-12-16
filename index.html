@@ -2201,6 +2201,14 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 @media (max-width:420px){.mpcode{flex-direction:column;text-align:center}.mpcode>div>b{font-size:40px}.mpbig .btn{min-height:84px;font-size:15px}}
 /* phone sideways / short landscape window: the one-column stack above is taller than the screen and squeezes the table to nothing, so use two columns (rivals + table on the left, your stall + hand + buttons on the right); rival stalls stretch to the same height as your stall */
 @media (orientation:landscape) and (max-height:520px){body.L2.mst.mk .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important}body.L2.mk .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"turn turn turn" "deck nasi disc"!important}body.L2.mst.mk .board>.rivals .stall{align-self:stretch!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}body.L2.mst.mk .board>.rivals .stall .booth{flex:1 1 auto!important}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:800px){
+/* v2.5 laptops and landscape tablets: each rival stall always has two rows (name, face, points / cards and packs), so it keeps the same shape all game */
+body.L2.mk .board>.rivals .stall{align-content:flex-start;row-gap:2px}
+body.L2.mk .board>.rivals .stall .counter{flex:0 0 calc(100% - 16px)!important;order:5;margin:0 8px!important;justify-content:flex-start!important;flex-wrap:nowrap!important;min-height:39px!important;box-sizing:border-box;min-width:0}
+body.L2.mk .board>.rivals .stall .counter .st-hand{flex:none}
+body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end!important;min-width:0;order:2}
+body.L2.mk .board>.rivals .stall .counter .threat{flex:none;order:1}
+}
 /* v2.5 online turn clock */
 .mpclk{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#0000001f;font-variant-numeric:tabular-nums;white-space:nowrap}.mpclk.low{background:#c62828;color:#fff}
 </style>
