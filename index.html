@@ -2090,7 +2090,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
 body.L2.mk .board>.table{--fit:96px}body.L2.mk .board>.table:has(#cookPrompt:not([hidden])){--fit:126px}
  body.L2.mk .table>.turn:has(#cookPrompt:not([hidden])) .tsum{display:none!important}
  body.L2.mk .board>.table{row-gap:8px!important;align-content:space-evenly!important}body.L2.mk .board>.table>.pile{padding:3px 2px!important;gap:2px!important}
-body.L2.mk .board>.rivals .stall .counter{flex-wrap:nowrap!important;gap:3px!important;padding:3px 4px!important}body.L2.mk .board>.rivals .stall .counter .st-hand em{font-size:10px}body.L2.mk .board>.rivals .stall .counter .threat{position:absolute!important;top:-8px;right:2px;font-size:9px!important;margin:0!important}body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end;min-width:0}
+body.L2.mk .board>.rivals .stall .counter{flex-wrap:nowrap!important;gap:3px!important;padding:3px 4px!important}body.L2.mk .board>.rivals .stall .counter .st-hand em{font-size:10px}body.L2.mk .board>.rivals .stall .counter .threat{position:absolute!important;top:-13px;right:2px;font-size:9px!important;margin:0!important;max-width:calc(100% - 4px)}body.L2.mk .board>.rivals .stall .counter .st-hand{flex:none}body.L2.mk .board>.rivals .stall .packs>.pack{min-width:2px}body.L2.mk .board>.rivals .stall .counter .st-hand em{white-space:nowrap}body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end;min-width:0}
 .opt:has(.oart) .oart{width:36px;height:28px}
 }
 @container (max-height:170px){body.L2.mk .board>.table>.pile .pl{display:none!important}body.L2.mk .board>.table>.pile{padding:2px!important}body.L2.mk .table>.turn{padding-top:3px!important;padding-bottom:3px!important}}
@@ -4309,7 +4309,7 @@ async function chooseDiscards(){const me=players[0],n=me.hand.length-handMax(me)
 /* ---------- 10. rival threat badges (public information only) ---------- */
 function threatOf(p){const s=score(p),best=Math.max(...players.map(score));
  if(CHM)return s>0&&s===best?{t:"👑 Leading",c:"#b8860b"}:null;
- if(s>0&&s>=TARGET()-2)return{t:s>=TARGET()-1?"🔥 1 pack from winning":"🔥 Near win",c:"#d32f2f"};
+ if(s>0&&s>=TARGET()-2)return{t:s>=TARGET()-1?"🔥 1 pack to win":"🔥 Near win",c:"#d32f2f"};
  if(s>0&&s===best&&players.filter(q=>score(q)===best).length===1)return{t:"👑 Leading",c:"#b8860b"};
  if(p.hand.length>=8)return{t:`🃏 Big hand (${p.hand.length})`,c:"#6d4c41"};return null}
 function renderThreats(){players.slice(1).forEach((p,j)=>{const aw=document.querySelector(`#stall-${j+1} .counter`);if(!aw)return;let b=aw.querySelector(".threat");const th=started&&!gameOver?threatOf(p):null;
