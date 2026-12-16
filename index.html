@@ -2209,6 +2209,13 @@ body.L2.mk .board>.rivals .stall .counter .st-hand{flex:none}
 body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end!important;min-width:0;order:2}
 body.L2.mk .board>.rivals .stall .counter .threat{flex:none;order:1}
 }
+@media (orientation:landscape) and (min-width:900px) and (max-height:800px){
+/* v2.5 laptops and sideways tablets: each rival stall reads like a real stall: the awning with the name on top, the face and points under it, then the counter with cards and packs */
+body.L2.mk .board>.rivals .stall{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;row-gap:0!important}
+body.L2.mk .board>.rivals .stall .aw{flex:none!important;width:100%!important;align-self:stretch!important;padding-bottom:0!important;min-height:0!important;height:30px!important}body.L2.mk .board>.rivals .stall .booth{padding:3px 4px 1px!important}body.L2.mk .board>.rivals{--av:36px!important}
+body.L2.mk .board>.rivals .stall .booth{align-self:stretch!important;justify-content:center!important}
+body.L2.mk .board>.rivals .stall .counter{flex:none!important;width:auto!important;align-self:stretch!important}
+}
 /* v2.5 online turn clock */
 .mpclk{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#0000001f;font-variant-numeric:tabular-nums;white-space:nowrap}.mpclk.low{background:#c62828;color:#fff}
 </style>
