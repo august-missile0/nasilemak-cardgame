@@ -38,7 +38,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;height:100%}
+html{-webkit-text-size-adjust:100%;height:100%;overflow-x:clip}
 body{margin:0;height:100%;height:100vh;height:100dvh;overflow:hidden;color:var(--cream);font:15px/1.35 "Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif}
 h1,h2,h3,p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -1437,6 +1437,7 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
 .turn #tsumT b{font-size:15px}
 .stoast{position:fixed;left:50%;top:clamp(64px,15vh,150px);transform:translate(-50%,10px);z-index:44;max-width:min(520px,90vw);padding:8px 14px;border-radius:12px;background:#2a1a0fe8;color:#fff3d6;border:2px solid #ffffff33;font:700 14px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 8px 20px #0008;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .stoast.on{opacity:1;transform:translate(-50%,0)}
+#cutin:not([hidden]),#evBanner:not([hidden]){pointer-events:auto;cursor:pointer}
 .stoast{width:max-content}
 @media (orientation:landscape) and (max-height:520px){
 #settingsModal .modal>.mrow:not(.top){grid-column:2;margin-top:6px}
@@ -1476,6 +1477,8 @@ body.showlog .logtab .arw{transform:scaleX(-1)}
 
 /* ===== v2.1 layout L2: top bar / rivals / table + current turn / your hand / action bar ===== */
 body.L2 .board{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"top" "rivals" "table" "hsec" "acts"!important;gap:8px!important;padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))!important;max-width:1180px;margin:0 auto;height:100%}
+/* v2.5 big desktop screens: use more of the width so a full hand fits without scrolling */
+@media (min-width:1600px) and (min-height:900px){body.L2 .board{max-width:min(1480px,94vw)}}
 body.L2 .board>.tabletop,body.L2 .board>.deco,body.L2 .board>.leaf,body.L2 .board>.info,body.L2 .board>.endwrap,body.L2 .board>.brand,body.L2 .board>.hbtns{display:none!important}
 body.L2::before,body.L2::after{display:none!important}
 body.L2 .l2sec{border:3px solid var(--ol);border-radius:16px;box-shadow:0 4px 0 #0006,inset 0 0 0 2px #ffffff22;min-width:0;min-height:0;position:relative}
@@ -1797,6 +1800,22 @@ body.L2 #actBar{padding:5px 10px!important}body.L2 #actBar .btn{min-height:40px!
 .modal.rules h4{margin:12px 0 4px;font-size:15px}
 .modal.rules .ctable td{text-align:left}
 .rpager .btn{white-space:nowrap;min-width:0;padding-left:14px;padding-right:14px}
+/* How to play (Dec 2026 rewrite): short lists, key-rule callouts, expandable details */
+.modal.rules .rlist{margin:6px 0 8px;padding-left:20px;font-size:14px;line-height:1.4}
+.modal.rules .rlist li{margin:3px 0}
+.modal.rules .rlist ul{margin:3px 0;padding-left:18px}
+.modal.rules .rkey{background:#f5b82e22;border-left:4px solid var(--gold);border-radius:6px;padding:6px 10px;font-weight:700}
+.modal.rules li.rkey{list-style:none;margin-left:-20px}
+.modal.rules .rnote{font-size:13px;opacity:.9}
+.modal.rules p.rkey,.modal.rules p.rnote{text-align:left}
+.modal.rules .ctable tr.rgrp th{padding-top:9px;font-size:13px}
+.modal.rules .ctable td:first-child{font-weight:700;white-space:normal}
+.modal.rules .ctable td:nth-child(2){font-weight:500}
+.modal.rules .ctable td:first-child{width:38%}
+.modal.rules details.rmore{margin:10px 0 4px;border:1px solid #ffffff2e;border-radius:10px;padding:2px 10px;background:#0000001a}
+.modal.rules details.rmore>summary{cursor:pointer;font-weight:800;color:var(--gold);padding:7px 0;font-size:14px}
+.modal.rules details.rmore[open]>summary{border-bottom:1px solid #ffffff1f;margin-bottom:4px}
+@media (max-width:420px){.modal.rules .rlist{font-size:13px}}
 
 /* v2.1 portrait phones: the table keeps its natural height (never squeezed under the hand); the stall, rivals and action bar get compact on short screens */
 @media (orientation:portrait) and (max-height:700px){body.L2 .table>.turn:has(#cookPrompt:not([hidden])) .tsum{display:none!important}}
@@ -1971,32 +1990,6 @@ body.L2 #myStall>.mine{--av:48px!important}body.L2 #myStall>.mine .mstats{font-s
 /* v2.1 market event indicator: a readable pill on phones too (icon, name and rounds left) */
 @keyframes evPulse{0%,100%{transform:none}50%{transform:scale(1.06)}}
 
-/* ---- v2.2 round table: rivals sit around the table (left, across, right), you sit at the bottom ---- */
-body.L2.ring .board>.rivals{display:contents!important}
-body.L2.ring .board>.rivals::before{display:none!important}
-body.L2.mst.ring .board{--rs:clamp(96px,27%,300px);grid-template-columns:minmax(0,var(--rs)) minmax(0,var(--mx,0px)) minmax(0,1fr) minmax(0,var(--rs))!important;grid-template-rows:auto auto 1fr auto auto!important;grid-template-areas:"top top top top" "r1 r2 r2 r3" "r1 table table r3" "mine mine hsec hsec" "acts acts acts acts"!important}
-body.L2.mst.ring.ring2 .board{grid-template-areas:"top top top top" "r1 table table r3" "r1 table table r3" "mine mine hsec hsec" "acts acts acts acts"!important}
-body.L2.mst.ring.ring1 .board{grid-template-areas:"top top top top" ". r2 r2 ." "table table table table" "mine mine hsec hsec" "acts acts acts acts"!important}
-body.L2.ring #stall-1{grid-area:r1!important}
-body.L2.ring #stall-2{grid-area:r2!important}
-body.L2.ring #stall-3{grid-area:r3!important}
-body.L2.ring.ring2 #stall-2{grid-area:r3!important}
-body.L2.ring.ring1 #stall-1{grid-area:r2!important}
-body.L2.ring .board>.rivals .stall{margin:0!important;min-width:0}
-/* side seats: tall boxes like your own stall */
-body.L2.ring:not(.ring1) #stall-1,body.L2.ring.ring3 #stall-3,body.L2.ring.ring2 #stall-2{align-self:stretch!important;display:flex!important;flex-direction:column!important}
-body.L2.ring:not(.ring1) #stall-1 .booth,body.L2.ring.ring3 #stall-3 .booth,body.L2.ring.ring2 #stall-2 .booth{flex:1 1 auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important}
-body.L2.ring:not(.ring1) #stall-1 .counter,body.L2.ring.ring3 #stall-3 .counter,body.L2.ring.ring2 #stall-2 .counter{flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important}
-body.L2.ring:not(.ring1) #stall-1 .counter .threat,body.L2.ring.ring3 #stall-3 .counter .threat,body.L2.ring.ring2 #stall-2 .counter .threat{margin:0!important}
-body.L2.ring:not(.ring1) #stall-1 .pbadge,body.L2.ring.ring3 #stall-3 .pbadge,body.L2.ring.ring2 #stall-2 .pbadge{position:static!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* the seat across the table stays a wide stall */
-body.L2.ring.ring3 #stall-2,body.L2.ring.ring1 #stall-1{align-self:end!important}
-body.L2.ring .board>.table{min-width:0}
-body.L2.ring .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"deck nasi disc" "turn turn turn"!important;align-content:center!important}
-body.L2.ring .board>.table>*{min-width:0;max-width:100%}
-body.L2.ring:not(.ring1) #stall-1,body.L2.ring.ring3 #stall-3,body.L2.ring.ring2 #stall-2{--av:clamp(40px,min(9vh,13vw),110px)!important}
-@media (min-width:1000px){body.L2.mst.ring .board{--rs:clamp(200px,21%,300px)}}
-@media (max-width:640px){body.L2.mst.ring .board{--rs:25%;--mx:calc(33% - 25% - 8px)}body.L2.ring .table>.turn #turnLabel{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:14px!important}body.L2.ring{--sw:34px}body.L2.ring .board>.table{padding:6px 5px!important;gap:6px 4px!important}body.L2.ring .board>.rivals .stall .aw .nm b{font-size:12px}body.L2.ring .board>.rivals .stall .aw .tg{display:none}}
 
 /* ---- v2.2 mockup board: rivals row, your stall shelf with cooked packs, table, hand, buttons ---- */
 body.L2.mst.mk .board{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto auto!important;grid-template-areas:"top" "rivals" "mine" "table" "hsec" "acts"!important}
@@ -2097,7 +2090,7 @@ body.L2.mk .board>.table>.pile{--sw:clamp(24px,calc((100cqh - var(--fit)) / 1.38
 body.L2.mk .board>.table{--fit:96px}body.L2.mk .board>.table:has(#cookPrompt:not([hidden])){--fit:126px}
  body.L2.mk .table>.turn:has(#cookPrompt:not([hidden])) .tsum{display:none!important}
  body.L2.mk .board>.table{row-gap:8px!important;align-content:space-evenly!important}body.L2.mk .board>.table>.pile{padding:3px 2px!important;gap:2px!important}
-body.L2.mk .board>.rivals .stall .counter{flex-wrap:nowrap!important;gap:3px!important;padding:3px 4px!important}body.L2.mk .board>.rivals .stall .counter .st-hand em{font-size:10px}body.L2.mk .board>.rivals .stall .counter .threat{position:absolute!important;top:-8px;right:2px;font-size:9px!important;margin:0!important}body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end;min-width:0}
+body.L2.mk .board>.rivals .stall .counter{flex-wrap:nowrap!important;gap:3px!important;padding:3px 4px!important}body.L2.mk .board>.rivals .stall .counter .st-hand em{font-size:10px}body.L2.mk .board>.rivals .stall .counter .threat{position:absolute!important;top:-13px;right:2px;font-size:9px!important;margin:0!important;max-width:calc(100% - 4px)}body.L2.mk .board>.rivals .stall .counter .st-hand{flex:none}body.L2.mk .board>.rivals .stall .packs>.pack{min-width:2px}body.L2.mk .board>.rivals .stall .counter .st-hand em{white-space:nowrap}body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end;min-width:0}
 .opt:has(.oart) .oart{width:36px;height:28px}
 }
 @container (max-height:170px){body.L2.mk .board>.table>.pile .pl{display:none!important}body.L2.mk .board>.table>.pile{padding:2px!important}body.L2.mk .table>.turn{padding-top:3px!important;padding-bottom:3px!important}}
@@ -2208,6 +2201,23 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 @media (max-width:420px){.mpcode{flex-direction:column;text-align:center}.mpcode>div>b{font-size:40px}.mpbig .btn{min-height:84px;font-size:15px}}
 /* phone sideways / short landscape window: the one-column stack above is taller than the screen and squeezes the table to nothing, so use two columns (rivals + table on the left, your stall + hand + buttons on the right); rival stalls stretch to the same height as your stall */
 @media (orientation:landscape) and (max-height:520px){body.L2.mst.mk .board{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;grid-template-areas:"top top" "rivals mine" "table hsec" "table acts"!important}body.L2.mk .board>.table{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"turn turn turn" "deck nasi disc"!important}body.L2.mst.mk .board>.rivals .stall{align-self:stretch!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}body.L2.mst.mk .board>.rivals .stall .booth{flex:1 1 auto!important}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:800px){
+/* v2.5 laptops and landscape tablets: each rival stall always has two rows (name, face, points / cards and packs), so it keeps the same shape all game */
+body.L2.mk .board>.rivals .stall{align-content:flex-start;row-gap:2px}
+body.L2.mk .board>.rivals .stall .counter{flex:0 0 calc(100% - 16px)!important;order:5;margin:0 8px!important;justify-content:flex-start!important;flex-wrap:nowrap!important;min-height:39px!important;box-sizing:border-box;min-width:0}
+body.L2.mk .board>.rivals .stall .counter .st-hand{flex:none}
+body.L2.mk .board>.rivals .stall .counter .packs{flex:1 1 auto!important;justify-content:flex-end!important;min-width:0;order:2}
+body.L2.mk .board>.rivals .stall .counter .threat{flex:none;order:1}
+}
+@media (orientation:landscape) and (min-width:900px) and (max-height:800px){
+/* v2.5 laptops and sideways tablets: each rival stall reads like a real stall: the awning with the name on top, the face and points under it, then the counter with cards and packs */
+body.L2.mk .board>.rivals .stall{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;row-gap:0!important}
+body.L2.mk .board>.rivals .stall .aw{flex:none!important;width:100%!important;align-self:stretch!important;padding-bottom:0!important;min-height:0!important;height:30px!important}body.L2.mk .board>.rivals .stall .booth{padding:3px 4px 1px!important}body.L2.mk .board>.rivals{--av:36px!important}
+body.L2.mk .board>.rivals .stall .booth{align-self:stretch!important;justify-content:center!important}
+body.L2.mk .board>.rivals .stall .counter{flex:none!important;width:auto!important;align-self:stretch!important}
+}
+/* v2.5 online turn clock */
+.mpclk{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#0000001f;font-variant-numeric:tabular-nums;white-space:nowrap}.mpclk.low{background:#c62828;color:#fff}
 </style>
 </head>
 <body>
@@ -2403,101 +2413,144 @@ body.L2.mk .hand .card .cnt{top:-19px!important;right:-10px!important}
 
 <div class="overlay" id="rulesModal" hidden><div class="modal rules">
  <h2>How to play</h2>
- <h3>The goal</h3>
- <p>You run a nasi lemak stall at the night market, competing against 1 to 3 rival hawkers. Collect ingredients, cook packs of Nasi Lemak and be the first stall to reach the target: <b>6 valid points</b> in 2.0 mode or <b>5 valid points</b> in Classic mode. A pack with a Fly on it is worth 0 until you get rid of the Fly.</p>
- <p><b>Two rule sets.</b> <b>Classic</b> is the original game with 77 cards. <b>2.0</b> keeps everything from Classic and adds special ingredients, new action cards, a recipe menu with fixed points and market events. You choose the mode when you open your stall.</p>
- <h4>The game screen</h4>
- <p>From top to bottom: the <b>top bar</b> shows the round, the target, the time and the sound, help and pause buttons. Below it are your <b>rivals</b>, with their points, cards and cooked packs. The <b>table</b> holds the Market Deck, the Nasi Lemak pile, the discard pile and the Current Turn banner. Then comes <b>your stall</b>, with your points and your hand, and at the bottom the <b>action bar</b> with Trade and End Turn. The recent log slides in from the arrow tab on the right edge. On phones and tablets the game is played in portrait; turning the device sideways pauses it until you rotate back.</p>
- <h4>Setting up</h4>
- <p>Everyone starts with 5 cards, and you go first. The Nasi Lemak pile holds 15 packs. In Classic mode, 10 packs are worth 1 point and 5 are worth 2, and you only find out a pack's value when you claim it. In 2.0 mode the recipe you cook decides the points, and the pile only limits how many packs can be cooked.</p>
+ <h3>Getting started</h3>
+ <p class="rkey">Cook packs of Nasi Lemak and be the first stall to reach <b class="tgtN">6</b> points.</p>
+ <ul class="rlist">
+  <li>You run a stall at the night market against 1 to 3 rivals. You go first, and everyone starts with 5 cards.</li>
+  <li><b>2.0 rules</b>: target 6. Recipes, special ingredients, defence cards and market events.</li>
+  <li><b>Classic rules</b>: target 5. The original 77-card game.</li>
+  <li>To start, tap <b>Start Game</b>, enter your name, choose how to play, the rules, the rivals' difficulty and how many rivals, then tap <b>Open my stall</b>.</li>
+ </ul>
+ <p class="rnote">A pack with a <b>Fly</b> on it scores 0 until you get rid of the Fly.</p>
 
  <h3>Your turn</h3>
- <p><b>1. Draw.</b> When your turn starts, you draw 2 cards from the Market Deck automatically.</p>
- <p><b>2. Take up to 3 actions.</b> The Current Turn banner shows how many actions you have left. Each action below costs 1, and you can mix them in any order:</p>
- <p>&bull; <b>Cook.</b> Whenever you can cook, a glowing cook strip appears in the Current Turn banner with the recipe name and its points. Tap it to cook.<br>&bull; <b>Use an action card.</b> Tap the card to open it, then tap <b>Use card</b>. You can also drag an action card out of your hand. Drop a Fly, Fan, Hungry Customer, Food Critic or Officer onto the rival you want to target.<br>&bull; <b>Trade</b> ingredients with a rival using the Trade button.</p>
- <p><b>3. End your turn.</b> When your actions run out, an End Turn box pops up. You can also tap End Turn early. You may hold up to 10 cards at the end of your turn. If you have more, you choose which ones to discard, and spare duplicates are suggested first.</p>
- <h4>Your hand</h4>
- <p>Your hand is sorted by type: the 5 basic ingredients, then special ingredients, attack, defence and other action cards. Duplicates stack with a ×N badge. The Cook row above your hand lights up each basic ingredient you hold, and the tip beside it shows what your closest recipe still needs. When your hand is wider than the screen, swipe it, use the round arrow buttons at its edges, or scroll with the mouse wheel. Tap any card to see what it does.</p>
+ <ol class="rlist">
+  <li><b>Draw.</b> You get 2 cards from the Market Deck automatically.</li>
+  <li><b>Take up to 3 actions</b>, in any order. Each costs 1 action:
+   <ul><li><b>Cook</b>: tap the glowing cook strip.</li><li><b>Use an action card</b>: tap it, then <b>Use card</b>. Or drag it onto a rival.</li><li><b>Trade</b> ingredients with a rival.</li></ul></li>
+  <li><b>End Turn.</b> You can end early. At the end of your turn you may keep <b>10 cards</b>; if you have more, you pick which to discard.</li>
+ </ol>
+ <p class="rnote">Teh Tarik and Premium Packaging don't use up an action. A Rainy Day leaves you only 2 actions next turn.</p>
 
- <h3>Cooking</h3>
- <p>A basic Nasi Lemak needs one of each basic ingredient: Rice, Egg, Peanuts, Sambal Bilis and Cucumber. With the <b>Mak Cik Nasi Lemak</b> card you can cook with just 3 different basic ingredients instead. This is Mak Cik's shortcut, and it always makes a 1-point Classic Nasi Lemak.</p>
- <p><b>Classic mode.</b> Cooking claims the top pack of the Nasi Lemak pile, worth 1 or 2 points.</p>
- <p><b>2.0 mode.</b> Every recipe scores a fixed number of points. If you can cook more than one, you choose from the menu. A Fly still makes the whole pack score 0. The recipe book in the pause menu shows what you have and what you're missing.</p>
- <div class="ctable"><table><thead><tr><th>Recipe (2.0)</th><th>Ingredients</th><th>Points</th></tr></thead><tbody>
- <tr><td>Classic Nasi Lemak</td><td>All 5 basics, or any 3 different basics + the Mak Cik card</td><td>1</td></tr><tr><td>Ayam Special</td><td>5 basics + Ayam Goreng</td><td>2</td></tr><tr><td>Rendang Special</td><td>5 basics + Rendang (rare)</td><td>2</td></tr><tr><td>Sambal Special</td><td>5 basics + Special Sambal</td><td>2</td></tr><tr><td>Nasi Lemak Royale</td><td>Rice + Egg + Peanuts + Ayam Goreng + Rendang + Special Sambal</td><td>3</td></tr>
+ <h3>How to cook</h3>
+ <p>Every recipe needs the 5 basics: <b>Rice, Egg, Peanuts, Sambal Bilis and Cucumber</b> (Royale is the exception below). The cards you cook with are used up.</p>
+ <p><b>Mak Cik's shortcut:</b> the Mak Cik Nasi Lemak card cooks a Classic pack from any <b>3 different basics</b>.</p>
+ <div class="ctable"><table><thead><tr><th>2.0 recipe</th><th>Ingredients</th><th>Pts</th></tr></thead><tbody>
+  <tr><td>Classic Nasi Lemak</td><td>5 basics, or Mak Cik + 3 basics</td><td>1</td></tr>
+  <tr><td>Ayam Special</td><td>5 basics + Ayam Goreng</td><td>2</td></tr>
+  <tr><td>Rendang Special</td><td>5 basics + Rendang</td><td>2</td></tr>
+  <tr><td>Sambal Special</td><td>5 basics + Special Sambal</td><td>2</td></tr>
+  <tr><td>Nasi Lemak Royale</td><td>Rice, Egg, Peanuts + all 3 specials</td><td>3</td></tr>
  </tbody></table></div>
- <p>Choose wisely between cooking a quick 1-point pack now and waiting for rare ingredients and a bigger score.</p>
- <p><b>🔥 Hot streak (2.0 mode).</b> Cook a Classic Nasi Lemak from all 5 basics, and if the next dish you cook is also a full Classic it scores <b>+1</b> (2 points). It doesn't matter how many turns pass in between. Every Classic after that scores +1 too, until you cook any other dish or use Mak Cik's shortcut, which ends the streak. A 🔥 badge on a stall shows a streak is live, so collecting the 5 basics again can pay off. Rivals have streaks too.</p>
+ <p>When more than one recipe is ready, you choose. The recipe book in the menu shows what you're missing.</p>
+ <details class="rmore"><summary>Advanced rules: hot streak and Classic packs</summary>
+  <p><b>🔥 Hot streak (2.0).</b> After a full Classic Nasi Lemak (all 5 basics), your next full Classic scores <b>+1</b>, however many turns later. The streak goes on until you cook another dish or use Mak Cik's shortcut. A 🔥 on a stall shows a live streak.</p>
+  <p><b>Classic rules.</b> There are no recipes. Cooking (with 5 basics or Mak Cik's shortcut) takes the top pack of the Nasi Lemak pile, worth 1 or 2 points.</p>
+  <p><b>Bonuses.</b> Market events can add +1 to a pack, but a Mak Cik shortcut pack never gets a bonus.</p>
+ </details>
 
- <h3>Action cards</h3>
- <p><b>Card symbols.</b> The badge in the corner of every card shows its type: 🍃 green for ingredients, ✨ gold for special ingredients, ⭐ blue for action cards, ⚔️ red for attacks and 🛡️ teal for defence. The card album is sorted the same way.</p>
- <p>These cards are in both modes. Used cards go to the discard pile, and when the Market Deck runs out, the discard pile is shuffled into a new deck.</p>
- <div class="ctable"><table><thead><tr><th>Action card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
- <tr><td>Fly <i>(Lalat)</i></td><td>8</td><td>Lands on a rival's clean pack of your choice. That pack scores 0.</td></tr>
- <tr><td>Fly Swatter <i>(Pemukul Lalat)</i></td><td>5</td><td>Removes a Fly from one of your packs.</td></tr>
- <tr><td>Fan <i>(Kipas)</i></td><td>3</td><td>Blows a Fly off your pack onto a rival's pack.</td></tr>
- <tr><td>Mak Cik Nasi Lemak</td><td>3</td><td>Cook with only 3 different basic ingredients.</td></tr>
- <tr><td>Supplier <i>(Pembekal)</i></td><td>2</td><td>Name an ingredient. Every rival hands over all of theirs.</td></tr>
- <tr><td>Wholesaler <i>(Pemborong)</i></td><td>2</td><td>Reveal 3 cards from the deck and keep every ingredient.</td></tr>
- <tr><td>Thief <i>(Pencuri)</i></td><td>2</td><td>Steal 1 random card from every rival.</td></tr>
- <tr><td>Officer <i>(Pegawai)</i></td><td>2</td><td>Look at one rival's hand and take 2 cards of your choice. Once their hand is shown you must take the cards: cancelling uses up the Officer.</td></tr>
- </tbody></table></div>
-
- <h3>New cards in 2.0</h3>
- <p>2.0 mode adds 35 cards to the Market Deck: three special ingredients for the recipes, and eleven new action cards. Four of them, marked 🛡️, are defence cards that protect your packs and your stall.</p>
- <div class="ctable"><table><thead><tr><th>New card</th><th>Qty</th><th>What it does</th></tr></thead><tbody>
- <tr><td>Ayam Goreng</td><td>5</td><td>Special ingredient for Ayam Special and Royale.</td></tr>
- <tr><td>Rendang</td><td>3</td><td>Rare special ingredient for Rendang Special and Royale.</td></tr>
- <tr><td>Special Sambal <i>(Sambal Istimewa)</i></td><td>4</td><td>Special ingredient for Sambal Special and Royale.</td></tr>
- <tr><td>Teh Tarik</td><td>3</td><td>Free to use, and gives you 1 extra action this turn.</td></tr>
- <tr><td>Food Delivery <i>(Penghantaran)</i></td><td>2</td><td>Seals one of your clean packs. Flies, Fans, Critics and Customers can't target it.</td></tr>
- <tr><td>Hungry Customer <i>(Pelanggan Lapar)</i></td><td>2</td><td>Takes a rival's cheapest open pack to your stall.</td></tr>
- <tr><td>Food Critic <i>(Pengkritik)</i></td><td>2</td><td>A rival's best open pack worth 2 or more loses 1 point for good.</td></tr>
- <tr><td>Rainy Day <i>(Hari Hujan)</i></td><td>2</td><td>Every rival has 1 fewer action on their next turn. Rain falls over the market until play comes back round to you.</td></tr>
- <tr><td>Mamak Uncle</td><td>2</td><td>Swap up to 2 of your cards for new ones.</td></tr>
- <tr><td>Last-Minute Order <i>(Pesanan Akhir)</i></td><td>2</td><td>Draw 2 cards.</td></tr>
- <tr><td>🛡️ Banana Leaf Cover <i>(Daun Pisang)</i></td><td>2</td><td>Cover one of your open packs. The next Fly that lands on it, from a Fly or a Fan, is blocked and the leaf is used up. A 🍃 marks a covered pack.</td></tr>
- <tr><td>🛡️ Fresh Coconut Water <i>(Air Kelapa)</i></td><td>2</td><td>Removes the Fly and the bad review from one of your packs, so it scores its full points again.</td></tr>
- <tr><td>🛡️ Kitchen Shield <i>(Perisai Dapur)</i></td><td>2</td><td>Until your next turn starts, rivals can't target your stall with a Fly, Fan, Hungry Customer, Food Critic or Officer, and Thief, Supplier and Rainy Day skip you. A 🛡️ badge shows on a shielded stall.</td></tr>
- <tr><td>🛡️ Premium Packaging <i>(Bungkus Premium)</i></td><td>2</td><td>Give up 1 ingredient card to seal one of your open packs, like Food Delivery. It doesn't use up an action.</td></tr>
+ <h3>Attack and defence cards</h3>
+ <p>Tap any card in your hand to read it. Used cards go to the discard pile, which is shuffled into a new deck when the Market Deck runs out.</p>
+ <div class="ctable"><table><tbody>
+  <tr class="rgrp"><th colspan="2">⚔️ Attacks</th></tr>
+  <tr><td>Fly</td><td>Lands on a rival's best open pack. It scores 0.</td></tr>
+  <tr><td>Hungry Customer</td><td>Takes a rival's cheapest open pack to your stall.</td></tr>
+  <tr><td>Food Critic</td><td>A rival's best open pack worth 2+ loses 1 point.</td></tr>
+  <tr><td>Rainy Day</td><td>Every rival gets 1 fewer action next turn.</td></tr>
+  <tr class="rgrp"><th colspan="2">🛡️ Defence</th></tr>
+  <tr><td>Fly Swatter</td><td>Removes a Fly from your pack.</td></tr>
+  <tr><td>Fan</td><td>Blows the Fly off your pack onto a rival's best open pack.</td></tr>
+  <tr><td>Food Delivery</td><td>Seals one of your packs for the rest of the game.</td></tr>
+  <tr><td>Banana Leaf Cover</td><td>Covers a pack. The next Fly that lands on it is blocked.</td></tr>
+  <tr><td>Fresh Coconut Water</td><td>Removes a Fly and a bad review from one of your packs.</td></tr>
+  <tr><td>Kitchen Shield</td><td>Rivals can't touch your stall until your next turn.</td></tr>
+  <tr><td>Premium Packaging</td><td>Pay 1 ingredient to seal a pack. Free action.</td></tr>
  </tbody></table></div>
 
- <h3>Trading</h3>
- <p>Tap <b>Trade</b> to open the trade window. It starts with the rival most likely to have what you need, and you can switch rivals at the top. Tap the ingredients you'll give, then pick up to 2 you want back. The rival accepts or refuses depending on how much the deal helps them, so offering more, or giving them something they're missing, makes a yes more likely. You can't see their hand, so if they don't have what you asked for, they'll tell you. A trade uses 1 action whether or not it goes through.</p>
- <p>Rivals also offer trades to you and to each other. When one makes you an offer, the card you'd give and the card you'd get are highlighted among your ingredients, and you choose Accept or Decline.</p>
+ <h3>Ingredients and other cards</h3>
+ <div class="ctable"><table><tbody>
+  <tr class="rgrp"><th colspan="2">🍃 Ingredients</th></tr>
+  <tr><td>Rice, Egg, Peanuts, Sambal Bilis, Cucumber</td><td>The 5 basics for every recipe.</td></tr>
+  <tr class="rgrp"><th colspan="2">✨ Special ingredients (2.0)</th></tr>
+  <tr><td>Ayam Goreng, Rendang, Special Sambal</td><td>Add one for a 2-point special, or all three for Royale.</td></tr>
+  <tr class="rgrp"><th colspan="2">⭐ Other actions</th></tr>
+  <tr><td>Mak Cik Nasi Lemak</td><td>Cook from 3 different basics.</td></tr>
+  <tr><td>Supplier</td><td>Name a basic. Every rival gives you all of theirs.</td></tr>
+  <tr><td>Wholesaler</td><td>Reveal 3 cards and keep the ingredients.</td></tr>
+  <tr><td>Thief</td><td>Steal 1 random card from every rival.</td></tr>
+  <tr><td>Officer</td><td>See a rival's hand and take 2 cards.</td></tr>
+  <tr><td>Teh Tarik</td><td>Free, and gives you 1 extra action.</td></tr>
+  <tr><td>Mamak Uncle</td><td>Swap up to 2 cards for new ones.</td></tr>
+  <tr><td>Last-Minute Order</td><td>Draw 2 cards.</td></tr>
+ </tbody></table></div>
+ <details class="rmore"><summary>Card details</summary>
+  <p><b>Open pack</b> means a pack with no Fly that isn't sealed. Sealed packs (Food Delivery, Premium Packaging) can't be hit by a Fly, Fan, Food Critic or Hungry Customer.</p>
+  <p><b>Fly and Fan</b>: you pick the rival; the Fly lands on that stall's best open pack. Fly Swatter cleans your best pack that has a Fly.</p>
+  <p><b>Banana Leaf</b> stops one Fly (from a Fly or a Fan). It doesn't stop a Food Critic or Hungry Customer.</p>
+  <p><b>Food Critic</b>'s bad review stays until Fresh Coconut Water washes it off.</p>
+  <p><b>Kitchen Shield</b>: rivals can't aim a Fly, Fan, Hungry Customer, Food Critic or Officer at you, and Thief, Supplier and Rainy Day skip you.</p>
+  <p><b>Officer</b>: once you've seen the hand, cancelling still uses up the card and the action.</p>
+  <p>Classic rules use only the basics, Fly, Fly Swatter, Fan, Mak Cik, Supplier, Wholesaler, Thief and Officer. The Deck guide in the menu lists how many of each card are in the deck.</p>
+ </details>
 
- <h3>Market events</h3>
- <p>In 2.0 mode a random event starts every 3 to 4 rounds and lasts 2 rounds. The event card on the table shows what's on. You can switch events off in Settings. Mak Cik's shortcut never gets an event bonus.</p>
- <div class="ctable"><table><thead><tr><th>Event</th><th>Effect</th></tr></thead><tbody>
- <tr><td>⏰ Lunch Rush</td><td>The first stall to cook gets +1 point.</td></tr><tr><td>📦 Ingredient Shortage</td><td>One basic ingredient is sold out: drawn copies go back under the deck. Trade or steal it instead.</td></tr><tr><td>🏮 Night Market Festival</td><td>Special recipes (Ayam, Rendang, Sambal Special and Royale) score +1.</td></tr><tr><td>🎁 Supplier Promotion</td><td>The Supplier card names two ingredients, and every rival hands over all of both.</td></tr><tr><td>⭐ Recipe of the Day</td><td>One featured special recipe scores +1 for every stall.</td></tr>
+ <h3>Trading and market events</h3>
+ <p><b>Trading.</b> Tap <b>Trade</b>, pick the ingredients you give and up to 2 you want. The rival decides; offering more, or something they're missing, helps. A trade costs 1 action even if they say no or don't have the card. Rivals offer you trades too.</p>
+ <p><b>Market events (2.0).</b> Every 3 to 4 rounds an event runs for 2 rounds. Switch them off in Settings.</p>
+ <div class="ctable"><table><tbody>
+  <tr><td>⏰ Lunch Rush</td><td>The first stall to cook gets +1.</td></tr>
+  <tr><td>📦 Ingredient Shortage</td><td>One basic can't be drawn. Trade or steal for it.</td></tr>
+  <tr><td>🏮 Festival</td><td>Special recipes and Royale score +1.</td></tr>
+  <tr><td>🎁 Supplier Promotion</td><td>The Supplier names two basics.</td></tr>
+  <tr><td>⭐ Recipe of the Day</td><td>One special recipe scores +1.</td></tr>
  </tbody></table></div>
 
- <h3>Winning and rivals</h3>
- <p><b>Winning.</b> The moment a stall reaches the target, it wins. If the Nasi Lemak pile runs out first, the current turn finishes and the highest valid score wins. If nobody cooks for 5 rounds in a row after the first pack, the night market closes and the highest score wins. Ties are possible.</p>
- <p><b>Difficulty.</b> Difficulty mainly changes how well rivals think. On <b>Easy</b>, rivals make plenty of mistakes: they misjudge which card to play, overlook good moves, aim at random stalls and sometimes take a teh tarik break. On <b>Normal</b>, they play sensibly but still slip up now and then. On <b>Hard</b>, they weigh every move: they watch who is close to winning, play cards in a smart order (draw or grab a special first, then cook the bigger recipe), save attacks for the moment they hurt most and only accept trades that help them. You can change the difficulty at any time in Settings. A new number of rivals takes effect from your next game.</p>
- <p><b>Personalities.</b> Every rival has a character on top of the difficulty level, with a tag over the stall when it plays its signature move. <b>Mak Cik Pro</b> cooks the moment she can, uses Mak Cik's shortcut and trades for what she's missing. <b>Pak Cik Strategist</b> collects special ingredients, waits for 2- and 3-point recipes and seals his big packs. <b>Si Licik</b> steals before anything else and takes the cards you need most. <b>Uncle Lucky</b> often plays a random (but legal) move. <b>Sambal Queen</b> aims every attack at whoever is closest to winning, and defends when she leads.</p>
- <p><b>The board.</b> From the top: the rival stalls with their points and cards (the rival whose turn it is glows), then your own stall, where every nasi lemak pack you cook goes on the shelf, then the table with whose turn it is, the Market Deck, the Nasi Lemak pile and the discards, then your hand and the Trade and End Turn buttons.</p>
- <p><b>Warning badges.</b> A badge on a rival's stall warns you when they are leading, close to winning or holding a big hand. Tap a stall to see that rival's details.</p>
+ <h3>Winning the game</h3>
+ <ul class="rlist">
+  <li class="rkey">The moment a stall reaches the target (<b class="tgtN">6</b> points), it wins.</li>
+  <li>If the Nasi Lemak pile (15 packs) runs out, the game ends after that turn and the highest score wins.</li>
+  <li>Once someone has cooked, if nobody cooks for <b><span class="staleN">8</span> rounds</b> in a row the market closes and the highest score wins.</li>
+  <li>Equal top scores share the win. Only packs without a Fly count.</li>
+ </ul>
+ <p><b>Rivals.</b> Easy rivals make mistakes, Normal rivals play sensibly, Hard rivals weigh every move and go after the leader. Each rival also has a personality, shown on its stall. Tap a rival's stall for its details.</p>
 
  <h3>Game modes</h3>
- <p><b>Quick Game:</b> one match, first to the target wins. New players also get an <b>Easy first match</b>, with 1 rival on Easy and no market events.</p>
- <p><b>Tournament:</b> 3 rounds against the same rivals at different markets. Each round awards points by finishing place (1st 5, 2nd 3, 3rd 2, 4th 1), and the most points after round 3 makes you Night Market Champion.</p>
- <p><b>Boss Battle:</b> a one-on-one match against a famous hawker with special powers. Bosses always play on Hard. Beat one to unlock the next, and win a card pack with a guaranteed Legendary design.</p>
- <p><b>Night Market Survival:</b> win night after night. Each night brings more and tougher rivals, and market events come faster. One loss ends the run.</p>
- <p><b>Cooking Championship:</b> exactly 8 rounds with no target. The most points wins, and a tie goes to the stall that cooked the most points.</p>
- <p><b>Challenge Mode:</b> one match with a special rule. Win it for bonus coins the first time.</p>
- <div class="ctable"><table><thead><tr><th>Challenge</th><th>Rules</th></tr></thead><tbody>
- <tr><td>🌧️ Rainy Season</td><td>You get 2 actions per turn. 3 Normal rivals.</td></tr><tr><td>🧺 Lean Kitchen</td><td>Your hand limit is 6 cards. 3 Normal rivals.</td></tr><tr><td>🍽️ Fine Dining</td><td>Only special recipes (2+ points) can be cooked, by anyone. 2 Normal rivals.</td></tr><tr><td>💪 Tough Crowd</td><td>3 Hard rivals and a target of 7 points.</td></tr><tr><td>⏱️ Against the Clock</td><td>Reach 6 points or lead after round 8. 3 Normal rivals.</td></tr><tr><td>👑 Ultimate Hawker</td><td>2 actions, a 6-card hand and 3 Hard rivals.</td></tr>
+ <div class="ctable"><table><tbody>
+  <tr><td>🍛 Quick Game</td><td>One match. New players get an easy first match.</td></tr>
+  <tr><td>🏆 Tournament</td><td>3 rounds against the same rivals.</td></tr>
+  <tr><td>👑 Boss Battle</td><td>1 on 1 against a hawker with a special power.</td></tr>
+  <tr><td>🌙 Survival</td><td>Win night after night against tougher rivals. One loss ends the run.</td></tr>
+  <tr><td>🥇 Championship</td><td>8 rounds, no target. Most points wins.</td></tr>
+  <tr><td>🎯 Challenge</td><td>One match with a special rule.</td></tr>
+  <tr><td>📱 Play with friends</td><td>2 to 4 phones in one game with a room code.</td></tr>
  </tbody></table></div>
+ <details class="rmore"><summary>Mode details</summary>
+  <p><b>Tournament</b> places score 5, 3, 2 and 1 each round; the most after round 3 is champion (game points break a tie).</p>
+  <p><b>Boss Battle</b>: bosses play on Hard. Beat one to unlock the next, and win a pack with a Legendary design.</p>
+  <p><b>Championship</b>: a tie goes to the stall that cooked the most points.</p>
+  <p><b>Play with friends</b>: one phone hosts and shares the code. Empty seats are AI rivals. Each player only sees their own hand. Each friend has <b>90 seconds</b> per turn (the clock shows in the turn line and stops while the host is busy or someone reconnects); when it runs out, the turn ends. If a friend drops out for 20 seconds, an AI takes over their stall. Online games aren't saved.</p>
+  <div class="ctable"><table><thead><tr><th>Challenge</th><th>Rule</th></tr></thead><tbody>
+   <tr><td>🌧️ Rainy Season</td><td>You get 2 actions a turn. 3 Normal rivals.</td></tr>
+   <tr><td>🧺 Lean Kitchen</td><td>Hand limit of 6 cards. 3 Normal rivals.</td></tr>
+   <tr><td>🍽️ Fine Dining</td><td>Only 2+ point recipes can be cooked. 2 Normal rivals.</td></tr>
+   <tr><td>💪 Tough Crowd</td><td>Target 7. 3 Hard rivals.</td></tr>
+   <tr><td>⏱️ Against the Clock</td><td>Reach 6 or lead after round 8. 3 Normal rivals.</td></tr>
+   <tr><td>👑 Ultimate Hawker</td><td>2 actions, 6-card hand, 3 Hard rivals.</td></tr>
+  </tbody></table></div>
+ </details>
+ <p><b>Saving.</b> Single-player games save themselves after every move. Continue from the start screen.</p>
 
- <h3>Pause menu and progress</h3>
- <p><b>Pause menu.</b> Tap the gear button to pause the game. From there you can save, view match stats, check the discard pile, start a new game, open the guides (this page, the recipe book, the deck guide and the tutorial), visit your collection and change the settings.</p>
- <p><b>Saving.</b> Your game saves automatically at the start of each of your turns, and you can save at any moment from the pause menu. Continue it from the start screen.</p>
- <p><b>Card album.</b> Every game earns coins. Spend them on card packs with Rare, Epic and Legendary designs. Rarity only changes how a card looks, never what it does. Tap a design to use it on one card, or use the <b>Common / Rare / Epic / Legendary</b> buttons at the top to put that rarity on every card you own it for at once.</p>
- <p><b>My stall.</b> Spend coins on awnings, signboards, decorations and counters for your own stall.</p>
- <p><b>Phones and tablets.</b> The game is played upright, in portrait. If you turn your device sideways, a <b>Please turn your device upright</b> message covers the screen and your game pauses. Turn the device back upright and tap Resume to carry on. Opening the keyboard, for example to type your name, doesn't count as turning the device.</p>
- <p><b>Progress.</b> Every game earns XP. Level up to unlock new card backs, collect achievement badges and try the daily challenge.</p>
- <p><b>Tip:</b> save a Fly Swatter, a Banana Leaf or a Kitchen Shield for when you're close to winning, because rivals will target the leader.</p>
+ <h3>Helpful tips</h3>
+ <ul class="rlist">
+  <li>The tip above your hand shows what your closest recipe still needs.</li>
+  <li>A quick 1-point Classic now often beats waiting for a special that may not come.</li>
+  <li>Keep a Fly Swatter, Banana Leaf or Kitchen Shield for when you're close to winning: rivals aim at the leader.</li>
+  <li>Seal your best pack with Food Delivery or Premium Packaging.</li>
+  <li>Trade away spare duplicates for the basic you're missing.</li>
+  <li>Watch the badges on rival stalls: 🔥 means they're close to winning.</li>
+  <li>In a hurry? Tap a card animation or an event banner to skip it. During rival turns End Turn becomes <b>Faster</b>, and once pressed the rivals stay fast for the rest of the game.</li>
+  <li>On a keyboard: <b>C</b> cooks, <b>T</b> trades, <b>E</b> ends your turn and <b>Esc</b> closes menus.</li>
+ </ul>
+ <p>The pause menu (⚙️) has the recipe book, deck guide, match stats, your collection and Settings.</p>
  <div class="mrow"><button class="btn gold" id="closeRules">Back to the game</button><button class="btn ghost" id="replayTour">Replay tutorial</button></div>
 </div></div>
 
@@ -2582,6 +2635,19 @@ body.L2.mk .board>.table.pfit>.pile{--sw:clamp(24px,calc(var(--pfh) / 1.38),var(
 @media (orientation:landscape) and (min-width:900px){@container (min-height:121px){body.L2.mk .board>.table.pfit>.pile .pl{display:block!important}}}
 /* cook tip under Your Hand: room for the first letter and its shadow, so a 2-line tip no longer trims it */
 body.L2 #handSec .hz-head #hint.hint{padding:0 2px 1px 3px!important;margin-left:-3px}
+/* v2.5 the personality is already named under the stall name, so the corner chip shows only its icon */
+body.L2.mk .pbadge em{display:none}body.L2.mk .pbadge{padding:0 2px;font-size:11px;line-height:16px;left:2px;top:2px}
+/* v2.5 phones and tablets upright: the empty shelf says what goes there instead of showing a blank box */
+@media (orientation:portrait) and (max-width:999px){body.L2.mk .mine .packs .empty{display:block!important;margin:auto;padding:0 6px;font-size:11.5px;line-height:1.25;color:#fff3d6cc;white-space:normal;text-align:center}}
+/* v2.5 tablets upright: the cook button sits beside "Your Turn" instead of under it, so the market piles keep their size */
+@media (orientation:portrait) and (min-width:600px) and (max-width:999px){
+body.L2.mk .table>.turn:has(#cookPrompt:not([hidden])){display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;column-gap:14px}
+body.L2.mk .table>.turn:has(#cookPrompt:not([hidden]))>.tp-head{grid-column:1;grid-row:1}
+body.L2.mk .table>.turn:has(#cookPrompt:not([hidden]))>.tsum{grid-column:1;grid-row:2}
+body.L2.mk .table>.turn #cookPrompt{grid-column:2;grid-row:1/span 2;margin:0!important;align-self:center}}
+/* v2.5 short market panel (phones): the pile counts stay visible as small badges on the cards instead of disappearing */
+@container (max-height:170px){body.L2.mk .board>.table>.pile{position:relative}body.L2.mk .board>.table>.pile .pl{display:block!important;position:absolute!important;left:50%;bottom:3px;transform:translateX(-50%);margin:0!important;font-size:0!important;line-height:1!important;z-index:3;pointer-events:none;white-space:nowrap}
+body.L2.mk .board>.table>.pile .pl b{display:inline-block;font:900 11px/1 system-ui,sans-serif;color:#fff!important;background:#3b2415e8;border:1.5px solid #fff6;padding:2px 6px;border-radius:9px}}
 </style>
 <script>/* PeerJS 1.5.4 (MIT) */
 (()=>{function e(e,t,n,r){Object.defineProperty(e,t,{get:n,set:r,enumerable:!0,configurable:!0})}function t(e){return e&&e.__esModule?e.default:e}class n{constructor(){this.chunkedMTU=16300,this._dataCount=1,this.chunk=e=>{let t=[],n=e.byteLength,r=Math.ceil(n/this.chunkedMTU),i=0,o=0;for(;o<n;){let s=Math.min(n,o+this.chunkedMTU),a=e.slice(o,s),c={__peerData:this._dataCount,n:i,data:a,total:r};t.push(c),o=s,i++}return this._dataCount++,t}}}class r{append_buffer(e){this.flush(),this._parts.push(e)}append(e){this._pieces.push(e)}flush(){if(this._pieces.length>0){let e=new Uint8Array(this._pieces);this._parts.push(e),this._pieces=[]}}toArrayBuffer(){let e=[];for(let t of this._parts)e.push(t);return function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e){let e=new Uint8Array(t.buffer,t.byteOffset,t.byteLength);n.set(e,r),r+=t.byteLength}return n}(e).buffer}constructor(){this.encoder=new TextEncoder,this._pieces=[],this._parts=[]}}function i(e){return new s(e).unpack()}function o(e){let t=new a,n=t.pack(e);return n instanceof Promise?n.then(()=>t.getBuffer()):t.getBuffer()}class s{unpack(){let e;let t=this.unpack_uint8();if(t<128)return t;if((224^t)<32)return(224^t)-32;if((e=160^t)<=15)return this.unpack_raw(e);if((e=176^t)<=15)return this.unpack_string(e);if((e=144^t)<=15)return this.unpack_array(e);if((e=128^t)<=15)return this.unpack_map(e);switch(t){case 192:return null;case 193:case 212:case 213:case 214:case 215:return;case 194:return!1;case 195:return!0;case 202:return this.unpack_float();case 203:return this.unpack_double();case 204:return this.unpack_uint8();case 205:return this.unpack_uint16();case 206:return this.unpack_uint32();case 207:return this.unpack_uint64();case 208:return this.unpack_int8();case 209:return this.unpack_int16();case 210:return this.unpack_int32();case 211:return this.unpack_int64();case 216:return e=this.unpack_uint16(),this.unpack_string(e);case 217:return e=this.unpack_uint32(),this.unpack_string(e);case 218:return e=this.unpack_uint16(),this.unpack_raw(e);case 219:return e=this.unpack_uint32(),this.unpack_raw(e);case 220:return e=this.unpack_uint16(),this.unpack_array(e);case 221:return e=this.unpack_uint32(),this.unpack_array(e);case 222:return e=this.unpack_uint16(),this.unpack_map(e);case 223:return e=this.unpack_uint32(),this.unpack_map(e)}}unpack_uint8(){let e=255&this.dataView[this.index];return this.index++,e}unpack_uint16(){let e=this.read(2),t=(255&e[0])*256+(255&e[1]);return this.index+=2,t}unpack_uint32(){let e=this.read(4),t=((256*e[0]+e[1])*256+e[2])*256+e[3];return this.index+=4,t}unpack_uint64(){let e=this.read(8),t=((((((256*e[0]+e[1])*256+e[2])*256+e[3])*256+e[4])*256+e[5])*256+e[6])*256+e[7];return this.index+=8,t}unpack_int8(){let e=this.unpack_uint8();return e<128?e:e-256}unpack_int16(){let e=this.unpack_uint16();return e<32768?e:e-65536}unpack_int32(){let e=this.unpack_uint32();return e<2147483648?e:e-4294967296}unpack_int64(){let e=this.unpack_uint64();return e<0x7fffffffffffffff?e:e-18446744073709552e3}unpack_raw(e){if(this.length<this.index+e)throw Error(`BinaryPackFailure: index is out of range ${this.index} ${e} ${this.length}`);let t=this.dataBuffer.slice(this.index,this.index+e);return this.index+=e,t}unpack_string(e){let t,n;let r=this.read(e),i=0,o="";for(;i<e;)(t=r[i])<160?(n=t,i++):(192^t)<32?(n=(31&t)<<6|63&r[i+1],i+=2):(224^t)<16?(n=(15&t)<<12|(63&r[i+1])<<6|63&r[i+2],i+=3):(n=(7&t)<<18|(63&r[i+1])<<12|(63&r[i+2])<<6|63&r[i+3],i+=4),o+=String.fromCodePoint(n);return this.index+=e,o}unpack_array(e){let t=Array(e);for(let n=0;n<e;n++)t[n]=this.unpack();return t}unpack_map(e){let t={};for(let n=0;n<e;n++)t[this.unpack()]=this.unpack();return t}unpack_float(){let e=this.unpack_uint32();return(0==e>>31?1:-1)*(8388607&e|8388608)*2**((e>>23&255)-127-23)}unpack_double(){let e=this.unpack_uint32(),t=this.unpack_uint32(),n=(e>>20&2047)-1023;return(0==e>>31?1:-1)*((1048575&e|1048576)*2**(n-20)+t*2**(n-52))}read(e){let t=this.index;if(t+e<=this.length)return this.dataView.subarray(t,t+e);throw Error("BinaryPackFailure: read index out of range")}constructor(e){this.index=0,this.dataBuffer=e,this.dataView=new Uint8Array(this.dataBuffer),this.length=this.dataBuffer.byteLength}}class a{getBuffer(){return this._bufferBuilder.toArrayBuffer()}pack(e){if("string"==typeof e)this.pack_string(e);else if("number"==typeof e)Math.floor(e)===e?this.pack_integer(e):this.pack_double(e);else if("boolean"==typeof e)!0===e?this._bufferBuilder.append(195):!1===e&&this._bufferBuilder.append(194);else if(void 0===e)this._bufferBuilder.append(192);else if("object"==typeof e){if(null===e)this._bufferBuilder.append(192);else{let t=e.constructor;if(e instanceof Array){let t=this.pack_array(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else if(e instanceof ArrayBuffer)this.pack_bin(new Uint8Array(e));else if("BYTES_PER_ELEMENT"in e)this.pack_bin(new Uint8Array(e.buffer,e.byteOffset,e.byteLength));else if(e instanceof Date)this.pack_string(e.toString());else if(e instanceof Blob)return e.arrayBuffer().then(e=>{this.pack_bin(new Uint8Array(e)),this._bufferBuilder.flush()});else if(t==Object||t.toString().startsWith("class")){let t=this.pack_object(e);if(t instanceof Promise)return t.then(()=>this._bufferBuilder.flush())}else throw Error(`Type "${t.toString()}" not yet supported`)}}else throw Error(`Type "${typeof e}" not yet supported`);this._bufferBuilder.flush()}pack_bin(e){let t=e.length;if(t<=15)this.pack_uint8(160+t);else if(t<=65535)this._bufferBuilder.append(218),this.pack_uint16(t);else if(t<=4294967295)this._bufferBuilder.append(219),this.pack_uint32(t);else throw Error("Invalid length");this._bufferBuilder.append_buffer(e)}pack_string(e){let t=this._textEncoder.encode(e),n=t.length;if(n<=15)this.pack_uint8(176+n);else if(n<=65535)this._bufferBuilder.append(216),this.pack_uint16(n);else if(n<=4294967295)this._bufferBuilder.append(217),this.pack_uint32(n);else throw Error("Invalid length");this._bufferBuilder.append_buffer(t)}pack_array(e){let t=e.length;if(t<=15)this.pack_uint8(144+t);else if(t<=65535)this._bufferBuilder.append(220),this.pack_uint16(t);else if(t<=4294967295)this._bufferBuilder.append(221),this.pack_uint32(t);else throw Error("Invalid length");let n=r=>{if(r<t){let t=this.pack(e[r]);return t instanceof Promise?t.then(()=>n(r+1)):n(r+1)}};return n(0)}pack_integer(e){if(e>=-32&&e<=127)this._bufferBuilder.append(255&e);else if(e>=0&&e<=255)this._bufferBuilder.append(204),this.pack_uint8(e);else if(e>=-128&&e<=127)this._bufferBuilder.append(208),this.pack_int8(e);else if(e>=0&&e<=65535)this._bufferBuilder.append(205),this.pack_uint16(e);else if(e>=-32768&&e<=32767)this._bufferBuilder.append(209),this.pack_int16(e);else if(e>=0&&e<=4294967295)this._bufferBuilder.append(206),this.pack_uint32(e);else if(e>=-2147483648&&e<=2147483647)this._bufferBuilder.append(210),this.pack_int32(e);else if(e>=-0x8000000000000000&&e<=0x7fffffffffffffff)this._bufferBuilder.append(211),this.pack_int64(e);else if(e>=0&&e<=18446744073709552e3)this._bufferBuilder.append(207),this.pack_uint64(e);else throw Error("Invalid integer")}pack_double(e){let t=0;e<0&&(t=1,e=-e);let n=Math.floor(Math.log(e)/Math.LN2),r=Math.floor((e/2**n-1)*4503599627370496),i=t<<31|n+1023<<20|r/4294967296&1048575;this._bufferBuilder.append(203),this.pack_int32(i),this.pack_int32(r%4294967296)}pack_object(e){let t=Object.keys(e),n=t.length;if(n<=15)this.pack_uint8(128+n);else if(n<=65535)this._bufferBuilder.append(222),this.pack_uint16(n);else if(n<=4294967295)this._bufferBuilder.append(223),this.pack_uint32(n);else throw Error("Invalid length");let r=n=>{if(n<t.length){let i=t[n];if(e.hasOwnProperty(i)){this.pack(i);let t=this.pack(e[i]);if(t instanceof Promise)return t.then(()=>r(n+1))}return r(n+1)}};return r(0)}pack_uint8(e){this._bufferBuilder.append(e)}pack_uint16(e){this._bufferBuilder.append(e>>8),this._bufferBuilder.append(255&e)}pack_uint32(e){let t=4294967295&e;this._bufferBuilder.append((4278190080&t)>>>24),this._bufferBuilder.append((16711680&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t)}pack_uint64(e){let t=e/4294967296,n=e%4294967296;this._bufferBuilder.append((4278190080&t)>>>24),this._bufferBuilder.append((16711680&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((4278190080&n)>>>24),this._bufferBuilder.append((16711680&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}pack_int8(e){this._bufferBuilder.append(255&e)}pack_int16(e){this._bufferBuilder.append((65280&e)>>8),this._bufferBuilder.append(255&e)}pack_int32(e){this._bufferBuilder.append(e>>>24&255),this._bufferBuilder.append((16711680&e)>>>16),this._bufferBuilder.append((65280&e)>>>8),this._bufferBuilder.append(255&e)}pack_int64(e){let t=Math.floor(e/4294967296),n=e%4294967296;this._bufferBuilder.append((4278190080&t)>>>24),this._bufferBuilder.append((16711680&t)>>>16),this._bufferBuilder.append((65280&t)>>>8),this._bufferBuilder.append(255&t),this._bufferBuilder.append((4278190080&n)>>>24),this._bufferBuilder.append((16711680&n)>>>16),this._bufferBuilder.append((65280&n)>>>8),this._bufferBuilder.append(255&n)}constructor(){this._bufferBuilder=new r,this._textEncoder=new TextEncoder}}let c=!0,l=!0;function p(e,t,n){let r=e.match(t);return r&&r.length>=n&&parseInt(r[n],10)}function d(e,t,n){if(!e.RTCPeerConnection)return;let r=e.RTCPeerConnection.prototype,i=r.addEventListener;r.addEventListener=function(e,r){if(e!==t)return i.apply(this,arguments);let o=e=>{let t=n(e);t&&(r.handleEvent?r.handleEvent(t):r(t))};return this._eventMap=this._eventMap||{},this._eventMap[t]||(this._eventMap[t]=new Map),this._eventMap[t].set(r,o),i.apply(this,[e,o])};let o=r.removeEventListener;r.removeEventListener=function(e,n){if(e!==t||!this._eventMap||!this._eventMap[t]||!this._eventMap[t].has(n))return o.apply(this,arguments);let r=this._eventMap[t].get(n);return this._eventMap[t].delete(n),0===this._eventMap[t].size&&delete this._eventMap[t],0===Object.keys(this._eventMap).length&&delete this._eventMap,o.apply(this,[e,r])},Object.defineProperty(r,"on"+t,{get(){return this["_on"+t]},set(e){this["_on"+t]&&(this.removeEventListener(t,this["_on"+t]),delete this["_on"+t]),e&&this.addEventListener(t,this["_on"+t]=e)},enumerable:!0,configurable:!0})}function h(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(c=e,e?"adapter.js logging disabled":"adapter.js logging enabled")}function u(e){return"boolean"!=typeof e?Error("Argument type: "+typeof e+". Please use a boolean."):(l=!e,"adapter.js deprecation warnings "+(e?"disabled":"enabled"))}function f(){"object"!=typeof window||c||"undefined"==typeof console||"function"!=typeof console.log||console.log.apply(console,arguments)}function m(e,t){l&&console.warn(e+" is deprecated, please use "+t+" instead.")}function g(e){return"[object Object]"===Object.prototype.toString.call(e)}function y(e,t,n){let r=n?"outbound-rtp":"inbound-rtp",i=new Map;if(null===t)return i;let o=[];return e.forEach(e=>{"track"===e.type&&e.trackIdentifier===t.id&&o.push(e)}),o.forEach(t=>{e.forEach(n=>{n.type===r&&n.trackId===t.id&&function e(t,n,r){!n||r.has(n.id)||(r.set(n.id,n),Object.keys(n).forEach(i=>{i.endsWith("Id")?e(t,t.get(n[i]),r):i.endsWith("Ids")&&n[i].forEach(n=>{e(t,t.get(n),r)})}))}(e,n,i)})}),i}var _,C,b,v,k,T,S,R,P,w,E,D,x,I,M,O,j={};function L(e,t){let n=e&&e.navigator;if(!n.mediaDevices)return;let r=function(e){if("object"!=typeof e||e.mandatory||e.optional)return e;let t={};return Object.keys(e).forEach(n=>{if("require"===n||"advanced"===n||"mediaSource"===n)return;let r="object"==typeof e[n]?e[n]:{ideal:e[n]};void 0!==r.exact&&"number"==typeof r.exact&&(r.min=r.max=r.exact);let i=function(e,t){return e?e+t.charAt(0).toUpperCase()+t.slice(1):"deviceId"===t?"sourceId":t};if(void 0!==r.ideal){t.optional=t.optional||[];let e={};"number"==typeof r.ideal?(e[i("min",n)]=r.ideal,t.optional.push(e),(e={})[i("max",n)]=r.ideal):e[i("",n)]=r.ideal,t.optional.push(e)}void 0!==r.exact&&"number"!=typeof r.exact?(t.mandatory=t.mandatory||{},t.mandatory[i("",n)]=r.exact):["min","max"].forEach(e=>{void 0!==r[e]&&(t.mandatory=t.mandatory||{},t.mandatory[i(e,n)]=r[e])})}),e.advanced&&(t.optional=(t.optional||[]).concat(e.advanced)),t},i=function(e,i){if(t.version>=61)return i(e);if((e=JSON.parse(JSON.stringify(e)))&&"object"==typeof e.audio){let t=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])};t((e=JSON.parse(JSON.stringify(e))).audio,"autoGainControl","googAutoGainControl"),t(e.audio,"noiseSuppression","googNoiseSuppression"),e.audio=r(e.audio)}if(e&&"object"==typeof e.video){let o=e.video.facingMode;o=o&&("object"==typeof o?o:{ideal:o});let s=t.version<66;if(o&&("user"===o.exact||"environment"===o.exact||"user"===o.ideal||"environment"===o.ideal)&&!(n.mediaDevices.getSupportedConstraints&&n.mediaDevices.getSupportedConstraints().facingMode&&!s)){let t;if(delete e.video.facingMode,"environment"===o.exact||"environment"===o.ideal?t=["back","rear"]:("user"===o.exact||"user"===o.ideal)&&(t=["front"]),t)return n.mediaDevices.enumerateDevices().then(n=>{let s=(n=n.filter(e=>"videoinput"===e.kind)).find(e=>t.some(t=>e.label.toLowerCase().includes(t)));return!s&&n.length&&t.includes("back")&&(s=n[n.length-1]),s&&(e.video.deviceId=o.exact?{exact:s.deviceId}:{ideal:s.deviceId}),e.video=r(e.video),f("chrome: "+JSON.stringify(e)),i(e)})}e.video=r(e.video)}return f("chrome: "+JSON.stringify(e)),i(e)},o=function(e){return t.version>=64?e:{name:({PermissionDeniedError:"NotAllowedError",PermissionDismissedError:"NotAllowedError",InvalidStateError:"NotAllowedError",DevicesNotFoundError:"NotFoundError",ConstraintNotSatisfiedError:"OverconstrainedError",TrackStartError:"NotReadableError",MediaDeviceFailedDueToShutdown:"NotAllowedError",MediaDeviceKillSwitchOn:"NotAllowedError",TabCaptureError:"AbortError",ScreenCaptureError:"AbortError",DeviceCaptureError:"AbortError"})[e.name]||e.name,message:e.message,constraint:e.constraint||e.constraintName,toString(){return this.name+(this.message&&": ")+this.message}}};if(n.getUserMedia=(function(e,t,r){i(e,e=>{n.webkitGetUserMedia(e,t,e=>{r&&r(o(e))})})}).bind(n),n.mediaDevices.getUserMedia){let e=n.mediaDevices.getUserMedia.bind(n.mediaDevices);n.mediaDevices.getUserMedia=function(t){return i(t,t=>e(t).then(e=>{if(t.audio&&!e.getAudioTracks().length||t.video&&!e.getVideoTracks().length)throw e.getTracks().forEach(e=>{e.stop()}),new DOMException("","NotFoundError");return e},e=>Promise.reject(o(e))))}}}function A(e){e.MediaStream=e.MediaStream||e.webkitMediaStream}function B(e){if("object"!=typeof e||!e.RTCPeerConnection||"ontrack"in e.RTCPeerConnection.prototype)d(e,"track",e=>(e.transceiver||Object.defineProperty(e,"transceiver",{value:{receiver:e.receiver}}),e));else{Object.defineProperty(e.RTCPeerConnection.prototype,"ontrack",{get(){return this._ontrack},set(e){this._ontrack&&this.removeEventListener("track",this._ontrack),this.addEventListener("track",this._ontrack=e)},enumerable:!0,configurable:!0});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){return this._ontrackpoly||(this._ontrackpoly=t=>{t.stream.addEventListener("addtrack",n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.track.id):{track:n.track};let i=new Event("track");i.track=n.track,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)}),t.stream.getTracks().forEach(n=>{let r;r=e.RTCPeerConnection.prototype.getReceivers?this.getReceivers().find(e=>e.track&&e.track.id===n.id):{track:n};let i=new Event("track");i.track=n,i.receiver=r,i.transceiver={receiver:r},i.streams=[t.stream],this.dispatchEvent(i)})},this.addEventListener("addstream",this._ontrackpoly)),t.apply(this,arguments)}}}function F(e){if("object"==typeof e&&e.RTCPeerConnection&&!("getSenders"in e.RTCPeerConnection.prototype)&&"createDTMFSender"in e.RTCPeerConnection.prototype){let t=function(e,t){return{track:t,get dtmf(){return void 0===this._dtmf&&("audio"===t.kind?this._dtmf=e.createDTMFSender(t):this._dtmf=null),this._dtmf},_pc:e}};if(!e.RTCPeerConnection.prototype.getSenders){e.RTCPeerConnection.prototype.getSenders=function(){return this._senders=this._senders||[],this._senders.slice()};let n=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,r){let i=n.apply(this,arguments);return i||(i=t(this,e),this._senders.push(i)),i};let r=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){r.apply(this,arguments);let t=this._senders.indexOf(e);-1!==t&&this._senders.splice(t,1)}}let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._senders=this._senders||[],n.apply(this,[e]),e.getTracks().forEach(e=>{this._senders.push(t(this,e))})};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){this._senders=this._senders||[],r.apply(this,[e]),e.getTracks().forEach(e=>{let t=this._senders.find(t=>t.track===e);t&&this._senders.splice(this._senders.indexOf(t),1)})}}else if("object"==typeof e&&e.RTCPeerConnection&&"getSenders"in e.RTCPeerConnection.prototype&&"createDTMFSender"in e.RTCPeerConnection.prototype&&e.RTCRtpSender&&!("dtmf"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e},Object.defineProperty(e.RTCRtpSender.prototype,"dtmf",{get(){return void 0===this._dtmf&&("audio"===this.track.kind?this._dtmf=this._pc.createDTMFSender(this.track):this._dtmf=null),this._dtmf}})}}function U(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender&&e.RTCRtpReceiver))return;if(!("getStats"in e.RTCRtpSender.prototype)){let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>y(t,e.track,!0))}}if(!("getStats"in e.RTCRtpReceiver.prototype)){let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),d(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){let e=this;return this._pc.getStats().then(t=>y(t,e.track,!1))}}if(!("getStats"in e.RTCRtpSender.prototype&&"getStats"in e.RTCRtpReceiver.prototype))return;let t=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){if(arguments.length>0&&arguments[0]instanceof e.MediaStreamTrack){let e,t,n;let r=arguments[0];return(this.getSenders().forEach(t=>{t.track===r&&(e?n=!0:e=t)}),this.getReceivers().forEach(e=>(e.track===r&&(t?n=!0:t=e),e.track===r)),n||e&&t)?Promise.reject(new DOMException("There are more than one sender or receiver for the track.","InvalidAccessError")):e?e.getStats():t?t.getStats():Promise.reject(new DOMException("There is no sender or receiver for the track.","InvalidAccessError"))}return t.apply(this,arguments)}}function z(e){e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},Object.keys(this._shimmedLocalStreams).map(e=>this._shimmedLocalStreams[e][0])};let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addTrack=function(e,n){if(!n)return t.apply(this,arguments);this._shimmedLocalStreams=this._shimmedLocalStreams||{};let r=t.apply(this,arguments);return this._shimmedLocalStreams[n.id]?-1===this._shimmedLocalStreams[n.id].indexOf(r)&&this._shimmedLocalStreams[n.id].push(r):this._shimmedLocalStreams[n.id]=[n,r],r};let n=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(e){this._shimmedLocalStreams=this._shimmedLocalStreams||{},e.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")});let t=this.getSenders();n.apply(this,arguments);let r=this.getSenders().filter(e=>-1===t.indexOf(e));this._shimmedLocalStreams[e.id]=[e].concat(r)};let r=e.RTCPeerConnection.prototype.removeStream;e.RTCPeerConnection.prototype.removeStream=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},delete this._shimmedLocalStreams[e.id],r.apply(this,arguments)};let i=e.RTCPeerConnection.prototype.removeTrack;e.RTCPeerConnection.prototype.removeTrack=function(e){return this._shimmedLocalStreams=this._shimmedLocalStreams||{},e&&Object.keys(this._shimmedLocalStreams).forEach(t=>{let n=this._shimmedLocalStreams[t].indexOf(e);-1!==n&&this._shimmedLocalStreams[t].splice(n,1),1===this._shimmedLocalStreams[t].length&&delete this._shimmedLocalStreams[t]}),i.apply(this,arguments)}}function N(e,t){if(!e.RTCPeerConnection)return;if(e.RTCPeerConnection.prototype.addTrack&&t.version>=65)return z(e);let n=e.RTCPeerConnection.prototype.getLocalStreams;e.RTCPeerConnection.prototype.getLocalStreams=function(){let e=n.apply(this);return this._reverseStreams=this._reverseStreams||{},e.map(e=>this._reverseStreams[e.id])};let r=e.RTCPeerConnection.prototype.addStream;e.RTCPeerConnection.prototype.addStream=function(t){if(this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},t.getTracks().forEach(e=>{if(this.getSenders().find(t=>t.track===e))throw new DOMException("Track already exists.","InvalidAccessError")}),!this._reverseStreams[t.id]){let n=new e.MediaStream(t.getTracks());this._streams[t.id]=n,this._reverseStreams[n.id]=t,t=n}r.apply(this,[t])};let i=e.RTCPeerConnection.prototype.removeStream;function o(e,t){let n=t.sdp;return Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(i.id,"g"),r.id)}),new RTCSessionDescription({type:t.type,sdp:n})}e.RTCPeerConnection.prototype.removeStream=function(e){this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{},i.apply(this,[this._streams[e.id]||e]),delete this._reverseStreams[this._streams[e.id]?this._streams[e.id].id:e.id],delete this._streams[e.id]},e.RTCPeerConnection.prototype.addTrack=function(t,n){if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");let r=[].slice.call(arguments,1);if(1!==r.length||!r[0].getTracks().find(e=>e===t))throw new DOMException("The adapter.js addTrack polyfill only supports a single  stream which is associated with the specified track.","NotSupportedError");if(this.getSenders().find(e=>e.track===t))throw new DOMException("Track already exists.","InvalidAccessError");this._streams=this._streams||{},this._reverseStreams=this._reverseStreams||{};let i=this._streams[n.id];if(i)i.addTrack(t),Promise.resolve().then(()=>{this.dispatchEvent(new Event("negotiationneeded"))});else{let r=new e.MediaStream([t]);this._streams[n.id]=r,this._reverseStreams[r.id]=n,this.addStream(r)}return this.getSenders().find(e=>e.track===t)},["createOffer","createAnswer"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){let e=arguments,t=arguments.length&&"function"==typeof arguments[0];return t?n.apply(this,[t=>{let n=o(this,t);e[0].apply(null,[n])},t=>{e[1]&&e[1].apply(null,t)},arguments[2]]):n.apply(this,arguments).then(e=>o(this,e))}})[t]});let s=e.RTCPeerConnection.prototype.setLocalDescription;e.RTCPeerConnection.prototype.setLocalDescription=function(){var e,t;let n;return arguments.length&&arguments[0].type&&(arguments[0]=(e=this,t=arguments[0],n=t.sdp,Object.keys(e._reverseStreams||[]).forEach(t=>{let r=e._reverseStreams[t],i=e._streams[r.id];n=n.replace(RegExp(r.id,"g"),i.id)}),new RTCSessionDescription({type:t.type,sdp:n}))),s.apply(this,arguments)};let a=Object.getOwnPropertyDescriptor(e.RTCPeerConnection.prototype,"localDescription");Object.defineProperty(e.RTCPeerConnection.prototype,"localDescription",{get(){let e=a.get.apply(this);return""===e.type?e:o(this,e)}}),e.RTCPeerConnection.prototype.removeTrack=function(e){let t;if("closed"===this.signalingState)throw new DOMException("The RTCPeerConnection's signalingState is 'closed'.","InvalidStateError");if(!e._pc)throw new DOMException("Argument 1 of RTCPeerConnection.removeTrack does not implement interface RTCRtpSender.","TypeError");if(e._pc!==this)throw new DOMException("Sender was not created by this connection.","InvalidAccessError");this._streams=this._streams||{},Object.keys(this._streams).forEach(n=>{this._streams[n].getTracks().find(t=>e.track===t)&&(t=this._streams[n])}),t&&(1===t.getTracks().length?this.removeStream(this._reverseStreams[t.id]):t.removeTrack(e.track),this.dispatchEvent(new Event("negotiationneeded")))}}function $(e,t){!e.RTCPeerConnection&&e.webkitRTCPeerConnection&&(e.RTCPeerConnection=e.webkitRTCPeerConnection),e.RTCPeerConnection&&t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]})}function J(e,t){d(e,"negotiationneeded",e=>{let n=e.target;if(!(t.version<72)&&(!n.getConfiguration||"plan-b"!==n.getConfiguration().sdpSemantics)||"stable"===n.signalingState)return e})}e(j,"shimMediaStream",()=>A),e(j,"shimOnTrack",()=>B),e(j,"shimGetSendersWithDtmf",()=>F),e(j,"shimSenderReceiverGetStats",()=>U),e(j,"shimAddTrackRemoveTrackWithNative",()=>z),e(j,"shimAddTrackRemoveTrack",()=>N),e(j,"shimPeerConnection",()=>$),e(j,"fixNegotiationNeeded",()=>J),e(j,"shimGetUserMedia",()=>L);var V={};function G(e,t){let n=e&&e.navigator,r=e&&e.MediaStreamTrack;if(n.getUserMedia=function(e,t,r){m("navigator.getUserMedia","navigator.mediaDevices.getUserMedia"),n.mediaDevices.getUserMedia(e).then(t,r)},!(t.version>55&&"autoGainControl"in n.mediaDevices.getSupportedConstraints())){let e=function(e,t,n){t in e&&!(n in e)&&(e[n]=e[t],delete e[t])},t=n.mediaDevices.getUserMedia.bind(n.mediaDevices);if(n.mediaDevices.getUserMedia=function(n){return"object"==typeof n&&"object"==typeof n.audio&&(e((n=JSON.parse(JSON.stringify(n))).audio,"autoGainControl","mozAutoGainControl"),e(n.audio,"noiseSuppression","mozNoiseSuppression")),t(n)},r&&r.prototype.getSettings){let t=r.prototype.getSettings;r.prototype.getSettings=function(){let n=t.apply(this,arguments);return e(n,"mozAutoGainControl","autoGainControl"),e(n,"mozNoiseSuppression","noiseSuppression"),n}}if(r&&r.prototype.applyConstraints){let t=r.prototype.applyConstraints;r.prototype.applyConstraints=function(n){return"audio"===this.kind&&"object"==typeof n&&(e(n=JSON.parse(JSON.stringify(n)),"autoGainControl","mozAutoGainControl"),e(n,"noiseSuppression","mozNoiseSuppression")),t.apply(this,[n])}}}}function W(e,t){e.navigator.mediaDevices&&"getDisplayMedia"in e.navigator.mediaDevices||!e.navigator.mediaDevices||(e.navigator.mediaDevices.getDisplayMedia=function(n){if(!(n&&n.video)){let e=new DOMException("getDisplayMedia without video constraints is undefined");return e.name="NotFoundError",e.code=8,Promise.reject(e)}return!0===n.video?n.video={mediaSource:t}:n.video.mediaSource=t,e.navigator.mediaDevices.getUserMedia(n)})}function H(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function Y(e,t){if("object"!=typeof e||!(e.RTCPeerConnection||e.mozRTCPeerConnection))return;!e.RTCPeerConnection&&e.mozRTCPeerConnection&&(e.RTCPeerConnection=e.mozRTCPeerConnection),t.version<53&&["setLocalDescription","setRemoteDescription","addIceCandidate"].forEach(function(t){let n=e.RTCPeerConnection.prototype[t];e.RTCPeerConnection.prototype[t]=({[t](){return arguments[0]=new("addIceCandidate"===t?e.RTCIceCandidate:e.RTCSessionDescription)(arguments[0]),n.apply(this,arguments)}})[t]});let n={inboundrtp:"inbound-rtp",outboundrtp:"outbound-rtp",candidatepair:"candidate-pair",localcandidate:"local-candidate",remotecandidate:"remote-candidate"},r=e.RTCPeerConnection.prototype.getStats;e.RTCPeerConnection.prototype.getStats=function(){let[e,i,o]=arguments;return r.apply(this,[e||null]).then(e=>{if(t.version<53&&!i)try{e.forEach(e=>{e.type=n[e.type]||e.type})}catch(t){if("TypeError"!==t.name)throw t;e.forEach((t,r)=>{e.set(r,Object.assign({},t,{type:n[t.type]||t.type}))})}return e}).then(i,o)}}function K(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpSender.prototype)return;let t=e.RTCPeerConnection.prototype.getSenders;t&&(e.RTCPeerConnection.prototype.getSenders=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e});let n=e.RTCPeerConnection.prototype.addTrack;n&&(e.RTCPeerConnection.prototype.addTrack=function(){let e=n.apply(this,arguments);return e._pc=this,e}),e.RTCRtpSender.prototype.getStats=function(){return this.track?this._pc.getStats(this.track):Promise.resolve(new Map)}}function X(e){if(!("object"==typeof e&&e.RTCPeerConnection&&e.RTCRtpSender)||e.RTCRtpSender&&"getStats"in e.RTCRtpReceiver.prototype)return;let t=e.RTCPeerConnection.prototype.getReceivers;t&&(e.RTCPeerConnection.prototype.getReceivers=function(){let e=t.apply(this,[]);return e.forEach(e=>e._pc=this),e}),d(e,"track",e=>(e.receiver._pc=e.srcElement,e)),e.RTCRtpReceiver.prototype.getStats=function(){return this._pc.getStats(this.track)}}function q(e){!e.RTCPeerConnection||"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){m("removeStream","removeTrack"),this.getSenders().forEach(t=>{t.track&&e.getTracks().includes(t.track)&&this.removeTrack(t)})})}function Q(e){e.DataChannel&&!e.RTCDataChannel&&(e.RTCDataChannel=e.DataChannel)}function Z(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.addTransceiver;t&&(e.RTCPeerConnection.prototype.addTransceiver=function(){this.setParametersPromises=[];let e=arguments[1]&&arguments[1].sendEncodings;void 0===e&&(e=[]);let n=(e=[...e]).length>0;n&&e.forEach(e=>{if("rid"in e&&!/^[a-z0-9]{0,16}$/i.test(e.rid))throw TypeError("Invalid RID value provided.");if("scaleResolutionDownBy"in e&&!(parseFloat(e.scaleResolutionDownBy)>=1))throw RangeError("scale_resolution_down_by must be >= 1.0");if("maxFramerate"in e&&!(parseFloat(e.maxFramerate)>=0))throw RangeError("max_framerate must be >= 0.0")});let r=t.apply(this,arguments);if(n){let{sender:t}=r,n=t.getParameters();"encodings"in n&&(1!==n.encodings.length||0!==Object.keys(n.encodings[0]).length)||(n.encodings=e,t.sendEncodings=e,this.setParametersPromises.push(t.setParameters(n).then(()=>{delete t.sendEncodings}).catch(()=>{delete t.sendEncodings})))}return r})}function ee(e){if(!("object"==typeof e&&e.RTCRtpSender))return;let t=e.RTCRtpSender.prototype.getParameters;t&&(e.RTCRtpSender.prototype.getParameters=function(){let e=t.apply(this,arguments);return"encodings"in e||(e.encodings=[].concat(this.sendEncodings||[{}])),e})}function et(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}function en(e){if(!("object"==typeof e&&e.RTCPeerConnection))return;let t=e.RTCPeerConnection.prototype.createAnswer;e.RTCPeerConnection.prototype.createAnswer=function(){return this.setParametersPromises&&this.setParametersPromises.length?Promise.all(this.setParametersPromises).then(()=>t.apply(this,arguments)).finally(()=>{this.setParametersPromises=[]}):t.apply(this,arguments)}}e(V,"shimOnTrack",()=>H),e(V,"shimPeerConnection",()=>Y),e(V,"shimSenderGetStats",()=>K),e(V,"shimReceiverGetStats",()=>X),e(V,"shimRemoveStream",()=>q),e(V,"shimRTCDataChannel",()=>Q),e(V,"shimAddTransceiver",()=>Z),e(V,"shimGetParameters",()=>ee),e(V,"shimCreateOffer",()=>et),e(V,"shimCreateAnswer",()=>en),e(V,"shimGetUserMedia",()=>G),e(V,"shimGetDisplayMedia",()=>W);var er={};function ei(e){if("object"==typeof e&&e.RTCPeerConnection){if("getLocalStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getLocalStreams=function(){return this._localStreams||(this._localStreams=[]),this._localStreams}),!("addStream"in e.RTCPeerConnection.prototype)){let t=e.RTCPeerConnection.prototype.addTrack;e.RTCPeerConnection.prototype.addStream=function(e){this._localStreams||(this._localStreams=[]),this._localStreams.includes(e)||this._localStreams.push(e),e.getAudioTracks().forEach(n=>t.call(this,n,e)),e.getVideoTracks().forEach(n=>t.call(this,n,e))},e.RTCPeerConnection.prototype.addTrack=function(e,...n){return n&&n.forEach(e=>{this._localStreams?this._localStreams.includes(e)||this._localStreams.push(e):this._localStreams=[e]}),t.apply(this,arguments)}}"removeStream"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.removeStream=function(e){this._localStreams||(this._localStreams=[]);let t=this._localStreams.indexOf(e);if(-1===t)return;this._localStreams.splice(t,1);let n=e.getTracks();this.getSenders().forEach(e=>{n.includes(e.track)&&this.removeTrack(e)})})}}function eo(e){if("object"==typeof e&&e.RTCPeerConnection&&("getRemoteStreams"in e.RTCPeerConnection.prototype||(e.RTCPeerConnection.prototype.getRemoteStreams=function(){return this._remoteStreams?this._remoteStreams:[]}),!("onaddstream"in e.RTCPeerConnection.prototype))){Object.defineProperty(e.RTCPeerConnection.prototype,"onaddstream",{get(){return this._onaddstream},set(e){this._onaddstream&&(this.removeEventListener("addstream",this._onaddstream),this.removeEventListener("track",this._onaddstreampoly)),this.addEventListener("addstream",this._onaddstream=e),this.addEventListener("track",this._onaddstreampoly=e=>{e.streams.forEach(e=>{if(this._remoteStreams||(this._remoteStreams=[]),this._remoteStreams.includes(e))return;this._remoteStreams.push(e);let t=new Event("addstream");t.stream=e,this.dispatchEvent(t)})})}});let t=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){let e=this;return this._onaddstreampoly||this.addEventListener("track",this._onaddstreampoly=function(t){t.streams.forEach(t=>{if(e._remoteStreams||(e._remoteStreams=[]),e._remoteStreams.indexOf(t)>=0)return;e._remoteStreams.push(t);let n=new Event("addstream");n.stream=t,e.dispatchEvent(n)})}),t.apply(e,arguments)}}}function es(e){if("object"!=typeof e||!e.RTCPeerConnection)return;let t=e.RTCPeerConnection.prototype,n=t.createOffer,r=t.createAnswer,i=t.setLocalDescription,o=t.setRemoteDescription,s=t.addIceCandidate;t.createOffer=function(e,t){let r=arguments.length>=2?arguments[2]:arguments[0],i=n.apply(this,[r]);return t?(i.then(e,t),Promise.resolve()):i},t.createAnswer=function(e,t){let n=arguments.length>=2?arguments[2]:arguments[0],i=r.apply(this,[n]);return t?(i.then(e,t),Promise.resolve()):i};let a=function(e,t,n){let r=i.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r};t.setLocalDescription=a,a=function(e,t,n){let r=o.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.setRemoteDescription=a,a=function(e,t,n){let r=s.apply(this,[e]);return n?(r.then(t,n),Promise.resolve()):r},t.addIceCandidate=a}function ea(e){let t=e&&e.navigator;if(t.mediaDevices&&t.mediaDevices.getUserMedia){let e=t.mediaDevices,n=e.getUserMedia.bind(e);t.mediaDevices.getUserMedia=e=>n(ec(e))}!t.getUserMedia&&t.mediaDevices&&t.mediaDevices.getUserMedia&&(t.getUserMedia=(function(e,n,r){t.mediaDevices.getUserMedia(e).then(n,r)}).bind(t))}function ec(e){return e&&void 0!==e.video?Object.assign({},e,{video:function e(t){return g(t)?Object.keys(t).reduce(function(n,r){let i=g(t[r]),o=i?e(t[r]):t[r],s=i&&!Object.keys(o).length;return void 0===o||s?n:Object.assign(n,{[r]:o})},{}):t}(e.video)}):e}function el(e){if(!e.RTCPeerConnection)return;let t=e.RTCPeerConnection;e.RTCPeerConnection=function(e,n){if(e&&e.iceServers){let t=[];for(let n=0;n<e.iceServers.length;n++){let r=e.iceServers[n];void 0===r.urls&&r.url?(m("RTCIceServer.url","RTCIceServer.urls"),(r=JSON.parse(JSON.stringify(r))).urls=r.url,delete r.url,t.push(r)):t.push(e.iceServers[n])}e.iceServers=t}return new t(e,n)},e.RTCPeerConnection.prototype=t.prototype,"generateCertificate"in t&&Object.defineProperty(e.RTCPeerConnection,"generateCertificate",{get:()=>t.generateCertificate})}function ep(e){"object"==typeof e&&e.RTCTrackEvent&&"receiver"in e.RTCTrackEvent.prototype&&!("transceiver"in e.RTCTrackEvent.prototype)&&Object.defineProperty(e.RTCTrackEvent.prototype,"transceiver",{get(){return{receiver:this.receiver}}})}function ed(e){let t=e.RTCPeerConnection.prototype.createOffer;e.RTCPeerConnection.prototype.createOffer=function(e){if(e){void 0!==e.offerToReceiveAudio&&(e.offerToReceiveAudio=!!e.offerToReceiveAudio);let t=this.getTransceivers().find(e=>"audio"===e.receiver.track.kind);!1===e.offerToReceiveAudio&&t?"sendrecv"===t.direction?t.setDirection?t.setDirection("sendonly"):t.direction="sendonly":"recvonly"===t.direction&&(t.setDirection?t.setDirection("inactive"):t.direction="inactive"):!0!==e.offerToReceiveAudio||t||this.addTransceiver("audio",{direction:"recvonly"}),void 0!==e.offerToReceiveVideo&&(e.offerToReceiveVideo=!!e.offerToReceiveVideo);let n=this.getTransceivers().find(e=>"video"===e.receiver.track.kind);!1===e.offerToReceiveVideo&&n?"sendrecv"===n.direction?n.setDirection?n.setDirection("sendonly"):n.direction="sendonly":"recvonly"===n.direction&&(n.setDirection?n.setDirection("inactive"):n.direction="inactive"):!0!==e.offerToReceiveVideo||n||this.addTransceiver("video",{direction:"recvonly"})}return t.apply(this,arguments)}}function eh(e){"object"!=typeof e||e.AudioContext||(e.AudioContext=e.webkitAudioContext)}e(er,"shimLocalStreamsAPI",()=>ei),e(er,"shimRemoteStreamsAPI",()=>eo),e(er,"shimCallbacksAPI",()=>es),e(er,"shimGetUserMedia",()=>ea),e(er,"shimConstraints",()=>ec),e(er,"shimRTCIceServerUrls",()=>el),e(er,"shimTrackEventTransceiver",()=>ep),e(er,"shimCreateOfferLegacy",()=>ed),e(er,"shimAudioContext",()=>eh);var eu={};e(eu,"shimRTCIceCandidate",()=>eg),e(eu,"shimRTCIceCandidateRelayProtocol",()=>ey),e(eu,"shimMaxMessageSize",()=>e_),e(eu,"shimSendThrowTypeError",()=>eC),e(eu,"shimConnectionState",()=>eb),e(eu,"removeExtmapAllowMixed",()=>ev),e(eu,"shimAddIceCandidateNullOrEmpty",()=>ek),e(eu,"shimParameterlessSetLocalDescription",()=>eT);var ef={};let em={};function eg(e){if(!e.RTCIceCandidate||e.RTCIceCandidate&&"foundation"in e.RTCIceCandidate.prototype)return;let n=e.RTCIceCandidate;e.RTCIceCandidate=function(e){if("object"==typeof e&&e.candidate&&0===e.candidate.indexOf("a=")&&((e=JSON.parse(JSON.stringify(e))).candidate=e.candidate.substring(2)),e.candidate&&e.candidate.length){let r=new n(e),i=t(ef).parseCandidate(e.candidate);for(let e in i)e in r||Object.defineProperty(r,e,{value:i[e]});return r.toJSON=function(){return{candidate:r.candidate,sdpMid:r.sdpMid,sdpMLineIndex:r.sdpMLineIndex,usernameFragment:r.usernameFragment}},r}return new n(e)},e.RTCIceCandidate.prototype=n.prototype,d(e,"icecandidate",t=>(t.candidate&&Object.defineProperty(t,"candidate",{value:new e.RTCIceCandidate(t.candidate),writable:"false"}),t))}function ey(e){!e.RTCIceCandidate||e.RTCIceCandidate&&"relayProtocol"in e.RTCIceCandidate.prototype||d(e,"icecandidate",e=>{if(e.candidate){let n=t(ef).parseCandidate(e.candidate.candidate);"relay"===n.type&&(e.candidate.relayProtocol=({0:"tls",1:"tcp",2:"udp"})[n.priority>>24])}return e})}function e_(e,n){if(!e.RTCPeerConnection)return;"sctp"in e.RTCPeerConnection.prototype||Object.defineProperty(e.RTCPeerConnection.prototype,"sctp",{get(){return void 0===this._sctp?null:this._sctp}});let r=function(e){if(!e||!e.sdp)return!1;let n=t(ef).splitSections(e.sdp);return n.shift(),n.some(e=>{let n=t(ef).parseMLine(e);return n&&"application"===n.kind&&-1!==n.protocol.indexOf("SCTP")})},i=function(e){let t=e.sdp.match(/mozilla...THIS_IS_SDPARTA-(\d+)/);if(null===t||t.length<2)return -1;let n=parseInt(t[1],10);return n!=n?-1:n},o=function(e){let t=65536;return"firefox"===n.browser&&(t=n.version<57?-1===e?16384:2147483637:n.version<60?57===n.version?65535:65536:2147483637),t},s=function(e,r){let i=65536;"firefox"===n.browser&&57===n.version&&(i=65535);let o=t(ef).matchPrefix(e.sdp,"a=max-message-size:");return o.length>0?i=parseInt(o[0].substring(19),10):"firefox"===n.browser&&-1!==r&&(i=2147483637),i},a=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(){if(this._sctp=null,"chrome"===n.browser&&n.version>=76){let{sdpSemantics:e}=this.getConfiguration();"plan-b"===e&&Object.defineProperty(this,"sctp",{get(){return void 0===this._sctp?null:this._sctp},enumerable:!0,configurable:!0})}if(r(arguments[0])){let e;let t=i(arguments[0]),n=o(t),r=s(arguments[0],t);e=0===n&&0===r?Number.POSITIVE_INFINITY:0===n||0===r?Math.max(n,r):Math.min(n,r);let a={};Object.defineProperty(a,"maxMessageSize",{get:()=>e}),this._sctp=a}return a.apply(this,arguments)}}function eC(e){if(!(e.RTCPeerConnection&&"createDataChannel"in e.RTCPeerConnection.prototype))return;function t(e,t){let n=e.send;e.send=function(){let r=arguments[0],i=r.length||r.size||r.byteLength;if("open"===e.readyState&&t.sctp&&i>t.sctp.maxMessageSize)throw TypeError("Message too large (can send a maximum of "+t.sctp.maxMessageSize+" bytes)");return n.apply(e,arguments)}}let n=e.RTCPeerConnection.prototype.createDataChannel;e.RTCPeerConnection.prototype.createDataChannel=function(){let e=n.apply(this,arguments);return t(e,this),e},d(e,"datachannel",e=>(t(e.channel,e.target),e))}function eb(e){if(!e.RTCPeerConnection||"connectionState"in e.RTCPeerConnection.prototype)return;let t=e.RTCPeerConnection.prototype;Object.defineProperty(t,"connectionState",{get(){return({completed:"connected",checking:"connecting"})[this.iceConnectionState]||this.iceConnectionState},enumerable:!0,configurable:!0}),Object.defineProperty(t,"onconnectionstatechange",{get(){return this._onconnectionstatechange||null},set(e){this._onconnectionstatechange&&(this.removeEventListener("connectionstatechange",this._onconnectionstatechange),delete this._onconnectionstatechange),e&&this.addEventListener("connectionstatechange",this._onconnectionstatechange=e)},enumerable:!0,configurable:!0}),["setLocalDescription","setRemoteDescription"].forEach(e=>{let n=t[e];t[e]=function(){return this._connectionstatechangepoly||(this._connectionstatechangepoly=e=>{let t=e.target;if(t._lastConnectionState!==t.connectionState){t._lastConnectionState=t.connectionState;let n=new Event("connectionstatechange",e);t.dispatchEvent(n)}return e},this.addEventListener("iceconnectionstatechange",this._connectionstatechangepoly)),n.apply(this,arguments)}})}function ev(e,t){if(!e.RTCPeerConnection||"chrome"===t.browser&&t.version>=71||"safari"===t.browser&&t.version>=605)return;let n=e.RTCPeerConnection.prototype.setRemoteDescription;e.RTCPeerConnection.prototype.setRemoteDescription=function(t){if(t&&t.sdp&&-1!==t.sdp.indexOf("\na=extmap-allow-mixed")){let n=t.sdp.split("\n").filter(e=>"a=extmap-allow-mixed"!==e.trim()).join("\n");e.RTCSessionDescription&&t instanceof e.RTCSessionDescription?arguments[0]=new e.RTCSessionDescription({type:t.type,sdp:n}):t.sdp=n}return n.apply(this,arguments)}}function ek(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.addIceCandidate;n&&0!==n.length&&(e.RTCPeerConnection.prototype.addIceCandidate=function(){return arguments[0]?("chrome"===t.browser&&t.version<78||"firefox"===t.browser&&t.version<68||"safari"===t.browser)&&arguments[0]&&""===arguments[0].candidate?Promise.resolve():n.apply(this,arguments):(arguments[1]&&arguments[1].apply(null),Promise.resolve())})}function eT(e,t){if(!(e.RTCPeerConnection&&e.RTCPeerConnection.prototype))return;let n=e.RTCPeerConnection.prototype.setLocalDescription;n&&0!==n.length&&(e.RTCPeerConnection.prototype.setLocalDescription=function(){let e=arguments[0]||{};if("object"!=typeof e||e.type&&e.sdp)return n.apply(this,arguments);if(!(e={type:e.type,sdp:e.sdp}).type)switch(this.signalingState){case"stable":case"have-local-offer":case"have-remote-pranswer":e.type="offer";break;default:e.type="answer"}return e.sdp||"offer"!==e.type&&"answer"!==e.type?n.apply(this,[e]):("offer"===e.type?this.createOffer:this.createAnswer).apply(this).then(e=>n.apply(this,[e]))})}em.generateIdentifier=function(){return Math.random().toString(36).substring(2,12)},em.localCName=em.generateIdentifier(),em.splitLines=function(e){return e.trim().split("\n").map(e=>e.trim())},em.splitSections=function(e){return e.split("\nm=").map((e,t)=>(t>0?"m="+e:e).trim()+"\r\n")},em.getDescription=function(e){let t=em.splitSections(e);return t&&t[0]},em.getMediaSections=function(e){let t=em.splitSections(e);return t.shift(),t},em.matchPrefix=function(e,t){return em.splitLines(e).filter(e=>0===e.indexOf(t))},em.parseCandidate=function(e){let t;let n={foundation:(t=0===e.indexOf("a=candidate:")?e.substring(12).split(" "):e.substring(10).split(" "))[0],component:{1:"rtp",2:"rtcp"}[t[1]]||t[1],protocol:t[2].toLowerCase(),priority:parseInt(t[3],10),ip:t[4],address:t[4],port:parseInt(t[5],10),type:t[7]};for(let e=8;e<t.length;e+=2)switch(t[e]){case"raddr":n.relatedAddress=t[e+1];break;case"rport":n.relatedPort=parseInt(t[e+1],10);break;case"tcptype":n.tcpType=t[e+1];break;case"ufrag":n.ufrag=t[e+1],n.usernameFragment=t[e+1];break;default:void 0===n[t[e]]&&(n[t[e]]=t[e+1])}return n},em.writeCandidate=function(e){let t=[];t.push(e.foundation);let n=e.component;"rtp"===n?t.push(1):"rtcp"===n?t.push(2):t.push(n),t.push(e.protocol.toUpperCase()),t.push(e.priority),t.push(e.address||e.ip),t.push(e.port);let r=e.type;return t.push("typ"),t.push(r),"host"!==r&&e.relatedAddress&&e.relatedPort&&(t.push("raddr"),t.push(e.relatedAddress),t.push("rport"),t.push(e.relatedPort)),e.tcpType&&"tcp"===e.protocol.toLowerCase()&&(t.push("tcptype"),t.push(e.tcpType)),(e.usernameFragment||e.ufrag)&&(t.push("ufrag"),t.push(e.usernameFragment||e.ufrag)),"candidate:"+t.join(" ")},em.parseIceOptions=function(e){return e.substring(14).split(" ")},em.parseRtpMap=function(e){let t=e.substring(9).split(" "),n={payloadType:parseInt(t.shift(),10)};return t=t[0].split("/"),n.name=t[0],n.clockRate=parseInt(t[1],10),n.channels=3===t.length?parseInt(t[2],10):1,n.numChannels=n.channels,n},em.writeRtpMap=function(e){let t=e.payloadType;void 0!==e.preferredPayloadType&&(t=e.preferredPayloadType);let n=e.channels||e.numChannels||1;return"a=rtpmap:"+t+" "+e.name+"/"+e.clockRate+(1!==n?"/"+n:"")+"\r\n"},em.parseExtmap=function(e){let t=e.substring(9).split(" ");return{id:parseInt(t[0],10),direction:t[0].indexOf("/")>0?t[0].split("/")[1]:"sendrecv",uri:t[1],attributes:t.slice(2).join(" ")}},em.writeExtmap=function(e){return"a=extmap:"+(e.id||e.preferredId)+(e.direction&&"sendrecv"!==e.direction?"/"+e.direction:"")+" "+e.uri+(e.attributes?" "+e.attributes:"")+"\r\n"},em.parseFmtp=function(e){let t;let n={},r=e.substring(e.indexOf(" ")+1).split(";");for(let e=0;e<r.length;e++)n[(t=r[e].trim().split("="))[0].trim()]=t[1];return n},em.writeFmtp=function(e){let t="",n=e.payloadType;if(void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.parameters&&Object.keys(e.parameters).length){let r=[];Object.keys(e.parameters).forEach(t=>{void 0!==e.parameters[t]?r.push(t+"="+e.parameters[t]):r.push(t)}),t+="a=fmtp:"+n+" "+r.join(";")+"\r\n"}return t},em.parseRtcpFb=function(e){let t=e.substring(e.indexOf(" ")+1).split(" ");return{type:t.shift(),parameter:t.join(" ")}},em.writeRtcpFb=function(e){let t="",n=e.payloadType;return void 0!==e.preferredPayloadType&&(n=e.preferredPayloadType),e.rtcpFeedback&&e.rtcpFeedback.length&&e.rtcpFeedback.forEach(e=>{t+="a=rtcp-fb:"+n+" "+e.type+(e.parameter&&e.parameter.length?" "+e.parameter:"")+"\r\n"}),t},em.parseSsrcMedia=function(e){let t=e.indexOf(" "),n={ssrc:parseInt(e.substring(7,t),10)},r=e.indexOf(":",t);return r>-1?(n.attribute=e.substring(t+1,r),n.value=e.substring(r+1)):n.attribute=e.substring(t+1),n},em.parseSsrcGroup=function(e){let t=e.substring(13).split(" ");return{semantics:t.shift(),ssrcs:t.map(e=>parseInt(e,10))}},em.getMid=function(e){let t=em.matchPrefix(e,"a=mid:")[0];if(t)return t.substring(6)},em.parseFingerprint=function(e){let t=e.substring(14).split(" ");return{algorithm:t[0].toLowerCase(),value:t[1].toUpperCase()}},em.getDtlsParameters=function(e,t){return{role:"auto",fingerprints:em.matchPrefix(e+t,"a=fingerprint:").map(em.parseFingerprint)}},em.writeDtlsParameters=function(e,t){let n="a=setup:"+t+"\r\n";return e.fingerprints.forEach(e=>{n+="a=fingerprint:"+e.algorithm+" "+e.value+"\r\n"}),n},em.parseCryptoLine=function(e){let t=e.substring(9).split(" ");return{tag:parseInt(t[0],10),cryptoSuite:t[1],keyParams:t[2],sessionParams:t.slice(3)}},em.writeCryptoLine=function(e){return"a=crypto:"+e.tag+" "+e.cryptoSuite+" "+("object"==typeof e.keyParams?em.writeCryptoKeyParams(e.keyParams):e.keyParams)+(e.sessionParams?" "+e.sessionParams.join(" "):"")+"\r\n"},em.parseCryptoKeyParams=function(e){if(0!==e.indexOf("inline:"))return null;let t=e.substring(7).split("|");return{keyMethod:"inline",keySalt:t[0],lifeTime:t[1],mkiValue:t[2]?t[2].split(":")[0]:void 0,mkiLength:t[2]?t[2].split(":")[1]:void 0}},em.writeCryptoKeyParams=function(e){return e.keyMethod+":"+e.keySalt+(e.lifeTime?"|"+e.lifeTime:"")+(e.mkiValue&&e.mkiLength?"|"+e.mkiValue+":"+e.mkiLength:"")},em.getCryptoParameters=function(e,t){return em.matchPrefix(e+t,"a=crypto:").map(em.parseCryptoLine)},em.getIceParameters=function(e,t){let n=em.matchPrefix(e+t,"a=ice-ufrag:")[0],r=em.matchPrefix(e+t,"a=ice-pwd:")[0];return n&&r?{usernameFragment:n.substring(12),password:r.substring(10)}:null},em.writeIceParameters=function(e){let t="a=ice-ufrag:"+e.usernameFragment+"\r\na=ice-pwd:"+e.password+"\r\n";return e.iceLite&&(t+="a=ice-lite\r\n"),t},em.parseRtpParameters=function(e){let t={codecs:[],headerExtensions:[],fecMechanisms:[],rtcp:[]},n=em.splitLines(e)[0].split(" ");t.profile=n[2];for(let r=3;r<n.length;r++){let i=n[r],o=em.matchPrefix(e,"a=rtpmap:"+i+" ")[0];if(o){let n=em.parseRtpMap(o),r=em.matchPrefix(e,"a=fmtp:"+i+" ");switch(n.parameters=r.length?em.parseFmtp(r[0]):{},n.rtcpFeedback=em.matchPrefix(e,"a=rtcp-fb:"+i+" ").map(em.parseRtcpFb),t.codecs.push(n),n.name.toUpperCase()){case"RED":case"ULPFEC":t.fecMechanisms.push(n.name.toUpperCase())}}}em.matchPrefix(e,"a=extmap:").forEach(e=>{t.headerExtensions.push(em.parseExtmap(e))});let r=em.matchPrefix(e,"a=rtcp-fb:* ").map(em.parseRtcpFb);return t.codecs.forEach(e=>{r.forEach(t=>{e.rtcpFeedback.find(e=>e.type===t.type&&e.parameter===t.parameter)||e.rtcpFeedback.push(t)})}),t},em.writeRtpDescription=function(e,t){let n="";n+="m="+e+" "+(t.codecs.length>0?"9":"0")+" "+(t.profile||"UDP/TLS/RTP/SAVPF")+" "+t.codecs.map(e=>void 0!==e.preferredPayloadType?e.preferredPayloadType:e.payloadType).join(" ")+"\r\nc=IN IP4 0.0.0.0\r\na=rtcp:9 IN IP4 0.0.0.0\r\n",t.codecs.forEach(e=>{n+=em.writeRtpMap(e)+em.writeFmtp(e)+em.writeRtcpFb(e)});let r=0;return t.codecs.forEach(e=>{e.maxptime>r&&(r=e.maxptime)}),r>0&&(n+="a=maxptime:"+r+"\r\n"),t.headerExtensions&&t.headerExtensions.forEach(e=>{n+=em.writeExtmap(e)}),n},em.parseRtpEncodingParameters=function(e){let t;let n=[],r=em.parseRtpParameters(e),i=-1!==r.fecMechanisms.indexOf("RED"),o=-1!==r.fecMechanisms.indexOf("ULPFEC"),s=em.matchPrefix(e,"a=ssrc:").map(e=>em.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute),a=s.length>0&&s[0].ssrc,c=em.matchPrefix(e,"a=ssrc-group:FID").map(e=>e.substring(17).split(" ").map(e=>parseInt(e,10)));c.length>0&&c[0].length>1&&c[0][0]===a&&(t=c[0][1]),r.codecs.forEach(e=>{if("RTX"===e.name.toUpperCase()&&e.parameters.apt){let r={ssrc:a,codecPayloadType:parseInt(e.parameters.apt,10)};a&&t&&(r.rtx={ssrc:t}),n.push(r),i&&((r=JSON.parse(JSON.stringify(r))).fec={ssrc:a,mechanism:o?"red+ulpfec":"red"},n.push(r))}}),0===n.length&&a&&n.push({ssrc:a});let l=em.matchPrefix(e,"b=");return l.length&&(l=0===l[0].indexOf("b=TIAS:")?parseInt(l[0].substring(7),10):0===l[0].indexOf("b=AS:")?950*parseInt(l[0].substring(5),10)-16e3:void 0,n.forEach(e=>{e.maxBitrate=l})),n},em.parseRtcpParameters=function(e){let t={},n=em.matchPrefix(e,"a=ssrc:").map(e=>em.parseSsrcMedia(e)).filter(e=>"cname"===e.attribute)[0];n&&(t.cname=n.value,t.ssrc=n.ssrc);let r=em.matchPrefix(e,"a=rtcp-rsize");t.reducedSize=r.length>0,t.compound=0===r.length;let i=em.matchPrefix(e,"a=rtcp-mux");return t.mux=i.length>0,t},em.writeRtcpParameters=function(e){let t="";return e.reducedSize&&(t+="a=rtcp-rsize\r\n"),e.mux&&(t+="a=rtcp-mux\r\n"),void 0!==e.ssrc&&e.cname&&(t+="a=ssrc:"+e.ssrc+" cname:"+e.cname+"\r\n"),t},em.parseMsid=function(e){let t;let n=em.matchPrefix(e,"a=msid:");if(1===n.length)return{stream:(t=n[0].substring(7).split(" "))[0],track:t[1]};let r=em.matchPrefix(e,"a=ssrc:").map(e=>em.parseSsrcMedia(e)).filter(e=>"msid"===e.attribute);if(r.length>0)return{stream:(t=r[0].value.split(" "))[0],track:t[1]}},em.parseSctpDescription=function(e){let t;let n=em.parseMLine(e),r=em.matchPrefix(e,"a=max-message-size:");r.length>0&&(t=parseInt(r[0].substring(19),10)),isNaN(t)&&(t=65536);let i=em.matchPrefix(e,"a=sctp-port:");if(i.length>0)return{port:parseInt(i[0].substring(12),10),protocol:n.fmt,maxMessageSize:t};let o=em.matchPrefix(e,"a=sctpmap:");if(o.length>0){let e=o[0].substring(10).split(" ");return{port:parseInt(e[0],10),protocol:e[1],maxMessageSize:t}}},em.writeSctpDescription=function(e,t){let n=[];return n="DTLS/SCTP"!==e.protocol?["m="+e.kind+" 9 "+e.protocol+" "+t.protocol+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctp-port:"+t.port+"\r\n"]:["m="+e.kind+" 9 "+e.protocol+" "+t.port+"\r\n","c=IN IP4 0.0.0.0\r\n","a=sctpmap:"+t.port+" "+t.protocol+" 65535\r\n"],void 0!==t.maxMessageSize&&n.push("a=max-message-size:"+t.maxMessageSize+"\r\n"),n.join("")},em.generateSessionId=function(){return Math.random().toString().substr(2,22)},em.writeSessionBoilerplate=function(e,t,n){return"v=0\r\no="+(n||"thisisadapterortc")+" "+(e||em.generateSessionId())+" "+(void 0!==t?t:2)+" IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\n"},em.getDirection=function(e,t){let n=em.splitLines(e);for(let e=0;e<n.length;e++)switch(n[e]){case"a=sendrecv":case"a=sendonly":case"a=recvonly":case"a=inactive":return n[e].substring(2)}return t?em.getDirection(t):"sendrecv"},em.getKind=function(e){return em.splitLines(e)[0].split(" ")[0].substring(2)},em.isRejected=function(e){return"0"===e.split(" ",2)[1]},em.parseMLine=function(e){let t=em.splitLines(e)[0].substring(2).split(" ");return{kind:t[0],port:parseInt(t[1],10),protocol:t[2],fmt:t.slice(3).join(" ")}},em.parseOLine=function(e){let t=em.matchPrefix(e,"o=")[0].substring(2).split(" ");return{username:t[0],sessionId:t[1],sessionVersion:parseInt(t[2],10),netType:t[3],addressType:t[4],address:t[5]}},em.isValidSDP=function(e){if("string"!=typeof e||0===e.length)return!1;let t=em.splitLines(e);for(let e=0;e<t.length;e++)if(t[e].length<2||"="!==t[e].charAt(1))return!1;return!0},ef=em;let eS=function({window:e}={},t={shimChrome:!0,shimFirefox:!0,shimSafari:!0}){let n=function(e){let t={browser:null,version:null};if(void 0===e||!e.navigator||!e.navigator.userAgent)return t.browser="Not a browser.",t;let{navigator:n}=e;if(n.userAgentData&&n.userAgentData.brands){let e=n.userAgentData.brands.find(e=>"Chromium"===e.brand);if(e)return{browser:"chrome",version:parseInt(e.version,10)}}return n.mozGetUserMedia?(t.browser="firefox",t.version=p(n.userAgent,/Firefox\/(\d+)\./,1)):n.webkitGetUserMedia||!1===e.isSecureContext&&e.webkitRTCPeerConnection?(t.browser="chrome",t.version=p(n.userAgent,/Chrom(e|ium)\/(\d+)\./,2)):e.RTCPeerConnection&&n.userAgent.match(/AppleWebKit\/(\d+)\./)?(t.browser="safari",t.version=p(n.userAgent,/AppleWebKit\/(\d+)\./,1),t.supportsUnifiedPlan=e.RTCRtpTransceiver&&"currentDirection"in e.RTCRtpTransceiver.prototype):t.browser="Not a supported browser.",t}(e),r={browserDetails:n,commonShim:eu,extractVersion:p,disableLog:h,disableWarnings:u,sdp:ef};switch(n.browser){case"chrome":if(!j||!j.shimPeerConnection||!t.shimChrome){f("Chrome shim is not included in this adapter release.");break}if(null===n.version){f("Chrome shim can not determine version, not shimming.");break}f("adapter.js shimming chrome."),r.browserShim=j,ek(e,n),eT(e,n),j.shimGetUserMedia(e,n),j.shimMediaStream(e,n),j.shimPeerConnection(e,n),j.shimOnTrack(e,n),j.shimAddTrackRemoveTrack(e,n),j.shimGetSendersWithDtmf(e,n),j.shimSenderReceiverGetStats(e,n),j.fixNegotiationNeeded(e,n),eg(e,n),ey(e,n),eb(e,n),e_(e,n),eC(e,n),ev(e,n);break;case"firefox":if(!V||!V.shimPeerConnection||!t.shimFirefox){f("Firefox shim is not included in this adapter release.");break}f("adapter.js shimming firefox."),r.browserShim=V,ek(e,n),eT(e,n),V.shimGetUserMedia(e,n),V.shimPeerConnection(e,n),V.shimOnTrack(e,n),V.shimRemoveStream(e,n),V.shimSenderGetStats(e,n),V.shimReceiverGetStats(e,n),V.shimRTCDataChannel(e,n),V.shimAddTransceiver(e,n),V.shimGetParameters(e,n),V.shimCreateOffer(e,n),V.shimCreateAnswer(e,n),eg(e,n),eb(e,n),e_(e,n),eC(e,n);break;case"safari":if(!er||!t.shimSafari){f("Safari shim is not included in this adapter release.");break}f("adapter.js shimming safari."),r.browserShim=er,ek(e,n),eT(e,n),er.shimRTCIceServerUrls(e,n),er.shimCreateOfferLegacy(e,n),er.shimCallbacksAPI(e,n),er.shimLocalStreamsAPI(e,n),er.shimRemoteStreamsAPI(e,n),er.shimTrackEventTransceiver(e,n),er.shimGetUserMedia(e,n),er.shimAudioContext(e,n),eg(e,n),ey(e,n),e_(e,n),eC(e,n),ev(e,n);break;default:f("Unsupported browser!")}return r}({window:"undefined"==typeof window?void 0:window}),eR=eS.default||eS,eP=new class{isWebRTCSupported(){return"undefined"!=typeof RTCPeerConnection}isBrowserSupported(){let e=this.getBrowser(),t=this.getVersion();return!!this.supportedBrowsers.includes(e)&&("chrome"===e?t>=this.minChromeVersion:"firefox"===e?t>=this.minFirefoxVersion:"safari"===e&&!this.isIOS&&t>=this.minSafariVersion)}getBrowser(){return eR.browserDetails.browser}getVersion(){return eR.browserDetails.version||0}isUnifiedPlanSupported(){let e;let t=this.getBrowser(),n=eR.browserDetails.version||0;if("chrome"===t&&n<this.minChromeVersion)return!1;if("firefox"===t&&n>=this.minFirefoxVersion)return!0;if(!window.RTCRtpTransceiver||!("currentDirection"in RTCRtpTransceiver.prototype))return!1;let r=!1;try{(e=new RTCPeerConnection).addTransceiver("audio"),r=!0}catch(e){}finally{e&&e.close()}return r}toString(){return`Supports:
@@ -2614,7 +2680,7 @@ const HELP={"Rice":"Basic ingredient. You need one of each of the 5 basics to co
  "Fly":"Lands on a rival's best open pack. That pack scores 0 until the Fly is swatted or fanned away. Can't land on a sealed delivery pack.","Fly Swatter":"Removes a Fly from your best fly-covered pack, so it scores again.","Fan":"Blows the Fly off your pack and onto a rival's open pack.",
  "Mak Cik Nasi Lemak":"Cook with only 3 different basic ingredients instead of all 5. A Mak Cik pack never earns a recipe bonus.","Supplier":"Name a basic ingredient. Every rival hands over all of theirs.","Wholesaler":"Reveal 3 cards from the deck and keep every ingredient among them.","Thief":"Steal 1 random card from every rival.","Officer":"Look at one rival's hand and take 2 cards of your choice.",
  "Ayam Goreng":"Special ingredient. Cook the 5 basics plus Ayam Goreng for Ayam Special (+1 bonus point). With Rendang too, it makes Nasi Lemak Royale.","Rendang":"Rare special ingredient (only 3 in the deck). Cook the 5 basics plus Rendang for Rendang Special (+1). With Ayam Goreng too, it makes Nasi Lemak Royale.","Special Sambal":"Special ingredient. Cook the 5 basics plus Special Sambal for Sambal Extra (+1 bonus point).",
- "Teh Tarik":"Doesn't use up an action, and gives you 1 extra action this turn.","Food Delivery":"Seal one of your clean packs in a delivery box. Flies, Fans, Food Critics and Hungry Customers can't target it for the rest of the game.","Hungry Customer":"A hungry customer takes a rival's cheapest open pack and brings it to your stall, points and all.","Food Critic":"Gives a bad review to a rival's best open pack worth 2 or more points. That pack is worth 1 point less for the rest of the game.","Rainy Day":"Rain slows the market. Every rival has 1 fewer action on their next turn.","Mamak Uncle":"Discard up to 2 cards from your hand and draw the same number from the deck.","Last-Minute Order":"Draw 2 cards from the deck."};
+ "Teh Tarik":"Doesn't use up an action, and gives you 1 extra action this turn.","Food Delivery":"Seal one of your clean packs in a delivery box. Flies, Fans, Food Critics and Hungry Customers can't target it for the rest of the game.","Hungry Customer":"A hungry customer takes a rival's cheapest open pack and brings it to your stall, points and all.","Food Critic":"Gives a bad review to a rival's best open pack worth 2 or more points. That pack is worth 1 point less until Fresh Coconut Water washes the review off.","Rainy Day":"Rain slows the market. Every rival has 1 fewer action on their next turn.","Mamak Uncle":"Discard up to 2 cards from your hand and draw the same number from the deck.","Last-Minute Order":"Draw 2 cards from the deck."};
 const RECIPES=[
  {id:"classic",name:"Classic Nasi Lemak",need:[],bonus:0,desc:"The original. Worth the pack's 1 or 2 points."},
  {id:"ayam",name:"Ayam Special",need:["Ayam Goreng"],bonus:1,word:"AYAM SPECIAL!",col:"#e65100",desc:"5 basics + Ayam Goreng."},
@@ -2644,7 +2710,7 @@ const DIFF_TXT={easy:["Easy","Relaxed rivals"],normal:["Normal","Balanced play"]
 const BOTS_TXT={"1":["1 rival","Head to head"],"2":["2 rivals","Three stalls"],"3":["3 rivals","Full market"]};
 const SPEED_TXT={slow:["Slow","Easy to follow"],normal:["Normal","Full show"],fast:["Fast","Quicker turns"],off:["Off","Instant"]};
 const SPEED={slow:1.3,normal:1,fast:.5,off:0};
-const PACE={slow:2.1,normal:1.25,fast:.55,off:0};
+const PACE={slow:2.1,normal:.85,fast:.55,off:0};
 
 /* ---------- artwork (inline SVG, no external assets) ---------- */
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -2977,7 +3043,7 @@ const S={bots:"3",difficulty:"normal",sound:true,music:true,volume:.7,speed:"nor
 try{const saved=JSON.parse(localStorage.getItem("nasiLemakSettings")||"null");if(saved)Object.assign(S,saved);else if(matchMedia("(prefers-reduced-motion: reduce)").matches)S.speed="fast"}catch(e){}
 if(!AI[S.difficulty])S.difficulty="normal";if(!BOTS_TXT[S.bots])S.bots="3";if(!(S.speed in SPEED))S.speed="normal";if(!MODE_TXT[S.mode])S.mode="v2";
 const saveSettings=()=>{try{localStorage.setItem("nasiLemakSettings",JSON.stringify(Object.assign({},S,S_BAK||{})))}catch(e){}};
-let hurry=false,endArm=false,endArmT=0,endAt=0;const F=()=>hurry?Math.min(SPEED[S.speed],.3):SPEED[S.speed];
+let hurry=false,hurryG=false,endArm=false,endArmT=0,endAt=0;const F=()=>hurry?Math.min(SPEED[S.speed],.3):SPEED[S.speed];
 
 /* ---------- sound (Web Audio synth, no files) ---------- */
 const Sfx=(()=>{let ctx=null,master=null,noiseBuf=null;
@@ -3066,6 +3132,8 @@ function setParts(H,parts,empty){if(!parts.length){setH(H,empty);return}const ol
  else H.innerHTML=parts.join("");H._p=parts;H._n=H.firstChild;H._h=null}
 function R(el){if(!el)return null;const r=el.getBoundingClientRect();if(!r.width&&!r.height)return null;return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height}}
 function anim(el,frames,opts){try{return el.animate(frames,opts).finished.catch(()=>{})}catch(e){return Promise.resolve()}}
+/* tap a cut-in or a market event banner to skip the rest of its animation */
+const skipFx=el=>{try{el.getAnimations({subtree:true}).forEach(a=>{if(a.effect&&a.effect.getTiming().iterations!==Infinity)a.finish()})}catch(e){}};
 function flyer(html,cls,w,h){const el=document.createElement("div");el.className="flyer "+(cls||"");el.style.width=w+"px";el.style.height=h+"px";el.innerHTML=html;document.body.appendChild(el);return el}
 async function flyTo(html,a,b,o={}){if(!F()||!a||!b)return;const w=o.w||58,h=o.h||82,rot=o.rot||0,el=flyer(html,o.cls,w,h);
  const sx=a.x-w/2,sy=a.y-h/2,ex=b.x-w/2,ey=b.y-h/2,mx=(sx+ex)/2,my=Math.min(sy,ey)+(o.arc??-50);el.style.opacity=0;
@@ -3075,11 +3143,11 @@ async function flyBug(a,b,dur=950){if(!F()||!a||!b)return;const el=flyer(BUG,"bu
  await anim(el,fr,{duration:dur*F(),easing:"linear",fill:"both"});el.remove()}
 async function swatAt(r){if(!F()||!r)return;const el=flyer(SWATTER,"",70,54);await anim(el,[{transform:`translate(${r.x-10}px,${r.y-70}px) rotate(-70deg)`,opacity:0},{transform:`translate(${r.x-30}px,${r.y-40}px) rotate(-40deg)`,opacity:1,offset:.5},{transform:`translate(${r.x-35}px,${r.y-30}px) rotate(5deg)`,opacity:1,offset:.75},{transform:`translate(${r.x-35}px,${r.y-30}px) rotate(0deg)`,opacity:0}],{duration:520*F(),easing:"ease-in",fill:"both"});el.remove()}
 function floatText(r,text,color){if(!F()||!r)return;const el=document.createElement("div");el.className="float";el.textContent=text;el.style.left=r.x+"px";el.style.top=(r.y-10)+"px";if(color)el.style.color=color;document.body.appendChild(el);setTimeout(()=>el.remove(),1300)}
-async function banner(text,color){if(!F())return;const b=$("banner");b.textContent=text;b.style.setProperty("--bc",color||"#d23a2e");b.style.setProperty("--bd",(1100*F())+"ms");b.classList.remove("show");void b.offsetWidth;b.classList.add("show");await wait(900)}
+async function banner(text,color,ms=900){if(!F())return;const b=$("banner");b.textContent=text;b.style.setProperty("--bc",color||"#d23a2e");b.style.setProperty("--bd",((ms+200)*F())+"ms");b.classList.remove("show");void b.offsetWidth;b.classList.add("show");await wait(ms)}
 function confetti(){if(!F())return;const cols=["#f5b82e","#d23a2e","#4caf3f","#fff5dc","#2f80c9","#d9467a"];for(let i=0;i<90;i++){const c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%cols.length];c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.setProperty("--r",(Math.random()*900-450)+"deg");c.style.animationDuration=(2+Math.random()*2.2)+"s";c.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),5200)}}
 
 /* ---------- state ---------- */
-let G=null,tourShown=false,drawn=false,t0=0,players=[],market=[],discard=[],nasi=[],current=0,actions=0,gameOver=false,busy=false,started=false,thinking=false,selId=null,gid=0,fresh=null,hit=null,glow=new Set(),noProgress=true;
+let TURN_ACTS=3,G=null,tourShown=false,drawn=false,t0=0,players=[],market=[],discard=[],nasi=[],current=0,actions=0,gameOver=false,busy=false,started=false,thinking=false,selId=null,gid=0,fresh=null,hit=null,glow=new Set(),noProgress=true;
 const cardEl=c=>c&&(document.querySelector(`#hand [data-id="${c.id}"]`)||document.querySelector(`#hand [data-ids~="${c.id}"]`));
 const handR=p=>p.human?R($("hand")):R($("hand-"+pi(p)));
 const avR=p=>p.human?R($("av-0")):R($("av-"+pi(p)));
@@ -3088,7 +3156,7 @@ const originOf=(p,c)=>(p.human&&R(cardEl(c)))||avR(p);
 function removeCard(p,c){const i=p.hand.indexOf(c);if(i>=0)p.hand.splice(i,1);return c}
 function refill(){if(!market.length&&discard.length){market=shuffle(discard);discard=[];log("The discard pile is shuffled into a new Market deck.")}}
 
-function setupTable(){uid=0;hurry=false;endArm=false;GM=T?T.mode:S.mode;applyProf();shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,nBots()).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
+function setupTable(){uid=0;hurry=false;hurryG=false;CUT_SEEN.clear();endArm=false;GM=T?T.mode:S.mode;applyProf();shuffle(PAL);players=[{...YOU,hand:[],packs:[]},...shuffle(RIVAL_TYPES.slice()).slice(0,nBots()).map((t,ri)=>{const name=t.pool[Math.floor(Math.random()*t.pool.length)];return{name,c:PAL[ri],av:t.av,tag:t.tag(name),hand:[],packs:[]}})];
  market=buildDeck();discard=[];nasi=shuffle([...Array(10)].map(()=>({points:1})).concat([...Array(5)].map(()=>({points:2}))));
  assignPersonalities();setupExtras();
  $("rivals").style.gridTemplateColumns=`repeat(${players.length-1},minmax(0,1fr))`}
@@ -3141,7 +3209,7 @@ function render(){
  {const eb=$("endBtn"),rv=started&&!gameOver&&current!==0&&SPEED[S.speed]>0;eb.disabled=rv?hurry:(!myTurn||busy);eb.classList.toggle("ff",rv);eb.classList.toggle("arm",!rv&&endArm&&myTurn);const t=rv?(hurry?"Speeding up":"Faster ⏩"):endArm&&myTurn?"Tap again":"End Turn";if($("endLbl").textContent!==t)$("endLbl").textContent=t;eb.setAttribute("aria-label",rv?"Speed up the rival turns":t)}
  $("hint").textContent=sel?"Tap the card again to put it back":myTurn&&drawn&&!busy?cookHint(me):started&&!gameOver?"Tap a card to see what it does":"";
  $("cookBtn").title=started&&!gameOver?cookHint(me):"";
- $("infoTarget").textContent=TARGET();document.querySelectorAll(".tgtN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?6:5);$("infoMode").textContent=MODE_TXT[GM][0]+(T?` · Round ${T.round}/${T.max}`:BOSSG?" · Boss":modeTag()?" · "+modeTag():"");$("recipeBtn").classList.toggle("ready",myTurn&&drawn&&!busy&&recipeReady(me));
+ $("infoTarget").textContent=TARGET();document.querySelectorAll(".tgtN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?6:5);document.querySelectorAll(".staleN").forEach(e=>e.textContent=(started?GM:S.mode)==="v2"?8:5);$("infoMode").textContent=MODE_TXT[GM][0]+(T?` · Round ${T.round}/${T.max}`:BOSSG?" · Boss":modeTag()?" · "+modeTag():"");$("recipeBtn").classList.toggle("ready",myTurn&&drawn&&!busy&&recipeReady(me));
  const dc=$("diffChip");dc.className="chip "+S.difficulty;dc.textContent=DIFF_TXT[S.difficulty][0];
  $("soundBtn").innerHTML=S.sound?SND_ON:SND_OFF;$("soundBtn").setAttribute("aria-pressed",S.sound);$("musicBtn").innerHTML=S.music?MUS_ON:MUS_OFF;$("musicBtn").setAttribute("aria-pressed",S.music);
  fresh=hit=null;
@@ -3165,7 +3233,8 @@ const CUT={
  "Wholesaler":{word:"BORONG!",col:"#8d5a2b",sfx:"thud",dur:1400,frames:[{transform:"translateY(-80vh)",opacity:1},{transform:"translateY(0) scaleY(1)",offset:.3,easing:"ease-in"},{transform:"translateY(10px) scaleY(.8) scaleX(1.1)",offset:.36},{transform:"translateY(-18px) scaleY(1.05)",offset:.46},{transform:"translateY(0) scale(1)",offset:.56},{transform:"translateY(0) scale(1)",offset:.82,opacity:1},{transform:"translateY(0) scale(.6)",opacity:0}]},
  "Mak Cik Nasi Lemak":{word:"MAK CIK!",col:"#d81b60",sfx:"sparkle",dur:1900,frames:[{transform:"scale(.35) rotate(-30deg)",opacity:0},{transform:"scale(1.1) rotate(6deg)",offset:.28,opacity:1},{transform:"scale(1) rotate(0)",offset:.4},{transform:"scale(1) rotate(-6deg)",offset:.55},{transform:"scale(1) rotate(6deg)",offset:.68},{transform:"scale(1) rotate(0)",offset:.82,opacity:1},{transform:"scale(.4) rotate(0)",opacity:0}]},
  "Fan":{word:"WHOOSH!",col:"#c62828",sfx:"fan",dur:1300,frames:[{transform:"scale(.35) rotate(-180deg)",opacity:0},{transform:"scale(1.08) rotate(0)",offset:.3,opacity:1},{transform:"scale(1) rotate(-15deg)",offset:.45},{transform:"scale(1) rotate(15deg)",offset:.58},{transform:"scale(1) rotate(-15deg)",offset:.7},{transform:"scale(1) rotate(0)",offset:.82,opacity:1},{transform:"translateX(60vw) scale(.6) rotate(30deg)",opacity:0}]}};
-async function cutIn(p,type,o={}){const c=o.cut||CUT[type];if(!F()||!c)return;const el=$("cutin"),dur=c.dur*F();
+const CUT_SEEN=new Set();
+async function cutIn(p,type,o={}){const c=o.cut||CUT[type];if(!F()||!c)return;const el=$("cutin"),dur=c.dur*F()*(CUT_SEEN.has(type)?.6:1);CUT_SEEN.add(type);
  el.querySelector(".ci-actor").innerHTML=o.art||ART[type];const w=el.querySelector(".ci-word");w.textContent=c.word;w.style.color="#ffe082";w.style.setProperty("--wc",c.col);
  el.querySelector(".ci-cap").textContent=o.cap||`${p.human?"You play":p.name+" plays"} ${type}${MALAY[type]&&MALAY[type]!==type?" ("+MALAY[type]+")":""}`;
  el.hidden=false;Sfx.play(c.sfx);
@@ -3227,53 +3296,6 @@ function trimHand(p){let n=0;while(p.hand.length>10){let i=p.hand.length-1;if(p.
 /* ---------- AI ---------- */
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function makTypes(p,smart){const t=typesIn(p);return smart?t.sort((a,b)=>count(p,b)-count(p,a)).slice(0,3):t.slice(0,3)}
-function planNormal(p){/* the original game's AI, unchanged in priority */
- const fk=p.packs.findIndex(x=>x.fly),sw=find(p,"Fly Swatter"),fan=find(p,"Fan"),fly=find(p,"Fly"),mak=find(p,"Mak Cik Nasi Lemak"),types=typesIn(p);
- if(fk>=0&&sw)return{a:"swat",c:sw,k:fk};
- if(fk>=0&&fan){const ts=players.filter(q=>q!==p&&clean(q).length);if(ts.length){const t=pick(ts);return{a:"fan",c:fan,k:fk,t,k2:clean(t)[0][1]}}}
- if(fly){const ts=players.filter(q=>q!==p&&clean(q).length).sort((a,b)=>score(b)-score(a));if(ts.length)return{a:"fly",c:fly,t:ts[0],k:bestClean(ts[0])}}
- if(types.length===5&&nasi.length)return{a:"cook",types:ING.slice()};
- if(mak&&types.length>=3&&nasi.length)return{a:"cook",types:makTypes(p,false),mak};
- {const tr=planTrade(p);if(tr)return tr}
- const wh=find(p,"Wholesaler");if(wh)return{a:"whole",c:wh};
- const th=find(p,"Thief");if(th&&players.some(q=>q!==p&&q.hand.length))return{a:"thief",c:th};
- const su=find(p,"Supplier");if(su){const cs=ING.map(t=>[t,players.filter(q=>q!==p).reduce((n,q)=>n+count(q,t),0)]).sort((a,b)=>b[1]-a[1]);if(cs[0][1])return{a:"supp",c:su,type:cs[0][0]}}
- const of=find(p,"Officer");if(of){const t=players.filter(q=>q!==p&&q.hand.length).sort((a,b)=>b.hand.length-a.hand.length)[0];if(t)return{a:"off",c:of,t,cards:t.hand.slice(0,2)}}
- return null}
-function planEasy(p){/* relaxed: often skips attacks, random targets, no planning */
- const fk=p.packs.findIndex(x=>x.fly),sw=find(p,"Fly Swatter"),fan=find(p,"Fan"),fly=find(p,"Fly"),mak=find(p,"Mak Cik Nasi Lemak"),types=typesIn(p);
- if(types.length===5&&nasi.length)return{a:"cook",types:ING.slice()};
- if(fk>=0&&sw&&Math.random()<.7)return{a:"swat",c:sw,k:fk};
- if(mak&&types.length>=3&&nasi.length&&Math.random()<.6)return{a:"cook",types:shuffle(types.slice()).slice(0,3),mak};
- if(fk>=0&&fan&&Math.random()<.4){const ts=players.filter(q=>q!==p&&clean(q).length);if(ts.length){const t=pick(ts);return{a:"fan",c:fan,k:fk,t,k2:pick(clean(t))[1]}}}
- if(fly&&Math.random()<.35){const ts=players.filter(q=>q!==p&&clean(q).length);if(ts.length){const t=pick(ts);return{a:"fly",c:fly,t,k:pick(clean(t))[1]}}}
- {const tr=planTrade(p);if(tr)return tr}
- const wh=find(p,"Wholesaler");if(wh&&Math.random()<.7)return{a:"whole",c:wh};
- const su=find(p,"Supplier");if(su&&Math.random()<.5)return{a:"supp",c:su,type:pick(ING)};
- const th=find(p,"Thief");if(th&&Math.random()<.5&&players.some(q=>q!==p&&q.hand.length))return{a:"thief",c:th};
- const of=find(p,"Officer");if(of&&Math.random()<.5){const ts=players.filter(q=>q!==p&&q.hand.length);if(ts.length){const t=pick(ts);return{a:"off",c:of,t,cards:shuffle(t.hand.slice()).slice(0,2)}}}
- return null}
-function planHard(p){/* aggressive and strategic: targets the leader, takes exactly what it needs */
- const sc=score(p),types=typesIn(p),lack=ING.filter(t=>!types.includes(t)),fk=bestFly(p),sw=find(p,"Fly Swatter"),fan=find(p,"Fan"),fly=find(p,"Fly"),mak=find(p,"Mak Cik Nasi Lemak");
- const threats=players.filter(q=>q!==p&&clean(q).length).sort((a,b)=>score(b)-score(a)||(b.human?1:0)-(a.human?1:0));
- const lead=threats[0];
- if(nasi.length&&sc>=TARGET()-1){if(types.length===5)return{a:"cook",types:ING.slice()};if(mak&&types.length>=3)return{a:"cook",types:makTypes(p,true),mak}}
- if(fk>=0&&sw&&sc+pv(p.packs[fk])>=TARGET())return{a:"swat",c:sw,k:fk};
- if(fly&&lead&&score(lead)>=TARGET()-2)return{a:"fly",c:fly,t:lead,k:bestClean(lead)};
- if(fk>=0&&fan&&lead)return{a:"fan",c:fan,k:fk,t:lead,k2:bestClean(lead)};
- if(fk>=0&&sw)return{a:"swat",c:sw,k:fk};
- if(types.length===5&&nasi.length)return{a:"cook",types:ING.slice()};
- if(mak&&types.length>=3&&nasi.length)return{a:"cook",types:makTypes(p,true),mak};
- {const tr=planTrade(p);if(tr)return tr}
- if(fly&&lead&&(score(lead)>=2||p.hand.length>=8))return{a:"fly",c:fly,t:lead,k:bestClean(lead)};
- const su=find(p,"Supplier");if(su){const want=(lack.length?lack:ING).map(t=>[t,players.filter(q=>q!==p).reduce((n,q)=>n+count(q,t),0)]).sort((a,b)=>b[1]-a[1]);if(want[0][1])return{a:"supp",c:su,type:want[0][0]}}
- const of=find(p,"Officer");if(of){const ts=players.filter(q=>q!==p&&q.hand.length).map(q=>[q,lack.filter(t=>count(q,t)).length+(q.hand.some(c=>c.type==="Mak Cik Nasi Lemak")?.5:0)]).sort((a,b)=>b[1]-a[1]||b[0].hand.length-a[0].hand.length);
-  if(ts.length){const t=ts[0][0],cards=[],need=lack.slice();for(const c of t.hand){if(cards.length>=2)break;if(need.includes(c.type)){cards.push(c);need.splice(need.indexOf(c.type),1)}}
-   for(const want of["Mak Cik Nasi Lemak","Fly Swatter","Fly","Fan"]){if(cards.length>=2)break;const c=t.hand.find(x=>x.type===want&&!cards.includes(x));if(c)cards.push(c)}
-   for(const c of t.hand){if(cards.length>=2)break;if(!cards.includes(c))cards.push(c)}return{a:"off",c:of,t,cards}}}
- const th=find(p,"Thief");if(th&&players.some(q=>q!==p&&q.hand.length))return{a:"thief",c:th};
- const wh=find(p,"Wholesaler");if(wh)return{a:"whole",c:wh};
- return null}
 /* ---------- trading (bots start trades too) ---------- */
 function acceptTrade(r,gets,gives,from){/* r receives one `gets` card and hands over one `gives` card */
  const needs=!count(r,gets),spare=count(r,gives)>=2,d=S.difficulty;
@@ -3302,12 +3324,12 @@ async function botTurn(p){const id=gid,prof=AI[p.bossDef?"hard":S.difficulty],R=
  if(R){/* resuming a saved game part-way through this rival's turn: its cards are drawn and its next move may already be chosen */
   used=R.used||0;rain=R.rain?1:0;p._hold=!!R.hold;p._sigShown=!!R.sig;p._cookOpt=R.cookOpt?unpackPlan(R.cookOpt):null;pending=R.plan?unpackPlan(R.plan):null;
   actions=Math.max(0,pmax-rain+(p.extra||0)-used);thinking=true;render()}
- else{actions=3;thinking=false;render();Sfx.play("turn");setStatus(`${p.name} is at the stall. Watch the table.`);await banner(p.name+"'s turn",p.c);if(id!==gid)return;await botWait(350);if(id!==gid)return;
+ else{actions=3;thinking=false;if(hurryG)hurry=true;render();Sfx.play("turn");setStatus("");await banner(p.name+"'s turn",p.c,500);if(id!==gid)return;await botWait(350);if(id!==gid)return;
  {const dn=p.bossDef&&p.bossDef.draw||2;await drawCards(p,dn);log(`${p.name} draws ${dn} cards.`)}if(Math.random()<.3)shout(p,"turn");thinking=true;render();
  p.traded=false;rain=p.rain?1:0;p.rain=0;p.extra=0;p._hold=false;if(rain){log(`The rain slows ${p.name} down: 1 fewer action this turn.`);shout(p,"wet")}
  botSave(p,{used,rain})}
  while(used<pmax-rain+p.extra&&guard++<16&&!gameOver&&id===gid){let plan=pending;pending=null;
-  if(!plan){setStatus(`${p.name} is thinking…`);await botWait(prof.think);if(id!==gid||gameOver)return;
+  if(!plan){await botWait(prof.think);if(id!==gid||gameOver)return;
    /* the move is chosen and saved before it is played, so closing the app part-way through can't change it */
    plan=prof.idle&&Math.random()<prof.idle?{a:"tea"}:botPlan(p)||{a:"stop"};botSave(p,{used,rain,plan})}
   if(plan.a==="tea"){log(`${p.name} takes a teh tarik break.`);shout(p,"tea");break}
@@ -3321,15 +3343,15 @@ async function endOfTurn(p){trimHand(p);noProgress=false;log(`${nm(p)} ${p.human
 function turnStart(p){if(!p)return;if(p.shield){p.shield=false;log(`${pos(p).replace(/^./,s=>s.toUpperCase())} Kitchen Shield comes down.`);render()}}
 async function nextTurns(){const id=gid;while(!gameOver&&id===gid){current=(current+1)%players.length;if(RAIN_BY===current){RAIN_BY=null;syncRain()}turnStart(players[current]);if(current===0){await beginHumanTurn();return}
   await botTurn(players[current]);if(id!==gid||gameOver)return;if(!(await endOfTurn(players[current])))return;await botWait(500)}}
-async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a");if(id!==gid)return;await tapDeck(id);if(id!==gid||gameOver)return;await drawCards(me,2);if(id!==gid||gameOver)return;
+async function beginHumanTurn(){hurry=false;const id=gid,me=players[0],wet=!!me.rain;me.rain=0;busy=true;actions=wet?2:3;TURN_ACTS=actions;selId=null;drawn=false;render();Sfx.play("yours");await banner(wet?"Rainy turn!":"Your turn",wet?"#0277bd":"#3f9b3a",650);if(id!==gid)return;await tapDeck(id);if(id!==gid||gameOver)return;await drawCards(me,2);if(id!==gid||gameOver)return;
  if(!tourShown&&!tourDone()){tourShown=true;drawn=true;setStatus("Your turn: take up to 3 actions, then end your turn.");render();await tour();if(id!==gid||gameOver)return}
- busy=false;drawn=true;setStatus(wet?"Rainy Day! You have only 2 actions this turn.":"Your turn: take up to 3 actions, then end your turn.");render()}
+ busy=false;drawn=true;setStatus(wet?`Rainy Day! You have only ${actions} action${actions===1?"":"s"} this turn.`:"");render()}
 async function dealOpening(){const id=gid;busy=true;render();for(let r=0;r<5;r++){for(const p of players){refill();const c=market.pop();if(!c)continue;
   if(p.human){p.hand.push(c);render();dealIn([c])}else{flyTo(BACK,R($("deckPile")),handR(p),{w:36,h:50,dur:380,end:.6,arc:-20}).then(()=>{if(id===gid)render()});p.hand.push(c)}
   Sfx.play("draw");await wait(95);if(id!==gid)return}}
  await wait(400);render()}
 function finishGame(w=null){if(gameOver)return;hurry=false;gameOver=true;busy=false;thinking=false;const best=Math.max(...players.map(score));const ws=w?[w]:players.filter(p=>score(p)===best);
- const msg=ws.length===1?`${ws[0].human?"You win":ws[0].name+" wins"} with ${score(ws[0])} points!`:`It's a tie at ${best} points!`;setStatus(msg);log("Game over. "+msg);render();
+ const ptsW=n=>`${n} point${n===1?"":"s"}`,msg=ws.length===1?`${ws[0].human?"You win":ws[0].name+" wins"} with ${ptsW(score(ws[0]))}!`:`It's a tie at ${ptsW(best)}!`;setStatus(msg);log("Game over. "+msg);render();
  const youWon=ws.includes(players[0]);const ex=started?extraRewards(ws):null;const prog=started?recordGame(ws):null;if(prog&&prog.levelUp){PG.freePacks++;savePG();ex.lines.push(["Level-up gift","🎁 free card pack"])}ws.forEach(p=>shout(p,"win",300));if(youWon)players.slice(1).forEach((p,i)=>shout(p,"lose",600+i*250));
  setTimeout(()=>{Sfx.play(youWon?"win":"lose");if(youWon)confetti();
   $("endTitle").textContent=ws.length>1?"It's a tie!":youWon?"Your stall wins!":ws[0].name+" wins!";
@@ -3344,6 +3366,8 @@ async function human(fn){if(current!==0||gameOver||busy||!started||actions<=0)re
  try{used=await fn()}catch(e){console.error(e)}if(id!==gid)return;if(used){actions--;noProgress=false}busy=false;
  if(!gameOver){const now=$("status").textContent,tail=actions>0?`${actions} action${actions>1?"s":""} left.`:"No actions left. End your turn when ready.";setStatus(now!==before&&!/ left\.$|ready\.$/.test(now)?now+" "+tail:tail)}render()}
 function handStrip(mark={}){const me=players[0];return `<div class="hstrip"><div class="hs-t">Your ingredients</div><div class="hs-row">${ING.map(t=>{const n=count(me,t),cls=(n?"":" miss")+(mark.get===t?" get":"")+(mark.give===t?" give":"");return `<div class="hs${cls}"><span class="oart ing">${ART[t]}</span><b>${n}</b><small>${mark.get===t?"You get +1":mark.give===t?"You give −1":n?t:"Missing"}</small></div>`}).join("")}</div></div>`}
+/* attack cards skip the "pick a rival" step when only one rival can be targeted */
+const chooseFoe=(title,text,opts)=>opts.length===1?Promise.resolve(opts[0].value):choose(title,text,opts);
 function choose(title,text,opts,o={}){$("chooseCancel").hidden=!!o.noCancel;return new Promise(res=>{$("chooseTitle").textContent=title;const body=$("chooseBody");body.innerHTML="";if(text){const p=document.createElement("p");p.textContent=text;body.appendChild(p)}
  if(o.extra)body.insertAdjacentHTML("beforeend",o.extra);
  const wrap=document.createElement("div");wrap.className="opts";opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.innerHTML=o.html||"";const s=document.createElement("span");s.textContent=o.label;b.appendChild(s);b.onclick=()=>{done(o.value)};wrap.appendChild(b)});body.appendChild(wrap);
@@ -3367,11 +3391,12 @@ async function humanMak(mak){const me=players[0],types=typesIn(me);if(types.leng
  if(!res)return false;await execCook(me,res,mak);return true}
 async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId);if(!c||isIng(c.type))return false;const others=players.slice(1).filter(p=>!p.shield);
  if(c.type==="Fly"){const ts=others.filter(p=>clean(p).length);if(!ts.length){setStatus("No rival has a clean pack to target.");Sfx.play("error");return false}
-  const v=await choose("Send a Fly","The Fly lands on that stall's best clean pack.",ts.map(p=>stallOpt(p,leafNote(p))));if(v===null)return false;const t=players[v];await execFly(me,c,t,bestClean(t));setStatus(`Your Fly landed on ${t.name}'s pack!`);return true}
+  const v=await chooseFoe("Send a Fly","The Fly lands on that stall's best clean pack.",ts.map(p=>stallOpt(p,leafNote(p))));if(v===null)return false;const t=players[v];await execFly(me,c,t,bestClean(t));setStatus(`Your Fly landed on ${t.name}'s pack!`);return true}
  if(c.type==="Fly Swatter"){const k=bestFly(me);if(k<0){setStatus("You have no Fly to swat.");Sfx.play("error");return false}await execSwat(me,c,k);return true}
  if(c.type==="Fan"){const k=bestFly(me),ts=others.filter(p=>clean(p).length);if(k<0||!ts.length){setStatus("You need a Fly on your pack and a rival with a clean pack.");Sfx.play("error");return false}
-  const v=await choose("Fan the Fly away","Blow the Fly from your pack onto a rival's pack.",ts.map(p=>stallOpt(p,leafNote(p))));if(v===null)return false;const t=players[v];await execFan(me,c,k,t,bestClean(t));return true}
+  const v=await chooseFoe("Fan the Fly away","Blow the Fly from your pack onto a rival's pack.",ts.map(p=>stallOpt(p,leafNote(p))));if(v===null)return false;const t=players[v];await execFan(me,c,k,t,bestClean(t));return true}
  if(c.type==="Mak Cik Nasi Lemak"){if(!nasi.length){setStatus("The Nasi Lemak pile is empty.");return false}return humanMak(c)}
+ if((c.type==="Supplier"||c.type==="Rainy Day")&&!canPlay(me,c.type)){setStatus(whyNot[c.type]||"Can't be used right now.");Sfx.play("error");return false}
  if(c.type==="Supplier"){const v=await choose("Call the Supplier","Every rival must give you all of theirs.",ING.map(ingOpt));if(v===null)return false;await execSupplier(me,c,v);return true}
  if(c.type==="Wholesaler"){await execWholesaler(me,c);return true}
  if(c.type==="Thief"){if(!others.some(p=>p.hand.length)){setStatus("No rival has cards to steal.");return false}await execThief(me,c);return true}
@@ -3381,16 +3406,18 @@ async function playSelected(){const me=players[0],c=me.hand.find(x=>x.id===selId
  if(c.type==="Food Delivery"){const ks=clean(me).map(([x,k])=>k);if(!ks.length){setStatus(whyNot[c.type]);Sfx.play("error");return false}let k=bestClean(me);
   if(ks.length>1){const v=await choose("Food Delivery","Seal one of your packs. Flies, Fans, Food Critics and Hungry Customers can't touch it.",ks.map(k=>({label:packLabel(me.packs[k]),value:k,html:`<span class="oart def">${BUNGKUS}</span>`})));if(v===null)return false;k=v}await execDeliv(me,c,k);return true}
  if(c.type==="Hungry Customer"){const ts=others.filter(p=>clean(p).length);if(!ts.length){setStatus(whyNot[c.type]);Sfx.play("error");return false}
-  const v=await choose("Send a Hungry Customer","The customer takes that stall's cheapest open pack to your stall.",ts.map(p=>stallOpt(p,"takes a "+pv(p.packs[cheapK(p)])+"-pt pack")));if(v===null)return false;const t=players[v];await execHungry(me,c,t,cheapK(t));return true}
+  const v=await chooseFoe("Send a Hungry Customer","The customer takes that stall's cheapest open pack to your stall.",ts.map(p=>stallOpt(p,"takes a "+pv(p.packs[cheapK(p)])+"-pt pack")));if(v===null)return false;const t=players[v];await execHungry(me,c,t,cheapK(t));return true}
  if(c.type==="Food Critic"){const ts=others.filter(p=>criticK(p)>=0);if(!ts.length){setStatus(whyNot[c.type]);Sfx.play("error");return false}
-  const v=await choose("Send the Food Critic","A bad review knocks 1 point off that stall's best open pack worth 2 or more.",ts.map(p=>stallOpt(p,"best pack "+pv(p.packs[criticK(p)])+" pts")));if(v===null)return false;const t=players[v];await execCritic(me,c,t,criticK(t));return true}
+  const v=await chooseFoe("Send the Food Critic","A bad review knocks 1 point off that stall's best open pack worth 2 or more.",ts.map(p=>stallOpt(p,"best pack "+pv(p.packs[criticK(p)])+" pts")));if(v===null)return false;const t=players[v];await execCritic(me,c,t,criticK(t));return true}
  if(c.type==="Mamak Uncle"){const pool=me.hand.filter(x=>x!==c);if(!pool.length||!(market.length||discard.length)){setStatus(whyNot[c.type]);Sfx.play("error");return false}
   const res=await chooseMany("Mamak Uncle","Pick up to 2 cards to swap for new ones from the deck.",pool.map(x=>({card:true,html:cardHTML(x),value:x.id})),2,false,[],"Swap");if(!res||!res.length)return false;await execMamak(me,c,pool.filter(x=>res.includes(x.id)));return true}
  if(c.type==="Officer"){const ts=others.filter(p=>p.hand.length);if(!ts.length){setStatus("No rival has cards in hand.");Sfx.play("error");return false}
-  const v=await choose("Send the Officer","Inspect a rival's hand and take 2 cards.",ts.map(p=>stallOpt(p,p.hand.length+" cards")));if(v===null)return false;const t=players[v];
-  const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,t.hand.length)===1?"the card":"2 cards"} to confiscate. If you cancel now, the Officer card and the action are used up and you take nothing.`,t.hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,t.hand.length),true);
+  const v=await chooseFoe("Send the Officer","Inspect a rival's hand and take 2 cards.",ts.map(p=>stallOpt(p,p.hand.length+" cards")));if(v===null)return false;const t=players[v];
+  /* online friends don't receive other hands, so the host sends this one hand now; from here on, cancelling forfeits the Officer */
+  let hand=t.hand;if(mpGuest_()&&NET.inGame){const pk=await mpReq({t:"peek",id:++NET.rid,seat:t.seat},15000);if(!pk||!pk.ok||!Array.isArray(pk.hand)){setStatus(pk&&pk.why||"Couldn't inspect that hand. Try again.");Sfx.play("error");return false}hand=pk.hand}
+  const res=await chooseMany(`Inspecting ${t.name}`,`Choose ${Math.min(2,hand.length)===1?"the card":"2 cards"} to confiscate. If you cancel now, the Officer card and the action are used up and you take nothing.`,hand.map(x=>({card:true,html:cardHTML(x),value:x.id})),Math.min(2,hand.length),true);
   /* rule: once a rival's hand has been shown, cancelling forfeits the card, so nobody can peek and then pick another rival */
-  await execOfficer(me,c,t,res===null?[]:t.hand.filter(x=>res.includes(x.id)));return true}
+  await execOfficer(me,c,t,res===null?[]:hand.filter(x=>res.includes(x.id)));return true}
  return false}
 function cardValue(r,t,delta){/* how much one more (+1) or one fewer (-1) card of type t matters to r */
  const n=count(r,t);if(delta>0)return n===0?3:n===1?1:.3;return n<=1?3:n===2?.8:.3}
@@ -3502,7 +3529,7 @@ $("hand").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(
 $("cookBtn").onclick=()=>human(humanCook);
 $("playBtn").onclick=()=>human(playSelected);
 $("tradeBtn").onclick=()=>human(humanTrade);
-$("endBtn").onclick=async()=>{if(started&&!gameOver&&current!==0){if(!hurry&&Date.now()-endAt>700){hurry=true;Sfx.play("tap");setStatus("Speeding up the rivals…");render()}return}if(current!==0||gameOver||busy||!started)return;if(actions>0&&canCook(players[0])&&nasi.length&&!endArm){endArm=true;clearTimeout(endArmT);endArmT=setTimeout(()=>{endArm=false;render()},3500);Sfx.play("error");setStatus("You can still cook a Nasi Lemak! Tap End Turn again to end anyway.");render();return}endArm=false;clearTimeout(endArmT);if(players[0].hand.length>handMax(players[0])){busy=true;render();const okd=await chooseDiscards();busy=false;render();if(!okd)return}endAt=Date.now();busy=true;selId=null;const ok=await endOfTurn(players[0]);if(ok)await nextTurns()};
+$("endBtn").onclick=async()=>{if(started&&!gameOver&&current!==0){if(!hurry&&Date.now()-endAt>700){hurry=hurryG=true;Sfx.play("tap");setStatus("Rivals sped up for the rest of this game.");render()}return}if(current!==0||gameOver||busy||!started)return;if(actions>0&&canCook(players[0])&&nasi.length&&!endArm){endArm=true;clearTimeout(endArmT);endArmT=setTimeout(()=>{endArm=false;render()},3500);Sfx.play("error");setStatus("You can still cook a Nasi Lemak! Tap End Turn again to end anyway.");render();return}endArm=false;clearTimeout(endArmT);if(players[0].hand.length>handMax(players[0])){busy=true;render();const okd=await chooseDiscards();busy=false;render();if(!okd)return}endAt=Date.now();busy=true;selId=null;const ok=await endOfTurn(players[0]);if(ok)await nextTurns()};
 function btnWhy(id){if(!started||gameOver)return"";if(current!==0)return id==="endBtn"?"":`${players[current].name} is playing. Wait for your turn.`;if(busy||!drawn)return"";if(actions<=0)return id==="endBtn"?"":"No actions left. Tap End Turn.";
  if(id==="cookBtn"){if(!nasi.length)return"There are no Nasi Lemak left to cook.";const h=$("hint").textContent.replace(/^To cook you still need:\s*/i,"");return"Can't cook yet."+(h&&h.length<80?" Still need: "+h:" You need one of each ingredient.")}
  if(id==="playBtn")return"Pick an action card in your hand first.";return""}
@@ -3522,7 +3549,7 @@ $("logBtn").onclick=()=>document.body.classList.toggle("showlog");$("logClose").
 $("rulesBtn").onclick=()=>$("rulesModal").hidden=false;$("startRules").onclick=()=>$("rulesModal").hidden=false;$("closeRules").onclick=()=>$("rulesModal").hidden=true;
 $("againBtn").onclick=()=>{if(T&&!T.done){T.round++;T.next=true;keepT=true;init();$("startBtn").click()}else if(SV&&SV.alive){SV.next=true;init();$("startBtn").click()}else init()};$("endClose").onclick=()=>$("endModal").hidden=true;$("endSettings").onclick=()=>{$("endModal").hidden=true;init();openSettings()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("chooseModal").hidden&&!$("chooseCancel").hidden){$("chooseCancel").click();return}if(!$("rulesModal").hidden)$("rulesModal").hidden=true;else if(!$("settingsModal").hidden)$("settingsModal").hidden=true}});
-{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","Cooking","Action cards","New cards in 2.0","Trading","Market events","Winning and rivals","Game modes","Pause menu and progress"],pages=[[]];
+{const R=document.querySelector(".modal.rules"),mrow=R.querySelector(".mrow"),starts=["Your turn","How to cook","Attack and defence cards","Ingredients and other cards","Trading and market events","Winning the game","Game modes","Helpful tips"],pages=[[]];
 [...R.children].filter(e=>e.tagName!=="H2"&&e!==mrow).forEach(e=>{if(e.tagName==="H3"&&starts.includes(e.textContent))pages.push([]);pages[pages.length-1].push(e)});
 const divs=pages.map(g=>{const d=document.createElement("div");d.className="rpage";g.forEach(e=>d.appendChild(e));R.insertBefore(d,mrow);return d});
 const pg=document.createElement("div");pg.className="rpager";pg.innerHTML=`<button class="btn" id="rPrev">&lsaquo; Back</button><span class="dots">${divs.map(()=>"<i></i>").join("")}</span><button class="btn" id="rNext">Next &rsaquo;</button>`;R.insertBefore(pg,mrow);
@@ -3648,25 +3675,10 @@ const mv={
  critic:(p,t)=>{const c=find(p,"Food Critic");if(!c)return null;if(!t)t=others(p).filter(q=>criticK(q)>=0).sort((a,b)=>score(b)-score(a))[0];return t&&criticK(t)>=0?{a:"critic",c,t,k:criticK(t)}:null},
  rain:p=>{const c=find(p,"Rainy Day");return c?{a:"rain",c}:null},
  mamak:p=>{const c=find(p,"Mamak Uncle");if(!c||!(market.length||discard.length))return null;const cards=junk(p,c,2);return cards.length?{a:"mamak",c,cards}:null}};
-const allMoves=p=>Object.values(mv).map(f=>f(p)).filter(Boolean);
-function persPlan(p,noCook){const o=others(p),lead=leader(p);
- const first=(...fs)=>{for(const f of fs){const m=f();if(m&&!(noCook&&m.a==="cook"))return m}return null};
- switch(p.pers){
-  case"makcik":return first(()=>mv.cook(p),()=>mv.mak(p),()=>mv.last(p),()=>mv.whole(p),()=>planTrade(p),()=>mv.mamak(p));
-  case"strat":return first(()=>recipesFor(p).length?mv.cook(p):null,()=>mv.deliv(p),()=>mv.off(p,"special"),()=>mv.supp(p),()=>mv.mamak(p),()=>mv.last(p));
-  case"licik":return first(()=>mv.thief(p),()=>mv.hungry(p),()=>mv.off(p),()=>mv.fly(p,pick(o.filter(q=>clean(q).length).concat([null]))),()=>mv.critic(p));
-  case"lucky":{if(Math.random()<.45){const all=allMoves(p).filter(m=>!(noCook&&m.a==="cook"));return all.length?pick(all):null}return null}
-  case"boss":case"queen":if(!lead||score(lead)<1)return null;return first(()=>mv.fly(p,lead),()=>mv.critic(p,lead),()=>mv.hungry(p,lead),()=>mv.fanTo(p,lead),()=>score(lead)>=TARGET()-2?mv.rain(p):null)}
- return null}
-function holdCook(p){if(p.pers!=="strat"||GM!=="v2"||recipesFor(p).length||nasi.length<=4||score(p)>=TARGET()-2||(p.held||0)>=2||p.hand.length>9)return false;p._hold=true;return true}
 function newCardPlan(p){if(S.difficulty==="easy"&&Math.random()<.4)return null;const lead=leader(p);
  return mv.last(p)||mv.deliv(p)||(lead&&score(lead)>=2?mv.critic(p,lead):null)||(lead&&score(lead)>0?mv.hungry(p,lead):null)||(lead&&score(lead)>=TARGET()-3?mv.rain(p):null)||mv.mamak(p)||null}
-function botPlan(p){const d=p.bossDef?"hard":S.difficulty,teh=mv.teh(p);if(teh&&(d!=="easy"||Math.random()<.5))return teh;
- let plan=null;if(p.pers&&Math.random()<{easy:.35,normal:.6,hard:.8}[d])plan=persPlan(p);
- if(plan&&plan.a!=="cook"&&mv.cook(p)&&p.pers!=="strat"&&Math.random()<{easy:.5,normal:.75,hard:.9}[d])plan=mv.cook(p);
- if(!plan)plan=d==="easy"?planEasy(p):d==="hard"?planHard(p):planNormal(p);
- if(plan&&plan.a==="cook"&&!plan.mak&&holdCook(p))plan=persPlan(p,true)||newCardPlan(p);
- if(!plan)plan=newCardPlan(p);return plan}
+/* the rival's move is chosen by aiPlan (section 9, smarter rivals); the older planners were removed in v2.5 */
+function botPlan(p){return aiPlan(p)}
 function assignPersonalities(){const pool=shuffle(Object.keys(PERS).filter(k=>k!=="boss"));players.slice(1).forEach(p=>{const g=(AV3[p.av]||{}).g;let i=pool.findIndex(k=>PERS[k].g===g);if(i<0)i=pool.findIndex(k=>PERS[k].g==="x");if(i<0)i=0;p.pers=pool.splice(i,1)[0];p.stallTag=p.tag;p.tag=PERS[p.pers].icon+" "+PERS[p.pers].name})}
 
 /* ---------- progression: XP, levels, badges, daily challenge, stats ---------- */
@@ -3957,10 +3969,6 @@ function aiWantsCook(p,o,plan){if((CHM&&CHM.round>=CHM.max-1)||(CHL&&CHL.rounds&
 {const _mc=mv.cook,_mm=mv.mak;
  mv.cook=p=>{if(GM!=="v2")return _mc(p);const o=aiCookChoice(p);if(!o)return null;p._cookOpt=o;return{a:"cook",types:o.uses,mak:null}};
  mv.mak=p=>GM!=="v2"?_mm(p):null}
-{const _bp=botPlan;botPlan=function(p){let plan=_bp(p);if(GM!=="v2")return plan;
- if(plan&&plan.a==="cook"){const o=aiCookChoice(p);if(o)p._cookOpt=o;else plan=null}
- if(!plan||plan.a!=="cook"){const o=aiCookChoice(p);if(o&&aiWantsCook(p,o,plan)){p._cookOpt=o;plan={a:"cook",types:o.uses,mak:null}}}
- return plan}}
 /* recipe book and tutorial text for the menu */
 {const _rr=renderRecipes;renderRecipes=function(){const mode=started?GM:S.mode;if(mode!=="v2")return _rr();const me=players[0],live=started&&!gameOver&&me;
  const chip=t=>{const have=live&&count(me,t)>0;return `<span class="rb-i ${KIND(t)}${live?(have?" have":" miss"):""}" title="${t}${live?(have?" (you have it)":" (missing)"):""}">${ART[t]}</span>`};
@@ -4080,21 +4088,6 @@ function renderEvent(){const c=$("evChip");if(!c)return;const on=started&&!gameO
 
 /* ---------- 6. rival personalities, made more noticeable ---------- */
 const SIG={makcik:"Cepat-cepat! Cooks fast",strat:"Saving for a special",licik:"Sneaky move!",lucky:"Lucky pick!",queen:"Targets the leader"};
-const SIG_P={easy:.5,normal:.75,hard:.9};
-function persPlanX(p){const lead=leader(p),o=others(p);const first=(...fs)=>{for(const f of fs){const m=f();if(m)return m}return null};
- switch(p.pers){
-  case"makcik":return first(()=>mv.cook(p),()=>mv.mak(p),()=>planTrade(p),()=>mv.last(p),()=>mv.whole(p),()=>mv.mamak(p),()=>mv.supp(p));
-  case"strat":{const big=GM==="v2"?cookOptions(p).find(x=>x.pts>=2):null;if(big){p._cookOpt=big;return{a:"cook",types:big.uses,mak:null}}
-   return first(()=>mv.deliv(p),()=>mv.off(p,"special"),()=>mv.supp(p),()=>mv.swat(p),()=>mv.mamak(p),()=>mv.last(p))}
-  case"licik":{const rich=o.filter(q=>clean(q).length).sort((a,b)=>score(b)-score(a))[0];
-   return first(()=>mv.thief(p),()=>mv.off(p),()=>rich?mv.hungry(p,rich):null,()=>mv.supp(p),()=>rich?mv.fly(p,rich):null,()=>rich?mv.critic(p,rich):null,()=>rich?mv.fanTo(p,rich):null)}
-  case"lucky":{if(Math.random()<.65){const all=allMoves(p);if(all.length){const m=pick(all);if(m.a==="cook"&&GM==="v2"){p._cookOpt=pick(cookOptions(p))||null}return m}}return null}
-  case"queen":{if(!lead)return null;if(score(p)>score(lead))return first(()=>mv.swat(p),()=>mv.deliv(p),()=>mv.cook(p));if(score(lead)<1)return null;
-   return first(()=>mv.fly(p,lead),()=>mv.critic(p,lead),()=>mv.hungry(p,lead),()=>mv.fanTo(p,lead),()=>mv.off(p),()=>score(lead)>=TARGET()-2?mv.rain(p):null)}}
- return null}
-{const _bp2=botPlan;botPlan=function(p){
- if(p.pers&&SIG[p.pers]&&!(p.bossDef&&p.bossDef.id!=="night")){const d=S.difficulty;if(Math.random()<SIG_P[d]){const m=persPlanX(p);if(m&&!(m.a==="cook"&&GM==="v2"&&!cookOptions(p).length)){m._sig=p.pers;return m}}}
- return _bp2(p)}}
 const sigMatch=(p,x)=>{if(!x||!p.pers)return false;switch(p.pers){case"makcik":return x.a==="cook";case"strat":return(x.a==="cook"&&p._cookOpt&&p._cookOpt.pts>=2)||x.a==="deliv";
  case"licik":return["thief","off","hungry","supp"].includes(x.a);case"queen":{const l=leader(p);return!!(x.t&&l&&x.t===l)}case"lucky":return!!x._sig}return false};
 {const _rp=runPlan;runPlan=async function(p,x){if(x&&(x._sig||sigMatch(p,x))&&!p._sigShown&&!(p.bossDef&&p.bossDef.id!=="night")){p._sigShown=true;sigPop(p,x)}return _rp(p,x)}}
@@ -4270,12 +4263,13 @@ const freshTable=msg=>{T=null;BOSSG=null;delete PERS.boss;setupTable();$("log").
 function endByRounds(){const best=Math.max(...players.map(score)),top=players.filter(p=>score(p)===best);
  let ws=top;if(top.length>1&&CHM){const bc=Math.max(...top.map(p=>p.cooked||0));ws=top.filter(p=>(p.cooked||0)===bc)}
  log(`Time's up after ${CHM?CHM.max:CHL.rounds} rounds!`);finishGame(ws.length===1?ws[0]:null)}
-{const _b=beginHumanTurn;beginHumanTurn=async function(){const id=gid;
+{const _b=beginHumanTurn;beginHumanTurn=async function(){const id=gid,wet=!!(players[0]&&players[0].rain);
  if(MODE_SKIP){MODE_SKIP=false}else if(!gameOver){RND++;
   if(CHM){CHM.round++;if(CHM.round>CHM.max){endByRounds();return}if(CHM.round===CHM.max){await banner("Final round!","#00695c");if(id!==gid)return}}
   if(CHL&&CHL.rounds){CHL.round=(CHL.round||0)+1;if(CHL.round>CHL.rounds){endByRounds();return}if(CHL.round===CHL.rounds){await banner("Last round!","#c62828");if(id!==gid)return}}}
  await _b();if(id!==gid||gameOver)return;
- if(CHL&&CHL.acts&&actions>CHL.acts){actions=CHL.acts;setStatus(`${CHL.name}: you have ${actions} action${actions>1?"s":""} this turn.`);render()}}}
+ /* a Rainy Day still takes 1 action away in the 2-action challenges */
+ if(CHL&&CHL.acts){const lim=Math.max(1,CHL.acts-(wet?1:0));if(actions>lim){actions=lim;TURN_ACTS=lim;setStatus(`${CHL.name}${wet?" and a Rainy Day":""}: you have ${actions} action${actions>1?"s":""} this turn.`);render()}}}}
 {const _th=trimHand;trimHand=function(p){const lim=handMax(p);if(lim>=10)return _th(p);let n=0;while(p.hand.length>lim){let i=p.hand.length-1,best=-1,bc=1;ING.forEach(t=>{const k=count(p,t);if(k>bc){bc=k;best=t}});if(best!==-1)i=p.hand.findIndex(c=>c.type===best);discard.push(p.hand.splice(i,1)[0]);n++}
  if(n)log(`${nm(p)} ${V(p,"discard")} ${n} card${n>1?"s":""} (hand limit ${lim}).`);return n}}
 {const _er=extraRewards;extraRewards=function(ws){const ex=_er(ws),me=players[0],won=ws.length===1&&ws[0]===me;let add=0;
@@ -4284,14 +4278,14 @@ function endByRounds(){const best=Math.max(...players.map(score)),top=players.fi
  if(CHL&&won){const first=!PG.chal[CHL.id];PG.chal[CHL.id]=(PG.chal[CHL.id]||0)+1;const c=first?CHL.coins:20;add+=c;ex.lines.push([first?`First clear: ${CHL.name}`:`Cleared again: ${CHL.name}`,c])}
  if(add){PG.coins+=add;ex.coins+=add;savePG()}return ex}}
 
-/* ---------- 4. stalemate: nobody cooks for 5 rounds → the market closes ---------- */
-const STALE_LIMIT=5;var STALE=null,STALE_SKIP=false;
+/* ---------- 4. stalemate: nobody cooks for 8 rounds (2.0) or 5 rounds (Classic) → the market closes ---------- */
+const STALE_LIMIT=5,STALE_V2=8,staleLim=()=>GM==="v2"?STALE_V2:STALE_LIMIT;var STALE=null,STALE_SKIP=false;
 {const _st=setupTable;setupTable=function(){STALE=null;return _st.apply(this,arguments)}}
 async function staleTick(){const id=gid;
  if(STALE_SKIP){STALE_SKIP=false;return false}if(gameOver||CHM||STALE===null)return false;STALE++;
- if(STALE>=STALE_LIMIT){log(`No stall has cooked for ${STALE_LIMIT} rounds. The night market closes and the best stall wins!`);await banner("The market closes!","#5d4037");if(id!==gid)return true;
+ if(STALE>=staleLim()){log(`No stall has cooked for ${staleLim()} rounds. The night market closes and the best stall wins!`);await banner("The market closes!","#5d4037");if(id!==gid)return true;
   const best=Math.max(...players.map(score)),top=players.filter(p=>score(p)===best);finishGame(top.length===1?top[0]:null);return true}
- if(STALE===STALE_LIMIT-1){log("Quiet market: if nobody cooks this round, the night market closes and the best stall wins.");await banner("Last orders! Cook this round","#e65100")}
+ if(STALE===staleLim()-1){log("Quiet market: if nobody cooks this round, the night market closes and the best stall wins.");await banner("Last orders! Cook this round","#e65100")}
  return id!==gid}
 {const _b=beginHumanTurn;beginHumanTurn=async function(){if(await staleTick())return;return _b()}}
 
@@ -4330,7 +4324,7 @@ async function chooseDiscards(){const me=players[0],n=me.hand.length-handMax(me)
 /* ---------- 10. rival threat badges (public information only) ---------- */
 function threatOf(p){const s=score(p),best=Math.max(...players.map(score));
  if(CHM)return s>0&&s===best?{t:"👑 Leading",c:"#b8860b"}:null;
- if(s>0&&s>=TARGET()-2)return{t:s>=TARGET()-1?"🔥 1 pack from winning":"🔥 Near win",c:"#d32f2f"};
+ if(s>0&&s>=TARGET()-2)return{t:s>=TARGET()-1?"🔥 1 pack to win":"🔥 Near win",c:"#d32f2f"};
  if(s>0&&s===best&&players.filter(q=>score(q)===best).length===1)return{t:"👑 Leading",c:"#b8860b"};
  if(p.hand.length>=8)return{t:`🃏 Big hand (${p.hand.length})`,c:"#6d4c41"};return null}
 function renderThreats(){players.slice(1).forEach((p,j)=>{const aw=document.querySelector(`#stall-${j+1} .counter`);if(!aw)return;let b=aw.querySelector(".threat");const th=started&&!gameOver?threatOf(p):null;
@@ -4549,11 +4543,12 @@ function tapDeck(id){const d=$("deckPile");return new Promise(res=>{if(!market.l
 
 // ---- v2.1 status messages float as a short toast instead of filling the turn box ----
 {const st=document.createElement("div");st.className="stoast";st.setAttribute("aria-live","polite");document.body.appendChild(st);let tm=0;
- const _ss=setStatus;setStatus=function(m){_ss(m);if(!m||!started){st.classList.remove("on");return}st.textContent=m;st.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>st.classList.remove("on"),m.length>60?4200:2800)}}
+ const place=()=>{const h=$("handSec");if(!h||!started)return st.style.top="";const r=h.getBoundingClientRect();if(r.height)st.style.top=Math.max(8,r.top-st.offsetHeight-8)+"px"};
+ const _ss=setStatus;setStatus=function(m){_ss(m);if(!m||!started){st.classList.remove("on");return}st.textContent=m;place();st.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>st.classList.remove("on"),m.length>60?4200:2800)}}
 // ---- v2.1 turn box line + End Turn pop-out ----
 {const _r=render;render=function(){const out=_r.apply(this,arguments);try{
- const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=me&&me.rain?2:3;
- const txt=!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${actions>max?actions:max} actions left`):`${players[current]?players[current].name:"Rival"} is playing`;
+ const me=players[0],mine=started&&!gameOver&&current===0,tt=$("tsumT"),max=TURN_ACTS;
+ const txt=(!started?"":gameOver?"Game over":mine?(!drawn?"Drawing 2 cards…":`<b>${Math.max(0,actions)}</b> of ${Math.max(actions,max)} action${Math.max(actions,max)===1?"":"s"} left`):`${players[current]?players[current].name:"Rival"} is playing`)+mpClockTxt();
  if(tt.innerHTML!==txt)tt.innerHTML=txt;$("tsum").hidden=!txt&&$("roundPill").hidden;
  const show=mine&&drawn&&!busy&&actions<=0&&!anyOverlay()&&!DECK_RES;const ep=$("endPop");if(ep.hidden===show)ep.hidden=!show;
  }catch(e){}return out}}
@@ -4662,12 +4657,14 @@ function syncRain(){const on=started&&!gameOver&&(RAIN_BY!==null||players.some(q
  if(window.ResizeObserver)new ResizeObserver(upd).observe(h);new MutationObserver(()=>requestAnimationFrame(upd)).observe(h,{childList:true,subtree:false});upd()}
 {const touch=matchMedia("(pointer:coarse)").matches&&!matchMedia("(pointer:fine)").matches;
  if(touch){document.documentElement.classList.add("touchdev");
-  const g=document.createElement("div");g.id="rotGate";g.setAttribute("role","alertdialog");g.setAttribute("aria-label","Rotate to portrait");g.innerHTML=`<div class="rg-ph"></div><div>Please turn your device upright</div><small>Nasi Lemak is played in portrait mode on phones and tablets. Your game is paused until you rotate back.</small>`;document.body.appendChild(g);
+  const g=document.createElement("div");g.id="rotGate";g.setAttribute("role","alertdialog");g.setAttribute("aria-label","Rotate to portrait");g.innerHTML=`<div class="rg-ph"></div><div>Please turn your phone upright</div><small>On phones, Nasi Lemak is played in portrait so the cards stay big enough to read. Tablets can be held either way. Your game is paused until you rotate back.</small>`;document.body.appendChild(g);
+  /* phones only: a tablet (shorter side 600 px or more) plays in landscape too */
+  const phone=()=>Math.min(screen.width,screen.height)<600;
   /* use the device's real orientation, not the viewport: the on-screen keyboard shrinks the viewport and must not count as "sideways" */
   const land=()=>{try{const t=screen.orientation&&screen.orientation.type;if(t)return t.startsWith("landscape")}catch(e){}if(typeof window.orientation==="number")return Math.abs(window.orientation)===90;return screen.width>screen.height};
-  const chk=()=>{document.documentElement.classList.toggle("rotland",land());if(land()){try{const p=$("pauseModal");if(started&&!gameOver&&p&&p.hidden&&![...document.querySelectorAll(".overlay")].some(o=>!o.hidden))openPause()}catch(e){}}};
+  const chk=()=>{const sw=land()&&phone();document.documentElement.classList.toggle("rotland",sw);if(sw){try{const p=$("pauseModal");if(started&&!gameOver&&p&&p.hidden&&![...document.querySelectorAll(".overlay")].some(o=>!o.hidden))openPause()}catch(e){}}};
   addEventListener("resize",chk);addEventListener("orientationchange",chk);try{screen.orientation&&screen.orientation.addEventListener("change",chk)}catch(e){}chk();
-  const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}};
+  const lock=()=>{if(!phone())return;try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}};
   addEventListener("pointerdown",lock,{once:true});lock()}}
 {const SP=[
   // all hosted on the board, hiding behind a panel's outer edge: host, anchor, edge, position along edge (0-1), ingredient, size, delay
@@ -4700,7 +4697,7 @@ applyStall();syncStartPG();
 // ---- v2.7 hand card names: shrink a long name until it fits on the card instead of cutting it off with "..." ----
 {const over=el=>{if(el.scrollWidth>el.clientWidth)return true;const cs=getComputedStyle(el),box=el.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-parseFloat(cs.borderLeftWidth)-parseFloat(cs.borderRightWidth);const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width>box-1.5};
  const fitNames=()=>{document.querySelectorAll("#hand .card .cn strong").forEach(el=>{el.style.fontSize="";el.classList.remove("fit2");
-  if(over(el)){let f=parseFloat(getComputedStyle(el).fontSize);const min=Math.max(8,f*.72);while(over(el)&&f>min){f-=.5;el.style.fontSize=f+"px"}if(over(el))el.classList.add("fit2")}})};
+  if(over(el)){let f=parseFloat(getComputedStyle(el).fontSize);const min=Math.max(9.5,f*.84);while(over(el)&&f>min){f-=.5;el.style.fontSize=f+"px"}if(over(el)){/* v2.5 still too long: wrap onto 2 lines at a readable size rather than shrinking further */el.classList.add("fit2");while(el.scrollHeight>el.clientHeight+1&&f>8){f-=.5;el.style.fontSize=f+"px"}}}})};
  let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitNames()})};
  new MutationObserver(sched).observe($("hand"),{childList:true,subtree:true,characterData:true});
  const _r=render;render=function(){const out=_r.apply(this,arguments);sched();return out};addEventListener("resize",sched);
@@ -4724,7 +4721,7 @@ Object.assign(HELP,{"Banana Leaf Cover":"Wrap one of your open packs in a banana
 Object.assign(SHORT,{"Banana Leaf Cover":"Banana Leaf","Fresh Coconut Water":"Coconut","Kitchen Shield":"Shield","Premium Packaging":"Premium"});
 Object.assign(TAG,{"Banana Leaf Cover":"Protect","Fresh Coconut Water":"Defend","Kitchen Shield":"Protect","Premium Packaging":"Protect"});
 Object.assign(whyNot,{"Banana Leaf Cover":"You need an open pack without a leaf to cover.","Fresh Coconut Water":"None of your packs has a Fly or a bad review.","Kitchen Shield":"Your stall is already shielded until your next turn.","Premium Packaging":"You need an open pack to seal and an ingredient to pay with.",
- "Fly":"No unshielded rival has an open pack to land on.","Fan":"You need a Fly on your pack and an unshielded rival with an open pack.","Hungry Customer":"No unshielded rival has an open pack to take."});
+ "Fly":"No unshielded rival has an open pack to land on.","Supplier":"Every rival is behind a Kitchen Shield.","Rainy Day":"Every rival is behind a Kitchen Shield.","Fan":"You need a Fly on your pack and an unshielded rival with an open pack.","Hungry Customer":"No unshielded rival has an open pack to take."});
 /* artwork, in the same kawaii style as the other cards */
 {const svg=r=>`<svg viewBox="0 0 100 76" aria-hidden="true">${r}</svg>`;
  ART["Banana Leaf Cover"]=svg(shd(50,72,40)+`<path d="M28 68 L50 40 L72 68Z" fill="#efdcae" ${INK}/><path d="M50 40 L72 68 L62 68Z" fill="#d9c08a"/>
@@ -4815,6 +4812,7 @@ async function shieldBlock(p,c,t){await playCard(p,c);Sfx.play("thud");const r=a
  case"Fly":case"Hungry Customer":return o.some(q=>clean(q).length>0);
  case"Fan":return bestFly(p)>=0&&o.some(q=>clean(q).length>0);
  case"Thief":case"Officer":return o.some(q=>q.hand.length>0);
+ case"Supplier":case"Rainy Day":return o.length>0;
  case"Food Critic":return o.some(q=>criticK(q)>=0);
  case"Banana Leaf Cover":return leafKs(p).length>0;
  case"Fresh Coconut Water":return cocoKs(p).length>0;
@@ -4973,7 +4971,7 @@ function mpLobbyPush(){if(!mpHost_()||NET.inGame)return;NET.guests.forEach(g=>mp
 function mpHostConn(c){c.on("data",d=>mpHostMsg(c,d));c.on("close",()=>mpLost(c));c.on("error",()=>mpLost(c))}
 function mpHostMsg(c,d){if(!d||typeof d!=="object")return;const g=NET.guests.find(x=>x.conn===c);if(g)g.last=Date.now();
  if(d.t==="hello")return mpHello(c,d);if(!g)return;
- if(d.t==="rpc"||d.t==="trade"||d.t==="end"){NET.q=NET.q.then(()=>mpHostAct(g,d)).catch(e=>{console.error(e);if(d.t!=="end")mpSendTo(g.conn,{t:"done",id:d.id,ok:false,why:"That move didn't go through. Your action wasn't used."})});return}
+ if(d.t==="rpc"||d.t==="trade"||d.t==="end"||d.t==="peek"){NET.q=NET.q.then(()=>mpHostAct(g,d)).catch(e=>{console.error(e);if(d.t!=="end")mpSendTo(g.conn,{t:"done",id:d.id,ok:false,why:"That move didn't go through. Your action wasn't used."})});return}
  if(d.t==="answer"){const r=NET.pend[d.id];if(r){delete NET.pend[d.id];r(d.v)}return}
  if(d.t==="leave"){if(!NET.inGame){NET.guests=NET.guests.filter(x=>x!==g);mpUI();mpLobbyPush()}else mpDrop(g,true)}}
 function mpHello(c,d){const tok=String(d.tok||""),name=String(d.name||"Friend").replace(/[<>&"'`\\]/g,"").trim().slice(0,14)||"Friend";
@@ -4986,7 +4984,7 @@ function mpHello(c,d){const tok=String(d.tok||""),name=String(d.name||"Friend").
  if(NET.inGame)return no("started");if(NET.guests.length>=NET.friends)return no("full");
  g={tok,name,g:d.g==="f"?"f":"m",conn:c,last:Date.now(),seat:null};NET.guests.push(g);Sfx.play("trade");mpUI();mpLobbyPush()}
 function mpWelcome(g){if(!NET.inGame)return mpSendTo(g.conn,mpLobbyMsg(g));
- mpSendTo(g.conn,{t:"start",seat:g.seat,n:players.length,host:NET.hostName});mpSendTo(g.conn,{t:"state",s:mpSnap()});
+ mpSendTo(g.conn,{t:"start",seat:g.seat,n:players.length,host:NET.hostName});mpSendTo(g.conn,{t:"state",s:mpSnap(g.seat)});
  Object.entries(NET.guests.filter(x=>x.offline&&!x.gone).reduce((o,x)=>(o[x.seat]=x.until,o),{})).forEach(([s,u])=>mpSendTo(g.conn,{t:"wait",seat:+s,left:Math.max(0,Math.round((u-Date.now())/1000))}));
  const p=players[g.seat];if(p&&p._turnRes&&current===g.seat)mpSendTo(g.conn,{t:"turn",seat:g.seat,actions:p._acts})}
 function mpLost(c){const g=NET.guests.find(x=>x.conn===c);if(!g)return;g.conn=null;
@@ -5020,23 +5018,43 @@ async function mpStart(){if(!mpHost_()||!NET.guests.length)return;
  syncSettingsUI();Music.sync();render();const id=gid;await dealOpening();if(id!==gid)return;current=0;await beginHumanTurn()}
 
 /* ---------- host: state for the guests ---------- */
-function mpSnap(){return{players:players.map((p,i)=>{const o={};for(const k in p){if(k[0]==="_"||TRANSIENT.has(k))continue;o[k]=p[k]}o.human=false;if(i===0){o.tag="🏠 Host";o.stallTag="🏠 Host"}
+/* v2.5: seat given = that friend's copy: other stalls' hands and the deck order are replaced by blank cards of the same count */
+function mpSnap(seat){const s=mpSnap0();if(seat==null||s.over)return s;const blank=(a,k)=>a.map((c,i)=>({id:k+i,type:"?"}));
+ s.players=s.players.map((o,i)=>i===seat?o:Object.assign({},o,{hand:blank(o.hand||[],"h"+i+"_")}));s.market=blank(s.market,"m");return s}
+function mpSnap0(){return{players:players.map((p,i)=>{const o={};for(const k in p){if(k[0]==="_"||TRANSIENT.has(k))continue;o[k]=p[k]}o.human=false;if(i===0){o.tag="🏠 Host";o.stallTag="🏠 Host"}
   const g=NET.guests.find(x=>x.seat===i&&!x.gone);o.offline=!!(g&&g.offline);return o}),market,discard,nasi,current,GM,EVT,ROUND,RND,STALE,RAIN_BY,thinking,over:gameOver,win:NET.win}}
-let mpT=0;function mpPush(now){if(!mpHost_()||!NET.inGame&&!now)return;if(now){clearTimeout(mpT);mpT=0;mpBroadcast({t:"state",s:mpSnap()});return}if(!mpT)mpT=setTimeout(()=>{mpT=0;if(NET.inGame||gameOver)mpBroadcast({t:"state",s:mpSnap()})},140)}
+const mpState=()=>NET.guests.forEach(g=>{if(g.conn&&!g.gone&&g.seat!=null)mpSendTo(g.conn,{t:"state",s:mpSnap(g.seat)})});
+let mpT=0;function mpPush(now){if(!mpHost_()||!NET.inGame&&!now)return;if(now){clearTimeout(mpT);mpT=0;mpState();return}if(!mpT)mpT=setTimeout(()=>{mpT=0;if(NET.inGame||gameOver)mpState()},140)}
 function mpCard(id){for(const p of players){const c=p.hand.find(x=>x.id===id);if(c)return c}return null}
 const mpAbs=p=>mpGuest_()?p.seat:pi(p);
 const mpLocal=a=>mpGuest_()?players.find(q=>q.seat===a):players[a];
-const mpSer=v=>v==null?v:Array.isArray(v)?v.map(mpSer):typeof v==="object"?(players.includes(v)?{P:mpAbs(v)}:v.id&&v.type?{C:v.id}:v.id&&v.need?{R:v.id}:v):v;
+/* a guest's player objects are replaced by every state update, so a move started before one still names the right seat */
+const mpIsP=v=>players.includes(v)||mpGuest_()&&Array.isArray(v.hand)&&Array.isArray(v.packs)&&Number.isInteger(v.seat);
+const mpSer=v=>v==null?v:Array.isArray(v)?v.map(mpSer):typeof v==="object"?(mpIsP(v)?{P:mpAbs(v)}:v.id&&v.type?{C:v.id}:v.id&&v.need?{R:v.id}:v):v;
 function mpDe(v){if(v==null)return v;if(Array.isArray(v))return v.map(mpDe);if(typeof v==="object"){if("P" in v)return Number.isInteger(v.P)&&v.P>=0&&v.P<players.length?players[v.P]:null;if("C" in v)return typeof v.C==="string"?mpCard(v.C):null;if("R" in v)return typeof v.R==="string"&&Object.prototype.hasOwnProperty.call(RCP,v.R)?RCP[v.R]:null}return v}
 
 /* ---------- host: a friend's turn ---------- */
-async function mpRemoteTurn(p){const id=gid,g=NET.guests.find(x=>x.seat===pi(p)&&!x.gone);actions=3;thinking=false;render();Sfx.play("turn");
- setStatus(`${p.name} is playing on their phone…`);await banner(p.name+"'s turn",p.c);if(id!==gid)return;
+async function mpRemoteTurn(p){const id=gid,g=NET.guests.find(x=>x.seat===pi(p)&&!x.gone);if(g)g.peek=null;actions=3;thinking=false;render();Sfx.play("turn");
+ setStatus(`${p.name} is playing on their phone…`);await banner(p.name+"'s turn",p.c,500);if(id!==gid)return;
  await drawCards(p,2);log(`${p.name} draws 2 cards.`);if(id!==gid||gameOver||!p.remote)return;
  const rain=p.rain?1:0;p.rain=0;p.extra=0;if(rain)log(`The rain slows ${p.name} down: 1 fewer action this turn.`);
  p._acts=3-rain;actions=p._acts;const done=new Promise(r=>p._turnRes=r);thinking=true;render();mpPush(true);
  if(g&&g.conn&&!g.offline)mpSendTo(g.conn,{t:"turn",seat:pi(p),actions:p._acts,rain});
- await done;p._turnRes=null;thinking=false;render()}
+ const stop=mpClock(p);await done;stop();p._turnRes=null;thinking=false;render()}
+/* ---------- v2.5 online turn timer: a friend has MP_TURN seconds for their turn. The clock stops while the host
+   is busy with their move (a trade question, animations), while anyone is disconnected, and while the host is paused. ---------- */
+const MP_TURN=90;let MPCLK=null;
+function mpClock(p){const id=gid,seat=pi(p);let left=MP_TURN*1000,last=Date.now(),sent=0,fired=false,iv=0;
+ const stop=()=>{clearInterval(iv);if(MPCLK&&MPCLK.seat===seat){MPCLK=null;mpBroadcast({t:"clock",seat,left:-1})}};
+ const tick=()=>{if(id!==gid||gameOver||!p._turnRes||!p.remote||!NET.inGame){stop();return}
+  const now=Date.now(),g=NET.guests.find(x=>x.seat===seat&&!x.gone),hold=!!(PAUSED||!g||g.offline||g.acting||mpHolding());
+  if(!hold)left-=now-last;last=now;MPCLK={seat,end:now+left,hold,left:left/1000};
+  if(now-sent>=2000||left<=0){sent=now;mpBroadcast({t:"clock",seat,left:Math.max(0,Math.ceil(left/1000)),hold})}
+  if(left<=0&&!fired){fired=true;stop();NET.q=NET.q.then(()=>mpTimeUp(p,id)).catch(e=>console.error(e))}};
+ iv=setInterval(tick,250);tick();return stop}
+async function mpTimeUp(p,id){if(id!==gid||gameOver||!p._turnRes)return;const g=NET.guests.find(x=>x.seat===pi(p)&&!x.gone);
+ if(g&&g.peek)await mpPeekForfeit(g);if(gameOver||!p._turnRes)return;log(`${p.name} ran out of time, so the turn ends.`);
+ if(g&&g.conn)mpSendTo(g.conn,{t:"timeup"});const r=p._turnRes;p._turnRes=null;if(r)r()}
 /* ---------- host: check a friend's move before anything changes ----------
    Every card must be in the right hand, every seat and pack must exist, and the move
    must be legal right now. A rejected move changes nothing and costs no action. */
@@ -5148,8 +5166,12 @@ function mpGuestMsg(d){if(!d||typeof d!=="object")return;
    mpLog(`You joined ${d.host}'s online game. Have fun!`);Sfx.unlock();Music.sync()}
   mpHoldUI();return}
  case"state":return mpApply(d.s);
- case"turn":{if(d.seat!==NET.mySeat)return;current=0;actions=d.actions;drawn=true;busy=false;selId=null;endArm=false;hurry=false;render();
-  setStatus(d.rain?`Rainy Day! You have only ${d.actions} actions this turn.`:`Your turn: take up to ${d.actions} actions, then end your turn.`);Sfx.play("yours");mpFx(()=>banner(d.rain?"Rainy turn!":"Your turn",d.rain?"#0277bd":"#3f9b3a"));return}
+ case"turn":{if(d.seat!==NET.mySeat)return;current=0;actions=d.actions;TURN_ACTS=d.actions;drawn=true;busy=false;selId=null;endArm=false;hurry=false;render();
+  setStatus(d.rain?`Rainy Day! You have only ${d.actions} action${d.actions===1?"":"s"} this turn.`:"");Sfx.play("yours");mpFx(()=>banner(d.rain?"Rainy turn!":"Your turn",d.rain?"#0277bd":"#3f9b3a"));return}
+ case"clock":{if(!Number.isInteger(d.seat))return;if(!(d.left>=0)){if(MPCLK&&MPCLK.seat===d.seat)MPCLK=null;render();return}MPCLK={seat:d.seat,end:Date.now()+d.left*1000,hold:!!d.hold,at:Date.now(),left:d.left};return}
+ case"timeup":{MPCLK=null;actions=0;busy=true;drawn=true;selId=null;$("peek").hidden=true;
+  if(!$("chooseModal").hidden){const b=$("chooseCancel");if(b.onclick)b.onclick()}
+  render();Sfx.play("error");setTimeout(()=>setStatus("Time's up! Your turn has ended."),500);return}
  case"done":{const r=NET.pend[d.id];if(r){delete NET.pend[d.id];r(d)}return}
  case"log":return mpLog(persp(d.s));
  case"fx":return mpFxMsg(d);
@@ -5169,7 +5191,7 @@ function mpApply(s){const n=s.players.length,off=NET.mySeat,L=a=>(a-off+n)%n,A=l
  const old=players,oldMine=old.find(q=>q.seat===off),prevCur=current,first=!old.length;
  players=s.players.map((_,i)=>{const src=s.players[A(i)],prev=old.find(q=>q.seat===A(i));const o=Object.assign({},src,{human:i===0,seat:A(i)});if(prev){o.mood=prev.mood;o.moodT=prev.moodT;o._ls=prev._ls}return o});
  market=s.market;discard=s.discard;nasi=s.nasi;GM=s.GM;EVT=s.EVT;ROUND=s.ROUND;RND=s.RND;STALE=s.STALE;RAIN_BY=s.RAIN_BY==null?null:L(s.RAIN_BY);
- const cur=L(s.current);if(cur!==prevCur||first){current=cur;if(cur!==0){actions=0;drawn=false;busy=false;selId=null;const p=players[cur];if(!s.over){setStatus(`${p.name} is playing.`);if(!first)mpFx(()=>banner(p.name+"'s turn",p.c))}}else if(first){current=0}}
+ const cur=L(s.current);if(cur!==prevCur||first){current=cur;if(cur!==0){actions=0;drawn=false;busy=false;selId=null;const p=players[cur];if(!s.over){setStatus(`${p.name} is playing.`);if(!first)mpFx(()=>banner(p.name+"'s turn",p.c,500))}}else if(first){current=0}}
  thinking=!!s.thinking&&current!==0;
  if($("rivals").dataset.n!==String(n)){$("rivals").dataset.n=n;$("rivals").style.gridTemplateColumns=`repeat(${n-1},minmax(0,1fr))`}
  const me=players[0];if(me.st&&G){Object.assign(G,{cooks:me.st.cooks,swats:me.st.swats,flies:me.st.flies,steals:me.st.steals,recipes:me.st.recipes});me.packs.forEach(x=>{if(x.recipe)G.recipeIds.add(x.recipe)})}
@@ -5180,7 +5202,7 @@ function mpApply(s){const n=s.players.length,off=NET.mySeat,L=a=>(a-off+n)%n,A=l
 
 /* ---------- guest: send moves to the host instead of playing them here ---------- */
 const MP_FN={};
-const mpWrap=(name,f)=>{const w=async function(p,...a){if(mpGuest_()&&NET.inGame&&p===players[0])return mpCall(name,a);return f(p,...a)};MP_FN[name]=w;return w};
+const mpWrap=(name,f)=>{const w=async function(p,...a){if(mpGuest_()&&NET.inGame&&(p===players[0]||p&&p.human&&p.seat===NET.mySeat))return mpCall(name,a);return f(p,...a)};MP_FN[name]=w;return w};
 execCook=mpWrap("execCook",execCook);execFly=mpWrap("execFly",execFly);execSwat=mpWrap("execSwat",execSwat);execFan=mpWrap("execFan",execFan);
 execSupplier=mpWrap("execSupplier",execSupplier);execWholesaler=mpWrap("execWholesaler",execWholesaler);execThief=mpWrap("execThief",execThief);execOfficer=mpWrap("execOfficer",execOfficer);
 execTeh=mpWrap("execTeh",execTeh);execLast=mpWrap("execLast",execLast);execDeliv=mpWrap("execDeliv",execDeliv);execHungry=mpWrap("execHungry",execHungry);
@@ -5209,7 +5231,7 @@ async function mpCall(fn,a){const me=players[0],m={t:"rpc",id:++NET.rid,fn,args:
 {const _bt=botTurn;botTurn=async function(p){await mpGate();if(mpHost_()&&NET.inGame&&p.remote&&!p.aiNow)return mpRemoteTurn(p);return _bt(p)}}
 {const _b=beginHumanTurn;beginHumanTurn=async function(){await mpGate();return _b()}}
 {const _l=log;log=function(s){if(mpGuest_()&&(NET.inGame&&!NET.logOk||NET.muteLog))return;_l(s);if(mpHost_()&&NET.inGame)mpBroadcast({t:"log",s})}}
-{const _b=banner;banner=async function(text,color){if(mpHost_()&&NET.inGame&&!/^(Your turn|Rainy turn!|Welcome back!)$|'s turn$/.test(text))mpBroadcast({t:"fx",k:"banner",text,color});return _b(text,color)}}
+{const _b=banner;banner=async function(text,color,ms){if(mpHost_()&&NET.inGame&&!/^(Your turn|Rainy turn!|Welcome back!)$|'s turn$/.test(text))mpBroadcast({t:"fx",k:"banner",text,color});return _b(text,color,ms)}}
 {const _c=cutIn;cutIn=async function(p,type,o={}){if(mpHost_()&&NET.inGame&&p)mpBroadcast({t:"fx",k:"cut",seat:pi(p),type,o:{cut:o.cut,art:o.art,cap:o.cap||`${p.human?"You play":p.name+" plays"} ${type}${MALAY[type]&&MALAY[type]!==type?" ("+MALAY[type]+")":""}`}});return _c(p,type,o)}}
 {const _e=eventBanner;eventBanner=async function(e){if(mpHost_()&&NET.inGame)mpBroadcast({t:"fx",k:"ev",e});return _e(e)}}
 {const _bt=execBotTrade;execBotTrade=async function(p,q,give,want){if(!(mpHost_()&&NET.inGame&&q.remote&&!q.aiNow))return _bt(p,q,give,want);
@@ -5248,25 +5270,59 @@ Object.assign(MP_ARGS,{execLeaf:2,execCoco:2,execShield:1,execPrem:3});
 Object.assign(MP_CARD,{execLeaf:"Banana Leaf Cover",execCoco:"Fresh Coconut Water",execShield:"Kitchen Shield",execPrem:"Premium Packaging"});
 execLeaf=mpWrap("execLeaf",execLeaf);execCoco=mpWrap("execCoco",execCoco);execShield=mpWrap("execShield",execShield);execPrem=mpWrap("execPrem",execPrem);
 /* Premium Packaging is a free action: give the action back on the guest's phone once the host has done it */
-{const _e=execPrem;execPrem=async function(p,...a){const r=await _e(p,...a);if(mpGuest_()&&NET.inGame&&p===players[0]&&r&&r.ok)actions++;return r}}
+{const _e=execPrem;execPrem=async function(p,...a){const r=await _e(p,...a);if(mpGuest_()&&NET.inGame&&p&&p.human&&r&&r.ok)actions++;return r}}
 {const _c=mpCheck;mpCheck=function(p,fn,a,co){const why=_c(p,fn,a,co);if(why)return why;
  const sh=t=>!!t&&t!==p&&!!t.shield,msg=t=>`${t.name}'s stall is behind a Kitchen Shield until their next turn.`;
  switch(fn){
   case"execFly":case"execHungry":case"execCritic":case"execOfficer":if(sh(a[1]))return msg(a[1]);break;
   case"execFan":if(sh(a[2]))return msg(a[2]);break;
   case"execThief":if(!openFoes(p).some(q=>q.hand.length))return "Every rival with cards is behind a Kitchen Shield.";break;
+  case"execSupplier":case"execRain":if(!openFoes(p).length)return "Every rival is behind a Kitchen Shield.";break;
   case"execLeaf":if(!mpIdx(p.packs,a[1])||!leafOk(p.packs[a[1]]))return "You need an open pack without a leaf to cover.";break;
   case"execCoco":if(!mpIdx(p.packs,a[1])||!(p.packs[a[1]].fly||p.packs[a[1]].review))return "That pack has no Fly or bad review.";break;
   case"execShield":if(p.shield)return "Your stall is already shielded.";break;
   case"execPrem":if(!mpOpenPack(p,a[1]))return "You need an open pack to seal.";if(!mpOwn(p,a[2])||a[2]===a[0]||!isIng(a[2].type))return "Pay with an ingredient card from your hand.";break}
  return null}}
 
+/* ---------- v2.5 online: hands stay hidden. A friend's Officer asks the host to show one rival's hand;
+   once looked at, the Officer is spent on that rival (taking nothing if the friend backs out) ---------- */
+async function mpPeekForfeit(g){const pk=g.peek;g.peek=null;const p=players[g.seat],c=p&&p.hand.find(x=>x.type==="Officer"),t=pk&&players[pk.t];
+ if(!p||!c||!t||gameOver)return;try{await execOfficer(p,c,t,[]);p._acts=Math.max(0,p._acts-1)}catch(e){console.error(e)}mpPush(true)}
+{const _h=mpHostAct;mpHostAct=async function(g,d){const p=players[g.seat];
+ if(d.t==="peek"){const no=why=>mpSendTo(g.conn,{t:"done",id:d.id,ok:false,why});
+  if(!NET.inGame||gameOver||g.gone||current!==g.seat||!p||!p.remote||!p._turnRes)return no("It's not your turn right now.");
+  if(p._acts<=0)return no("No actions left. End your turn.");
+  const c=p.hand.find(x=>x.type==="Officer"),t=Number.isInteger(d.seat)&&d.seat>=0&&d.seat<players.length?players[d.seat]:null;
+  if(!c)return no("You don't have an Officer card.");
+  const why=mpCheck(p,"execOfficer",[c,t,[]]);if(why)return no(why);
+  if(g.peek&&g.peek.t!==d.seat)await mpPeekForfeit(g);
+  g.peek={t:d.seat};return mpSendTo(g.conn,{t:"done",id:d.id,ok:true,hand:t.hand.map(x=>({id:x.id,type:x.type}))})}
+ g.acting=true;try{if(g.peek){const a=Array.isArray(d.args)?d.args:[],same=d.t==="rpc"&&d.fn==="execOfficer"&&a[1]&&a[1].P===g.peek.t;
+  if(same)g.peek=null;else await mpPeekForfeit(g)}
+ return await _h(g,d)}finally{g.acting=false}}}
+
+function mpClockSecs(){const c=MPCLK,now=Date.now();if(!c||!NET.inGame||gameOver||!players[current])return null;if(mpAbs(players[current])!==c.seat)return null;
+ if(c.at&&now-c.at>6000)return null;return Math.max(0,Math.ceil(c.hold?c.left:(c.end-now)/1000))}
+function mpClockTxt(){const n=mpClockSecs();if(n==null)return "";const t=n>=60?`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`:n+"s";
+ return ` <span class="mpclk${n<=15?" low":""}" title="Time left for this turn">⏱ ${t}</span>`}
+{let shown=null,warn=0;setInterval(()=>{if(!NET.inGame){shown=null;return}const n=mpClockSecs();
+ if(n!==shown){shown=n;const el=document.querySelector("#tsumT .mpclk");
+  /* update just the clock: a full render on the host would also send the whole table to every phone each second */
+  if(el&&n!=null){const t=n>=60?`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`:n+"s";el.textContent="⏱ "+t;el.classList.toggle("low",n<=15)}else try{render()}catch(e){}}
+ const mine=current===0&&mpGuest_();if(!mine||n==null){warn=0;return}
+ if(n<=30&&n>15&&warn<1){warn=1;setStatus("30 seconds left in your turn.");Sfx.play("turn")}
+ else if(n<=10&&warn<2){warn=2;setStatus("10 seconds left! Finish your move or tap End Turn.");Sfx.play("turn")}},500)}
 /* ---------- entry points ---------- */
 {const b=$("wizNext2");if(b){const _o=b.onclick;b.onclick=e=>{_o(e);if(PROF&&NET.prefill&&!NET.role&&$("mpModal").hidden)mpOpen("join")}}}
 $("mpBtn").onclick=()=>{if(mpProf())mpOpen()};
 {const es=$("endSettings"),_o=es.onclick;es.onclick=async()=>{if(NET.role){$("againBtn").click();return}return _o()}}
 {const r=new URLSearchParams(location.search).get("room");if(r&&/^[A-Z0-9]{4}$/i.test(r)){NET.prefill=r.toUpperCase();setTimeout(()=>{NET.view="join";$("mpModal").hidden=false;mpUI()},400)}}
 
+$("cutin").addEventListener("pointerdown",()=>skipFx($("cutin")));
+/* v2.5 keyboard shortcuts on laptops: C cooks, T trades, E ends the turn (or speeds up the rivals); Esc still closes menus */
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+ if(!started||gameOver||[...document.querySelectorAll(".overlay")].some(o=>!o.hidden)||!$("peek").hidden)return;
+ const b=$({c:"cookPrompt",t:"tradeBtn",e:"endBtn"}[e.key.toLowerCase()]);if(!b||b.hidden||b.disabled||!b.offsetParent)return;e.preventDefault();b.click()});$("evBanner").addEventListener("pointerdown",()=>skipFx($("evBanner")));
 init();
 }
 
@@ -5277,7 +5333,11 @@ init();
 function fitPiles(){const t=q();if(!t||busy)return;const p=t.querySelector(".pile"),d=document.getElementById("deckPile"),tp=document.getElementById("turnPanel");if(!p||!d||!t.clientHeight)return;
  busy=true;try{const cs=getComputedStyle(t);let room=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   const pr=p.getBoundingClientRect();if(tp&&tp.offsetHeight){const tr=tp.getBoundingClientRect();if(tr.bottom<=pr.top+2||tr.top>=pr.bottom-2)room-=tp.offsetHeight+(parseFloat(cs.rowGap)||0)}
-  const over=p.offsetHeight-d.offsetHeight,h=Math.max(33,Math.floor(room-over-4));
+  /* v2.5 room the pile needs besides its card: padding and the label under it (measuring the whole pile box instead
+     counted the stretched empty space too, so on some tablets the card kept shrinking) */
+  const pcs=getComputedStyle(p),pl=p.querySelector(".pl"),lcs=pl&&getComputedStyle(pl);
+  const lab=pl&&lcs.display!=="none"&&lcs.position!=="absolute"?pl.offsetHeight+parseFloat(lcs.marginTop)+parseFloat(lcs.marginBottom):0;
+  const over=parseFloat(pcs.paddingTop)+parseFloat(pcs.paddingBottom)+parseFloat(pcs.borderTopWidth)+parseFloat(pcs.borderBottomWidth)+lab+8,h=Math.max(33,Math.floor(room-over-4));
   if(t.style.getPropertyValue("--pfh")!==h+"px")t.style.setProperty("--pfh",h+"px");t.classList.add("pfit")}finally{busy=false}}
 let raf=0;const later=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;fitPiles()})};
 const ro=new ResizeObserver(later),mo=new MutationObserver(later);

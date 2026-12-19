@@ -30,6 +30,9 @@ const SCENARIOS = [
   { name: "quick-classic-2-rivals", set: { mode: "classic", play: "quick", bots: "2", difficulty: "normal" }, dev: LAPTOP },
   { name: "tournament-3-rounds", set: { mode: "v2", play: "tour", bots: "2", difficulty: "normal" }, dev: LAPTOP, games: 3 },
   { name: "boss-battle", set: { mode: "v2", play: "boss", bots: "1", difficulty: "normal" }, dev: PHONE },
+  { name: "survival-nights", set: { mode: "v2", play: "survival", bots: "1", difficulty: "normal" }, dev: PHONE, games: 3, untilLost: true },
+  { name: "championship-8-rounds", set: { mode: "v2", play: "champ", bots: "2", difficulty: "normal" }, dev: LAPTOP },
+  { name: "challenge-rainy-season", set: { mode: "v2", play: "challenge", bots: "3", difficulty: "normal" }, dev: PHONE },
   { name: "save-and-resume", set: { mode: "v2", play: "quick", bots: "2", difficulty: "normal" }, dev: PHONE, resumeAfter: 3 },
 ];
 
@@ -120,7 +123,8 @@ async function run(sc, browser) {
       const why = await ev(`[...$("log").children].slice(0,3).map(d=>d.textContent).join(" | ")`);
       notes.push(`game ${g}: ${r.turns} turns, ${r.acts} of your actions, scores ${JSON.stringify(res.score)}, "${res.title}". Last log: ${why}`);
       if (g < games) {
-        if (!/Next round/.test(res.again)) throw new Error(`expected a "Next round" button after game ${g}, got "${res.again}"`);
+        if (sc.untilLost && !/Next (round|night)/.test(res.again)) { notes.push("run over: " + res.title); break }
+        if (!/Next (round|night)/.test(res.again)) throw new Error(`expected a "Next round" button after game ${g}, got "${res.again}"`);
         await click("#againBtn");
         await pg.waitForFunction(() => window.__ev("started&&!gameOver"), null, { timeout: 15000 });
       }

@@ -32,3 +32,11 @@ jobs:
         run: node tools/tests/shield-turn-start.test.js
       - name: Save and resume test
         run: node tools/tests/save-resume.test.js
+      - name: Hot streak test
+        run: node tools/tests/hot-streak.test.js
+      - name: Audit fixes test (game-over text, action count, shielded rivals, How to play)
+        run: node tools/tests/audit-fixes.test.js
+      - name: Streamline test (v2.5 quicker turns, keyboard, turn-upright screen)
+        run: node tools/tests/streamline.test.js
+      - name: Quiet market and online checks
+        run: node tools/tests/quiet-market-online.test.js
