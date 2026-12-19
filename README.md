@@ -141,22 +141,6 @@ The recent log is tucked away on the right edge. Tap the small arrow tab to slid
 - **Built for touch.** Phones and tablets get a swipeable hand and a layout sized for small screens, and it plays well on a desktop too.
 - **Sound effects, animations and an interactive tutorial**, which you can replay any time from How to play.
 
-## Project layout
-
-```
-index.html            The whole game: HTML, CSS, JavaScript and SVG art in one file
-release-notes-v2.5.md What changed in v2.5
-release-notes-v2.4.md What changed in v2.4
-docs/DEVELOPER.md     Developer guide: code layout, wrapper traps, new card checklist
-docs/wrapper-map.md   Every wrapped function and the order its layers run in
-docs/screenshots/     Images used in this README
-tools/ai-sim/         Headless simulator that checks rival win rates
-tools/tests/          Automated tests (whole games in every mode, Kitchen Shield)
-tools/wrapper-map.js  Regenerates docs/wrapper-map.md
-```
-
-The game has no dependencies, frameworks or build step. To change it, edit `index.html` and reload the page. Read [docs/DEVELOPER.md](docs/DEVELOPER.md) first, and run `node tools/tests/smoke.test.js` before you commit; GitHub also runs the tests on every push.
-
 ## Android APK
 
 The `android/` folder wraps the game in a full-screen Android app (portrait on phones, either way on tablets) (Android 5.0 or newer, phones and tablets). Download the latest APK from the [Releases](https://github.com/august-missile0/nasilemak-cardgame/releases) page. GitHub also builds a test APK whenever `index.html` or the app changes: open the **Actions** tab, choose the latest **Android APK** run and download **NasiLemak-apk**. The app keeps your progress and saved games, pauses the match when you leave it, and uses the back button to close menus (press it twice to exit). Test builds are signed with a temporary key, so uninstall the old version before installing a new one.
